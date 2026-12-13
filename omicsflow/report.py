@@ -123,6 +123,43 @@ def _hashes(package: Path, patterns: list[str]) -> list[dict]:
     return rows
 
 
+def _crosscheck(package: Path) -> dict | None:
+    """What the numeric self-check did, read back from the package — never assumed."""
+    pack = package / "0.SupFile" / "crosscheck_pack"
+    if not (pack / "claims.json").is_file():
+        return None
+    record = _load_json(package / "0.SupFile" / "crosscheck_run.json") or {}
+    try:
+        claims = json.loads((pack / "claims.json").read_text(encoding="utf-8"))["claims"]
+    except (OSError, ValueError, KeyError):
+        claims = []
+    sentences = record.get("sentences")
+    if sentences is None:
+        try:
+            sentences = max(len((pack / "report.md").read_text(encoding="utf-8").splitlines()) - 3, 0)
+        except OSError:
+            sentences = None
+    verify = record.get("verify") or {}
+    summary = verify.get("summary") or {}
+    tool = record.get("tool") or {}
+    return {
+        "pack": "0.SupFile/crosscheck_pack",
+        "n_claims": len(claims),
+        "n_sentences": sentences,
+        "ran": bool(record.get("ran")),
+        "reason": record.get("reason"),
+        "tool": f"{tool.get('name', 'agent-crosscheck')} {tool.get('version', '未知')}",
+        "commit": tool.get("commit") or "未知",
+        "verified": summary.get("verified"),
+        "total": summary.get("total"),
+        "refuted": summary.get("refuted"),
+        "unverifiable": summary.get("unverifiable"),
+        "invalid": summary.get("invalid"),
+        "verify_exit": verify.get("exit_code"),
+        "findings": (record.get("heuristic") or {}).get("findings"),
+    }
+
+
 def build_context(package: str | Path) -> dict:
     package = Path(package)
     meta_path = package / "delivery.json"
@@ -241,6 +278,7 @@ def build_context(package: str | Path) -> dict:
         "parameters": parameters,
         "commands": commands,
         "hashes": hashes,
+        "crosscheck": _crosscheck(package),
     }
 
 

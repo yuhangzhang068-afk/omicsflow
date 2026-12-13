@@ -93,6 +93,7 @@
       <li><a href="#enrichment">基因集富集</a></li>
       <li><a href="#methods">方法与软件版本</a></li>
       <li><a href="#repro">可复现信息</a></li>
+      <li><a href="#crosscheck">数值核对</a></li>
       <li><a href="#interpretation">生物学解读（待补充）</a></li>
     </ol>
   </nav>
@@ -286,8 +287,41 @@
        机器可读版本是包根的 <code>delivery.json</code>，目录树页面是 <code>result_tree.html</code>。</p>
   </section>
 
+  <section id="crosscheck">
+    <h2>7. 数值核对</h2>
+    {% if crosscheck is none %}
+    <p class="muted">未运行：本交付包没有生成核对包。</p>
+    {% else %}
+    <p>核对包 <code>{{ crosscheck.pack }}</code>：{{ crosscheck.n_sentences }} 句陈述、{{ crosscheck.n_claims }} 条主张。
+       每句陈述一条对数据（<code>sample_n</code> / <code>csv_shape</code> / <code>csv_cell</code>）、
+       一条对文本（<code>text_number</code>），另有两条 <code>file_hash</code> 主张覆盖两个数据文件；
+       数据文件是 <code>data/samples.csv</code> 与 <code>data/differential.csv</code>。</p>
+    {% if crosscheck.ran %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项</th><th>结果</th></tr></thead>
+        <tbody>
+          <tr><td>verify（确定性核对）</td>
+              <td class="num">{{ crosscheck.verified }}/{{ crosscheck.total }} VERIFIED，
+                  {{ crosscheck.refuted }} REFUTED，{{ crosscheck.unverifiable }} UNVERIFIABLE，
+                  {{ crosscheck.invalid }} INVALID（退出码 {{ crosscheck.verify_exit }}）</td></tr>
+          <tr><td>heuristic-baseline（规则程序，不是 AI）</td>
+              <td class="num">{{ crosscheck.findings }} 条发现</td></tr>
+          <tr><td>工具版本</td>
+              <td class="hash">{{ crosscheck.tool }}，提交 {{ crosscheck.commit }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">未运行：{{ crosscheck.reason or "未检测到 crosscheck" }}。</p>
+    <p class="muted">工具版本：{{ crosscheck.tool }}，提交 {{ crosscheck.commit }}。</p>
+    {% endif %}
+    <div class="note">核对的是"报告里写的数字与数据文件是否一致"；它不证明分析方法正确，也不证明生物学结论。</div>
+    {% endif %}
+  </section>
+
   <section id="interpretation" class="placeholder">
-    <h2>7. 生物学解读（待补充）</h2>
+    <h2>8. 生物学解读（待补充）</h2>
     <p class="muted">请在此补充生物学解读。</p>
     <p class="muted">本报告只陈述计算结果（显著基因数、倍数变化、富集分数），不生成结论性文字。
        解读需要结合实验背景、文献与验证实验，由项目负责人填写。</p>
