@@ -20,6 +20,8 @@ from matplotlib import font_manager  # noqa: E402
 
 OKABE_ITO = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000"]
 UP, DOWN, NEUTRAL = "#D55E00", "#0072B2", "#B3B3B3"
+# Room between the data and the axes, so that point labels near the edge are not cut off.
+AXIS_MARGIN = 0.10
 
 CJK_CANDIDATES = ["PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC",
                   "Microsoft YaHei", "WenQuanYi Micro Hei", "SimHei", "Arial Unicode MS", "Songti SC"]
@@ -90,7 +92,7 @@ def pca_plot(vst: pd.DataFrame, groups: pd.Series, path: str | Path) -> str:
                    color=OKABE_ITO[index % len(OKABE_ITO)], edgecolor="white", linewidth=0.8)
     # the sample labels are drawn to the right of / above each point; without extra room the
     # labels of the outermost samples are cut off by the axes (seen on the 12-sample scale run)
-    ax.margins(x=0.12, y=0.06)
+    ax.margins(AXIS_MARGIN)
     for sample, (x, y) in zip(vst.index, coords):
         ax.annotate(str(sample), (x, y), textcoords="offset points", xytext=(6, 4), fontsize=7,
                     color="#444444")
@@ -115,11 +117,17 @@ def sample_distance_plot(vst: pd.DataFrame, path: str | Path) -> str:
     ax.set_xticks(range(len(labels)), labels, rotation=45, ha="right", fontsize=8)
     ax.set_yticks(range(len(labels)), labels, fontsize=8)
     if len(labels) <= 12:
+        # The cell colour decides the text colour: black on the dark end of the colormap is
+        # unreadable (the diagonal of a distance matrix is 0, i.e. the darkest cell).
+        norm = matplotlib.colors.Normalize(vmin=float(matrix.min()), vmax=float(matrix.max()))
+        cmap = image.get_cmap()
         for i in range(len(labels)):
             for j in range(len(labels)):
                 value = matrix[i, j]
+                red, green, blue, _ = cmap(norm(value))
+                luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
                 ax.text(j, i, f"{value:.0f}", ha="center", va="center", fontsize=7,
-                        color="white" if value > matrix.max() * 0.6 else "black")
+                        color="#111827" if luminance > 0.5 else "#ffffff")
     fig.colorbar(image, ax=ax, shrink=0.8,
                  label=_text("欧氏距离", "Euclidean distance"))
     ax.set_title(_text("样本间距离（VST 变换后的计数）", "Sample distance (VST counts)"))
@@ -159,11 +167,20 @@ def volcano_plot(results: pd.DataFrame, path: str | Path, alpha: float = 0.1,
     ax.axhline(-np.log10(alpha), color="#666666", linestyle="--", linewidth=0.8)
     for sign in (-1, 1):
         ax.axvline(sign * lfc_threshold, color="#666666", linestyle="--", linewidth=0.8)
+    ax.margins(AXIS_MARGIN)
 
     top = frame.nsmallest(8, "padj")
-    for _, row in top.iterrows():
-        ax.annotate(str(row.get("gene_name", row.name)), (row["log2FoldChange"], row["y"]),
-                    textcoords="offset points", xytext=(4, 4), fontsize=7, color="#333333")
+    labels = [ax.text(row["log2FoldChange"], row["y"], str(row.get("gene_name", row.name)),
+                      fontsize=7, color="#333333") for _, row in top.iterrows()]
+    if labels:
+        # adjustText (MIT) pushes overlapping gene labels apart and keeps them inside the axes;
+        # a thin grey line then connects a moved label to its point.
+        from adjustText import adjust_text
+
+        adjust_text(labels, x=[label.get_position()[0] for label in labels],
+                    y=[label.get_position()[1] for label in labels], ax=ax,
+                    expand=(1.08, 1.25), min_arrow_len=6,
+                    arrowprops=dict(arrowstyle="-", color="#9ca3af", lw=0.6, shrinkA=0, shrinkB=1))
 
     ax.set_xlabel(_text("log2 倍数变化", "log2 fold change"))
     ax.set_ylabel(_text("-log10（校正后 P 值）", "-log10(adjusted p-value)"))
@@ -211,7 +228,7 @@ def enrichment_barplot(frame: pd.DataFrame, path: str | Path, title: str = "", t
     values = data["NES"].astype(float).to_numpy()
     colours = [UP if value > 0 else DOWN for value in values]
 
-    fig, ax = plt.subplots(figsize=(7.6, max(2.4, 0.36 * len(labels) + 1.2)))
+    fig, ax = plt.subplots(figsize=(7.6, max(2.2, 0.7 * len(labels))))
     ax.barh(range(len(labels)), values, color=colours, height=0.55)
     ax.set_ylim(-0.8, len(labels) - 0.2)  # keep a single bar from filling the whole axis
     ax.set_yticks(range(len(labels)), labels, fontsize=8)

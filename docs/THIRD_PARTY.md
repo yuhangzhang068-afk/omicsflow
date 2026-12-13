@@ -11,6 +11,7 @@
 | gseapy | <https://github.com/zqfang/GSEApy>（PyPI `gseapy`） | 1.3.2 | BSD-3-Clause | 2026-12-13 | 本地 GMT 的 GSEA prerank（离线） | 否（依赖） |
 | Jinja2 | <https://github.com/pallets/jinja>（PyPI `jinja2`） | 3.1.6 | BSD-3-Clause | 2026-12-13 | 中文报告与目录树页面模板 | 否（依赖） |
 | matplotlib | <https://github.com/matplotlib/matplotlib>（PyPI `matplotlib`） | 3.11.2 | matplotlib 许可（PSF 风格） | 2026-12-13 | PCA、样本距离、火山图、MA 图、富集条形图 | 否（依赖） |
+| adjustText | <https://github.com/Phlya/adjustText>（PyPI `adjustText`） | 1.4.0 | MIT（Copyright (c) 2017 Ilya Flyamer） | 2026-12-14 | 火山图基因标签避让（只调用 `adjust_text`，不复制代码） | 否（依赖） |
 | PyYAML | <https://github.com/yaml/pyyaml>（PyPI `pyyaml`） | 6.0.4 | MIT | 2026-12-13 | 读写 `design.yaml` / `contrasts.yaml` | 否（依赖） |
 | Python 标准库 argparse | — | 随 Python 3.13 | PSF | 2026-12-13 | 命令行 | 否（标准库） |
 

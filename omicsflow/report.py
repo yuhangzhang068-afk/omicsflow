@@ -234,6 +234,7 @@ def build_context(package: str | Path) -> dict:
                 {"name": "gseapy", "version": _version("gseapy"), "role": "基因集富集（prerank，离线）"},
                 {"name": "Jinja2", "version": _version("jinja2"), "role": "报告模板渲染"},
                 {"name": "matplotlib", "version": _version("matplotlib"), "role": "绘图"},
+                {"name": "adjustText", "version": _version("adjustText"), "role": "火山图基因标签避让"},
                 {"name": "pandas", "version": _version("pandas"), "role": "表格处理"},
                 {"name": "numpy", "version": _version("numpy"), "role": "数值计算"},
                 {"name": "scipy", "version": _version("scipy"), "role": "统计与距离计算"},
