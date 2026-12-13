@@ -142,14 +142,16 @@ def _crosscheck(package: Path) -> dict | None:
     verify = record.get("verify") or {}
     summary = verify.get("summary") or {}
     tool = record.get("tool") or {}
+    tool_text = (f"{tool['name']} {tool.get('version', '未知')}" if tool.get("name")
+                 else "未检测到 agent-crosscheck")
     return {
         "pack": "0.SupFile/crosscheck_pack",
         "n_claims": len(claims),
         "n_sentences": sentences,
         "ran": bool(record.get("ran")),
         "reason": record.get("reason"),
-        "tool": f"{tool.get('name', 'agent-crosscheck')} {tool.get('version', '未知')}",
-        "commit": tool.get("commit") or "未知",
+        "tool": tool_text,
+        "commit": tool.get("commit") or "—",
         "verified": summary.get("verified"),
         "total": summary.get("total"),
         "refuted": summary.get("refuted"),
