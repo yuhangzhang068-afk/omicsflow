@@ -169,3 +169,42 @@
 
 **未验证**：人源 GMT 只在下载后核对了字节数、sha256、基因集数（50）、前缀（全 `HALLMARK_`）与
 基因数范围（32–200）；**没有**在真实人源数据上跑过富集（我们没有合规的人源数据）。
+
+## O25 Top 基因热图（需求：`4.Differential/plots/` 增加 Top 30 差异基因的标准化表达热图，按 padj 取、行标准化、列按分组排序；报告第 3 节加入）
+
+先搜后写：下面是实现之前查的；`../BORROW_FINDINGS_20261214.md` 已列的三个候选（seaborn、marsilea、
+PyComplexHeatmap）我重新核实了仓库元数据（GitHub API，2026-12-14），并补了两个候选。
+
+| 候选 | 许可证 | 星数 | 最近更新 | 归档 | 能否直接满足 | 体积与依赖代价 |
+|---|---|---|---|---|---|---|
+| **seaborn** `sns.heatmap` | BSD-3-Clause | 14,147 | 2026-10-08 | 否 | 能：矩阵热图 + 色条 + 可传 `ax` | +1 个依赖（0.13.2，~1.3 MB）；它要的 pandas / numpy / matplotlib 已在，scipy 也已在 |
+| marsilea `Heatmap` | MIT | 335 | 2026-12-05 | 否 | 能：自带画布、标签与图例 | +1 个依赖（0.8.2）；自带布局体系，和我们其余图（共用 `ax` 与 `_save`）不是一路 |
+| PyComplexHeatmap `ClusterMapPlotter` | MIT | 410 | 2026-10-22 | 否 | 能：分组注释条与图例开箱即用 | +1 个依赖（1.8.5，仓库 405 MB 含示例数据）+ 需 scipy；API 较重 |
+| gseapy 自带 `heatmap` | BSD-3-Clause（gseapy 已是依赖） | 724 | 2026-11-28 | 否 | 能画，但样式写死：刻度字号 14、x 标签旋转 90°、标题 20 号粗体、色阶按 2–98 百分位（不是对称），也没有分组条 | 0（已是依赖） |
+| matplotlib `imshow`（仓库现有 `sample_distance_plot` 的做法） | matplotlib licence | — | — | — | 能 | 0，但属于"自己写"，排在最后 |
+| scanpy `pl.matrixplot` | BSD-3-Clause | — | — | 否 | 能 | 要装 scanpy 全套，排除 |
+
+**小样对比（§7.6）**：用演示数据（30 基因 × 6 样本，行 z 分数，`RdBu_r`）各画一张，
+脚本 `.cache/o25_compare.py`，图在 `.cache/o25_samples/`（不入库），四张都逐张看过：
+
+- seaborn：版面干净，色条、网格线、旋转标签都可控，传 `ax` 就能沿用我们的字体与 `_save`。
+- marsilea：布局最紧凑、标签在左/上，但色条与主图的间距、字号要按它的画布调，改起来不直观。
+- PyComplexHeatmap：分组色条 + 图例最好看，但两个参数在小样里就报错（`anno_simple` 的颜色字典要传
+  `colors=` 而不是 `cmap=`；`cbar_kws` 不被接受），说明 API 细节多。
+- gseapy：零成本，但行序被翻转（y 轴向上）、字号与旋转写死、色阶不对称，和报告里其它图不一致。
+
+**选择与理由**
+
+- 采用 **seaborn 0.13.2 作为依赖**（第一顺位"直接作为依赖"，钉版本），用 `sns.heatmap(z, ax=…)` 画
+  热图与色条；分组色条用 `gridspec` 自己画（约 10 行），因为 seaborn 的 `col_colors` 不带分组标签，
+  而"列按分组排序"之后还需要在色条上方写出组名。色阶用矩阵里 |z| 的最大值对称取（不截断），
+  免得在图注里多写一个"截断到 ±2"的数字。
+- 没选的为什么没选：
+  - marsilea / PyComplexHeatmap：都要新增依赖，且自带布局体系，与我们"共用 `ax` + `_save` + 同一套字体"
+    的做法不一致；PyComplexHeatmap 还更重。
+  - gseapy 自带 `heatmap`：零成本但样式写死，要用就得在它画完之后再改坐标轴，等于和借来的件打架。
+  - matplotlib `imshow` 自己写：能画，但按 §7.3 排在最后，前面的 seaborn 直接可用。
+
+**报告文字的约束**：图注写成"Top 差异基因标准化表达热图：{target} vs {reference}（行 z 分数，列按分组排序）"，
+不含任何数字——crosscheck 包里没有覆盖"热图取了多少个基因"的主张，按 TODO 的要求不往报告文字里加新数字；
+基因数只体现在图里。

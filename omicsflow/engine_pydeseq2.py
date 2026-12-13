@@ -19,7 +19,7 @@ import yaml
 
 from . import __version__
 from .inputs import design_formula
-from .plots import ma_plot, pca_plot, sample_distance_plot, volcano_plot
+from .plots import ma_plot, pca_plot, sample_distance_plot, top_genes_heatmap, volcano_plot
 
 STANDARD_COLUMNS = ["gene_id", "gene_name", "baseMean", "log2FoldChange", "lfcSE", "stat", "pvalue", "padj"]
 
@@ -200,6 +200,9 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
         volcano = volcano_plot(table, outdir / "plots" / f"{contrast['id']}_volcano.png",
                                alpha=alpha, title=title)
         ma = ma_plot(table, outdir / "plots" / f"{contrast['id']}_ma.png", alpha=alpha, title=title)
+        heatmap = top_genes_heatmap(
+            vst.T, table, groups, outdir / "plots" / f"{contrast['id']}_top_genes_heatmap.png",
+            level_order=[contrast["reference"], contrast["target"]], title=title)
         summaries.append({
             **contrast,
             "design": formulas[contrast["id"]],
@@ -210,6 +213,7 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
             "table": f"differential/{contrast['id']}.tsv",
             "volcano": volcano.replace(str(outdir) + "/", ""),
             "ma": ma.replace(str(outdir) + "/", ""),
+            "heatmap": heatmap.replace(str(outdir) + "/", "") if heatmap else None,
             "seconds": round(time.time() - contrast_started, 2),
         })
     timings["stats_and_plots"] = round(time.time() - stats_started, 2)

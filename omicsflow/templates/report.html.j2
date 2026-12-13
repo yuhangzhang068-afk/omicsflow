@@ -43,6 +43,8 @@
   .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; }
   figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; background: #fff; }
   figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  figure.wide { margin-top: 1.25rem; }
+  figure.wide img { width: 100%; max-width: 34rem; margin: 0 auto; }
   figcaption { color: var(--muted); font-size: .82rem; margin-top: .5rem; }
   .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
   table { border-collapse: collapse; width: 100%; font-size: .88rem; background: #fff; }
@@ -219,6 +221,12 @@
       </table>
     </div>
     <p class="muted">完整结果表：<code>{{ contrast.table }}</code>（{{ contrast.n_rows }} 行）。</p>
+    {% if contrast.heatmap %}
+    <figure class="wide">
+      <img src="{{ contrast.heatmap.src }}" alt="{{ contrast.heatmap.caption }}">
+      <figcaption>{{ contrast.heatmap.caption }}</figcaption>
+    </figure>
+    {% endif %}
     {% endfor %}
     {% if global_figures %}
     <h3>样本整体分布</h3>

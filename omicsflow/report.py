@@ -187,6 +187,20 @@ def _crosscheck_badge(crosscheck: dict | None) -> dict:
     return {"state": "fail", "text": f"数值核对：{int(total) - int(verified)} 项未通过", "href": href}
 
 
+def _heatmap(level: Path, contrast: dict) -> dict | None:
+    """Top-gene expression heatmap of one contrast. The caption carries no number on purpose:
+    the claims pack has no claim about how many genes the heatmap shows."""
+    relative = contrast.get("heatmap")
+    path = level / relative if relative else None
+    if not path or not path.is_file():
+        return None
+    return {
+        "src": _data_uri(path),
+        "caption": f"Top 差异基因标准化表达热图：{contrast['target']} vs {contrast['reference']}"
+                   "（行 z 分数，列按分组排序）",
+    }
+
+
 def build_context(package: str | Path) -> dict:
     package = Path(package)
     meta_path = package / "delivery.json"
@@ -224,6 +238,7 @@ def build_context(package: str | Path) -> dict:
                 "n_rows": len(table),
                 "top_genes": _top_genes(table, engine["alpha"]),
                 "figures": figures,
+                "heatmap": _heatmap(level, contrast),
             })
 
     enrichment_context = None
@@ -262,6 +277,7 @@ def build_context(package: str | Path) -> dict:
                 {"name": "Jinja2", "version": _version("jinja2"), "role": "报告模板渲染"},
                 {"name": "matplotlib", "version": _version("matplotlib"), "role": "绘图"},
                 {"name": "adjustText", "version": _version("adjustText"), "role": "火山图基因标签避让"},
+                {"name": "seaborn", "version": _version("seaborn"), "role": "Top 差异基因热图"},
                 {"name": "pandas", "version": _version("pandas"), "role": "表格处理"},
                 {"name": "numpy", "version": _version("numpy"), "role": "数值计算"},
                 {"name": "scipy", "version": _version("scipy"), "role": "统计与距离计算"},

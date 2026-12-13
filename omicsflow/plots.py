@@ -237,3 +237,91 @@ def enrichment_barplot(frame: pd.DataFrame, path: str | Path, title: str = "", t
     ax.set_title(title or _text("基因集富集", "Gene set enrichment"))
     ax.grid(axis="x", alpha=0.25, linewidth=0.6)
     return _save(fig, path)
+
+
+def top_gene_matrix(vst: pd.DataFrame, results: pd.DataFrame, groups: pd.Series,
+                    level_order: list[str] | None = None, n: int = 30) -> pd.DataFrame | None:
+    """Row z-scores of the top ``n`` genes by padj, columns ordered by group.
+
+    ``vst`` is genes x samples, ``results`` the standard differential table of one contrast and
+    ``groups`` is indexed by sample. ``None`` when no gene has a ``padj`` to rank by, or when none
+    of the ranked genes is in ``vst``.
+    """
+    ranked = results.dropna(subset=["padj"]).sort_values("padj", kind="stable").head(n)
+    if ranked.empty:
+        return None
+    ids = ranked["gene_id"].astype(str)
+    names = ranked["gene_name"].astype(str).to_numpy()
+    matrix = vst.reindex(ids.to_numpy()).astype(float).dropna(how="all")
+    if matrix.empty:
+        return None
+    labels = {gene: (name if name and name != "nan" else gene) for gene, name in zip(ids, names)}
+    matrix.index = [labels.get(str(gene), str(gene)) for gene in matrix.index]
+
+    levels = [str(level) for level in (level_order or [])]
+    levels += [level for level in sorted(groups.dropna().astype(str).unique()) if level not in levels]
+    rank = {level: index for index, level in enumerate(levels)}
+    group_of = {str(sample): str(groups.get(sample, "")) for sample in matrix.columns}
+    order = sorted(matrix.columns, key=lambda sample: (rank.get(group_of[str(sample)], len(rank)), str(sample)))
+    matrix = matrix[order]
+    return matrix.sub(matrix.mean(axis=1), axis=0).div(matrix.std(axis=1), axis=0)
+
+
+def top_genes_heatmap(vst: pd.DataFrame, results: pd.DataFrame, groups: pd.Series,
+                      path: str | Path, level_order: list[str] | None = None, n: int = 30,
+                      title: str = "") -> str | None:
+    """Heatmap of the top ``n`` genes by padj: row z-scores of the VST counts, columns by group.
+
+    The matrix and the colour bar are drawn by seaborn; the group strip above it is drawn here,
+    because seaborn's ``col_colors`` carries no group labels. Returns ``None`` when there is
+    nothing to rank by (see :func:`top_gene_matrix`).
+    """
+    configure_fonts()
+    import seaborn as sns
+
+    z = top_gene_matrix(vst, results, groups, level_order=level_order, n=n)
+    if z is None or z.empty:
+        return None
+    limit = float(np.nanmax(np.abs(z.to_numpy())))
+    limit = limit if limit > 0 else 1.0
+
+    n_rows, n_cols = z.shape
+    fig = plt.figure(figsize=(max(5.2, 0.34 * n_cols + 2.4), 0.26 * n_rows + 1.8))
+    grid = fig.add_gridspec(2, 1, height_ratios=[0.35, 0.26 * n_rows], hspace=0.04)
+    ax_strip = fig.add_subplot(grid[0])
+    ax = fig.add_subplot(grid[1])
+
+    sns.heatmap(z, ax=ax, cmap="RdBu_r", vmin=-limit, vmax=limit, center=0,
+                linewidths=0.4, linecolor="#ffffff",
+                cbar_kws={"label": _text("行 z 分数（VST 变换后的计数）", "row z-score (VST counts)"),
+                          "shrink": 0.6})
+    ax.set_xticklabels([str(sample) for sample in z.columns], rotation=45, ha="right", fontsize=7)
+    ax.set_yticklabels([str(gene) for gene in z.index], rotation=0, fontsize=7)
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    ax.tick_params(length=0)
+
+    levels = [str(level) for level in (level_order or [])]
+    levels += [level for level in sorted(groups.dropna().astype(str).unique()) if level not in levels]
+    rank = {level: index for index, level in enumerate(levels)}
+    group_of = {str(sample): str(groups.get(sample, "")) for sample in z.columns}
+    colours = [OKABE_ITO[rank.get(group_of[str(sample)], 0) % len(OKABE_ITO)] for sample in z.columns]
+    ax_strip.imshow(np.array([[matplotlib.colors.to_rgb(colour) for colour in colours]]),
+                    aspect="auto", extent=(0, n_cols, 0, 1), interpolation="nearest")
+    ax_strip.set_xlim(0, n_cols)
+    ax_strip.set_ylim(0, 1)
+    ax_strip.set_xticks([])
+    ax_strip.set_yticks([])
+    for spine in ax_strip.spines.values():
+        spine.set_visible(False)
+    columns = list(z.columns)
+    start = 0
+    for index in range(1, n_cols + 1):
+        if index == n_cols or group_of[str(columns[index])] != group_of[str(columns[start])]:
+            red, green, blue = matplotlib.colors.to_rgb(colours[start])
+            luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+            ax_strip.text((start + index) / 2, 0.5, group_of[str(columns[start])], ha="center", va="center",
+                          fontsize=8, color="#111827" if luminance > 0.5 else "#ffffff")
+            start = index
+    ax_strip.set_title(title or _text("Top 差异基因", "Top differential genes"))
+    return _save(fig, path)

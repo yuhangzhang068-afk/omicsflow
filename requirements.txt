@@ -42,6 +42,7 @@ requests==2.34.2
 scikit-learn==1.10.0
 scipy==1.18.1
 scverse-misc==0.1.10
+seaborn==0.13.2
 session-info==1.0.1
 session-info2==0.4.2
 stdlib-list==0.12.0
