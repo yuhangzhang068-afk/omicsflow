@@ -60,6 +60,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_enr.add_argument("--out", required=True, help="输出目录")
     p_enr.add_argument("--min-size", type=int, default=10, help="基因集最小基因数")
     p_enr.add_argument("--max-size", type=int, default=500, help="基因集最大基因数")
+    p_enr.add_argument("--permutations", type=int, default=1000, help="置换次数")
+    p_enr.add_argument("--seed", type=int, default=123, help="随机种子（保证结果可复现）")
     p_enr.set_defaults(handler=("enrichment", "cmd_enrichment"))
 
     p_del = sub.add_parser("deliver", help="把引擎输出映射成编号交付目录")
