@@ -63,7 +63,7 @@ demo/
 
 More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 [enrichment & methods](docs/images/report_3.png) ·
-[reproducibility record](docs/images/report_4.png).
+[reproducibility record, numeric self-check](docs/images/report_4.png).
 
 中文说明见 [README.zh-CN.md](README.zh-CN.md)。
 
@@ -81,7 +81,7 @@ More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 | Offline gene-set enrichment (gseapy 1.3.2 prerank, local GMT) | **实测** | 3 of 50 gene sets tested, 1 with FDR < 0.25, 0.12 s, sockets blocked |
 | Delivery mapping rules against the real Day-1 `pipeline_out` | **实测** | 1,047 files classified, 0 unmapped (read-only check) |
 | Delivery mapping rules against a synthetic fixture (copy path) | **实测** | `tests/fixtures/rnaseq_day1/`: 1.QC 10 / 2.Mapping 5 / 3.Quant 9 / 0.SupFile 3 |
-| Single-file Chinese report | **实测** | 345.6 KB, 5 base64 images, 0 external references, checked screen by screen in headless Chrome |
+| Single-file Chinese report | **实测** | 347.0 KB, 5 base64 images, 0 external references, checked screen by screen in headless Chrome |
 | nf-core/differentialabundance as an alternative engine | **未运行** | needs Docker + amd64 images; `--engine da` refuses; gated (G2) |
 | `work/` directory size of an upstream run | **未实测** | all Day 1 `work/` directories were deleted |
 | Cold pull (all images from scratch) to a successful run | **未实测** | no Day 1 run was both cold and successful |

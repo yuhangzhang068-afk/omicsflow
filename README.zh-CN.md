@@ -60,7 +60,7 @@ demo/
 ![报告第 1 屏](docs/images/report_1.png)
 
 报告其余部分：[火山图、Top 基因表、PCA](docs/images/report_2.png) ·
-[富集与方法](docs/images/report_3.png) · [可复现记录](docs/images/report_4.png)。
+[富集与方法](docs/images/report_3.png) · [可复现记录、数值核对](docs/images/report_4.png)。
 
 English version: [README.md](README.md).
 
@@ -78,7 +78,7 @@ English version: [README.md](README.md).
 | 离线基因集富集（gseapy 1.3.2 prerank，本地 GMT） | **实测** | 50 个基因集里检验 3 个，FDR < 0.25 的 1 个，0.12 秒，屏蔽 socket 后结果一致 |
 | 交付映射规则对真实 Day-1 `pipeline_out` | **实测** | 1,047 个文件全部归类，0 个未归类（只读核对） |
 | 交付映射规则对合成夹具（走复制路径） | **实测** | `tests/fixtures/rnaseq_day1/`：1.QC 10 / 2.Mapping 5 / 3.Quant 9 / 0.SupFile 3 |
-| 单文件中文报告 | **实测** | 345.6 KB，5 张 base64 图，0 个外部引用，用无头 Chrome 逐屏看过 |
+| 单文件中文报告 | **实测** | 347.0 KB，5 张 base64 图，0 个外部引用，用无头 Chrome 逐屏看过 |
 | nf-core/differentialabundance 作为可选引擎 | **未运行** | 需要 Docker 与 amd64 镜像；`--engine da` 直接拒绝；受门 G2 约束 |
 | 单次运行 `work/` 目录大小 | **未实测** | 第 1 天的 `work/` 已全部删除 |
 | 从零拉镜像到成功运行的耗时 | **未实测** | 第 1 天没有"既冷启动又成功"的运行 |
