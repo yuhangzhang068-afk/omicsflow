@@ -11,6 +11,7 @@ import importlib.metadata
 import json
 import math
 import platform
+import unicodedata
 from pathlib import Path
 
 import pandas as pd
@@ -91,10 +92,18 @@ def _qc(package: Path) -> dict:
     }
 
 
-def _top_genes(table: pd.DataFrame) -> list[dict]:
+def _is_significant(padj, alpha: float) -> bool:
+    try:
+        return not pd.isna(padj) and float(padj) < alpha
+    except (TypeError, ValueError):
+        return False
+
+
+def _top_genes(table: pd.DataFrame, alpha: float) -> list[dict]:
     frame = table.head(TOP_GENES)
     rows = []
     for _, row in frame.iterrows():
+        padj = row.get("padj")
         rows.append({
             "gene_id": row.get("gene_id", "—"),
             "gene_name": row.get("gene_name", "—"),
@@ -103,7 +112,8 @@ def _top_genes(table: pd.DataFrame) -> list[dict]:
             "lfcSE": _number(row.get("lfcSE"), ".3f"),
             "stat": _number(row.get("stat"), ".2f"),
             "pvalue": _number(row.get("pvalue"), ".3e"),
-            "padj": _number(row.get("padj"), ".3e"),
+            "padj": _number(padj, ".3e"),
+            "significant": _is_significant(padj, alpha),
         })
     return rows
 
@@ -162,6 +172,20 @@ def _crosscheck(package: Path) -> dict | None:
     }
 
 
+def _crosscheck_badge(crosscheck: dict | None) -> dict:
+    """Badge for the cover: it must never claim a pass that did not happen."""
+    href = "#crosscheck"
+    if not crosscheck or not crosscheck.get("ran"):
+        return {"state": "skip", "text": "数值核对：未运行", "href": href}
+    total = crosscheck.get("total")
+    verified = crosscheck.get("verified")
+    if total is None or verified is None:
+        return {"state": "skip", "text": "数值核对：结果未记录", "href": href}
+    if int(verified) >= int(total):
+        return {"state": "ok", "text": f"✓ {int(verified)}/{int(total)} 数值核对通过", "href": href}
+    return {"state": "fail", "text": f"数值核对：{int(total) - int(verified)} 项未通过", "href": href}
+
+
 def build_context(package: str | Path) -> dict:
     package = Path(package)
     meta_path = package / "delivery.json"
@@ -197,7 +221,7 @@ def build_context(package: str | Path) -> dict:
                                                     "n_up", "n_down", "n_tested")},
                 "table": f"4.Differential/{contrast['table']}",
                 "n_rows": len(table),
-                "top_genes": _top_genes(table),
+                "top_genes": _top_genes(table, engine["alpha"]),
                 "figures": figures,
             })
 
@@ -257,6 +281,7 @@ def build_context(package: str | Path) -> dict:
                                "5.Enrichment/enrichment/*.tsv", "5.Enrichment/enrichment.json",
                                "0.SupFile/inputs/*"])
 
+    crosscheck = _crosscheck(package)
     return {
         "project": meta.get("project", "study"),
         "package_name": package.name,
@@ -281,33 +306,72 @@ def build_context(package: str | Path) -> dict:
         "parameters": parameters,
         "commands": commands,
         "hashes": hashes,
-        "crosscheck": _crosscheck(package),
+        "crosscheck": crosscheck,
+        "crosscheck_badge": _crosscheck_badge(crosscheck),
     }
+
+
+def _columns(text: str) -> int:
+    """Display width in monospace columns: CJK characters take two."""
+    return sum(2 if unicodedata.east_asian_width(char) in "WF" else 1 for char in text)
+
+
+def _wrap_command(tokens: list[str], width: int = 100, indent: str = "    ") -> str:
+    """One shell command, wrapped with backslash continuations at option boundaries.
+
+    An option and its value always stay on the same line; a line that is still too long is
+    left to the horizontal scrollbar of the code block rather than broken mid-path.
+    """
+    head, rest = tokens[:2], tokens[2:]
+    units: list[str] = []
+    index = 0
+    while index < len(rest):
+        token = rest[index]
+        if token.startswith("--") and index + 1 < len(rest) and not rest[index + 1].startswith("--"):
+            units.append(f"{token} {rest[index + 1]}")
+            index += 2
+        else:
+            units.append(token)
+            index += 1
+    lines: list[str] = []
+    current = " ".join(head)
+    for unit in units:
+        if _columns(current) + 1 + _columns(unit) > width:
+            lines.append(current + " \\")
+            current = indent + unit
+        else:
+            current = f"{current} {unit}"
+    lines.append(current)
+    return "\n".join(lines)
 
 
 def _commands(package: Path, meta: dict, engine: dict | None, enrichment: dict | None) -> str:
     inputs = meta.get("levels", {}).get("0.SupFile", {}).get("source", "<输入层目录>")
-    lines = []
+    blocks: list[list[str]] = []
     if engine:
         differential = meta.get("levels", {}).get("4.Differential", {}).get("source", "<引擎输出目录>")
-        lines += [
-            f"omicsflow init --samplesheet <样本表> --yes --out {inputs}/design.yaml",
-            f"omicsflow prepare --design {inputs}/design.yaml --samplesheet <样本表> --out {inputs}",
-            f"omicsflow differential --counts {engine['inputs']['counts']} "
-            f"--observations {inputs}/observations.tsv --contrasts {inputs}/contrasts.yaml --out {differential}",
+        blocks += [
+            ["omicsflow", "init", "--samplesheet", "<样本表>", "--yes",
+             "--out", f"{inputs}/design.yaml"],
+            ["omicsflow", "prepare", "--design", f"{inputs}/design.yaml", "--samplesheet", "<样本表>",
+             "--out", inputs],
+            ["omicsflow", "differential", "--counts", engine["inputs"]["counts"],
+             "--observations", f"{inputs}/observations.tsv", "--contrasts", f"{inputs}/contrasts.yaml",
+             "--out", differential],
         ]
     if enrichment:
         source = meta.get("levels", {}).get("5.Enrichment", {}).get("source", "<富集输出目录>")
         differential = meta.get("levels", {}).get("4.Differential", {}).get("source", "<引擎输出目录>")
-        lines.append(f"omicsflow enrichment --differential {differential} --gmt {enrichment['gmt']} --out {source}")
+        blocks.append(["omicsflow", "enrichment", "--differential", differential,
+                       "--gmt", enrichment["gmt"], "--out", source])
     rnaseq = meta.get("rnaseq")
     if rnaseq:
-        lines.append(f"omicsflow deliver --rnaseq {rnaseq['source']} --out {package}")
-    lines.append(f"omicsflow deliver --differential <引擎输出目录> --enrichment <富集输出目录> "
-                 f"--inputs {inputs} --out {package}")
-    lines.append(f"omicsflow report --package {package}")
-    lines.append("")
-    lines.append("# 或者一条命令：omicsflow demo --out deliverables/demo")
+        blocks.append(["omicsflow", "deliver", "--rnaseq", rnaseq["source"], "--out", str(package)])
+    blocks.append(["omicsflow", "deliver", "--differential", "<引擎输出目录>",
+                   "--enrichment", "<富集输出目录>", "--inputs", inputs, "--out", str(package)])
+    blocks.append(["omicsflow", "report", "--package", str(package)])
+    lines = [_wrap_command(block) for block in blocks]
+    lines += ["", "# 或者一条命令：omicsflow demo --out deliverables/demo"]
     return "\n".join(lines)
 
 
