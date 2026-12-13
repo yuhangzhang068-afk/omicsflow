@@ -23,6 +23,15 @@ class InputError(ValueError):
     """Raised when the samplesheet or the design does not allow a consistent design."""
 
 
+def design_formula(variable: str, covariates: list[str]) -> str:
+    """The formula handed to the engine: covariates first, then the variable of interest.
+
+    ``~ time + treatment`` — the order matters for the reader, not for the fit.
+    """
+    terms = [c for c in covariates if c != variable]
+    return "~ " + " + ".join(terms + [variable])
+
+
 @dataclass
 class Contrast:
     id: str
@@ -44,7 +53,15 @@ class Design:
     group_column: str = "group"
     levels: list[str] = field(default_factory=list)
     batch_column: str | None = None
+    covariates: list[str] = field(default_factory=list)
     contrasts: list[Contrast] = field(default_factory=list)
+
+    @property
+    def all_covariates(self) -> list[str]:
+        """Batch column first, then the extra covariates, without duplicates."""
+        columns = [self.batch_column] if self.batch_column else []
+        columns += [c for c in self.covariates if c and c not in columns]
+        return columns
 
     # -- serialisation -------------------------------------------------
     @classmethod
@@ -54,12 +71,16 @@ class Design:
                      reference=c["reference"], target=c["target"])
             for c in data.get("contrasts", [])
         ]
+        raw_covariates = data.get("covariates") or []
+        if isinstance(raw_covariates, str):
+            raw_covariates = [raw_covariates]
         return cls(
             project=data.get("project", "study"),
             sample_id_column=data.get("sample_id_column", "sample"),
             group_column=data.get("group_column", "group"),
             levels=list(data.get("levels", [])),
             batch_column=data.get("batch_column") or None,
+            covariates=[str(c) for c in raw_covariates if c],
             contrasts=contrasts,
         )
 
@@ -77,6 +98,7 @@ class Design:
             "group_column": self.group_column,
             "levels": list(self.levels),
             "batch_column": self.batch_column,
+            "covariates": list(self.covariates),
             "contrasts": [c.__dict__ for c in self.contrasts],
         }
 
@@ -86,7 +108,8 @@ class Design:
                               encoding="utf-8")
 
     # -- validation ----------------------------------------------------
-    def validate(self) -> None:
+    def validate(self, rows: list[dict] | None = None) -> None:
+        """Structural checks, plus the covariate checks when the sample sheet is given."""
         if not self.group_column:
             raise InputError("design.yaml 缺少 group_column（分组列）")
         if not self.contrasts:
@@ -103,6 +126,80 @@ class Design:
                 for level in (contrast.reference, contrast.target):
                     if level not in self.levels:
                         raise InputError(f"对比 {contrast.id} 用到的水平 {level!r} 不在 levels 里")
+        if len(set(self.covariates)) != len(self.covariates):
+            raise InputError(f"covariates 里有重复的列名：{', '.join(self.covariates)}")
+        for column in self.all_covariates:
+            if column == self.group_column:
+                raise InputError(f"协变量 {column!r} 与分组列相同：协变量必须是分组列以外的列")
+            if column == self.sample_id_column:
+                raise InputError(f"协变量 {column!r} 是样本 ID 列，不能作为协变量")
+        if rows is not None:
+            self._validate_covariates(rows)
+
+    def _validate_covariates(self, rows: list[dict]) -> None:
+        """Covariates against the sample sheet: present, complete, not confounded with the group."""
+        covariates = self.all_covariates
+        if not covariates:
+            return
+        header = set(rows[0].keys())
+        missing = [c for c in covariates if c not in header]
+        if missing:
+            raise InputError(
+                f"样本表缺少协变量列：{', '.join(missing)}（现有列：{', '.join(sorted(header))}）"
+            )
+        for column in covariates:
+            empty = [row.get(self.sample_id_column) or "?" for row in rows
+                     if not (row.get(column) or "").strip()]
+            if empty:
+                raise InputError(
+                    f"协变量 {column} 有 {len(empty)} 个缺失值（样本：{', '.join(empty[:5])}"
+                    f"{' 等' if len(empty) > 5 else ''}）；协变量不能有缺失"
+                )
+            values = _distinct(rows, column)
+            if len(values) < 2:
+                raise InputError(
+                    f"协变量 {column} 在样本表里只有 1 个取值（{values[0] if values else '空'}），无法纳入模型"
+                )
+            groups_by_value: dict[str, set[str]] = {}
+            values_by_group: dict[str, set[str]] = {}
+            for row in rows:
+                value, group = row[column], row[self.group_column]
+                groups_by_value.setdefault(value, set()).add(group)
+                values_by_group.setdefault(group, set()).add(value)
+            if all(len(groups) == 1 for groups in groups_by_value.values()):
+                cross = "；".join(f"{value} → {'/'.join(sorted(groups))}"
+                                  for value, groups in groups_by_value.items())
+                raise InputError(
+                    f"协变量 {column} 与分组列 {self.group_column} 完全混杂："
+                    f"每个 {column} 水平只对应一个分组水平（{cross}）；"
+                    f"请去掉这个协变量，或修正样本表"
+                )
+            if all(len(values_of_group) == 1 for values_of_group in values_by_group.values()):
+                cross = "；".join(f"{group} → {'/'.join(sorted(values_of_group))}"
+                                  for group, values_of_group in values_by_group.items())
+                raise InputError(
+                    f"协变量 {column} 与分组列 {self.group_column} 完全混杂："
+                    f"每个分组水平只对应一个 {column} 水平（{cross}）；"
+                    f"请去掉这个协变量，或修正样本表"
+                )
+        self._check_design_rank(rows)
+
+    def _check_design_rank(self, rows: list[dict]) -> None:
+        """A rank-deficient design matrix cannot be fitted; say so before the engine does."""
+        import numpy as np
+        import pandas as pd
+        from formulaic import model_matrix
+
+        columns = [self.group_column, *self.all_covariates]
+        frame = pd.DataFrame([{column: row[column] for column in columns} for row in rows])
+        formula = design_formula(self.group_column, self.all_covariates)
+        matrix = np.asarray(model_matrix(formula, frame), dtype=float)
+        rank = int(np.linalg.matrix_rank(matrix))
+        if rank < matrix.shape[1]:
+            raise InputError(
+                f"设计公式 {formula} 的设计矩阵不满秩（秩 {rank} < {matrix.shape[1]} 列）："
+                f"协变量之间或协变量与分组列之间存在完全共线，无法区分各自的效应；请去掉多余的协变量"
+            )
 
 
 # ----------------------------------------------------------------------
@@ -135,10 +232,9 @@ def build_observations(design: Design, rows: list[dict], source: str = "samplesh
     Returns ``(observations, notes)``; ``notes`` are human-readable remarks (e.g. how many
     duplicate rows were merged).
     """
-    wanted = [design.sample_id_column, design.group_column]
-    if design.batch_column:
-        wanted.append(design.batch_column)
+    wanted = [design.sample_id_column, design.group_column, *design.all_covariates]
     _require_columns(rows, wanted, source)
+    design.validate(rows)
 
     by_sample: dict[str, dict] = {}
     notes: list[str] = []
@@ -175,9 +271,7 @@ def build_observations(design: Design, rows: list[dict], source: str = "samplesh
 
 
 def write_observations(observations: list[dict], design: Design, path: str | Path) -> None:
-    columns = [design.sample_id_column, design.group_column]
-    if design.batch_column:
-        columns.append(design.batch_column)
+    columns = [design.sample_id_column, design.group_column, *design.all_covariates]
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as handle:
@@ -187,7 +281,7 @@ def write_observations(observations: list[dict], design: Design, path: str | Pat
 
 
 def build_contrasts(design: Design) -> dict:
-    blocking = [design.batch_column] if design.batch_column else None
+    blocking = design.all_covariates or None
     return {"contrasts": [c.to_da(blocking) for c in design.contrasts]}
 
 
@@ -358,6 +452,7 @@ def cmd_init(args) -> int:
     print(f"\n[init] 已写出 {out}")
     print(f"       样本 ID 列：{id_column}；分组列：{group_column}（水平：{', '.join(levels)}）")
     print(f"       参考水平：{reference}；批次列：{batch_column or '无'}")
+    print("       如需纳入更多协变量（如时间点、性别），可在 design.yaml 里加一行 covariates: [列名, …]")
     for contrast in contrasts:
         print(f"       对比 {contrast.id}：{contrast.target} vs {contrast.reference}")
     return 0

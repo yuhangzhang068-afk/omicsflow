@@ -18,6 +18,7 @@ import pandas as pd
 import yaml
 
 from . import __version__
+from .inputs import design_formula
 from .plots import ma_plot, pca_plot, sample_distance_plot, volcano_plot
 
 STANDARD_COLUMNS = ["gene_id", "gene_name", "baseMean", "log2FoldChange", "lfcSE", "stat", "pvalue", "padj"]
@@ -87,11 +88,6 @@ def load_contrasts(path: str | Path) -> list[dict]:
 # ----------------------------------------------------------------------
 # engine
 # ----------------------------------------------------------------------
-def _design_formula(variable: str, blocking: list[str]) -> str:
-    terms = [b for b in blocking if b != variable]
-    return "~ " + " + ".join(terms + [variable])
-
-
 def _standardise(results: pd.DataFrame, names: pd.Series) -> pd.DataFrame:
     frame = results.copy()
     frame.index = frame.index.astype(str)
@@ -159,7 +155,7 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
         for level in (contrast["reference"], contrast["target"]):
             if level not in set(metadata[contrast["variable"]]):
                 raise EngineError(f"对比 {contrast['id']} 的水平 {level} 不在 observations.tsv 里")
-        formula = _design_formula(contrast["variable"], contrast["blocking_factors"])
+        formula = design_formula(contrast["variable"], contrast["blocking_factors"])
         formulas[contrast["id"]] = formula
         if formula in fitted:
             continue

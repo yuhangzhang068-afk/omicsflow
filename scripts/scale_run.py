@@ -50,6 +50,8 @@ def main() -> int:
     parser.add_argument("--gmt", default="omicsflow/datasets/demo/mh.all.v2022.1.Mm.symbols.gmt")
     parser.add_argument("--out", default=".cache/o19/scale")
     parser.add_argument("--timings", default=".cache/o19/scale_timings.json")
+    parser.add_argument("--covariates", nargs="*", default=[],
+                        help="写进 design.yaml 的 covariates（列名必须在样本表里）；不给就是不加协变量")
     args = parser.parse_args()
 
     counts = Path(args.counts)
@@ -77,12 +79,15 @@ def main() -> int:
     with contextlib.redirect_stdout(io.StringIO()):
         cmd_init(argparse.Namespace(samplesheet=str(samplesheet), out=str(design_path), yes=True))
     design = Design.from_yaml(design_path)
+    if args.covariates:
+        design.covariates = list(args.covariates)
     design.project = out.name
     design.write_yaml(design_path)
     summary = prepare_inputs(design, samplesheet, work / "inputs", design_path=design_path)
+    covariates = f"；协变量 {', '.join(design.all_covariates)}" if design.all_covariates else ""
     _step(2, "实验设计", time.time() - step,
           f"{summary['samples']} 个样本，{len(design.contrasts)} 个对比"
-          f"（{design.contrasts[0].target} vs {design.contrasts[0].reference}）")
+          f"（{design.contrasts[0].target} vs {design.contrasts[0].reference}）{covariates}")
     timings["design"] = round(time.time() - step, 2)
 
     # 3 ---------------------------------------------------------------

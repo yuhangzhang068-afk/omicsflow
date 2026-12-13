@@ -119,6 +119,9 @@
     {% if design %}
     <p>分组列 <code>{{ design.group_column }}</code>，水平：{{ design.levels | join('、') }}；
        批次列：{{ design.batch_column or '无' }}；样本 ID 列：<code>{{ design.sample_id_column }}</code>。</p>
+    {% if design.covariates %}
+    <p>协变量：{% for column in design.covariates %}<code>{{ column }}</code>{% if not loop.last %}、{% endif %}{% endfor %}（在公式里排在分组列之前）。</p>
+    {% endif %}
     <div class="table-wrap">
       <table class="sortable">
         <thead><tr><th>对比</th><th>变量</th><th>处理组</th><th>对照组</th></tr></thead>
@@ -132,6 +135,9 @@
     </div>
     {% else %}
     <p class="muted">交付包里没有输入层文件（0.SupFile/inputs/），无法展示实验设计。</p>
+    {% endif %}
+    {% if formulas %}
+    <p>实际使用的设计公式（由引擎记录）：{% for item in formulas %}<code>{{ item.id }}</code>：<code>{{ item.design }}</code>{% if not loop.last %}；{% endif %}{% endfor %}。</p>
     {% endif %}
     {% if samples %}
     <h3>样本（{{ samples | length }}）</h3>

@@ -28,7 +28,7 @@ Python 3.13.9，PyDESeq2 0.7.0，gseapy 1.3.2，pandas 3.1.2，numpy 2.5.5。
 
 - 分组列 `treatment`：Control 6 个（Sample1–6）、Treated 6 个（Sample7–12）；
 - 每组内部 3 个 1H + 3 个 16H，time 与 treatment 正交；
-- 对比 `treatment_Control_Treated`（Treated vs Control），设计公式 `~ treatment`；**不建模 time 与 batch**；
+- 对比 `treatment_Control_Treated`（Treated vs Control），设计公式 `~ treatment`；**本节不建模 time 与 batch**（加 `time` 的对比见第 8 节）；
 - 派生样本表 `.cache/o19/inputs/samplesheet.csv`（225 B，sha256 `6640d4e9e95ef80a4a9aa2db245bd2d116efac639392e9119880f09d2ffda679`），生成方式见登记文件。
 
 24 个样本超出 TODO 的 6–12 范围，所以只取 12 个；24 样本整体没有测。
@@ -126,3 +126,40 @@ shasum -a 256 .cache/o19/data/rnaseq_featurecounts_merged_gene_counts.tsv   # 64
 ```
 
 `scripts/scale_run.py` 在仓库里；它的内容就是 `omicsflow/demo.py::cmd_demo` 第 2–8 步的调用顺序，把三个输入路径换成上面的文件。数据本身放 `.cache/o19/`，不入库。
+
+## 8. O23 多因素设计：加 time 协变量（2026-12-14）
+
+同一份矩阵、同样的 12 个 WT 样本，只把 `time`（1H / 16H）作为协变量写进 `design.yaml` 的 `covariates`：
+
+```bash
+.venv/bin/python scripts/scale_run.py --out .cache/o19/scale_time \
+    --samplesheet .cache/o19/inputs/samplesheet_time.csv --covariates time \
+    --timings .cache/o19/scale_time_timings.json
+```
+
+样本表 `.cache/o19/inputs/samplesheet_time.csv`（272 B，sha256
+`b5b57df0ec429f1b45aaa399f0d9779865db2aa047307adad41ead121a79949c`）由 `.cache/o19/sample_preparations.tsv`
+的 12 个 WT 行派生，列为 `sample,treatment,time`（Control 与 Treated 各 3 个 1H + 3 个 16H，time 与 treatment 正交）。
+
+两次运行在同一会话里先后跑（2026-12-14），机器与第 1 节相同：
+
+| 项 | 不加 time | 加 time |
+|---|---|---|
+| 设计公式（`engine.json` 记录） | `~ treatment` | `~ time + treatment` |
+| 显著基因（padj < 0.1） | **45** | **949** |
+| 上调 / 下调 | 18 / 27 | 445 / 504 |
+| 有 padj 的基因 | 10,219 | 11,845 |
+| 富集：检验的基因集 / FDR < 0.25 | 50 / 27 | 50 / 43 |
+| 排序基因 | 29,168 | 29,168 |
+| 报告 | 527.2 KB | 522.9 KB |
+| 总耗时 | 15.32 秒 | 15.69 秒 |
+| 峰值 RSS | 1,873,461,248 B | 1,923,858,432 B |
+| 第 8 步数值核对 | 24/24 VERIFIED | 24/24 VERIFIED |
+
+**如实记录**：加 `time` 后显著基因从 45 变成 949（约 21 倍），有 padj 的基因从 10,219 变成 11,845。
+两次运行是同一流程、同一份数据，唯一差别是设计公式。样本表里 time 与 treatment 正交，
+所以这不是"修好了混杂"，而是把一个与处理正交、但方差很大的因素从残差里拿出来之后检验效能的变化；
+本文件只记数字，不做生物学解释。
+
+未验证：只测了这一个协变量、这一个对比；`batch`（b1/b2/b3）作为协变量没有测；
+两个以上协变量的设计没有测；协变量与分组**完全混杂**时的报错只用单测覆盖，没有在真实数据上触发过。

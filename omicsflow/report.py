@@ -59,6 +59,7 @@ def _design(package: Path) -> dict | None:
         "group_column": data.get("group_column", "?"),
         "levels": data.get("levels", []),
         "batch_column": data.get("batch_column"),
+        "covariates": data.get("covariates") or [],
         "sample_id_column": data.get("sample_id_column", "sample"),
         "contrasts": data.get("contrasts", []),
     }
@@ -282,6 +283,7 @@ def build_context(package: str | Path) -> dict:
                                "0.SupFile/inputs/*"])
 
     crosscheck = _crosscheck(package)
+    formulas = [{"id": c["id"], "design": c.get("design", "—")} for c in engine["contrasts"]] if engine else []
     return {
         "project": meta.get("project", "study"),
         "package_name": package.name,
@@ -296,6 +298,7 @@ def build_context(package: str | Path) -> dict:
         "n_samples": engine["n_samples"] if engine else len(samples),
         "n_genes": engine["n_genes"] if engine else "—",
         "design": _design(package),
+        "formulas": formulas,
         "sample_columns": sample_columns,
         "samples": samples,
         "qc": _qc(package),

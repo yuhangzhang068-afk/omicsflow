@@ -85,3 +85,40 @@
 **未按 §7.3 第三顺位以下行事时需要的说明**：徽章/底色/代码块属于"手写 CSS"（第四顺位）。
 前面三顺位为什么不行：没有可 pip/npm 安装的"报告徽章"组件；并入第三方文件会与现有样式冲突或体积不合算；
 借实现重构（Open Props 变量）对 4 个值来说是负收益。请 Claude Code 复核。
+
+## O23 多因素设计（需求：`design.yaml` 支持 `covariates`，公式 `~ covariate1 + ... + condition`；`Design.validate()` 检查协变量列存在、无缺失、不与分组完全混杂；报告写出实际公式）
+
+先搜后写：下面是实现之前查的。
+
+| 候选 | 许可证 | 星数 | 最近更新 | 归档 | 能否直接满足 | 体积与依赖代价 |
+|---|---|---|---|---|---|---|
+| **PyDESeq2 设计公式** `scverse/PyDESeq2` 0.7.0 | MIT | 774 | 2026-12-13 | 否 | 能：`DeseqDataSet(counts, metadata, design="~ time + treatment")` 原生支持多因素；`DeseqStats(contrast=[variable, target, reference])` 不变 | 已是依赖，零增量 |
+| **formulaic** 1.2.2 `matthewwardrop/formulaic` | MIT | 469 | 2026-08-12 | 否 | 能：`model_matrix("~ time + treatment", data)` 直接给出设计矩阵，秩检查只要比较列数与 `numpy.linalg.matrix_rank` | 已随 PyDESeq2 装在 `.venv`；我们要直接 import，所以补进 `pyproject.toml` 并钉版本 |
+| formulaic-contrasts 1.0.0 | BSD-3-Clause | — | — | 否 | 能（PyDESeq2 实际用它建设计矩阵与对比），但它是为"对比"封装的，秩检查只需要 formulaic | 已装；不直接依赖 |
+| patsy 1.0.3 `pydata/patsy` | PyPI 写 BSD-2，GitHub license 字段是 NOASSERTION | 992 | 2026-11-23 | 否 | 能，但与 PyDESeq2 的公式后端不是同一套，且许可证字段要人工核实 | 需新增依赖 |
+| statsmodels `statsmodels/statsmodels` | BSD-3-Clause | 11805 | 2026-12-13 | 否 | 部分：有公式接口，但不是 DESeq2 的设计矩阵 | 需新增依赖 |
+| R 的 DESeq2 / edgeR / limma | 各自 | — | — | 否 | 能 | 语言栈不同，本项目不引入 R |
+
+**选择与理由**
+
+- 设计公式：**直接用 PyDESeq2 已有的 `design` 字符串接口**（第一顺位"直接作为依赖"）。引擎里
+  `_design_formula(variable, blocking)` 本来就支持多个协变量（`~ b1 + b2 + variable`），
+  所以引擎不需要新公式逻辑；我们只把 `design.yaml` 的 `covariates` 传到 `contrasts.yaml`
+  的 `blocking_factors`。
+- 完全混杂检查：**用 formulaic 构造设计矩阵 + numpy 求秩**（第一顺位"直接作为依赖"）。
+  这与 PyDESeq2 用的是同一个公式后端，秩亏即共线；再配两条可读的预检查（协变量每个水平只对应一个
+  分组水平 / 每个分组水平只对应一个协变量水平），报中文错误并给出交叉表。
+- 小重构（§7.4）：把引擎里的 `_design_formula` 移到 `omicsflow/inputs.py` 改名 `design_formula`，
+  引擎改为 import，全仓库只留一份公式构造；`build_contrasts` 的 `blocking_factors`
+  从"单个批次列"改为"全部协变量（批次列在前）"。
+
+**没选的为什么没选**
+
+- patsy：许可证字段在 GitHub 上是 NOASSERTION（PyPI 写 BSD-2），按 §7.5 要先人工核实；
+  而且再引一套公式解析会与 PyDESeq2 的后端并存（违反 §7.4）。
+- statsmodels：不是 DESeq2 的设计矩阵，且要新增依赖。
+- formulaic-contrasts：秩检查用不到它的对比封装。
+- R 方案：语言栈不同。
+
+**实测对比（O19 规模数据，12 个 WT 样本，`treatment` 为主因素、`time` 为协变量）**：
+加与不加 `time` 的显著基因数见 `docs/BENCHMARK_SCALE.md` 与 `PROGRESS.md` 的 O23 记录。
