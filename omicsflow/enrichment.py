@@ -64,7 +64,7 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
         )
         frame = result.res2d.copy()
         frame = frame.sort_values("FDR q-val", kind="stable")
-        path = outdir / "enrichment" / f"{contrast['id']}.gsea.tsv"
+        path = outdir / "enrichment" / f"{contrast['id']}_gsea.tsv"
         frame.to_csv(path, sep="\t", index=False)
 
         significant = frame[frame["FDR q-val"].astype(float) < fdr]
@@ -81,7 +81,7 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
             "n_gene_sets_tested": int(len(frame)),
             "n_significant": int(len(significant)),
             "fdr_threshold": fdr,
-            "table": f"enrichment/{contrast['id']}.gsea.tsv",
+            "table": f"enrichment/{contrast['id']}_gsea.tsv",
             "figure": figure.replace(str(outdir) + "/", ""),
             "top_terms": [
                 {"term": str(row["Term"]), "nes": float(row["NES"]), "fdr": float(row["FDR q-val"])}

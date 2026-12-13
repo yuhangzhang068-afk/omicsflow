@@ -12,6 +12,7 @@ files can be handed to that pipeline later.
 from __future__ import annotations
 
 import csv
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -199,14 +200,23 @@ def write_contrasts(design: Design, path: str | Path) -> None:
                     encoding="utf-8")
 
 
-def prepare_inputs(design: Design, samplesheet: str | Path, outdir: str | Path) -> dict:
-    """Write ``observations.tsv`` and ``contrasts.yaml`` into ``outdir``; return a small summary."""
+def prepare_inputs(design: Design, samplesheet: str | Path, outdir: str | Path,
+                   design_path: str | Path | None = None) -> dict:
+    """Write ``observations.tsv`` and ``contrasts.yaml`` into ``outdir``; return a small summary.
+
+    When ``design_path`` is given, ``design.yaml`` is copied next to them so that the directory
+    is the complete input layer (the delivery layer expects all three files there).
+    """
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     rows = read_table(samplesheet)
     observations, notes = build_observations(design, rows, source=Path(samplesheet).name)
     write_observations(observations, design, outdir / "observations.tsv")
     write_contrasts(design, outdir / "contrasts.yaml")
+    if design_path:
+        source = Path(design_path)
+        if source.resolve() != (outdir / "design.yaml").resolve():
+            shutil.copy2(source, outdir / "design.yaml")
     return {"samples": len(observations), "notes": notes,
             "observations": str(outdir / "observations.tsv"),
             "contrasts": str(outdir / "contrasts.yaml")}
@@ -284,7 +294,7 @@ def _ask_text(question: str, default: str, assume_yes: bool) -> str:
 def cmd_prepare(args) -> int:
     """``omicsflow prepare``: turn design.yaml + samplesheet into the two engine inputs."""
     design = Design.from_yaml(args.design)
-    summary = prepare_inputs(design, args.samplesheet, args.out)
+    summary = prepare_inputs(design, args.samplesheet, args.out, design_path=args.design)
     for note in summary["notes"]:
         print(f"[prepare] {note}")
     print(f"[prepare] {summary['samples']} 个样本 → {summary['observations']}")

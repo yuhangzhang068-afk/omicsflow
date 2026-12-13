@@ -43,3 +43,4 @@
 | clusterProfiler | Artistic-2.0 | 需要 R；本项目用 gseapy |
 | MultiQC 1.35 | GPL-3.0-or-later | 只作为 rnaseq 上游自带报告使用，不复制其代码 |
 | sequana-rnaseq 0.22.0 | BSD-3（另标 Other/Proprietary） | 整套 Snakemake 流程，未使用 |
+| de_toolkit `BU-Neuromics/de_toolkit` | MIT | **只作报告版式参考**：读它的示例页结构，不安装、不当依赖（需要 R，本机没装） |

@@ -99,3 +99,18 @@ PyDESeq2 0.7.0 的声明依赖（`requires_dist`）：`anndata>=0.11`、`formula
 4. **小鼠 Hallmark GMT 的许可证**：已核实到 MSigDB 官方许可页写明 "v6.0 to v7.5.1, and v2022.1 and above" 适用 **CC BY 4.0**（<https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp>）；文件取自 `nf-core/test-datasets`（仓库 MIT）。Hallmark（MH）集合不在 KEGG MEDICUS 的附加限制里，但**我没有逐个基因集核对**。
 5. **nf-prov 1.7.0 与 Nextflow 26.04.9 的实际兼容性**：只核对了版本门槛表，端到端未验证（O12 只写配置）。
 6. 各包在 Python 3.14（系统 `python3`）上的可用性：**不查**，一律用 `uv venv --python 3.13` 建环境。
+
+## 5. 补充：`../BORROW_FINDINGS_20261213.md` B 节（Claude Code 已查，本步不重复）
+
+这份文件要求 O1 在它的基础上补充。我在 **O6 结束时才读到它**（O1 时漏读），所以在这里补记，并把它影响到的决定一并写清。
+
+| 件 | 许可证 | Claude Code 的结论 | 我的处理 |
+|---|---|---|---|
+| PyDESeq2 `scverse/PyDESeq2` | MIT，774★ | 默认下游引擎 | 与 §1 实查一致，已借 |
+| gseapy | BSD-3-Clause，1.3.2 | 本地 GMT prerank | 与 §1 实查一致，已借 |
+| **de_toolkit** `BU-Neuromics/de_toolkit` | MIT，有 DOI | 生成自包含 HTML 差异表达报告，但需要 R | **只当报告版式参考**，不装、不当依赖；O8 写报告前先读它的示例页结构；已在 `docs/THIRD_PARTY.md` 登记为"参考" |
+| nf-prov | Apache-2.0，`nextflow-io/nf-prov` | 只写配置 | 与 §1 一致 |
+| MultiQC 插件生态 | — | 没有可复用的"交付目录 / 中文报告"成品 | 与 §2.1 的搜索结论一致：我们自己写 |
+| 诺禾/华大式交付目录 | — | **没有开源实现**（中英文都搜过） | 交付目录层必须自己写，按 `docs/ARCHITECTURE_DRAFT.md` 的编号目录 |
+
+这条补充不改变 §3 的任何"借 / 不借 / 暂缓"结论，只增加一条"参考件"（de_toolkit）。

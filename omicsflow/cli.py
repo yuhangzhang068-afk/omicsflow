@@ -70,6 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_del.add_argument("--rnaseq", help="nf-core/rnaseq 的输出目录（可选）")
     p_del.add_argument("--inputs", help="输入层目录（含 design.yaml / observations.tsv / contrasts.yaml）")
     p_del.add_argument("--out", required=True, help="交付包目录")
+    p_del.add_argument("--project", help="项目名（写进 readme、目录树页面与 delivery.json）")
     p_del.set_defaults(handler=("deliver", "cmd_deliver"))
 
     p_rep = sub.add_parser("report", help="渲染单文件中文报告 report.html")
