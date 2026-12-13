@@ -37,10 +37,10 @@ Python 3.13.9，PyDESeq2 0.7.0，gseapy 1.3.2，pandas 3.1.2，numpy 2.5.5。
 
 `omicsflow demo` 的步骤顺序不变，输入换成这份矩阵与 12 样本样本表。步骤 1（演示数据校验）换成对三个输入文件做 sha256 核对，
 其余七步调用的是同一批函数（`cmd_init --yes` → `prepare_inputs` → `run_differential` → `run_enrichment` →
-`deliver` → `render_report` → `format_tree` → `build_pack` + crosscheck），脚本在 `.cache/o19/run_scale.py`（不入库）。
+`deliver` → `render_report` → `format_tree` → `build_pack` + crosscheck），脚本在 `scripts/scale_run.py`（入库；数据不入库）。
 
 ```bash
-/usr/bin/time -l .venv/bin/python .cache/o19/run_scale.py --out .cache/o19/scale
+/usr/bin/time -l .venv/bin/python scripts/scale_run.py --out .cache/o19/scale
 ```
 
 GMT 用仓库里已入库的 `omicsflow/datasets/demo/mh.all.v2022.1.Mm.symbols.gmt`（MSigDB mouse Hallmark，CC BY 4.0）。
@@ -122,8 +122,7 @@ shasum -a 256 .cache/o19/data/rnaseq_featurecounts_merged_gene_counts.tsv   # 64
 # 2. 派生 12 样本样本表（sample,treatment；WT 样本，Secondary Name → sample，Condition treatment → treatment）
 
 # 3. 跑同一流程并记耗时与内存
-/usr/bin/time -l .venv/bin/python .cache/o19/run_scale.py --out .cache/o19/scale
+/usr/bin/time -l .venv/bin/python scripts/scale_run.py --out .cache/o19/scale
 ```
 
-`run_scale.py` 不在仓库里（它在 `.cache/o19/`，按规则临时文件不入库）；它的内容就是
-`omicsflow/demo.py::cmd_demo` 第 2–8 步的调用顺序，把三个输入路径换成上面的文件。
+`scripts/scale_run.py` 在仓库里；它的内容就是 `omicsflow/demo.py::cmd_demo` 第 2–8 步的调用顺序，把三个输入路径换成上面的文件。数据本身放 `.cache/o19/`，不入库。
