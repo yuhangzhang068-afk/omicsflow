@@ -80,6 +80,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_demo = sub.add_parser("demo", help="一条命令：数据 → init → 差异 → 富集 → 交付 → 报告")
     p_demo.add_argument("--out", default="deliverables/demo", help="交付包目录")
+    p_demo.add_argument("--work", help="中间产物目录（默认 <out>.work）")
     p_demo.add_argument("--engine", choices=("pydeseq2", "da"), default="pydeseq2")
     p_demo.set_defaults(handler=("demo", "cmd_demo"))
 
