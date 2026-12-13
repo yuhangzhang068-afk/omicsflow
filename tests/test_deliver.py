@@ -23,7 +23,9 @@ def _fake_engine_dir(tmp: Path) -> Path:
     out = tmp / "engine"
     (out / "differential").mkdir(parents=True, exist_ok=True)
     (out / "plots").mkdir(parents=True, exist_ok=True)
-    (out / "differential" / "c1.tsv").write_text("gene_id\tpadj\nG1\t0.01\n", encoding="utf-8")
+    (out / "differential" / "c1.tsv").write_text(
+        "gene_id\tgene_name\tbaseMean\tlog2FoldChange\tlfcSE\tstat\tpvalue\tpadj\n"
+        "G1\tgene1\t100.0\t2.0\t0.3\t6.0\t0.001\t0.01\n", encoding="utf-8")
     (out / "plots" / "pca.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 64)
     (out / "normalised_counts.tsv").write_text("gene_id\tS1\nG1\t10\n", encoding="utf-8")
     (out / "vst_counts.tsv").write_text("gene_id\tS1\nG1\t3.2\n", encoding="utf-8")
@@ -31,8 +33,9 @@ def _fake_engine_dir(tmp: Path) -> Path:
         "engine": "pydeseq2", "engine_version": "0.7.0", "python": "3.13.9", "alpha": 0.1,
         "counts_rounded": True, "non_integer_cells": 790, "n_genes": 2, "n_samples": 2,
         "inputs": {"counts": "counts.tsv", "observations": "observations.tsv", "contrasts": "contrasts.yaml"},
+        "figures": {"pca": "plots/pca.png"},
         "contrasts": [{"id": "c1", "target": "treat", "reference": "ctrl", "design": "~ group",
-                       "n_significant": 1, "n_up": 1, "n_down": 0,
+                       "n_significant": 1, "n_up": 1, "n_down": 0, "n_tested": 2,
                        "table": "differential/c1.tsv"}],
     }), encoding="utf-8")
     return out
@@ -48,7 +51,10 @@ def _fake_enrichment_dir(tmp: Path) -> Path:
         "method": "gseapy.prerank", "gseapy_version": "1.3.2", "gmt": "sets.gmt",
         "n_gene_sets_in_gmt": 50,
         "parameters": {"metric": "stat", "min_size": 10, "seed": 123, "offline": True},
-        "contrasts": [{"id": "c1", "n_ranked_genes": 60, "n_gene_sets_tested": 3, "n_significant": 1}],
+        "contrasts": [{"id": "c1", "n_ranked_genes": 60, "n_gene_sets_tested": 3, "n_significant": 1,
+                       "fdr_threshold": 0.25, "table": "enrichment/c1_gsea.tsv",
+                       "figure": "plots/c1_enrichment.png",
+                       "top_terms": [{"term": "SET_A", "nes": 1.2, "fdr": 0.1}]}],
     }), encoding="utf-8")
     return out
 

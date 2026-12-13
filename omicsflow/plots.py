@@ -202,7 +202,8 @@ def enrichment_barplot(frame: pd.DataFrame, path: str | Path, title: str = "", t
     colours = [UP if value > 0 else DOWN for value in values]
 
     fig, ax = plt.subplots(figsize=(7.6, max(2.4, 0.36 * len(labels) + 1.2)))
-    ax.barh(range(len(labels)), values, color=colours)
+    ax.barh(range(len(labels)), values, color=colours, height=0.55)
+    ax.set_ylim(-0.8, len(labels) - 0.2)  # keep a single bar from filling the whole axis
     ax.set_yticks(range(len(labels)), labels, fontsize=8)
     ax.axvline(0, color="#666666", linewidth=0.8)
     ax.set_xlabel(_text("标准化富集分数（NES）", "normalised enrichment score (NES)"))

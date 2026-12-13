@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ project }} · 转录组分析报告</title>
+<style>
+  :root {
+    --ink: #1f2933; --muted: #52606d; --line: #e4e7eb; --bg: #f7f8fa; --card: #ffffff;
+    --accent: #0b6bcb; --up: #d55e00; --down: #0072b2; --ok: #009e73;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.7; font-size: 15px; }
+  .page { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  header.cover { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+                 padding: 2.5rem 2.25rem; margin-bottom: 1.5rem; }
+  header.cover h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: .01em; }
+  header.cover p.subtitle { margin: 0 0 1.5rem; color: var(--muted); }
+  dl.cover-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+                  gap: .9rem 1.5rem; margin: 0; }
+  dl.cover-meta dt { color: var(--muted); font-size: .82rem; }
+  dl.cover-meta dd { margin: .1rem 0 0; font-weight: 600; }
+  nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            padding: 1rem 1.5rem; margin-bottom: 1.5rem; }
+  nav.toc ol { margin: 0; padding-left: 1.2rem; display: grid;
+               grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .2rem 1rem; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+            padding: 1.75rem 2rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.02rem; margin: 1.5rem 0 .6rem; }
+  p { margin: .5rem 0; }
+  .muted { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem;
+           margin: .75rem 0 1.25rem; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: .75rem .9rem; background: #fbfcfd; }
+  .card .label { color: var(--muted); font-size: .8rem; }
+  .card .value { font-size: 1.35rem; font-weight: 700; }
+  .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; }
+  figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; padding: .75rem; background: #fff; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 6px; }
+  figcaption { color: var(--muted); font-size: .82rem; margin-top: .5rem; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; background: #fff; }
+  th, td { padding: .45rem .7rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { background: #f2f4f7; position: sticky; top: 0; cursor: pointer; user-select: none; }
+  th::after { content: " ⇅"; color: #9aa5b1; font-size: .75rem; }
+  tbody tr:hover { background: #f7f9fc; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .note { border-left: 3px solid var(--accent); background: #f3f8fd; padding: .7rem 1rem;
+          border-radius: 0 8px 8px 0; margin: 1rem 0; }
+  .placeholder { border: 2px dashed #c2c9d1; background: #fbfcfd; }
+  .placeholder h2 { border-bottom: none; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem; }
+  pre { background: #f2f4f7; border-radius: 8px; padding: .9rem 1rem; margin: .6rem 0;
+        white-space: pre-wrap; word-break: break-word; }
+  .hash { font-family: ui-monospace, monospace; font-size: .78rem; color: var(--muted); }
+  footer { color: var(--muted); font-size: .82rem; text-align: center; padding: 1rem 0 2rem; }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    nav.toc { display: none; }
+    section, header.cover { break-inside: avoid; border: none; padding: 0 0 1rem; margin-bottom: 1rem; }
+    .figures { grid-template-columns: 1fr 1fr; }
+    th::after { content: ""; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <h1>{{ project }} · 转录组分析报告</h1>
+    <p class="subtitle">bulk RNA-seq：差异分析、基因集富集与交付说明</p>
+    <dl class="cover-meta">
+      <div><dt>生成日期</dt><dd>{{ created }}</dd></div>
+      <div><dt>OmicsFlow 版本</dt><dd>{{ omicsflow_version }}</dd></div>
+      <div><dt>差异分析引擎</dt><dd>{{ engine.name }} {{ engine.version }}</dd></div>
+      <div><dt>样本 / 基因</dt><dd>{{ n_samples }} / {{ n_genes }}</dd></div>
+      <div><dt>对比数</dt><dd>{{ contrasts | length }}</dd></div>
+      <div><dt>交付包</dt><dd>{{ package_name }}</dd></div>
+    </dl>
+  </header>
+
+  <nav class="toc">
+    <ol>
+      <li><a href="#design">实验设计</a></li>
+      <li><a href="#qc">质控</a></li>
+      <li><a href="#differential">差异分析</a></li>
+      <li><a href="#enrichment">基因集富集</a></li>
+      <li><a href="#methods">方法与软件版本</a></li>
+      <li><a href="#repro">可复现信息</a></li>
+      <li><a href="#interpretation">生物学解读（待补充）</a></li>
+    </ol>
+  </nav>
+
+  <section id="design">
+    <h2>1. 实验设计</h2>
+    {% if design %}
+    <p>分组列 <code>{{ design.group_column }}</code>，水平：{{ design.levels | join('、') }}；
+       批次列：{{ design.batch_column or '无' }}；样本 ID 列：<code>{{ design.sample_id_column }}</code>。</p>
+    <div class="table-wrap">
+      <table class="sortable">
+        <thead><tr><th>对比</th><th>变量</th><th>处理组</th><th>对照组</th></tr></thead>
+        <tbody>
+        {% for contrast in design.contrasts %}
+          <tr><td>{{ contrast.id }}</td><td>{{ contrast.variable }}</td>
+              <td>{{ contrast.target }}</td><td>{{ contrast.reference }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">交付包里没有输入层文件（0.SupFile/inputs/），无法展示实验设计。</p>
+    {% endif %}
+    {% if samples %}
+    <h3>样本（{{ samples | length }}）</h3>
+    <div class="table-wrap">
+      <table class="sortable">
+        <thead><tr>{% for column in sample_columns %}<th>{{ column }}</th>{% endfor %}</tr></thead>
+        <tbody>
+        {% for row in samples %}
+          <tr>{% for column in sample_columns %}<td>{{ row[column] }}</td>{% endfor %}</tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </section>
+
+  <section id="qc">
+    <h2>2. 质控</h2>
+    {% if qc.has_files %}
+    <p>本包 <code>1.QC/</code> 收录 {{ qc.n_files }} 个文件（{{ qc.human_bytes }}），
+       来自 nf-core/rnaseq 3.28.0 的上游输出。</p>
+    <div class="table-wrap">
+      <table class="sortable">
+        <thead><tr><th>子目录</th><th>文件数</th></tr></thead>
+        <tbody>
+        {% for name, count in qc.subdirs %}
+          <tr><td>{{ name }}</td><td class="num">{{ count }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if qc.multiqc %}
+    <p class="muted">MultiQC 汇总报告：<code>{{ qc.multiqc }}</code>（在交付包里打开）。</p>
+    {% endif %}
+    {% else %}
+    <p class="muted">本包没有包含上游质控结果（<code>1.QC/</code> 为空）。差异分析与富集直接使用已给定的计数矩阵，
+       因此本报告不提供 FastQC / MultiQC 摘要。</p>
+    {% endif %}
+  </section>
+
+  <section id="differential">
+    <h2>3. 差异分析</h2>
+    <p>引擎 {{ engine.name }} {{ engine.version }}，显著阈值 <code>padj &lt; {{ engine.alpha }}</code>。
+       结果表标准列：<code>{{ engine.standard_columns }}</code>。</p>
+    {% if engine.counts_rounded %}
+    <div class="note">输入矩阵有 {{ engine.non_integer_cells }} 个非整数格子（length-scaled 计数），
+      按 nf-core <code>deseq2/differential</code> 模块的做法取整后分析（<code>round()</code>）。</div>
+    {% endif %}
+    {% for contrast in contrasts %}
+    <h3>{{ contrast.id }}：{{ contrast.target }} vs {{ contrast.reference }}</h3>
+    <div class="cards">
+      <div class="card"><div class="label">显著基因</div><div class="value">{{ contrast.n_significant }}</div></div>
+      <div class="card"><div class="label">上调</div><div class="value">{{ contrast.n_up }}</div></div>
+      <div class="card"><div class="label">下调</div><div class="value">{{ contrast.n_down }}</div></div>
+      <div class="card"><div class="label">有 padj 的基因</div><div class="value">{{ contrast.n_tested }}</div></div>
+    </div>
+    <div class="figures">
+      {% for figure in contrast.figures %}
+      <figure>
+        <img src="{{ figure.src }}" alt="{{ figure.caption }}">
+        <figcaption>{{ figure.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <h3>Top {{ contrast.top_genes | length }} 基因（按 padj 排序）</h3>
+    <div class="table-wrap">
+      <table class="sortable">
+        <thead><tr><th>gene_id</th><th>gene_name</th><th>baseMean</th><th>log2FoldChange</th>
+                   <th>lfcSE</th><th>stat</th><th>pvalue</th><th>padj</th></tr></thead>
+        <tbody>
+        {% for row in contrast.top_genes %}
+          <tr><td>{{ row.gene_id }}</td><td>{{ row.gene_name }}</td>
+              <td class="num">{{ row.baseMean }}</td><td class="num">{{ row.log2FoldChange }}</td>
+              <td class="num">{{ row.lfcSE }}</td><td class="num">{{ row.stat }}</td>
+              <td class="num">{{ row.pvalue }}</td><td class="num">{{ row.padj }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">完整结果表：<code>{{ contrast.table }}</code>（{{ contrast.n_rows }} 行）。</p>
+    {% endfor %}
+    {% if global_figures %}
+    <h3>样本整体分布</h3>
+    <div class="figures">
+      {% for figure in global_figures %}
+      <figure><img src="{{ figure.src }}" alt="{{ figure.caption }}"><figcaption>{{ figure.caption }}</figcaption></figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+
+  <section id="enrichment">
+    <h2>4. 基因集富集</h2>
+    {% if enrichment %}
+    <p>方法 <code>{{ enrichment.method }}</code>（gseapy {{ enrichment.gseapy_version }}），
+       本地 GMT <code>{{ enrichment.gmt }}</code>（{{ enrichment.n_gene_sets_in_gmt }} 个基因集），全程离线。</p>
+    {% for contrast in enrichment.contrasts %}
+    <h3>{{ contrast.id }}</h3>
+    <div class="cards">
+      <div class="card"><div class="label">排序基因</div><div class="value">{{ contrast.n_ranked_genes }}</div></div>
+      <div class="card"><div class="label">检验的基因集</div><div class="value">{{ contrast.n_gene_sets_tested }}</div></div>
+      <div class="card"><div class="label">FDR &lt; {{ contrast.fdr_threshold }}</div><div class="value">{{ contrast.n_significant }}</div></div>
+    </div>
+    {% if contrast.figure %}
+    <div class="figures">
+      <figure><img src="{{ contrast.figure }}" alt="富集条形图"><figcaption>NES 排名前列的基因集（红色为正向富集，蓝色为负向）</figcaption></figure>
+    </div>
+    {% endif %}
+    {% if contrast.top_terms %}
+    <div class="table-wrap">
+      <table class="sortable">
+        <thead><tr><th>基因集</th><th>NES</th><th>FDR q-val</th></tr></thead>
+        <tbody>
+        {% for term in contrast.top_terms %}
+          <tr><td>{{ term.term }}</td><td class="num">{{ term.nes }}</td><td class="num">{{ term.fdr }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    <p class="muted">完整结果表：<code>{{ contrast.table }}</code>。</p>
+    {% endfor %}
+    {% if enrichment.note %}
+    <div class="note">{{ enrichment.note }}</div>
+    {% endif %}
+    {% else %}
+    <p class="muted">本包没有富集结果（<code>5.Enrichment/</code> 为空）：富集步骤未运行。</p>
+    {% endif %}
+  </section>
+
+  <section id="methods">
+    <h2>5. 方法与软件版本</h2>
+    <div class="table-wrap">
+      <table class="sortable">
+        <thead><tr><th>组件</th><th>版本</th><th>用途</th></tr></thead>
+        <tbody>
+        {% for row in software %}
+          <tr><td>{{ row.name }}</td><td>{{ row.version }}</td><td>{{ row.role }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <h3>关键参数</h3>
+    <ul>
+      {% for key, value in parameters %}
+      <li><code>{{ key }}</code> = {{ value }}</li>
+      {% endfor %}
+    </ul>
+    <div class="note">差异分析由 {{ engine.name }} 完成，富集由 gseapy 的 prerank 完成；
+      本项目只负责输入生成、交付目录、报告与一条命令，算法均来自上述开源组件。</div>
+  </section>
+
+  <section id="repro">
+    <h2>6. 可复现信息</h2>
+    <p>按本包记录的输入重跑（路径以本机为准）：</p>
+    <pre>{{ commands }}</pre>
+    <h3>关键文件校验值（sha256 前 16 位，完整值见各目录 readme.txt）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>文件</th><th>字节</th><th>sha256</th></tr></thead>
+        <tbody>
+        {% for row in hashes %}
+          <tr><td>{{ row.path }}</td><td class="num">{{ row.bytes }}</td><td class="hash">{{ row.sha256 }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">交付包内每个目录的 <code>readme.txt</code> 记录了内容、来源、生成参数与逐文件完整 sha256；
+       机器可读版本是包根的 <code>delivery.json</code>，目录树页面是 <code>result_tree.html</code>。</p>
+  </section>
+
+  <section id="interpretation" class="placeholder">
+    <h2>7. 生物学解读（待补充）</h2>
+    <p class="muted">请在此补充生物学解读。</p>
+    <p class="muted">本报告只陈述计算结果（显著基因数、倍数变化、富集分数），不生成结论性文字。
+       解读需要结合实验背景、文献与验证实验，由项目负责人填写。</p>
+  </section>
+
+  <footer>
+    由 OmicsFlow {{ omicsflow_version }} 生成于 {{ created }} · 单文件静态报告，图片以 base64 内嵌，可离线打开与打印。
+  </footer>
+</div>
+
+<script>
+document.querySelectorAll('table.sortable').forEach(function (table) {
+  table.querySelectorAll('th').forEach(function (header, index) {
+    header.addEventListener('click', function () {
+      var body = table.tBodies[0];
+      var rows = Array.prototype.slice.call(body.rows);
+      var descending = header.dataset.sorted !== 'desc';
+      rows.sort(function (a, b) {
+        var x = a.cells[index].textContent.trim();
+        var y = b.cells[index].textContent.trim();
+        var nx = parseFloat(x), ny = parseFloat(y);
+        var numeric = !isNaN(nx) && !isNaN(ny);
+        if (numeric) { return descending ? ny - nx : nx - ny; }
+        return descending ? y.localeCompare(x, 'zh-CN') : x.localeCompare(y, 'zh-CN');
+      });
+      rows.forEach(function (row) { body.appendChild(row); });
+      table.querySelectorAll('th').forEach(function (h) { delete h.dataset.sorted; });
+      header.dataset.sorted = descending ? 'desc' : 'asc';
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -31,4 +31,5 @@ omicsflow = "omicsflow.cli:main"
 packages = ["omicsflow", "omicsflow.datasets"]
 
 [tool.setuptools.package-data]
+"omicsflow" = ["templates/*.j2"]
 "omicsflow.datasets" = ["*.json", "*.tsv", "*.csv", "*.yaml", "*.gmt", "*.txt"]
