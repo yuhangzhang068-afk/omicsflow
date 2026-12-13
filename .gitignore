@@ -1,0 +1,45 @@
+# Tooling and run artefacts (never committed)
+.nextflow/
+.tools/
+.omicsflow/
+runs/
+work/
+results/
+deliverables/
+
+# Large or binary data
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.bigWig
+*.bw
+*.rds
+*.RData
+*.tar.gz
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# R
+renv/library/
+renv/staging/
+renv/python/
+.Rproj.user/
+.Rhistory
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

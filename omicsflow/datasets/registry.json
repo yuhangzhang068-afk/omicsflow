@@ -1,0 +1,482 @@
+{
+  "generated": "2026-12-13 12:33:57 +0800",
+  "repo": "nf-core/test-datasets",
+  "repo_licence": "MIT (LICENSE on the rnaseq branch: 'MIT License, Copyright (c) 2018 nf-core')",
+  "primary_data": {
+    "accession": "GSE110004",
+    "title": "Repression of Divergent Noncoding Transcription by a Sequence-Specific Transcription Factor",
+    "taxon": "Saccharomyces cerevisiae",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110004"
+  },
+  "commits": {
+    "reference_ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+    "fastq_ref": "9dd6d014f560e182047992834a8d267214fbccd1"
+  },
+  "files": {
+    "rnaseq/samplesheet/v3.10/samplesheet_test.csv": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "samplesheet/v3.10/samplesheet_test.csv",
+      "sha256": "beeb7811b14bfa973233616625a9648ba649736d97b2e84af51d619ac89691c4",
+      "bytes": 1335,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/samplesheet/v3.10/samplesheet_test.csv",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/samplesheet/v3.10/samplesheet_test.csv"
+    },
+    "rnaseq/reference/genome.fasta": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/genome.fasta",
+      "sha256": "df70973809f672aa58a414fef3f01e0e465bf26f10159174a616b0dee2d458e1",
+      "bytes": 234058,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/genome.fasta",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/genome.fasta"
+    },
+    "rnaseq/reference/genes_with_empty_tid.gtf.gz": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/genes_with_empty_tid.gtf.gz",
+      "sha256": "913092a6524a7de2a95c3a1695d0dfc8143f047f4c9c9bc7b206719a7388242a",
+      "bytes": 10466,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/genes_with_empty_tid.gtf.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/genes_with_empty_tid.gtf.gz"
+    },
+    "rnaseq/reference/genes.gff.gz": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/genes.gff.gz",
+      "sha256": "7e5598ea60f6f610733072407116a4a8307f5a56da112026a8ff10ad64d4c0e7",
+      "bytes": 8572,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/genes.gff.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/genes.gff.gz"
+    },
+    "rnaseq/reference/transcriptome.fasta": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/transcriptome.fasta",
+      "sha256": "4f6a6733546b01a96a71f13c63215d9b854dfb1873c2fa484ed69707d6443ac3",
+      "bytes": 155606,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/transcriptome.fasta",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/transcriptome.fasta"
+    },
+    "rnaseq/reference/gfp.fa.gz": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/gfp.fa.gz",
+      "sha256": "c140a0ab7639733fcbac9f1fa8cc661a2a93bad626be4a991b77d4964dccd5b2",
+      "bytes": 306,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/gfp.fa.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/gfp.fa.gz"
+    },
+    "rnaseq/reference/bbsplit_fasta_list.txt": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/bbsplit_fasta_list.txt",
+      "sha256": "d3caeb98ef01253d8f45212fd44f74eeed017583a38b71906e13338191270a76",
+      "bytes": 235,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/bbsplit_fasta_list.txt",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/bbsplit_fasta_list.txt"
+    },
+    "rnaseq/reference/hisat2.tar.gz": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/hisat2.tar.gz",
+      "sha256": "cd04f85f3b27cc553c32921a0b7be446105f2bc190cb7b0b4ab4ca5845c2c74f",
+      "bytes": 702499,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/hisat2.tar.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/hisat2.tar.gz"
+    },
+    "rnaseq/reference/salmon_2.11.0.tar.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "reference/salmon_2.11.0.tar.gz",
+      "sha256": "762002a3c73f3441b10978cc02c89b4aebf3fed0487664b6746b3354418b6a87",
+      "bytes": 4880718,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/reference/salmon_2.11.0.tar.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/reference/salmon_2.11.0.tar.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357070_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357070_1.fastq.gz",
+      "sha256": "3f50541fa9cf2bedc87e7b682ada0fccfdfcd6d27b9bb81f17be230ff140ebe7",
+      "bytes": 2239317,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357070_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357070_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357070_2.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357070_2.fastq.gz",
+      "sha256": "8590e1e01e568fba256aa7dced40519604cbb111ee44ab106a3dcb869660aaf4",
+      "bytes": 2232117,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357070_2.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357070_2.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357071_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "sha256": "06951c97884df8975d5419a2f0d03d435b9da722564000536524b01926970c93",
+      "bytes": 2189243,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357071_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357071_2.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357071_2.fastq.gz",
+      "sha256": "00bbbf100ee90c5f681c3b4814637283732cd06e620171bd48718aa02de3a91d",
+      "bytes": 2183711,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357071_2.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357071_2.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357072_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "sha256": "6c92efe43dc8145951c4131cd30e3e169f9877f041fcf20c2577eeeb7ec2b6ed",
+      "bytes": 2148269,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357072_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357072_2.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "sha256": "4501eb0062d4005cc1a4c836a86c036c15d3c38d685138d02675c5ecef84c0a3",
+      "bytes": 2167239,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357072_2.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357073_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "sha256": "c564e722216fb74116b237cc88d76cd33cf198216fb01fd9febd735a4503d18f",
+      "bytes": 2253497,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357073_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357074_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "sha256": "4070413e6493a5c4bd01f9f123ccfa0ed1c449cf2f9618acf6c21b110bbd2c4e",
+      "bytes": 2289662,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357074_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357075_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357075_1.fastq.gz",
+      "sha256": "b527be22d1862fcda1d5a038e66bdb1afdca5de3236d3e042669c6f515a14a39",
+      "bytes": 2207238,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357075_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357075_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357076_1.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "sha256": "1ba6b60cd24c8abf1db57dec5a13b23eeb35beece6193af8ce6f9bac4fd4546f",
+      "bytes": 2268588,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357076_1.fastq.gz"
+    },
+    "rnaseq/testdata/GSE110004/SRR6357076_2.fastq.gz": {
+      "ref": "9dd6d014f560e182047992834a8d267214fbccd1",
+      "path": "testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "sha256": "4a04e6de648091eb42d703f67489d87e929544af478ce5e28b0c790f79a82a5d",
+      "bytes": 2250281,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357076_2.fastq.gz"
+    },
+    "rnaseq/reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "sha256": "a7cb57aaf59e51ef85322395cf165d07abac73e758660c5a9b8a45929fdbf870",
+      "bytes": 30373,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna"
+    },
+    "rnaseq/reference/chr22_23800000-23980000.fa": {
+      "ref": "626c8fab639062eade4b10747e919341cbf9b41a",
+      "path": "reference/chr22_23800000-23980000.fa",
+      "sha256": "8ca246abb8eeec2e3cdea1d5f0c92d9a37877e10bc78fc6a4276ad6aabf28a62",
+      "bytes": 183609,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/chr22_23800000-23980000.fa",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@626c8fab639062eade4b10747e919341cbf9b41a/reference/chr22_23800000-23980000.fa"
+    }
+  },
+  "attempts": [
+    {
+      "path": "samplesheet/v3.10/samplesheet_test.csv",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 120.63
+    },
+    {
+      "path": "reference/genome.fasta",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 196.44
+    },
+    {
+      "path": "reference/genes_with_empty_tid.gtf.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 115.69
+    },
+    {
+      "path": "reference/genes.gff.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 80.67
+    },
+    {
+      "path": "reference/transcriptome.fasta",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.67,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "reference/transcriptome.fasta",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 59.32,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "reference/transcriptome.fasta",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 1.65
+    },
+    {
+      "path": "reference/gfp.fa.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 40.66
+    },
+    {
+      "path": "reference/bbsplit_fasta_list.txt",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 40.66
+    },
+    {
+      "path": "reference/hisat2.tar.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.33,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "reference/hisat2.tar.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.3,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "reference/hisat2.tar.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 2.25
+    },
+    {
+      "path": "reference/salmon_2.11.0.tar.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 65.5
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357070_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 41.51
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357070_2.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 5.98
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 81.27,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 120.55,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 1.75
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357071_2.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 86.39
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 81.0,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.5,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 11.34
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.32,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 87.34,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 6.54
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.87,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 121.86
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.32,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 241.24,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 4.43
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357075_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 81.94
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 99.81,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 80.32,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 9.49
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 80.79,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 120.68,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 1.37
+    },
+    {
+      "path": "reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 40.32,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 0.76
+    },
+    {
+      "path": "reference/chr22_23800000-23980000.fa",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 41.16,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "reference/chr22_23800000-23980000.fa",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 41.31
+    }
+  ]
+}
