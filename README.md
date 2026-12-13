@@ -67,7 +67,7 @@ More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 | Fastest end-to-end upstream run with images and data already local | **实测** | 4m50s wall clock, 234 tasks, 0 failed |
 | Output size of one complete upstream run on the test data | **实测** | 69 MB `pipeline_out` (1,047 files) |
 | Container image footprint of the full rnaseq set | **实测** | 29 images, 28.35 GB on disk inside a 40 GiB VM |
-| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 7 steps, 14 files in the package, 51 unit tests pass |
+| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 7 steps, 14 files in the package, 53 unit tests pass |
 | Differential expression (PyDESeq2 0.7.0) on the demo matrix | **实测** | 1,000 genes × 6 samples, 5 significant (padj < 0.1), 2.3 s |
 | Offline gene-set enrichment (gseapy 1.3.2 prerank, local GMT) | **实测** | 3 of 50 gene sets tested, 1 with FDR < 0.25, 0.12 s, sockets blocked |
 | Delivery mapping rules against the real Day-1 `pipeline_out` | **实测** | 1,047 files classified, 0 unmapped (read-only check) |
@@ -201,7 +201,7 @@ omicsflow/                     the package: cli, inputs, engine, enrichment, plo
   datasets/demo/               4 demo files (56.8 KB) + demo_registry.json with sha256
   datasets/fetch_demo_data.py  download the demo files from pinned commits
   templates/report.html.j2     single-file Chinese report template
-tests/                         51 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
+tests/                         53 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
 scripts/precommit_check.py     pre-commit gate: no /Users/ paths, no e-mails, no tokens, no file > 2 MB
 scripts/nf, scripts/summarise_run.py, workflows/   Day-1 upstream runner and configs
 docs/ARCHITECTURE_DRAFT.md     architecture sketch and the §7 change (PyDESeq2 default, DA optional)

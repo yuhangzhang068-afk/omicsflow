@@ -44,3 +44,6 @@ renv/python/
 .idea/
 .vscode/
 *.swp
+
+# Test fixtures are tiny synthetic placeholders; keep them even when their extension is ignored above
+!tests/fixtures/**

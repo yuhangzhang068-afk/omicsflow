@@ -65,7 +65,7 @@ English version: [README.md](README.md).
 | 镜像与数据都在本地时，最快的上游端到端耗时 | **实测** | 墙钟 4m50s，234 个任务，0 失败 |
 | 一次完整上游运行的产出大小 | **实测** | `pipeline_out` 69 MB（1,047 个文件） |
 | rnaseq 全套镜像占用 | **实测** | 29 个镜像，虚拟机内 28.35 GB（虚拟机磁盘 40 GiB） |
-| 干净克隆里只靠上面三条命令跑通 `omicsflow demo` | **实测** | 7 步、交付包 14 个文件、51 个单测全过 |
+| 干净克隆里只靠上面三条命令跑通 `omicsflow demo` | **实测** | 7 步、交付包 14 个文件、53 个单测全过 |
 | 演示矩阵上的差异分析（PyDESeq2 0.7.0） | **实测** | 1,000 基因 × 6 样本，显著 5 个（padj < 0.1），2.3 秒 |
 | 离线基因集富集（gseapy 1.3.2 prerank，本地 GMT） | **实测** | 50 个基因集里检验 3 个，FDR < 0.25 的 1 个，0.12 秒，屏蔽 socket 后结果一致 |
 | 交付映射规则对真实 Day-1 `pipeline_out` | **实测** | 1,047 个文件全部归类，0 个未归类（只读核对） |
@@ -190,7 +190,7 @@ omicsflow/                     包本体：cli、inputs、engine、enrichment、
   datasets/demo/               4 个演示文件（56.8 KB）+ 带 sha256 的 demo_registry.json
   datasets/fetch_demo_data.py  按钉住的提交哈希下载演示文件
   templates/report.html.j2     单文件中文报告模板
-tests/                         51 个单测 + 夹具（含合成 rnaseq_day1 目录树）
+tests/                         53 个单测 + 夹具（含合成 rnaseq_day1 目录树）
 scripts/precommit_check.py     提交门禁：无 /Users/ 路径、无邮箱、无令牌、无 >2 MB 文件
 scripts/nf、scripts/summarise_run.py、workflows/   第 1 天的上游运行器与配置
 docs/ARCHITECTURE_DRAFT.md     架构草图与 §7 变更（PyDESeq2 默认、DA 可选）
