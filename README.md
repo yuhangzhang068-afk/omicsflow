@@ -1,65 +1,214 @@
 # OmicsFlow
 
-One-command bulk RNA-seq analysis that produces a **delivery-ready result package**: QC, alignment,
-quantification, differential expression, enrichment, plots, a report, and a reproducibility record —
-with a predictable folder layout that a sequencing-service customer can hand straight to a
-collaborator.
+**One command turns a bulk RNA-seq count matrix into a delivery-ready result package**: numbered
+folders, a readme with checksums in every folder, a static folder-tree page, and a single-file
+Chinese report — no Docker required.
 
-> **Project status: early.** This repository currently contains the M0 tidy-up of a Day 1 spike plus
-> a survey of which mature components to borrow. **There is no product code yet.** The only thing
-> that has actually been run end-to-end is the upstream pipeline `nf-core/rnaseq` 3.28.0 on its
-> official `test` profile. Everything below is labelled 实测 / 仅设计 / 未验证 accordingly.
+```bash
+uv venv --python 3.13 .venv                                  # 1. create the environment
+uv pip install --python .venv/bin/python -e .                # 2. install (pinned in pyproject.toml)
+.venv/bin/omicsflow demo --out deliverables/demo              # 3. data -> design -> DE -> GSEA -> package -> report
+```
+
+That third command prints one line per step and ends with the delivery tree:
+
+```
+[1/7] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
+[2/7] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
+[3/7] 差异分析 … 完成（耗时 2.29 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
+[4/7] 基因集富集 … 完成（耗时 0.12 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
+[5/7] 交付目录 … 完成（耗时 0.00 秒）；deliverables/demo，共 14 个文件
+[6/7] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.6 KB）
+[7/7] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
+```
+
+The package it writes (real output; 24 files on disk = 14 result files + 7 `readme.txt`
++ `delivery.json` + `result_tree.html`, 1.0 MB):
+
+```
+demo/
+├── 0.SupFile/  补充文件（3 个文件，593 B）
+│     inputs/contrasts.yaml        对比定义（与 nf-core/differentialabundance 同形）
+│     inputs/design.yaml           实验设计声明
+│     inputs/observations.tsv      样本信息表（按样本 ID 去重）
+│     readme.txt
+├── 1.QC/  质控（0 个文件，0 B）           ← 演示包没有上游质控结果，见 "Limits"
+├── 2.Mapping/  比对（0 个文件，0 B）
+├── 3.Quant/  定量（0 个文件，0 B）
+├── 4.Differential/  差异分析（8 个文件，612.8 KB）
+│     differential/treatment_mCherry_hND6.tsv   gene_id … padj（1,000 行）
+│     engine.json                               引擎、参数、输入输出校验值
+│     normalised_counts.tsv, vst_counts.tsv
+│     plots/  pca.png · sample_distance.png · volcano.png · ma.png
+│     readme.txt
+├── 5.Enrichment/  富集（3 个文件，21.7 KB）
+│     enrichment/treatment_mCherry_hND6_gsea.tsv, enrichment.json, plots/…_enrichment.png
+│     readme.txt
+├── 6.Report/  报告（1 个文件，345.6 KB）
+│     report.html                               单文件，图片 base64 内嵌，零外链
+│     readme.txt
+├── result_tree.html                            可折叠的目录树页面
+└── delivery.json                               机器可读的清单：每级目录、文件数、字节数
+```
+
+![Report, page 1](docs/images/report_1.png)
+
+More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
+[enrichment & methods](docs/images/report_3.png) ·
+[reproducibility record](docs/images/report_4.png).
 
 中文说明见 [README.zh-CN.md](README.zh-CN.md)。
 
-## What has actually been verified
+## What is actually verified
 
 | Item | Status | Evidence |
 |---|---|---|
 | `nf-core/rnaseq` 3.28.0 runs on Apple Silicon with native arm64 images | **实测** | 3 successful runs; 26 arm64 + 3 amd64 images; see [docs/BENCHMARK_DAY1.md](docs/BENCHMARK_DAY1.md) |
 | Fastest end-to-end upstream run with images and data already local | **实测** | 4m50s wall clock, 234 tasks, 0 failed |
-| Output size of one complete upstream run on the test data | **实测** | 69 MB `pipeline_out` |
+| Output size of one complete upstream run on the test data | **实测** | 69 MB `pipeline_out` (1,047 files) |
 | Container image footprint of the full rnaseq set | **实测** | 29 images, 28.35 GB on disk inside a 40 GiB VM |
-| `work/` directory size of a run | **未实测** | all Day 1 `work/` directories were deleted |
+| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 7 steps, 14 files in the package, 51 unit tests pass |
+| Differential expression (PyDESeq2 0.7.0) on the demo matrix | **实测** | 1,000 genes × 6 samples, 5 significant (padj < 0.1), 2.3 s |
+| Offline gene-set enrichment (gseapy 1.3.2 prerank, local GMT) | **实测** | 3 of 50 gene sets tested, 1 with FDR < 0.25, 0.12 s, sockets blocked |
+| Delivery mapping rules against the real Day-1 `pipeline_out` | **实测** | 1,047 files classified, 0 unmapped (read-only check) |
+| Delivery mapping rules against a synthetic fixture (copy path) | **实测** | `tests/fixtures/rnaseq_day1/`: 1.QC 10 / 2.Mapping 5 / 3.Quant 9 / 0.SupFile 3 |
+| Single-file Chinese report | **实测** | 345.6 KB, 5 base64 images, 0 external references, checked screen by screen in headless Chrome |
+| nf-core/differentialabundance as an alternative engine | **未运行** | needs Docker + amd64 images; `--engine da` refuses; gated (G2) |
+| `work/` directory size of an upstream run | **未实测** | all Day 1 `work/` directories were deleted |
 | Cold pull (all images from scratch) to a successful run | **未实测** | no Day 1 run was both cold and successful |
-| "20 minutes" and "10 GB per run" claims | **未验证** | no measurement supports them yet |
-| Differential expression, enrichment, delivery package, report, CLI | **仅设计** | planned; downstream approach surveyed in [docs/research/DOWNSTREAM_SURVEY.md](docs/research/DOWNSTREAM_SURVEY.md) |
+| "20 minutes" and "10 GB per run" claims | **未验证** | no measurement supports them |
+| nf-prov provenance config | **未验证** | config is provided, end-to-end not run (needs a full rnaseq re-run) |
 | Continuous integration | **未验证** | no CI has been run |
 
-## Relationship with nf-core
+## Architecture
 
-OmicsFlow does not reimplement RNA-seq analysis. Upstream work is delegated to
-[nf-core/rnaseq](https://github.com/nf-core/rnaseq) (MIT) and the downstream half to mature,
-actively maintained components; our own code is limited to orchestration, a standardised delivery
-layout, a Chinese report layer, reproducibility records and a one-command interface.
+```mermaid
+flowchart TB
+  subgraph L0["输入层（我们生成）"]
+    D["design.yaml<br/>实验设计声明"]
+    SS["samplesheet.csv<br/>样本表"]
+    O["observations.tsv<br/>样本信息表"]
+    CT["contrasts.yaml<br/>对比定义"]
+    D --> O
+    D --> CT
+    SS --> O
+  end
 
-We are grateful to the nf-core community. `nf-core/rnaseq` and the `nf-core/test-datasets` data are
-MIT licensed; test data provenance and checksums are recorded in
-[docs/DATASETS.md](docs/DATASETS.md) and `omicsflow/datasets/registry.json`.
+  subgraph L1["上游（借用）nf-core/rnaseq 3.28.0"]
+    RN["比对 / 定量 / QC<br/>+ 自带 MultiQC"]
+  end
 
-## Repository layout (current)
+  subgraph L2["下游（默认借用）PyDESeq2 0.7.0 + gseapy 1.3.2"]
+    DE["DESeq2 差异分析<br/>本地 GMT 离线 GSEA"]
+  end
+
+  subgraph L2b["下游（可选，门 G2 之后）nf-core/differentialabundance 2.0.0"]
+    DA["DESeq2 差异<br/>+ 本地 GSEA"]
+  end
+
+  subgraph L3["溯源（借用）"]
+    PROV["nf-prov 1.7.x 插件<br/>BCO + Workflow Run RO-Crate"]
+  end
+
+  subgraph L4["我们自己的代码"]
+    CLI["一键命令 omicsflow"]
+    MAP["交付目录映射<br/>0.SupFile … 6.Report"]
+    RD["每级 readme.txt"]
+    TREE["result_tree.html"]
+    ZH["中文报告层（Jinja2 单文件）"]
+    STD["结果标准化接口<br/>计数矩阵 / 样本信息表 / 差异结果表"]
+  end
+
+  CLI --> RN
+  CLI --> DE
+  CLI -.->|"--engine da"| DA
+  SS --> RN
+  O --> DE
+  CT --> DE
+  RN -->|"salmon.merged.gene_counts_length_scaled.tsv"| DE
+  RN --> MAP
+  DE --> MAP
+  DA --> MAP
+  RN --> STD
+  DE --> STD
+  DA --> STD
+  PROV -.->|"配置挂载，不改流程脚本"| RN
+  PROV -.-> DA
+  MAP --> RD
+  RD --> TREE
+  MAP --> ZH
+```
+
+The delivery and report layers only read the standardised result columns
+(`gene_id, gene_name, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj`), so they do not care
+which engine produced them. Design rationale: [docs/ARCHITECTURE_DRAFT.md](docs/ARCHITECTURE_DRAFT.md) §7.
+
+## Built on
+
+| Component | Version | Licence | Our role |
+|---|---|---|---|
+| [nf-core/rnaseq](https://github.com/nf-core/rnaseq) | 3.28.0 | MIT | upstream alignment / quantification / QC; we provide `scripts/nf`, `workflows/run_nfcore.sh` and resource caps only |
+| [nf-core/differentialabundance](https://github.com/nf-core/differentialabundance) | 2.0.0 | MIT | optional engine, **not run yet**; we generate its three input files |
+| [nf-prov](https://github.com/nextflow-io/nf-prov) | 1.7.0 | Apache-2.0 | provenance (BCO + Workflow Run RO-Crate); config only, end-to-end unverified |
+| [PyDESeq2](https://github.com/scverse/PyDESeq2) | 0.7.0 | MIT | default differential expression engine |
+| [gseapy](https://github.com/zqfang/GSEApy) | 1.3.2 | BSD-3-Clause | offline prerank GSEA against a local GMT |
+| [Jinja2](https://github.com/pallets/jinja) | 3.1.6 | BSD-3-Clause | report and folder-tree templates |
+| [matplotlib](https://github.com/matplotlib/matplotlib) | 3.11.2 | matplotlib licence | PCA, sample distance, volcano, MA, enrichment bar (colour-blind-safe Okabe-Ito palette) |
+| MultiQC | 1.35 | GPL-3.0-or-later | only as the upstream rnaseq report; we do not copy or call it |
+| Nextflow | 26.04.9 | Apache-2.0 | pipeline engine, pinned by `scripts/nf` |
+
+**What we write ourselves** (about 2,300 lines, package plus report template): the `omicsflow` CLI
+(`init` / `prepare` / `differential` / `enrichment` / `deliver` / `report` / `demo`), the
+`design.yaml` questionnaire, the input generator with per-sample-ID de-duplication, the delivery
+mapping to `0.SupFile … 6.Report`, the per-folder `readme.txt`, `result_tree.html`, and the Chinese
+report layer. Full register with licences and checksums: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md);
+why each component was chosen: [docs/research/BORROW_LIST_M1.md](docs/research/BORROW_LIST_M1.md).
+
+## Limits — please read before using this
+
+- **The upstream pipeline is only measured on the official yeast test profile** (124 genes, 5 samples,
+  n=2/2/1) — enough to prove it runs, not enough for biology. A real human or mouse index needs more
+  memory than this 16 GB laptop has.
+- **The demo package has empty `1.QC`, `2.Mapping` and `3.Quant`**: the demo path starts from a count
+  matrix, so there are no upstream files to map. The mapping rules were checked against the real
+  Day-1 `pipeline_out` (read-only) and against a synthetic fixture; they have **not** been run on a
+  real rnaseq output through `omicsflow deliver`.
+- **The demo matrix is not a biological result.** It is the top-1000-coverage subset of a public
+  mouse dataset (SRA SRP254919 / GEO GSE147920) taken from `nf-core/test-datasets`; the data's own
+  licence could not be verified, so it is for demonstration only. Because it is length-scaled, the
+  counts are rounded before the analysis (790 of 6,000 cells were non-integer) — the same thing the
+  nf-core `deseq2/differential` module does. With only 1,000 genes, 47 of the 50 Hallmark gene sets
+  fall below `min_size = 10` and are not tested.
+- **The report never writes a biological conclusion.** It states numbers and leaves a
+  "请在此补充生物学解读" placeholder for the analyst. Table sorting is a few lines of inline JS that is
+  self-contained but has not been clicked in a browser; the print stylesheet has not been checked
+  against a PDF.
+- **The nf-core/differentialabundance route is not implemented**: it needs Docker and amd64 images
+  (28 GB for rnaseq; the DA set is amd64-only). `--engine da` refuses and tells you why.
+- **Provenance (`workflows/config/provenance.config`) is unverified**: it needs a full rnaseq re-run.
+- **No CI**, and no measurement supports the "20 minutes / 10 GB per run" figures from earlier notes.
+- First run in a freshly created environment takes about 60 s (JIT and font caches); afterwards the
+  demo takes about 3 s.
+
+## Repository layout
 
 ```
-workflows/run_nfcore.sh              run one nf-core pipeline with disk guard + observability
-workflows/config/                    resource caps and trace settings for an 8 GiB container VM
-omicsflow/datasets/fetch_testdata.py download + checksum the official test data (pinned commits)
-omicsflow/datasets/registry.json     generated provenance record (source, mirror, sha256, bytes)
-scripts/nf                           wrapper for the pinned Nextflow
-scripts/summarise_run.py             summarise one run directory
-docs/BENCHMARK_DAY1.md               measured Day 1 numbers, including what could not be measured
-docs/DATASETS.md                     test data: source, licence, checksums
-docs/ROADMAP.md                      scope, later lines, and what will not run on this machine
-docs/research/DOWNSTREAM_SURVEY.md   what to borrow, what to add, what we write ourselves
+omicsflow/                     the package: cli, inputs, engine, enrichment, plots, deliver, report, demo
+  datasets/demo/               4 demo files (56.8 KB) + demo_registry.json with sha256
+  datasets/fetch_demo_data.py  download the demo files from pinned commits
+  templates/report.html.j2     single-file Chinese report template
+tests/                         51 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
+scripts/precommit_check.py     pre-commit gate: no /Users/ paths, no e-mails, no tokens, no file > 2 MB
+scripts/nf, scripts/summarise_run.py, workflows/   Day-1 upstream runner and configs
+docs/ARCHITECTURE_DRAFT.md     architecture sketch and the §7 change (PyDESeq2 default, DA optional)
+docs/BENCHMARK_DAY1.md         measured Day-1 numbers, including what could not be measured
+docs/DATASETS.md               test data: source, licence, checksums
+docs/THIRD_PARTY.md            every borrowed component, version, licence
+docs/ROADMAP.md                scope, later lines, and what will not run on this machine
+docs/research/                 borrow surveys
 ```
 
-## Environment this was measured on
-
-Apple M5 (arm64), 16 GB RAM, macOS 27.2.1, colima profile `omicsflow` (8 CPUs, 8 GiB RAM, 40 GiB
-disk, vz + Rosetta), Docker 29.10.1 client / 29.5.2 server, Java 26.0.1, Nextflow 26.04.9, R 4.6.1.
-The container VM is small, so `workflows/config/laptop_resources.config` caps nf-core's memory
-tiers at 6 GB; without it the pipeline dies in `BBMAP_BBSPLIT`, which asks for a 12 GB Java heap.
-
-## Running the Day 1 pieces
+## Running the Day-1 upstream pieces
 
 ```bash
 # 1. fetch and checksum the official test data (22 files, 30.6 MB, no containers involved)
@@ -83,12 +232,13 @@ Notes:
 - A ready-made local samplesheet for the official test data is not committed: it contains
   machine-specific paths, so it is generated at run time instead.
 
-## Known limits of the demo data
+## Environment this was measured on
 
-The official `nf-core/rnaseq` test profile uses a 234 KB *Saccharomyces cerevisiae* chromosome I
-reference with **124 annotated genes** and 5 samples (n=2 / n=2 / n=1). It proves the pipeline runs;
-it is not enough to demonstrate differential expression or gene-set enrichment. A separate public
-dataset for the downstream showcase is being selected — see the survey.
+Apple M5 (arm64), 16 GB RAM, macOS 27.2.1, colima profile `omicsflow` (8 CPUs, 8 GiB RAM, 40 GiB
+disk, vz + Rosetta), Docker 29.10.1 client / 29.5.2 server, Java 26.0.1, Nextflow 26.04.9, R 4.6.1;
+Python 3.13.9 in `.venv` for the OmicsFlow package. The container VM is small, so
+`workflows/config/laptop_resources.config` caps nf-core's memory tiers at 6 GB; without it the
+pipeline dies in `BBMAP_BBSPLIT`, which asks for a 12 GB Java heap.
 
 ## Licence
 
