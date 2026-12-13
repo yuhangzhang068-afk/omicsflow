@@ -19,12 +19,12 @@ prints one line and is skipped:
 ```
 [1/8] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
 [2/8] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
-[3/8] 差异分析 … 完成（耗时 2.19 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
+[3/8] 差异分析 … 完成（耗时 2.52 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
 [4/8] 基因集富集 … 完成（耗时 0.11 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
 [5/8] 交付目录 … 完成（耗时 0.01 秒）；deliverables/demo，共 14 个文件
-[6/8] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.8 KB）
+[6/8] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（351.5 KB）
 [7/8] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
-[8/8] 数值核对 … 完成（耗时 0.15 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
+[8/8] 数值核对 … 完成（耗时 0.13 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
 ```
 
 The package it writes (real output; 32 files on disk = 23 result files + 7 `readme.txt`
@@ -43,7 +43,7 @@ demo/
 ├── 1.QC/  质控（0 个文件，0 B）           ← 演示包没有上游质控结果，见 "Limits"
 ├── 2.Mapping/  比对（0 个文件，0 B）
 ├── 3.Quant/  定量（0 个文件，0 B）
-├── 4.Differential/  差异分析（8 个文件，612.8 KB）
+├── 4.Differential/  差异分析（8 个文件，617.1 KB）
 │     differential/treatment_mCherry_hND6.tsv   gene_id … padj（1,000 行）
 │     engine.json                               引擎、参数、输入输出校验值
 │     normalised_counts.tsv, vst_counts.tsv
@@ -52,7 +52,7 @@ demo/
 ├── 5.Enrichment/  富集（3 个文件，21.7 KB）
 │     enrichment/treatment_mCherry_hND6_gsea.tsv, enrichment.json, plots/…_enrichment.png
 │     readme.txt
-├── 6.Report/  报告（1 个文件，347.0 KB）
+├── 6.Report/  报告（1 个文件，352.6 KB）
 │     report.html                               单文件，图片 base64 内嵌，零外链
 │     readme.txt
 ├── result_tree.html                            可折叠的目录树页面
@@ -75,13 +75,17 @@ More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 | Fastest end-to-end upstream run with images and data already local | **实测** | 4m50s wall clock, 234 tasks, 0 failed |
 | Output size of one complete upstream run on the test data | **实测** | 69 MB `pipeline_out` (1,047 files) |
 | Container image footprint of the full rnaseq set | **实测** | 29 images, 28.35 GB on disk inside a 40 GiB VM |
-| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 8 steps, 32 files in the package, 63 unit tests pass |
+| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 8 steps, 32 files in the package, 64 unit tests pass |
 | Report numbers against the package data, checked by agent-crosscheck 0.1.0 | **实测** | 24/24 VERIFIED, exit 0; after tampering two files: 2 REFUTED + 1 UNVERIFIABLE, exit 1 (`scripts/tamper_demo.sh`) |
 | Differential expression (PyDESeq2 0.7.0) on the demo matrix | **实测** | 1,000 genes × 6 samples, 5 significant (padj < 0.1), 2.3 s |
 | Offline gene-set enrichment (gseapy 1.3.2 prerank, local GMT) | **实测** | 3 of 50 gene sets tested, 1 with FDR < 0.25, 0.12 s, sockets blocked |
 | Delivery mapping rules against the real Day-1 `pipeline_out` | **实测** | 1,047 files classified, 0 unmapped (read-only check) |
 | Delivery mapping rules against a synthetic fixture (copy path) | **实测** | `tests/fixtures/rnaseq_day1/`: 1.QC 10 / 2.Mapping 5 / 3.Quant 9 / 0.SupFile 3 |
-| Single-file Chinese report | **实测** | 347.0 KB, 5 base64 images, 0 external references, checked screen by screen in headless Chrome |
+| Single-file Chinese report | **实测** | 352.6 KB, 5 base64 images, 0 external references, checked screen by screen in headless Chrome |
+| The same pipeline on a full-gene matrix | **实测** | 52,636 genes × 12 samples (featureCounts matrix from `nf-core/test-datasets`): 16.06 / 16.67 s end to end, peak RSS ≈1.74 / 1.77 GiB, 45 significant genes, all 50 gene sets tested, 518.9 KB report, crosscheck 24/24 VERIFIED; see [docs/BENCHMARK_SCALE.md](docs/BENCHMARK_SCALE.md) |
+| Opening the full-gene report | **实测** | headless Chrome full-page render 0.48–0.70 s; the report embeds only the top-20 gene table and links to the full tsv (65 `<tr>` on the page) |
+| All 24 samples, the genotype contrast, batch as a blocking factor | **未验证** | only 12 WT samples and one treatment contrast were run |
+| Licence of the underlying experimental data used for the scale run | **未核实** | the file ships with `nf-core/test-datasets` under MIT; the origin and licence of the original data are not stated (registered in `omicsflow/datasets/scale_registry.json`) |
 | nf-core/differentialabundance as an alternative engine | **未运行** | needs Docker + amd64 images; `--engine da` refuses; gated (G2) |
 | `work/` directory size of an upstream run | **未实测** | all Day 1 `work/` directories were deleted |
 | Cold pull (all images from scratch) to a successful run | **未实测** | no Day 1 run was both cold and successful |
@@ -294,7 +298,8 @@ why each component was chosen: [docs/research/BORROW_LIST_M1.md](docs/research/B
   licence could not be verified, so it is for demonstration only. Because it is length-scaled, the
   counts are rounded before the analysis (790 of 6,000 cells were non-integer) — the same thing the
   nf-core `deseq2/differential` module does. With only 1,000 genes, 47 of the 50 Hallmark gene sets
-  fall below `min_size = 10` and are not tested.
+  fall below `min_size = 10` and are not tested; on the full-gene scale run all 50 were tested
+  (see [docs/BENCHMARK_SCALE.md](docs/BENCHMARK_SCALE.md)).
 - **The report never writes a biological conclusion.** It states numbers and leaves a
   "请在此补充生物学解读" placeholder for the analyst. Table sorting is a few lines of inline JS that is
   self-contained but has not been clicked in a browser; the print stylesheet has not been checked
@@ -321,7 +326,7 @@ omicsflow/                     the package: cli, inputs, engine, enrichment, plo
   datasets/demo/               4 demo files (56.8 KB) + demo_registry.json with sha256
   datasets/fetch_demo_data.py  download the demo files from pinned commits
   templates/report.html.j2     single-file Chinese report template
-tests/                         63 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
+tests/                         64 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
 scripts/precommit_check.py     pre-commit gate: no /Users/ paths, no e-mails, no tokens, no file > 2 MB
 scripts/tamper_demo.sh         tamper demo: what crosscheck catches when report and data disagree
 scripts/nf, scripts/summarise_run.py, workflows/   Day-1 upstream runner and configs

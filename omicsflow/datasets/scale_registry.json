@@ -1,0 +1,53 @@
+{
+  "generated": "2026-12-13 21:19 +0800",
+  "purpose": "O19 规模实测：在全基因计数矩阵上跑与 omicsflow demo 相同的流程，记录耗时、峰值内存与结果合理性。数据只放 .cache/，不入库、不随包分发。",
+  "repo": "nf-core/test-datasets",
+  "branch": "differentialabundance",
+  "commit": "96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3",
+  "repo_licence": {
+    "path": "LICENSE",
+    "sha256": "1fa2a62f20d23902c7aad04f3d728fbfc9d153df472e8f2ef163322a8c5557c8",
+    "bytes": 1064,
+    "text": "MIT License / Copyright (c) 2018 nf-core",
+    "url": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/LICENSE"
+  },
+  "data_licence": "未核实。文件随仓库以 MIT 分发，但底层实验数据的来源与许可没有说明：nf-core/differentialabundance 的 conf/test_full.config 只写 “a full-sized test dataset contributed by Oskar Wacker”，该分支 testdata/README.md 未记载出处。因此这份矩阵只用于本机规模实测，不入库、不随交付包分发。",
+  "files": {
+    "rnaseq_featurecounts_merged_gene_counts.tsv": {
+      "role": "matrix",
+      "ref": "96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3",
+      "path": "testdata/rnaseq_featurecounts_merged_gene_counts.tsv",
+      "sha256": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4",
+      "bytes": 4724309,
+      "shape": "52,636 基因 × 24 样本（Geneid + gene_name + 24 个样本列），全部为非负整数；31,317 个基因至少有一个非零计数",
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_merged_gene_counts.tsv",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_merged_gene_counts.tsv"
+    },
+    "rnaseq_featurecounts_sample_preparations.tsv": {
+      "role": "samples",
+      "ref": "96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3",
+      "path": "testdata/rnaseq_featurecounts_sample_preparations.tsv",
+      "sha256": "4fb405c431492dc93223e550c91ca76871c3613b39eff4d2a37f8cbd9c263161",
+      "bytes": 3353,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_sample_preparations.tsv",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_sample_preparations.tsv"
+    }
+  },
+  "derived": {
+    "samplesheet.csv": {
+      "how": "从 rnaseq_featurecounts_sample_preparations.tsv 里取 Condition genotype == WT 的 12 行，列映射 Secondary Name → sample、Condition treatment → treatment；不建模 batch 与 time（见 docs/BENCHMARK_SCALE.md）",
+      "columns": ["sample", "treatment"],
+      "rows": 12,
+      "sha256": "6640d4e9e95ef80a4a9aa2db245bd2d116efac639392e9119880f09d2ffda679",
+      "bytes": 225
+    }
+  },
+  "gene_sets": "复用 demo_registry.json 里登记并已入库的 mh.all.v2022.1.Mm.symbols.gmt（MSigDB mouse Hallmark，CC BY 4.0）",
+  "rejected_sources": [
+    "nf-core/test-datasets differentialabundance 分支的 SRP254919 全基因矩阵：不存在，该分支只有 modules_testdata/ 里的 top1000cov 子集",
+    "GEO GSE52778（airway）suppl：只有 FPKM 矩阵与 Cuffdiff diff，没有原始整数计数；airway 官方包是 RData（需要 R）",
+    "nf-core/test-datasets modules 分支同目录的 bulk_mat.tsv / bulk_mat_mouse.tsv：来自 omnideconv/immunodeconv（GPL），不在允许的许可证内"
+  ]
+}

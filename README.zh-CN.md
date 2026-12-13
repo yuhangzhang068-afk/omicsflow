@@ -17,12 +17,12 @@ uv pip install --python .venv/bin/python -e .                # 2. 安装（版�
 ```
 [1/8] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
 [2/8] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
-[3/8] 差异分析 … 完成（耗时 2.19 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
+[3/8] 差异分析 … 完成（耗时 2.52 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
 [4/8] 基因集富集 … 完成（耗时 0.11 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
 [5/8] 交付目录 … 完成（耗时 0.01 秒）；deliverables/demo，共 14 个文件
-[6/8] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.8 KB）
+[6/8] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（351.5 KB）
 [7/8] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
-[8/8] 数值核对 … 完成（耗时 0.15 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
+[8/8] 数值核对 … 完成（耗时 0.13 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
 ```
 
 它写出的交付包（真实输出；磁盘上 32 个文件 = 23 个结果文件 + 7 份 `readme.txt`
@@ -41,7 +41,7 @@ demo/
 ├── 1.QC/  质控（0 个文件，0 B）           ← 演示包没有上游质控结果，见"限制"
 ├── 2.Mapping/  比对（0 个文件，0 B）
 ├── 3.Quant/  定量（0 个文件，0 B）
-├── 4.Differential/  差异分析（8 个文件，612.8 KB）
+├── 4.Differential/  差异分析（8 个文件，617.1 KB）
 │     differential/treatment_mCherry_hND6.tsv   gene_id … padj（1,000 行）
 │     engine.json                               引擎、参数、输入输出校验值
 │     normalised_counts.tsv, vst_counts.tsv
@@ -50,7 +50,7 @@ demo/
 ├── 5.Enrichment/  富集（3 个文件，21.7 KB）
 │     enrichment/treatment_mCherry_hND6_gsea.tsv, enrichment.json, plots/…_enrichment.png
 │     readme.txt
-├── 6.Report/  报告（1 个文件，347.0 KB）
+├── 6.Report/  报告（1 个文件，352.6 KB）
 │     report.html                               单文件，图片 base64 内嵌，零外链
 │     readme.txt
 ├── result_tree.html                            可折叠的目录树页面
@@ -72,13 +72,17 @@ English version: [README.md](README.md).
 | 镜像与数据都在本地时，最快的上游端到端耗时 | **实测** | 墙钟 4m50s，234 个任务，0 失败 |
 | 一次完整上游运行的产出大小 | **实测** | `pipeline_out` 69 MB（1,047 个文件） |
 | rnaseq 全套镜像占用 | **实测** | 29 个镜像，虚拟机内 28.35 GB（虚拟机磁盘 40 GiB） |
-| 干净克隆里只靠上面三条命令跑通 `omicsflow demo` | **实测** | 8 步、交付包 32 个文件、63 个单测全过 |
+| 干净克隆里只靠上面三条命令跑通 `omicsflow demo` | **实测** | 8 步、交付包 32 个文件、64 个单测全过 |
 | 报告里的数字与数据文件是否一致，由 agent-crosscheck 0.1.0 核对 | **实测** | 24/24 VERIFIED、退出码 0；篡改两个文件后 2 REFUTED + 1 UNVERIFIABLE、退出码 1（`scripts/tamper_demo.sh`） |
 | 演示矩阵上的差异分析（PyDESeq2 0.7.0） | **实测** | 1,000 基因 × 6 样本，显著 5 个（padj < 0.1），2.3 秒 |
 | 离线基因集富集（gseapy 1.3.2 prerank，本地 GMT） | **实测** | 50 个基因集里检验 3 个，FDR < 0.25 的 1 个，0.12 秒，屏蔽 socket 后结果一致 |
 | 交付映射规则对真实 Day-1 `pipeline_out` | **实测** | 1,047 个文件全部归类，0 个未归类（只读核对） |
 | 交付映射规则对合成夹具（走复制路径） | **实测** | `tests/fixtures/rnaseq_day1/`：1.QC 10 / 2.Mapping 5 / 3.Quant 9 / 0.SupFile 3 |
-| 单文件中文报告 | **实测** | 347.0 KB，5 张 base64 图，0 个外部引用，用无头 Chrome 逐屏看过 |
+| 单文件中文报告 | **实测** | 352.6 KB，5 张 base64 图，0 个外部引用，用无头 Chrome 逐屏看过 |
+| 同一流程在全基因矩阵上的规模表现 | **实测** | 52,636 基因 × 12 样本（`nf-core/test-datasets` 的 featureCounts 矩阵）：全流程 16.06 / 16.67 秒，峰值常驻内存 ≈1.74 / 1.77 GiB，显著 45 个，50 个基因集全部进入检验，报告 518.9 KB，crosscheck 24/24 VERIFIED；见 [docs/BENCHMARK_SCALE.md](docs/BENCHMARK_SCALE.md) |
+| 全基因报告的打开速度 | **实测** | 无头 Chrome 整页渲染 0.48–0.70 秒；报告只嵌 Top 20 基因表并链到完整 tsv（全页 65 个 `<tr>`） |
+| 24 样本整体、genotype 对比、batch 作为批次因子 | **未验证** | 只测了 12 个 WT 样本的一个 treatment 对比 |
+| 规模实测所用矩阵的底层实验数据许可 | **未核实** | 文件随 `nf-core/test-datasets` 以 MIT 分发；原始实验数据的来源与许可没有说明（登记在 `omicsflow/datasets/scale_registry.json`） |
 | nf-core/differentialabundance 作为可选引擎 | **未运行** | 需要 Docker 与 amd64 镜像；`--engine da` 直接拒绝；受门 G2 约束 |
 | 单次运行 `work/` 目录大小 | **未实测** | 第 1 天的 `work/` 已全部删除 |
 | 从零拉镜像到成功运行的耗时 | **未实测** | 第 1 天没有"既冷启动又成功"的运行 |
@@ -280,7 +284,8 @@ flowchart TB
   GEO GSE147920）按覆盖度取前 1000 个基因的子集；数据本身的许可没核实到，只用于演示。
   因为是 length-scaled 计数，分析前先取整（6,000 格里 790 格非整数）——与 nf-core
   `deseq2/differential` 模块的做法相同。只有 1,000 个基因时，50 个 Hallmark 基因集里有 47 个
-  低于 `min_size = 10`，不会进入检验。
+  低于 `min_size = 10`，不会进入检验；在全基因规模实测里 50 个全部进入检验
+  （见 [docs/BENCHMARK_SCALE.md](docs/BENCHMARK_SCALE.md)）。
 - **报告不写生物学结论。** 只陈述数字，留"请在此补充生物学解读"占位段给分析者。表格排序是几行内联
   JS，已确认自包含，但没有在浏览器里点过；打印样式没有出 PDF 核对。
 - **nf-core/differentialabundance 那条路没实现**：需要 Docker 与 amd64 镜像（rnaseq 全套 28 GB，
@@ -301,7 +306,7 @@ omicsflow/                     包本体：cli、inputs、engine、enrichment、
   datasets/demo/               4 个演示文件（56.8 KB）+ 带 sha256 的 demo_registry.json
   datasets/fetch_demo_data.py  按钉住的提交哈希下载演示文件
   templates/report.html.j2     单文件中文报告模板
-tests/                         63 个单测 + 夹具（含合成 rnaseq_day1 目录树）
+tests/                         64 个单测 + 夹具（含合成 rnaseq_day1 目录树）
 scripts/precommit_check.py     提交门禁：无 /Users/ 路径、无邮箱、无令牌、无 >2 MB 文件
 scripts/tamper_demo.sh         篡改演示：报告与数据对不上时 crosscheck 能抓到什么
 scripts/nf、scripts/summarise_run.py、workflows/   第 1 天的上游运行器与配置

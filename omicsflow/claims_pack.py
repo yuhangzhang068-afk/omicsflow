@@ -24,6 +24,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from .report import build_context
@@ -130,7 +131,9 @@ def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
                  + ["yes" if _is_significant(row.get("padj"), alpha) else "no"] for row in rows]
     _write_csv(pack / DIFFERENTIAL_CSV, diff_header, diff_rows)
     by_id = {row["gene_id"]: row for row in rows}
-    id_counts = {row["gene_id"]: sum(1 for other in rows if other["gene_id"] == row["gene_id"]) for row in rows}
+    # How often each gene ID occurs; a csv_cell claim needs exactly one matching row. Counted in
+    # one pass: a nested scan is quadratic and took ~55 s on a 52k-gene table (O19 scale run).
+    id_counts = Counter(row["gene_id"] for row in rows)
 
     book = _Book()
     book.line(f"# {context['project']} · 数值核对包（crosscheck/0.1）")

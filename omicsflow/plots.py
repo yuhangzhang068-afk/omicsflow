@@ -88,6 +88,9 @@ def pca_plot(vst: pd.DataFrame, groups: pd.Series, path: str | Path) -> str:
         mask = (groups == level).to_numpy()
         ax.scatter(coords[mask, 0], coords[mask, 1], s=70, label=str(level),
                    color=OKABE_ITO[index % len(OKABE_ITO)], edgecolor="white", linewidth=0.8)
+    # the sample labels are drawn to the right of / above each point; without extra room the
+    # labels of the outermost samples are cut off by the axes (seen on the 12-sample scale run)
+    ax.margins(x=0.12, y=0.06)
     for sample, (x, y) in zip(vst.index, coords):
         ax.annotate(str(sample), (x, y), textcoords="offset points", xytext=(6, 4), fontsize=7,
                     color="#444444")
@@ -131,7 +134,12 @@ def _significant(results: pd.DataFrame, alpha: float, lfc_threshold: float) -> p
 
 def volcano_plot(results: pd.DataFrame, path: str | Path, alpha: float = 0.1,
                  lfc_threshold: float = 1.0, title: str = "") -> str:
-    """Volcano plot: log2 fold change against -log10 adjusted p-value."""
+    """Volcano plot: log2 fold change against -log10 adjusted p-value.
+
+    A point is coloured only when it passes both thresholds (``padj < alpha`` and
+    ``|log2FoldChange| >= lfc_threshold``); the legend says so, because on a full-gene table most
+    significant genes have a small fold change and would otherwise look "not significant".
+    """
     configure_fonts()
     frame = results.dropna(subset=["log2FoldChange", "padj"]).copy()
     frame["y"] = -np.log10(frame["padj"].clip(lower=1e-300))
@@ -141,11 +149,13 @@ def volcano_plot(results: pd.DataFrame, path: str | Path, alpha: float = 0.1,
 
     fig, ax = plt.subplots(figsize=(6.4, 5.2))
     ax.scatter(frame.loc[~(up | down), "log2FoldChange"], frame.loc[~(up | down), "y"], s=14,
-               color=NEUTRAL, alpha=0.6, linewidths=0, label=_text("不显著", "not significant"))
+               color=NEUTRAL, alpha=0.6, linewidths=0,
+               label=_text(f"不显著或 |log2FC| < {lfc_threshold:g}",
+                           f"not significant or |log2FC| < {lfc_threshold:g}"))
     ax.scatter(frame.loc[down, "log2FoldChange"], frame.loc[down, "y"], s=18, color=DOWN,
-               linewidths=0, label=_text("下调", "down"))
+               linewidths=0, label=_text("显著下调", "significant down"))
     ax.scatter(frame.loc[up, "log2FoldChange"], frame.loc[up, "y"], s=18, color=UP,
-               linewidths=0, label=_text("上调", "up"))
+               linewidths=0, label=_text("显著上调", "significant up"))
     ax.axhline(-np.log10(alpha), color="#666666", linestyle="--", linewidth=0.8)
     for sign in (-1, 1):
         ax.axvline(sign * lfc_threshold, color="#666666", linestyle="--", linewidth=0.8)

@@ -119,6 +119,22 @@ class ClaimsPackTest(unittest.TestCase):
             total = [c for c in _claims(second) if c["kind"] == "sample_n" and "where" not in c["params"]][0]
             self.assertEqual(total["params"]["expected"], 3)
 
+    def test_duplicate_gene_id_gets_no_csv_cell_claim(self):
+        # csv_cell needs exactly one matching row, so a repeated gene ID is skipped as a claim
+        # while the CSV copy stays verbatim. (The occurrence count is what the scale run found
+        # to be quadratic; it is now counted in one pass.)
+        with tempfile.TemporaryDirectory() as tmp:
+            package = _package(Path(tmp))
+            table = package / "4.Differential" / "differential" / "c1.tsv"
+            table.write_text(
+                "gene_id\tgene_name\tbaseMean\tlog2FoldChange\tlfcSE\tstat\tpvalue\tpadj\n"
+                "G1\tgene1\t100.0\t2.0\t0.3\t6.0\t0.001\t0.01\n"
+                "G1\tgene1b\t50.0\t-1.0\t0.2\t-4.0\t0.01\t0.5\n", encoding="utf-8")
+            pack = Path(build_pack(package)["pack"])
+            self.assertEqual([c for c in _claims(pack) if c["kind"] == "csv_cell"], [])
+            _, rows = _read_csv(pack / DIFFERENTIAL_CSV)
+            self.assertEqual(len(rows), 2)
+
     def test_every_claim_can_be_recomputed_from_the_written_pack(self):
         with tempfile.TemporaryDirectory() as tmp:
             package = _package(Path(tmp))
