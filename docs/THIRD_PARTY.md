@@ -31,7 +31,9 @@
 
 | 数据 | 来源 | 许可证 | 记录日期 | 用途 | 并入 |
 |---|---|---|---|---|---|
-| （O3 填写） | | | | | |
+| SRP254919 样本表、top-1000 计数矩阵、对比定义（4 个文件中的 3 个） | `nf-core/test-datasets`（`modules` 与 `differentialabundance` 分支，提交哈希见 `demo_registry.json`）；原始数据 SRA SRP254919 / GEO GSE147920 | 仓库 MIT；**数据本身许可未核实，仅用于演示** | 2026-12-13 | 差异分析与富集的演示数据 | 是（`omicsflow/datasets/demo/`，共 56,803 B） |
+| MSigDB 小鼠 Hallmark `mh.all.v2022.1.Mm.symbols.gmt`（47,905 B，50 个基因集） | `nf-core/test-datasets` 的 `modules` 分支；原始来源 MSigDB | **CC BY 4.0**（MSigDB 许可条款，v2022.1 及以上）；版权人 Broad Institute, MIT, Regents of the University of California | 2026-12-13 | 离线 GSEA 的基因集 | 是（`omicsflow/datasets/demo/`） |
+| nf-core/rnaseq 3.28.0 官方 `test` profile 的 22 个输入文件（30.6 MB） | `nf-core/test-datasets`（`rnaseq` 分支） | 仓库 MIT；数据本身许可未核实 | 2026-12-13 | 上游流程的测试输入；**不入库**，按 `omicsflow/datasets/registry.json` 运行时下载 | 否 |
 
 ## 4. 未并入、只做评估的组件
 

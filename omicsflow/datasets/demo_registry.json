@@ -1,0 +1,109 @@
+{
+  "generated": "2026-12-13 16:08:15 +0800",
+  "repo": "nf-core/test-datasets",
+  "repo_licence": "MIT (LICENSE on the branches used here: 'MIT License, Copyright (c) 2018 nf-core')",
+  "pipeline": {
+    "name": "nf-core/differentialabundance",
+    "version": "2.0.0",
+    "config": "conf/testdata/rnaseq.config",
+    "profile": "test"
+  },
+  "primary_data": {
+    "accession": "SRP254919",
+    "taxon": "Mus musculus",
+    "note": "top-1000 coverage genes, 6 samples (3 vs 3); feature lengths in the upstream profile are spoofed",
+    "licence": "仓库 MIT；数据本身许可未核实，仅用于演示"
+  },
+  "gene_sets": {
+    "collection": "MSigDB mouse Hallmark (mh.all.v2022.1.Mm.symbols)",
+    "licence": "CC BY 4.0 (MSigDB licence terms, versions v2022.1 and above)",
+    "licence_url": "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp",
+    "copyright": "Copyright (c) 2004-2025 Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California"
+  },
+  "commits": {
+    "modules": "5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0",
+    "differentialabundance": "96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3"
+  },
+  "files": {
+    "SRP254919.samplesheet.csv": {
+      "role": "observations",
+      "ref": "5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0",
+      "path": "data/genomics/mus_musculus/rnaseq_expression/SRP254919.samplesheet.csv",
+      "sha256": "6d04fc05a0806e609017f75c174b1c8f7dde24368867357b4b31ccef7005f01a",
+      "bytes": 8420,
+      "source_used": "cdn.jsdelivr.net",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0/data/genomics/mus_musculus/rnaseq_expression/SRP254919.samplesheet.csv",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0/data/genomics/mus_musculus/rnaseq_expression/SRP254919.samplesheet.csv"
+    },
+    "SRP254919.salmon.merged.gene_counts.top1000cov.tsv": {
+      "role": "matrix",
+      "ref": "5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0",
+      "path": "data/genomics/mus_musculus/rnaseq_expression/SRP254919.salmon.merged.gene_counts.top1000cov.tsv",
+      "sha256": "f470f5cdfdf2830bb911ad518995fa7ede0969929f4db7766c2a063ca56d36e9",
+      "bytes": 48157,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0/data/genomics/mus_musculus/rnaseq_expression/SRP254919.salmon.merged.gene_counts.top1000cov.tsv",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0/data/genomics/mus_musculus/rnaseq_expression/SRP254919.salmon.merged.gene_counts.top1000cov.tsv"
+    },
+    "mh.all.v2022.1.Mm.symbols.gmt": {
+      "role": "gene_sets",
+      "ref": "5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0",
+      "path": "data/genomics/mus_musculus/gene_set_analysis/mh.all.v2022.1.Mm.symbols.gmt",
+      "sha256": "470d5ef2b8d06e7572a46fa6b9361b7b4225af3a1a969435c7baa289c15ee1d1",
+      "bytes": 47905,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0/data/genomics/mus_musculus/gene_set_analysis/mh.all.v2022.1.Mm.symbols.gmt",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0/data/genomics/mus_musculus/gene_set_analysis/mh.all.v2022.1.Mm.symbols.gmt"
+    },
+    "SRP254919.contrasts.yaml": {
+      "role": "contrasts",
+      "ref": "96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3",
+      "path": "testdata/SRP254919.contrasts.yaml",
+      "sha256": "87d114ab5c128766a86e1773b6213c908f6fac26130bd163752552636123e320",
+      "bytes": 226,
+      "source_used": "raw.githubusercontent.com",
+      "url": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/SRP254919.contrasts.yaml",
+      "mirror": "https://cdn.jsdelivr.net/gh/nf-core/test-datasets@96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/SRP254919.contrasts.yaml"
+    }
+  },
+  "attempts": [
+    {
+      "path": "data/genomics/mus_musculus/rnaseq_expression/SRP254919.samplesheet.csv",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 80.6,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "data/genomics/mus_musculus/rnaseq_expression/SRP254919.samplesheet.csv",
+      "source": "raw.githubusercontent.com",
+      "ok": false,
+      "seconds": 80.66,
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "path": "data/genomics/mus_musculus/rnaseq_expression/SRP254919.samplesheet.csv",
+      "source": "cdn.jsdelivr.net",
+      "ok": true,
+      "seconds": 0.88
+    },
+    {
+      "path": "data/genomics/mus_musculus/rnaseq_expression/SRP254919.salmon.merged.gene_counts.top1000cov.tsv",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 60.32
+    },
+    {
+      "path": "data/genomics/mus_musculus/gene_set_analysis/mh.all.v2022.1.Mm.symbols.gmt",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 41.05
+    },
+    {
+      "path": "testdata/SRP254919.contrasts.yaml",
+      "source": "raw.githubusercontent.com",
+      "ok": true,
+      "seconds": 60.37
+    }
+  ]
+}

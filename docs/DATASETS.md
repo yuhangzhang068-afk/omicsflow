@@ -65,3 +65,57 @@ python3 -I omicsflow/datasets/fetch_testdata.py <outdir>
 - `www.ncbi.nlm.nih.gov` 的 GEO 页面返回人机验证，取不到内容；
   改用 `eutils.ncbi.nlm.nih.gov` 的 `esearch` / `esummary` 接口才拿到 GSE110004 的元数据。
 - Docker Hub 不可达；`quay.io` 与 `community.wave.seqera.io` 可达。
+
+## 6. 差异分析演示数据（nf-core/differentialabundance 2.0.0 的 `test` profile）
+
+用途：差异分析与富集的演示。上面那套酵母数据只有 124 个基因、n=2/2/1，不适合做差异演示，
+所以下游演示改用这套小鼠数据（**3 对 3**）。
+
+### 6.1 来源与许可证
+
+| 项 | 值 | 核实方式 |
+|---|---|---|
+| 仓库 | `nf-core/test-datasets` | — |
+| 仓库许可证 | MIT | 同 §1 |
+| 引用它的流程 | `nf-core/differentialabundance` 2.0.0，`conf/testdata/rnaseq.config` | 取 jsDelivr 上的原文 |
+| `modules` 分支 ref | `5c30c7272b4e3483236e6d5ab3afeb2d457ed0b0`（2026-12-10） | `api.github.com/repos/nf-core/test-datasets/commits/modules` |
+| `differentialabundance` 分支 ref | `96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3`（2026-05-14） | 同上，`commits/differentialabundance` |
+| 原始数据 | SRA **SRP254919** / GEO **GSE147920**，研究标题 "Mitochondrial transfer of the mutant human ND6T14484C gene causes visual loss and optic neuropathy"，物种 *Mus musculus* | 样本表 `study_title` 列（上游文件自带） |
+| 基因集 | MSigDB 小鼠 Hallmark `mh.all.v2022.1.Mm.symbols` | 文件名；许可证见下 |
+
+**数据本身的许可证：未核实，仅用于演示。** 能核实的只有仓库许可证（MIT）。
+M0.5 调研记下"源论文为 CC BY-NC-ND"，本轮**没有重新核实**，所以不把它当结论写。
+
+**基因集许可证：已核实。** MSigDB 官方许可页写明 v6.0–v7.5.1 与 v2022.1 及以上适用
+**CC BY 4.0**（<https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp>），
+版权人 "Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California"。
+使用时需署名；Hallmark（MH）集合不在 KEGG MEDICUS 的附加限制内，但本轮未逐个基因集核对。
+
+### 6.2 文件清单（4 个，全部入库）
+
+逐文件的 sha256、字节数、实际使用的下载源记录在
+[`omicsflow/datasets/demo_registry.json`](../omicsflow/datasets/demo_registry.json)。
+
+| 角色 | 文件 | 字节 | 说明 |
+|---|---|---|---|
+| 样本表 | `SRP254919.samplesheet.csv` | 8,420 | 6 行；分组列 `treatment`（`mCherry` / `hND6`），批次列 `sample_number`（`sample1`–`sample3`） |
+| 计数矩阵 | `SRP254919.salmon.merged.gene_counts.top1000cov.tsv` | 48,157 | 1,000 个基因 × 6 个样本；列 `gene_id`、`gene_name`、`SRX8042381`–`SRX8042386` |
+| 对比定义 | `SRP254919.contrasts.yaml` | 226 | 2 个对比，第 2 个带 `blocking_factors: ["sample_number"]` |
+| 基因集 | `mh.all.v2022.1.Mm.symbols.gmt` | 47,905 | 50 个 Hallmark 基因集，小鼠 symbol |
+
+体积都在 2 MB 以内，直接入库；不需要运行时下载。
+
+**这套数据的局限**：矩阵是"覆盖度前 1000 个基因"的子集（文件名 `top1000cov`），
+上游 `test` profile 里的基因长度是伪造的（`spoofed_lengths`）。所以它适合演示流程与图表，
+**不适合据此下生物学结论**。
+
+### 6.3 重新生成与校验
+
+```bash
+python3 -I omicsflow/datasets/fetch_demo_data.py          # 默认写入 omicsflow/datasets/demo/
+```
+
+- 同样的回退顺序：`raw.githubusercontent.com`（最多 2 次）→ `cdn.jsdelivr.net`（最多 3 次）。
+- 本次（2026-12-13 16:08 +0800）实际结果：4 个文件全部成功，6 次尝试中 2 次失败
+  （都是 `raw.githubusercontent.com` 读超时），样本表由 jsDelivr 提供，其余 3 个由 raw 提供。
+- 校验：`shasum -a 256 omicsflow/datasets/demo/*` 与 `demo_registry.json` 的 `sha256` 逐个一致（4/4）。
