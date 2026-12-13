@@ -1,0 +1,21 @@
+{
+  "generated": "2026-12-14 01:40 +0800",
+  "collection": "MSigDB human Hallmark (h.all.v2023.2.Hs.symbols)",
+  "licence": "CC BY 4.0 (MSigDB licence terms, versions v2022.1 and above)",
+  "licence_url": "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp",
+  "copyright": "Copyright (c) 2004-2025 Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California",
+  "note": "Hallmark 属于 H 集合；许可页里带附加限制的 KEGG / BioCarta / STKE 基因集都在 C2 / M2 集合，本文件不含。",
+  "files": {
+    "h.all.v2023.2.Hs.symbols.gmt": {
+      "role": "gene_sets",
+      "organism": "human",
+      "release": "2023.2.Hs",
+      "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/h.all.v2023.2.Hs.symbols.gmt",
+      "last_modified": "2023-11-04",
+      "sha256": "8ff1f036f0988c99d42cf9e5ea24d355f10b8ece5e0d4f6edf26a0458f480780",
+      "bytes": 48690,
+      "n_gene_sets": 50,
+      "retrieved": "2026-12-14"
+    }
+  }
+}

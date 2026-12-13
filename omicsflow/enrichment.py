@@ -2,12 +2,13 @@
 
 The ranking is the Wald statistic of every contrast produced by the engine; genes are keyed by
 ``gene_name`` because the GMT files in use are symbol based. Nothing is fetched at run time:
-``gseapy.prerank`` is handed a path to a local GMT, and ``organism`` is never used (it only
-matters for the online Enrichr gene-set names).
+``gseapy.prerank`` is handed a path to a local GMT, and gseapy's own ``organism`` argument is
+never used (it only matters for the online Enrichr gene-set names).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -16,9 +17,40 @@ import pandas as pd
 
 from .plots import enrichment_barplot
 
+DATASETS = Path(__file__).resolve().parent / "datasets"
+
+# Bundled Hallmark gene sets (MSigDB, CC BY 4.0). Source, checksum and licence of each file are
+# registered in omicsflow/datasets/hallmark_registry.json and omicsflow/datasets/demo_registry.json.
+BUNDLED_GENE_SETS = {
+    "mouse": {"file": DATASETS / "demo" / "mh.all.v2022.1.Mm.symbols.gmt",
+              "label": "MSigDB 小鼠 Hallmark（mh.all.v2022.1.Mm.symbols.gmt，CC BY 4.0）"},
+    "human": {"file": DATASETS / "h.all.v2023.2.Hs.symbols.gmt",
+              "label": "MSigDB 人源 Hallmark（h.all.v2023.2.Hs.symbols.gmt，CC BY 4.0）"},
+}
+
 
 class EnrichmentError(RuntimeError):
     """Raised when the enrichment step cannot run on the given inputs."""
+
+
+def bundled_gene_set(organism: str) -> Path:
+    """Path of the Hallmark GMT bundled for ``organism``."""
+    entry = BUNDLED_GENE_SETS.get(organism)
+    if entry is None:
+        raise EnrichmentError(f"不支持的物种 {organism!r}（可选：{', '.join(BUNDLED_GENE_SETS)}）")
+    if not entry["file"].is_file():
+        raise EnrichmentError(f"内置的 {organism} 基因集文件不存在：{entry['file']}")
+    return entry["file"]
+
+
+def identify_gene_set(gmt: str | Path) -> tuple[str | None, str | None]:
+    """Which bundled gene set a GMT file is — by content (sha256), not by path."""
+    digest = hashlib.sha256(Path(gmt).read_bytes()).hexdigest()
+    for organism, entry in BUNDLED_GENE_SETS.items():
+        bundled = entry["file"]
+        if bundled.is_file() and hashlib.sha256(bundled.read_bytes()).hexdigest() == digest:
+            return organism, entry["label"]
+    return None, None
 
 
 def build_ranking(table: pd.DataFrame, metric: str = "stat") -> pd.Series:
@@ -36,7 +68,7 @@ def build_ranking(table: pd.DataFrame, metric: str = "stat") -> pd.Series:
 def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | Path,
                    min_size: int = 10, max_size: int = 500, permutation_num: int = 1000,
                    seed: int = 123, threads: int = 4, metric: str = "stat",
-                   fdr: float = 0.25) -> dict:
+                   fdr: float = 0.25, organism: str | None = None) -> dict:
     """Run prerank GSEA for every contrast found in ``differential_dir/engine.json``."""
     import gseapy
 
@@ -50,6 +82,9 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
     if not gmt_path.is_file():
         raise EnrichmentError(f"找不到 GMT 文件：{gmt}")
     gene_sets = [line.split("\t", 1)[0] for line in gmt_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    detected_organism, detected_label = identify_gene_set(gmt_path)
+    organism = organism or detected_organism
+    label = detected_label or (BUNDLED_GENE_SETS[organism]["label"] if organism in BUNDLED_GENE_SETS else None)
 
     summaries = []
     started = time.time()
@@ -57,11 +92,18 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
         contrast_started = time.time()
         table = pd.read_csv(differential_dir / contrast["table"], sep="\t")
         ranking = build_ranking(table, metric=metric)
-        result = gseapy.prerank(
-            rnk=ranking, gene_sets=str(gmt_path), min_size=min_size, max_size=max_size,
-            permutation_num=permutation_num, seed=seed, threads=threads, outdir=None, no_plot=True,
-            verbose=False,
-        )
+        try:
+            result = gseapy.prerank(
+                rnk=ranking, gene_sets=str(gmt_path), min_size=min_size, max_size=max_size,
+                permutation_num=permutation_num, seed=seed, threads=threads, outdir=None, no_plot=True,
+                verbose=False,
+            )
+        except LookupError as exc:  # gseapy: no gene set passed min_size / max_size filtering
+            raise EnrichmentError(
+                f"没有任何基因集通过过滤（min_size={min_size}，max_size={max_size}）："
+                f"GMT {gmt_path.name} 里的基因名与排序表里的 gene_name 对不上。"
+                "常见原因是物种不匹配（--organism 用错），或 min_size 设得太大。"
+            ) from exc
         frame = result.res2d.copy()
         frame = frame.sort_values("FDR q-val", kind="stable")
         path = outdir / "enrichment" / f"{contrast['id']}_gsea.tsv"
@@ -94,6 +136,8 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
         "method": "gseapy.prerank",
         "gseapy_version": gseapy.__version__,
         "gmt": gmt_path.name,
+        "organism": organism,
+        "gene_set_label": label,
         "n_gene_sets_in_gmt": len(gene_sets),
         "parameters": {"metric": metric, "min_size": min_size, "max_size": max_size,
                        "permutation_num": permutation_num, "seed": seed, "threads": threads,
@@ -107,13 +151,24 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
 
 
 def cmd_enrichment(args) -> int:
+    gmt = getattr(args, "gmt", None)
+    organism = getattr(args, "organism", None)
+    if gmt and organism:
+        raise EnrichmentError("--gmt 与 --organism 只能给一个：--gmt 用你指定的 GMT，"
+                              "--organism 用内置的 Hallmark")
+    if organism:
+        gmt = bundled_gene_set(organism)
+    if not gmt:
+        raise EnrichmentError("请给 --gmt <本地 GMT 文件>，或 --organism mouse|human（内置 Hallmark）")
     info = run_enrichment(
-        args.differential, args.gmt, args.out,
+        args.differential, gmt, args.out,
         min_size=getattr(args, "min_size", 10), max_size=getattr(args, "max_size", 500),
         permutation_num=getattr(args, "permutations", 1000), seed=getattr(args, "seed", 123),
+        organism=organism,
     )
+    species = f"，物种 {info['organism']}" if info.get("organism") else ""
     print(f"[enrichment] gseapy {info['gseapy_version']}，GMT {info['gmt']}"
-          f"（{info['n_gene_sets_in_gmt']} 个基因集），离线；总耗时 {info['seconds']} 秒")
+          f"（{info['n_gene_sets_in_gmt']} 个基因集{species}），离线；总耗时 {info['seconds']} 秒")
     for contrast in info["contrasts"]:
         print(f"  {contrast['id']}：排序基因 {contrast['n_ranked_genes']}，"
               f"检验 {contrast['n_gene_sets_tested']} 个基因集，"

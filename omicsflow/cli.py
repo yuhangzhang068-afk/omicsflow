@@ -56,7 +56,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_enr = sub.add_parser("enrichment", help="基因集富集（gseapy，本地 GMT，离线）")
     p_enr.add_argument("--differential", required=True, help="差异分析输出目录")
-    p_enr.add_argument("--gmt", required=True, help="本地 GMT 文件")
+    p_enr.add_argument("--gmt", help="本地 GMT 文件（与 --organism 二选一）")
+    p_enr.add_argument("--organism", choices=["mouse", "human"],
+                       help="用内置的 MSigDB Hallmark 基因集（与 --gmt 二选一）")
     p_enr.add_argument("--out", required=True, help="输出目录")
     p_enr.add_argument("--min-size", type=int, default=10, help="基因集最小基因数")
     p_enr.add_argument("--max-size", type=int, default=500, help="基因集最大基因数")

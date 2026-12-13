@@ -252,6 +252,8 @@ def build_context(package: str | Path) -> dict:
                     "这是输入矩阵基因数有限造成的，不是流程错误。")
         enrichment_context = {**{k: enrichment[k] for k in ("method", "gseapy_version", "gmt",
                                                             "n_gene_sets_in_gmt")},
+                              "organism": enrichment.get("organism"),
+                              "gene_set_label": enrichment.get("gene_set_label"),
                               "contrasts": entries, "note": note}
 
     software = [{"name": "Python", "version": platform.python_version(), "role": "运行环境"},

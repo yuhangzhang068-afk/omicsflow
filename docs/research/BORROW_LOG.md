@@ -122,3 +122,50 @@
 
 **实测对比（O19 规模数据，12 个 WT 样本，`treatment` 为主因素、`time` 为协变量）**：
 加与不加 `time` 的显著基因数见 `docs/BENCHMARK_SCALE.md` 与 `PROGRESS.md` 的 O23 记录。
+
+## O24 基因集可选（需求：增加人源 Hallmark 与 `--organism mouse|human`；报告写明所用基因集与物种；演示仍默认小鼠）
+
+先搜后写：下面是实现之前查的。
+
+**许可证核实（必做项）**：读的是 MSigDB 官方许可页
+`https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp`（2026-12-14 用 curl 取原文）。原文要点：
+
+- "These license terms apply to MSigDB versions v6.0 to v7.5.1, and v2022.1 and above."
+- "The contents of MSigDB are protected by copyright (c) 2004-2025 Broad Institute, Inc.,
+  Massachusetts Institute of Technology, and Regents of the University of California, subject to the
+  terms and conditions of the Creative Commons Attribution 4.0 International License."
+- "Some MSigDB gene sets are distributed with further restrictions"：KEGG MEDICUS（CC BY-SA 4.0）、
+  KEGG legacy、BioCarta、STKE——原文写明这些都在 **C2 / M2** 集合里（按 `KEGG_` / `BIOCARTA_` / `ST_` 前缀识别）。
+  Hallmark 属于 H 集合，**不在**附加限制之列；下载后的文件里 50 个基因集全部是 `HALLMARK_` 前缀，已核对。
+
+| 候选 | 许可证 | 星数 | 最近更新 | 归档 | 能否直接满足 | 体积与依赖代价 |
+|---|---|---|---|---|---|---|
+| **MSigDB 官方 2023.2.Hs** `h.all.v2023.2.Hs.symbols.gmt` | CC BY 4.0（已读许可原文） | —（Broad 官方数据站） | 文件 Last-Modified 2023-11-04 | 否 | 能：本身就是 GMT | 48,690 B，零依赖 |
+| MSigDB 2024.1.Hs `h.all.v2024.1.Hs.symbols.gmt` | CC BY 4.0 | — | 2024-08-09 | 否 | 能 | 48,690 B |
+| MSigDB 2023.1.Hs `h.all.v2023.1.Hs.symbols.gmt` | CC BY 4.0 | — | 2023-03-03 | 否 | 能 | 48,649 B |
+| nf-core/test-datasets（我们现有小鼠 GMT 的来源） | 仓库 MIT；数据 CC BY 4.0 | — | — | 否 | 没找到人源 Hallmark：探测的 4 个路径都是 404 或超时 | — |
+| gseapy `get_library(name, organism='Human', ...)` | BSD-3-Clause（gseapy） | 724 | 2026-11-28 | 否 | 不能：运行时从 Enrichr 服务器下载，与"全程离线"冲突；Enrichr 各库许可不一 | 已是依赖，但要联网 |
+| MaayanLab/blitzgsea | Apache-2.0 | 71 | 2026-10-02 | 否 | 不能：另一套 GSEA 实现，自带基因集库的许可另算 | 需新增依赖 |
+| msigdbr（R / Bioconductor） | **未核实**（页面取到 11,679 B，正文里没有 License / Version 字段） | — | — | — | 不能：需要 R | — |
+| scverse/decoupler | BSD-3-Clause | 306 | 2026-12-08 | 否 | 不能：取 MSigDB 要联网 | 需 scanpy 全套 |
+
+**选择与理由**
+
+- 人源基因集：用 **MSigDB 官方 2023.2.Hs 的 `h.all.v2023.2.Hs.symbols.gmt`**（第一顺位"整体并入数据文件"，
+  保留版权与许可声明）。48,690 B ≤ 2 MB，入库到 `omicsflow/datasets/h.all.v2023.2.Hs.symbols.gmt`；
+  下载地址、sha256 `8ff1f036f0988c99d42cf9e5ea24d355f10b8ece5e0d4f6edf26a0458f480780`、体积、
+  许可结论与版权人登记在 `omicsflow/datasets/hallmark_registry.json` 与 `docs/THIRD_PARTY.md` §3。
+- `--organism mouse|human`：自己写的选项框架（几十行），因为它只是"选哪个内置 GMT"；
+  gseapy 的 `organism` 参数是给 Enrichr 在线库用的，与离线 GMT 无关，借不到现成件。
+  物种与基因集标签按**文件内容（sha256）**识别，而不是按路径：这样演示（显式给 `--gmt`）也能在报告里
+  写明"小鼠 Hallmark"，而自定义 GMT 会如实写"物种未声明"。
+
+**没选的为什么没选**
+
+- 2024.1.Hs / 2023.1.Hs：同一发布线的不同版本；TODO 点名 `h.all.v2023.*`，取该发布线里最新的 2023.2。
+- nf-core/test-datasets：没有找到人源 Hallmark（只探测了 4 个可能的路径，没有做全仓库搜索）。
+- gseapy `get_library`：要联网。
+- blitzgsea / decoupler / msigdbr：见上表。
+
+**未验证**：人源 GMT 只在下载后核对了字节数、sha256、基因集数（50）、前缀（全 `HALLMARK_`）与
+基因数范围（32–200）；**没有**在真实人源数据上跑过富集（我们没有合规的人源数据）。

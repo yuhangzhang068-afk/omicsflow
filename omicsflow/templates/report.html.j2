@@ -235,6 +235,9 @@
     {% if enrichment %}
     <p>方法 <code>{{ enrichment.method }}</code>（gseapy {{ enrichment.gseapy_version }}），
        本地 GMT <code>{{ enrichment.gmt }}</code>（{{ enrichment.n_gene_sets_in_gmt }} 个基因集），全程离线。</p>
+    <p>所用基因集与物种：{% if enrichment.gene_set_label %}{{ enrichment.gene_set_label }}；物种
+       <code>{{ enrichment.organism }}</code>{% else %}物种未声明（GMT 由 <code>--gmt</code> 指定，
+       不是内置的 Hallmark）{% endif %}。</p>
     {% for contrast in enrichment.contrasts %}
     <h3>{{ contrast.id }}</h3>
     <div class="cards">
