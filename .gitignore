@@ -2,6 +2,7 @@
 .nextflow/
 .tools/
 .omicsflow/
+.cache/
 runs/
 work/
 results/

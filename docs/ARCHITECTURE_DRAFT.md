@@ -185,3 +185,15 @@ DA 2.0.0 的**每一个 pinned 镜像标签都只有 amd64**，本机是 arm64�
    用纯 Python 生成静态 HTML（无新依赖、无镜像，代价是放弃 Quarto 排版）。推荐先做第三种，Quarto 留作可选增强。
 5. **是否需要 edgeR**。
 6. **演示数据集选哪个**（M0.5 §3 的三个候选，候选 1 的数据许可证核实不到）。
+
+## 7. 变更（2026-12-13，Claude Code 批准，HANDOFF_DOUBAO §1）
+
+- 原草案把 `nf-core/differentialabundance`（经 Rosetta）当作唯一下游；现改为
+  **默认 PyDESeq2（主机 Python 虚拟环境，无需 Docker）+ DA 作为可选引擎**。
+- 理由：该路线要拉 amd64 镜像、本机无运行证据、受磁盘与内存限制；作者要求一两天内能展示。
+- 两个引擎输出同一套标准列（`gene_id, gene_name, baseMean, log2FoldChange, lfcSE, stat, pvalue, padj`），
+  交付层与报告层不关心引擎——这正是草案 §4 的"结果标准化接口"。
+- 富集改用 `gseapy` 的本地 GMT prerank（离线）；报告层改用 Jinja2 生成单文件静态 HTML
+  （对应 §6 第 4 项的第三种方案；Quarto 留作可选增强）。
+- DA 路线排在门 G2 之后，作为后续增强，不阻塞交付。
+- 本变更不改变上游（nf-core/rnaseq 3.28.0）与溯源（nf-prov 1.7.x）两层。
