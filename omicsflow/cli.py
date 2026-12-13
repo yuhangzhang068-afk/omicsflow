@@ -38,6 +38,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--yes", action="store_true", help="不提问，全部用默认值")
     p_init.set_defaults(handler=("inputs", "cmd_init"))
 
+    p_prep = sub.add_parser("prepare", help="design.yaml + 样本表 → observations.tsv + contrasts.yaml")
+    p_prep.add_argument("--design", required=True, help="design.yaml 路径")
+    p_prep.add_argument("--samplesheet", required=True, help="样本表（CSV/TSV）")
+    p_prep.add_argument("--out", required=True, help="输出目录")
+    p_prep.set_defaults(handler=("inputs", "cmd_prepare"))
+
     p_diff = sub.add_parser("differential", help="差异分析（默认引擎 PyDESeq2）")
     p_diff.add_argument("--counts", required=True, help="计数矩阵 TSV（首列基因 ID）")
     p_diff.add_argument("--observations", required=True, help="样本信息表 observations.tsv")

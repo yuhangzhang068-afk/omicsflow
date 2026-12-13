@@ -281,6 +281,17 @@ def _ask_text(question: str, default: str, assume_yes: bool) -> str:
     return answer or default
 
 
+def cmd_prepare(args) -> int:
+    """``omicsflow prepare``: turn design.yaml + samplesheet into the two engine inputs."""
+    design = Design.from_yaml(args.design)
+    summary = prepare_inputs(design, args.samplesheet, args.out)
+    for note in summary["notes"]:
+        print(f"[prepare] {note}")
+    print(f"[prepare] {summary['samples']} 个样本 → {summary['observations']}")
+    print(f"[prepare] {len(design.contrasts)} 个对比 → {summary['contrasts']}")
+    return 0
+
+
 def cmd_init(args) -> int:
     """Chinese multiple-choice wizard that writes ``design.yaml``."""
     assume_yes = bool(getattr(args, "yes", False))
