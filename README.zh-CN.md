@@ -275,6 +275,19 @@ flowchart TB
 完整登记表（版本、许可证、校验值）见 [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)；为什么选它们见
 [docs/research/BORROW_LIST_M1.md](docs/research/BORROW_LIST_M1.md)。
 
+## 如何构建
+
+本项目由 AI 编码智能体在人的主导下完成，并且报告会自己核对自己。
+
+- **主导**：需求、架构和每一次公开发布的决定都由作者做出。写代码之前先出一页"融合架构"（借什么、补什么、
+  自己写什么），经作者批准后才开工。
+- **执行**：Doubao、Qoder 按写好的步骤清单工作，每步有验收命令；Claude Code 负责拆步骤和审查结果。
+  每个提交的 `Co-Authored-By` 注明是哪个智能体写的。
+- **先借后写**：每个功能步骤先搜索现有开源工具，候选表、许可证和选择理由见
+  [`docs/research/BORROW_LOG.md`](docs/research/BORROW_LOG.md)。
+- **独立验证**：每次推送前，由另一个智能体在干净克隆里重跑测试和演示，现在 CI 也会重复。报告里的数字由
+  [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) 从数据重新计算。没有跑过的项在"已核实的事实"里标为未验证。
+
 ## 限制（用之前请先读）
 
 - **上游流程只在官方酵母测试 profile 上实测过**（124 个基因、5 个样本，n=2/2/1）——能证明跑得通，

@@ -286,6 +286,25 @@ report layer, and the crosscheck pack generator (`claims_pack.py`) with its opti
 (`crosscheck.py`). Full register with licences and checksums: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md);
 why each component was chosen: [docs/research/BORROW_LIST_M1.md](docs/research/BORROW_LIST_M1.md).
 
+## How this was built
+
+Built with AI coding agents under human direction, and its report checks itself.
+
+- **Direction.** The requirements, the architecture and every decision to publish are the
+  author's. A one-page fusion architecture (what is borrowed, what is filled in, what is
+  written from scratch) was approved before any code was written.
+- **Execution.** Doubao and Qoder worked from written step lists with an acceptance command per
+  step; Claude Code planned the steps and reviewed the results. The `Co-Authored-By` trailer
+  on each commit names the agent that wrote it.
+- **Borrow first.** Each feature step began with a search of existing open-source tools; the
+  candidate tables, licences and reasons for each choice are in
+  [`docs/research/BORROW_LOG.md`](docs/research/BORROW_LOG.md).
+- **Independent verification.** Before every push the tests and the demo were re-run in a clean
+  clone by an agent other than the one that wrote the code, and CI now repeats them. The
+  numbers in the generated report are re-computed from the data by
+  [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck). What was not run
+  is listed under "What is actually verified" as not verified.
+
 ## Limits — please read before using this
 
 - **The upstream pipeline is only measured on the official yeast test profile** (124 genes, 5 samples,
