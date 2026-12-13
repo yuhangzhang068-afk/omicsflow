@@ -1,0 +1,61 @@
+name: ci
+
+# Runs the same gate and tests as a local commit, then the whole demo with the numeric
+# self-check on. agent-crosscheck 0.1.0 is fetched at the commit recorded in
+# docs/THIRD_PARTY.md (the tests expect its layout) so that the two tests
+# that need it, and the "24/24 VERIFIED" step, actually run instead of being skipped.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Check out agent-crosscheck (pinned commit)
+        uses: actions/checkout@v4
+        with:
+          repository: yuhangzhang068-afk/agent-crosscheck
+          ref: e1e451b869d63faad517c986ae5aad5c6477eeb7
+          path: .cache/vendor/agent-crosscheck
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install (versions are pinned in pyproject.toml)
+        run: python -m pip install -e .
+
+      - name: Pre-commit gate (no local paths, e-mails, tokens, large files)
+        run: python scripts/precommit_check.py
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Demo end to end, then require the numeric self-check to pass
+        run: |
+          omicsflow demo --out deliverables/demo | tee demo.log
+          grep -q "24/24 VERIFIED" demo.log
+          grep -q "0 REFUTED" demo.log
+          grep -q "0 UNVERIFIABLE" demo.log
