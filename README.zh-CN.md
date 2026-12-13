@@ -75,7 +75,7 @@ English version: [README.md](README.md).
 | 单次运行 `work/` 目录大小 | **未实测** | 第 1 天的 `work/` 已全部删除 |
 | 从零拉镜像到成功运行的耗时 | **未实测** | 第 1 天没有"既冷启动又成功"的运行 |
 | "20 分钟""单次 10 GB"两个口径 | **未验证** | 目前没有测量支撑 |
-| nf-prov 溯源配置 | **未验证** | 配置已提供，端到端没跑（要重跑一次完整 rnaseq） |
+| nf-prov 溯源配置 | **未验证** | `workflows/config/provenance.config` 已提供（BCO + Workflow Run RO-Crate，nf-prov 1.7.0）；Nextflow 26.04.9 能无告警解析并解析出该插件，但从未用于真实运行（要重跑一次完整 rnaseq） |
 | 持续集成 | **未验证** | 没有跑过任何 CI |
 
 ## 架构
@@ -176,7 +176,10 @@ flowchart TB
   JS，已确认自包含，但没有在浏览器里点过；打印样式没有出 PDF 核对。
 - **nf-core/differentialabundance 那条路没实现**：需要 Docker 与 amd64 镜像（rnaseq 全套 28 GB，
   DA 全是 amd64）。`--engine da` 会直接拒绝并说明原因。
-- **溯源配置（`workflows/config/provenance.config`）未验证**：需要重跑一次完整 rnaseq。
+- **溯源配置（`workflows/config/provenance.config`）已提供但未验证**：它让 nf-prov 1.7.0 输出 BCO 与
+  Workflow Run RO-Crate。Nextflow 26.04.9 能无告警解析该文件并解析出钉住的插件版本，但没有任何真实运行用过它——
+  那需要 28 GB 的 rnaseq 镜像。联系人字段（agent、organization）故意留空，因为要填个人信息；
+  请用不入库的本地覆盖文件提供。
 - **没有 CI**；早期笔记里的"20 分钟 / 单次 10 GB"没有任何测量支撑。
 - 新环境里第一次运行约 60 秒（编译与字体缓存），之后 demo 约 3 秒。
 

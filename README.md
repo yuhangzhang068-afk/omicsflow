@@ -77,7 +77,7 @@ More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 | `work/` directory size of an upstream run | **未实测** | all Day 1 `work/` directories were deleted |
 | Cold pull (all images from scratch) to a successful run | **未实测** | no Day 1 run was both cold and successful |
 | "20 minutes" and "10 GB per run" claims | **未验证** | no measurement supports them |
-| nf-prov provenance config | **未验证** | config is provided, end-to-end not run (needs a full rnaseq re-run) |
+| nf-prov provenance config | **未验证** | `workflows/config/provenance.config` is provided (BCO + Workflow Run RO-Crate, nf-prov 1.7.0); Nextflow 26.04.9 parses it without warnings and resolves the plugin, but it has never been applied to a real run (needs a full rnaseq re-run) |
 | Continuous integration | **未验证** | no CI has been run |
 
 ## Architecture
@@ -185,7 +185,11 @@ why each component was chosen: [docs/research/BORROW_LIST_M1.md](docs/research/B
   against a PDF.
 - **The nf-core/differentialabundance route is not implemented**: it needs Docker and amd64 images
   (28 GB for rnaseq; the DA set is amd64-only). `--engine da` refuses and tells you why.
-- **Provenance (`workflows/config/provenance.config`) is unverified**: it needs a full rnaseq re-run.
+- **Provenance (`workflows/config/provenance.config`) is provided but unverified**: it asks nf-prov 1.7.0 for a
+  BCO and a Workflow Run RO-Crate. Nextflow 26.04.9 parses the file without warnings and resolves the pinned
+  plugin, but no real run has used it — that needs the 28 GB rnaseq image set. Contact fields (agent,
+  organization) are deliberately left out because they need personal data; supply them from an uncommitted
+  override file.
 - **No CI**, and no measurement supports the "20 minutes / 10 GB per run" figures from earlier notes.
 - First run in a freshly created environment takes about 60 s (JIT and font caches); afterwards the
   demo takes about 3 s.
