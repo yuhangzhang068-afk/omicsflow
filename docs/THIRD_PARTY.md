@@ -24,6 +24,7 @@
 | nf-core/differentialabundance | <https://github.com/nf-core/differentialabundance> | 2.0.0 | MIT | 2026-12-13 | 可选差异分析引擎（门 G2 之后） | 否（调用） |
 | nf-prov | <https://github.com/nextflow-io/nf-prov> | 1.7.0 | Apache-2.0 | 2026-12-13 | 溯源（BCO + Workflow Run RO-Crate）；只提供 `workflows/config/provenance.config`，**端到端未验证** | 否（配置） |
 | Nextflow | <https://github.com/nextflow-io/nextflow> | 26.04.9 | Apache-2.0 | 2026-12-13 | 流程引擎；由 `scripts/nf` 钉版本 | 否（调用） |
+| agent-crosscheck | <https://github.com/yuhangzhang068-afk/agent-crosscheck> | 0.1.0（提交 `e1e451b869d63faad517c986ae5aad5c6477eeb7`） | MIT | 2026-12-13 | **可选**：`omicsflow demo` 第 8 步用它的 `verify` 与 `heuristic-baseline` 核对本流程报告里的数字与数据文件是否一致；克隆到 `.cache/vendor/agent-crosscheck`（或用 `CROSSCHECK_DIR` 指定），找不到就跳过；纯标准库，不作为依赖安装，不改它的代码 | 否（只调用，不并入） |
 
 ## 3. 数据
 

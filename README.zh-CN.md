@@ -9,27 +9,34 @@ uv pip install --python .venv/bin/python -e .                # 2. 安装（版�
 .venv/bin/omicsflow demo --out deliverables/demo              # 3. 数据 → 设计 → 差异 → 富集 → 交付包 → 报告
 ```
 
-第三条命令每步打印一行，最后打印交付目录树：
+第三条命令每步打印一行，然后打印交付目录树，最后——如果
+[agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) 恰好克隆在 `.cache/vendor/`
+下面——对报告做一次数值核对（见[自动核对](#自动核对用-crosscheck-核对报告自己的数字)）；
+没装的话这一步只打印一行提示并跳过：
 
 ```
-[1/7] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
-[2/7] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
-[3/7] 差异分析 … 完成（耗时 2.29 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
-[4/7] 基因集富集 … 完成（耗时 0.12 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
-[5/7] 交付目录 … 完成（耗时 0.00 秒）；deliverables/demo，共 14 个文件
-[6/7] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.6 KB）
-[7/7] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
+[1/8] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
+[2/8] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
+[3/8] 差异分析 … 完成（耗时 2.19 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
+[4/8] 基因集富集 … 完成（耗时 0.11 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
+[5/8] 交付目录 … 完成（耗时 0.01 秒）；deliverables/demo，共 14 个文件
+[6/8] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.8 KB）
+[7/8] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
+[8/8] 数值核对 … 完成（耗时 0.15 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
 ```
 
-它写出的交付包（真实输出；磁盘上 24 个文件 = 14 个结果文件 + 7 份 `readme.txt`
-+ `delivery.json` + `result_tree.html`，共 1.0 MB）：
+它写出的交付包（真实输出；磁盘上 32 个文件 = 23 个结果文件 + 7 份 `readme.txt`
++ `delivery.json` + `result_tree.html`，约 1.1 MB）：
 
 ```
 demo/
-├── 0.SupFile/  补充文件（3 个文件，593 B）
+├── 0.SupFile/  补充文件（11 个文件，157.5 KB）
 │     inputs/contrasts.yaml        对比定义（与 nf-core/differentialabundance 同形）
 │     inputs/design.yaml           实验设计声明
 │     inputs/observations.tsv      样本信息表（按样本 ID 去重）
+│     crosscheck_pack/             数值核对包：report.md · claims.json · manifest.json · data/*.csv
+│     crosscheck_pack/verify_report.json, heuristic_report.json   crosscheck 自己写的两份报告
+│     crosscheck_run.json          这一步是否运行、工具版本与提交哈希、退出码
 │     readme.txt
 ├── 1.QC/  质控（0 个文件，0 B）           ← 演示包没有上游质控结果，见"限制"
 ├── 2.Mapping/  比对（0 个文件，0 B）
@@ -43,7 +50,7 @@ demo/
 ├── 5.Enrichment/  富集（3 个文件，21.7 KB）
 │     enrichment/treatment_mCherry_hND6_gsea.tsv, enrichment.json, plots/…_enrichment.png
 │     readme.txt
-├── 6.Report/  报告（1 个文件，345.6 KB）
+├── 6.Report/  报告（1 个文件，347.0 KB）
 │     report.html                               单文件，图片 base64 内嵌，零外链
 │     readme.txt
 ├── result_tree.html                            可折叠的目录树页面
@@ -65,7 +72,8 @@ English version: [README.md](README.md).
 | 镜像与数据都在本地时，最快的上游端到端耗时 | **实测** | 墙钟 4m50s，234 个任务，0 失败 |
 | 一次完整上游运行的产出大小 | **实测** | `pipeline_out` 69 MB（1,047 个文件） |
 | rnaseq 全套镜像占用 | **实测** | 29 个镜像，虚拟机内 28.35 GB（虚拟机磁盘 40 GiB） |
-| 干净克隆里只靠上面三条命令跑通 `omicsflow demo` | **实测** | 7 步、交付包 14 个文件、53 个单测全过 |
+| 干净克隆里只靠上面三条命令跑通 `omicsflow demo` | **实测** | 8 步、交付包 32 个文件、63 个单测全过 |
+| 报告里的数字与数据文件是否一致，由 agent-crosscheck 0.1.0 核对 | **实测** | 24/24 VERIFIED、退出码 0；篡改两个文件后 2 REFUTED + 1 UNVERIFIABLE、退出码 1（`scripts/tamper_demo.sh`） |
 | 演示矩阵上的差异分析（PyDESeq2 0.7.0） | **实测** | 1,000 基因 × 6 样本，显著 5 个（padj < 0.1），2.3 秒 |
 | 离线基因集富集（gseapy 1.3.2 prerank，本地 GMT） | **实测** | 50 个基因集里检验 3 个，FDR < 0.25 的 1 个，0.12 秒，屏蔽 socket 后结果一致 |
 | 交付映射规则对真实 Day-1 `pipeline_out` | **实测** | 1,047 个文件全部归类，0 个未归类（只读核对） |
@@ -77,6 +85,105 @@ English version: [README.md](README.md).
 | "20 分钟""单次 10 GB"两个口径 | **未验证** | 目前没有测量支撑 |
 | nf-prov 溯源配置 | **未验证** | `workflows/config/provenance.config` 已提供（BCO + Workflow Run RO-Crate，nf-prov 1.7.0）；Nextflow 26.04.9 能无告警解析并解析出该插件，但从未用于真实运行（要重跑一次完整 rnaseq） |
 | 持续集成 | **未验证** | 没有跑过任何 CI |
+
+## 自动核对：用 crosscheck 核对报告自己的数字
+
+`omicsflow demo` 的第 8 步会在报告旁边写出一个 **crosscheck 产物包**，交给
+[agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) 0.1.0（MIT，纯标准库，同一位作者写的）。
+crosscheck 是**可选**的：OmicsFlow 从不 import 它，也不依赖它——找不到时这一步只打印一行、报告里写
+"未运行"，命令照常以退出码 0 结束。
+
+```mermaid
+flowchart LR
+  A["OmicsFlow demo"] --> B["6.Report/report.html<br/>给人看的中文报告"]
+  A --> C["0.SupFile/crosscheck_pack/<br/>report.md · claims.json · manifest.json · data/*.csv"]
+  C --> D["agent-crosscheck verify<br/>确定性核对"]
+  D --> E["verify_report.json<br/>+ 报告第 7 节 数值核对"]
+  C --> F["heuristic-baseline<br/>规则程序，不是 AI"]
+  F --> E
+```
+
+包里有什么（真实内容，来自 `deliverables/demo`）：`report.md` 是 11 句只含数字的一行一句的陈述；
+`claims.json` 有 24 条主张——每句一条对数据（`sample_n`、`csv_shape`、`csv_cell`）、一条对文本
+（`text_number`），另加两条覆盖两个 CSV 的 `file_hash`；`data/samples.csv` 与 `data/differential.csv`
+是交付包自己那两张表的逐格拷贝。所有 `expected` / `value` 都取自渲染 `report.html` 用的同一批变量，
+没有一个是手写的。
+
+要启用，就把 crosscheck 克隆到 OmicsFlow 会找的位置（也可以用环境变量 `CROSSCHECK_DIR`）：
+
+```bash
+git clone --depth 1 https://github.com/yuhangzhang068-afk/agent-crosscheck .cache/vendor/agent-crosscheck
+.venv/bin/omicsflow demo --out deliverables/demo
+```
+
+```
+[8/8] 数值核对 … 完成（耗时 0.15 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
+```
+
+### 它能抓到什么
+
+`scripts/tamper_demo.sh` 把交付包复制进 `.cache/tamper_demo/`，改 `report.md` 里一个数字、改
+`data/differential.csv` 里一个值，再跑一次 verify。下面是真实输出，没有改写：
+
+```
+== 工具 ==
+crosscheck 0.1.0
+
+== 1. 未改动的副本（verify 的 24 行逐条结果只留最后一行汇总） ==
+24/24 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID
+（crosscheck verify 退出码 0）
+
+== 2. 改动两处（各一处；改哪里由 claims.json 决定，不写死） ==
+report.md（C004）："共 6 个样本" → "共 8 个样本"
+data/differential.csv（C015）：gene_id=ENSMUSG00000076613 的 log2FoldChange 10.91085169648322 → 11.91085169648322
+
+== 3. 改动后再核对（完整输出） ==
+✓ C001 file_hash VERIFIED
+✗ C002 file_hash REFUTED  expected='b99613c4917fa632b9006da2cd8ca734dfd00bb4d812820077f8a46a1dfe04b3' actual='8bc04e92db69c7e9b09cc42d085ba7ed05d07cb28c6cafd6b25a40ccd2d41a90'  (sha256 differs)
+✓ C003 sample_n VERIFIED
+? C004 text_number UNVERIFIABLE  expected=6 actual=None  (quote not found)
+✓ C005 sample_n VERIFIED
+✓ C006 text_number VERIFIED
+✓ C007 sample_n VERIFIED
+✓ C008 text_number VERIFIED
+✓ C009 csv_shape VERIFIED
+✓ C010 text_number VERIFIED
+✓ C011 csv_shape VERIFIED
+✓ C012 text_number VERIFIED
+✓ C013 sample_n VERIFIED
+✓ C014 text_number VERIFIED
+✗ C015 csv_cell REFUTED  expected=10.91085169648322 actual=11.91085169648322  (value differs)
+✓ C016 text_number VERIFIED
+✓ C017 csv_cell VERIFIED
+✓ C018 text_number VERIFIED
+✓ C019 csv_cell VERIFIED
+✓ C020 text_number VERIFIED
+✓ C021 csv_cell VERIFIED
+✓ C022 text_number VERIFIED
+✓ C023 csv_cell VERIFIED
+✓ C024 text_number VERIFIED
+21/24 VERIFIED, 2 REFUTED, 1 UNVERIFIABLE, 0 INVALID
+（crosscheck verify 退出码 1）
+
+== 4. 同一份被改的包跑 heuristic-baseline（规则程序，不是 AI） ==
+heuristic-baseline (rule program, not an AI)
+0 finding(s)
+（crosscheck heuristic-baseline 退出码 0）
+```
+
+怎么读：关于样本数的那句话已经不存在了，所以它的文本主张是 **UNVERIFIABLE**——crosscheck 不猜；
+被改的 CSV 单元格不再等于主张里的值、文件也不再等于它的哈希，所以这两条是 **REFUTED**。
+其余 21 条仍然成立，这正是它有用的地方：它能指出**哪一句**不再和**哪个文件**对得上。
+
+### 它不能说明什么
+
+- 它核对的是"报告里写的数字与数据文件一致"。它**不**证明分析方法正确，也**不**证明任何生物学结论。
+- crosscheck 只在这一个流程的输出上跑过，不是被广泛验证过的工具。
+- `heuristic-baseline` 是规则程序（查因果词、方向词），不查数字：上面那份被改的包它仍然是
+  `0 finding(s)`。
+- 包只覆盖第一个对比；六个原语用了五个（`csv_column_mean` 没用，因为报告里没有"均值"型陈述）。
+- crosscheck 的两份报告是写**在包里**的，所以之后再跑 `verify`，`pack_sha256` 会和第一次不同
+  （0.1 对包根下所有文件取哈希，且不校验 `manifest.json`）。
 
 ## 架构
 
@@ -150,13 +257,15 @@ flowchart TB
 | [PyDESeq2](https://github.com/scverse/PyDESeq2) | 0.7.0 | MIT | 默认差异分析引擎 |
 | [gseapy](https://github.com/zqfang/GSEApy) | 1.3.2 | BSD-3-Clause | 本地 GMT 的离线 prerank GSEA |
 | [Jinja2](https://github.com/pallets/jinja) | 3.1.6 | BSD-3-Clause | 报告与目录树模板 |
+| [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) | 0.1.0（`e1e451b`） | MIT | 可选的第 8 步：核对报告里的数字与数据文件是否一致；子进程调用，从不 import，不并入 |
 | [matplotlib](https://github.com/matplotlib/matplotlib) | 3.11.2 | matplotlib 许可 | PCA、样本距离、火山图、MA 图、富集条形图（色盲友好的 Okabe-Ito 配色） |
 | MultiQC | 1.35 | GPL-3.0-or-later | 只作为 rnaseq 上游自带报告；我们不复制也不调用 |
 | Nextflow | 26.04.9 | Apache-2.0 | 流程引擎，由 `scripts/nf` 钉版本 |
 
-**我们自己写的部分**（包本体加报告模板，约 2,300 行）：`omicsflow` 命令行（`init` / `prepare` / `differential` /
+**我们自己写的部分**（包本体加报告模板，约 2,700 行）：`omicsflow` 命令行（`init` / `prepare` / `differential` /
 `enrichment` / `deliver` / `report` / `demo`）、`design.yaml` 中文问答、按样本 ID 去重的输入生成器、
-`0.SupFile … 6.Report` 交付映射、每级 `readme.txt`、`result_tree.html`、中文报告层。
+`0.SupFile … 6.Report` 交付映射、每级 `readme.txt`、`result_tree.html`、中文报告层，
+以及 crosscheck 产物包生成器（`claims_pack.py`）和它的可选调用层（`crosscheck.py`）。
 完整登记表（版本、许可证、校验值）见 [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md)；为什么选它们见
 [docs/research/BORROW_LIST_M1.md](docs/research/BORROW_LIST_M1.md)。
 
@@ -180,6 +289,8 @@ flowchart TB
   Workflow Run RO-Crate。Nextflow 26.04.9 能无告警解析该文件并解析出钉住的插件版本，但没有任何真实运行用过它——
   那需要 28 GB 的 rnaseq 镜像。联系人字段（agent、organization）故意留空，因为要填个人信息；
   请用不入库的本地覆盖文件提供。
+- **数值核对的范围很窄，是故意的**——见[自动核对](#自动核对用-crosscheck-核对报告自己的数字)：
+  只核对报告数字与数据文件是否一致，不涉及方法与生物学；crosscheck 本身也只在这一个流程的输出上跑过。
 - **没有 CI**；早期笔记里的"20 分钟 / 单次 10 GB"没有任何测量支撑。
 - 新环境里第一次运行约 60 秒（编译与字体缓存），之后 demo 约 3 秒。
 
@@ -190,8 +301,9 @@ omicsflow/                     包本体：cli、inputs、engine、enrichment、
   datasets/demo/               4 个演示文件（56.8 KB）+ 带 sha256 的 demo_registry.json
   datasets/fetch_demo_data.py  按钉住的提交哈希下载演示文件
   templates/report.html.j2     单文件中文报告模板
-tests/                         53 个单测 + 夹具（含合成 rnaseq_day1 目录树）
+tests/                         63 个单测 + 夹具（含合成 rnaseq_day1 目录树）
 scripts/precommit_check.py     提交门禁：无 /Users/ 路径、无邮箱、无令牌、无 >2 MB 文件
+scripts/tamper_demo.sh         篡改演示：报告与数据对不上时 crosscheck 能抓到什么
 scripts/nf、scripts/summarise_run.py、workflows/   第 1 天的上游运行器与配置
 docs/ARCHITECTURE_DRAFT.md     架构草图与 §7 变更（PyDESeq2 默认、DA 可选）
 docs/BENCHMARK_DAY1.md         第 1 天实测数字，含没能测到的项

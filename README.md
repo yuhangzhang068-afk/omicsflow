@@ -10,27 +10,35 @@ uv pip install --python .venv/bin/python -e .                # 2. install (pinne
 .venv/bin/omicsflow demo --out deliverables/demo              # 3. data -> design -> DE -> GSEA -> package -> report
 ```
 
-That third command prints one line per step and ends with the delivery tree:
+That third command prints one line per step, then the delivery tree, then — if
+[agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) happens to be cloned
+under `.cache/vendor/` — a numeric self-check of the report (see
+[Self-check](#self-check-the-report-is-checked-against-its-own-data)); without it that last step
+prints one line and is skipped:
 
 ```
-[1/7] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
-[2/7] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
-[3/7] 差异分析 … 完成（耗时 2.29 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
-[4/7] 基因集富集 … 完成（耗时 0.12 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
-[5/7] 交付目录 … 完成（耗时 0.00 秒）；deliverables/demo，共 14 个文件
-[6/7] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.6 KB）
-[7/7] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
+[1/8] 演示数据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）
+[2/8] 实验设计 … 完成（耗时 0.00 秒）；6 个样本，1 个对比（hND6 vs mCherry）
+[3/8] 差异分析 … 完成（耗时 2.19 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）
+[4/8] 基因集富集 … 完成（耗时 0.11 秒）；检验 3 个基因集，FDR < 0.25 的 1 个
+[5/8] 交付目录 … 完成（耗时 0.01 秒）；deliverables/demo，共 14 个文件
+[6/8] 中文报告 … 完成（耗时 0.02 秒）；6.Report/report.html（345.8 KB）
+[7/8] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256
+[8/8] 数值核对 … 完成（耗时 0.15 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
 ```
 
-The package it writes (real output; 24 files on disk = 14 result files + 7 `readme.txt`
-+ `delivery.json` + `result_tree.html`, 1.0 MB):
+The package it writes (real output; 32 files on disk = 23 result files + 7 `readme.txt`
++ `delivery.json` + `result_tree.html`, about 1.1 MB):
 
 ```
 demo/
-├── 0.SupFile/  补充文件（3 个文件，593 B）
+├── 0.SupFile/  补充文件（11 个文件，157.5 KB）
 │     inputs/contrasts.yaml        对比定义（与 nf-core/differentialabundance 同形）
 │     inputs/design.yaml           实验设计声明
 │     inputs/observations.tsv      样本信息表（按样本 ID 去重）
+│     crosscheck_pack/             数值核对包：report.md · claims.json · manifest.json · data/*.csv
+│     crosscheck_pack/verify_report.json, heuristic_report.json   crosscheck 自己写的两份报告
+│     crosscheck_run.json          这一步是否运行、工具版本与提交哈希、退出码
 │     readme.txt
 ├── 1.QC/  质控（0 个文件，0 B）           ← 演示包没有上游质控结果，见 "Limits"
 ├── 2.Mapping/  比对（0 个文件，0 B）
@@ -44,7 +52,7 @@ demo/
 ├── 5.Enrichment/  富集（3 个文件，21.7 KB）
 │     enrichment/treatment_mCherry_hND6_gsea.tsv, enrichment.json, plots/…_enrichment.png
 │     readme.txt
-├── 6.Report/  报告（1 个文件，345.6 KB）
+├── 6.Report/  报告（1 个文件，347.0 KB）
 │     report.html                               单文件，图片 base64 内嵌，零外链
 │     readme.txt
 ├── result_tree.html                            可折叠的目录树页面
@@ -67,7 +75,8 @@ More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 | Fastest end-to-end upstream run with images and data already local | **实测** | 4m50s wall clock, 234 tasks, 0 failed |
 | Output size of one complete upstream run on the test data | **实测** | 69 MB `pipeline_out` (1,047 files) |
 | Container image footprint of the full rnaseq set | **实测** | 29 images, 28.35 GB on disk inside a 40 GiB VM |
-| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 7 steps, 14 files in the package, 53 unit tests pass |
+| `omicsflow demo` end to end from a clean clone with the three commands above | **实测** | 8 steps, 32 files in the package, 63 unit tests pass |
+| Report numbers against the package data, checked by agent-crosscheck 0.1.0 | **实测** | 24/24 VERIFIED, exit 0; after tampering two files: 2 REFUTED + 1 UNVERIFIABLE, exit 1 (`scripts/tamper_demo.sh`) |
 | Differential expression (PyDESeq2 0.7.0) on the demo matrix | **实测** | 1,000 genes × 6 samples, 5 significant (padj < 0.1), 2.3 s |
 | Offline gene-set enrichment (gseapy 1.3.2 prerank, local GMT) | **实测** | 3 of 50 gene sets tested, 1 with FDR < 0.25, 0.12 s, sockets blocked |
 | Delivery mapping rules against the real Day-1 `pipeline_out` | **实测** | 1,047 files classified, 0 unmapped (read-only check) |
@@ -79,6 +88,111 @@ More of the report: [volcano, top genes, PCA](docs/images/report_2.png) ·
 | "20 minutes" and "10 GB per run" claims | **未验证** | no measurement supports them |
 | nf-prov provenance config | **未验证** | `workflows/config/provenance.config` is provided (BCO + Workflow Run RO-Crate, nf-prov 1.7.0); Nextflow 26.04.9 parses it without warnings and resolves the plugin, but it has never been applied to a real run (needs a full rnaseq re-run) |
 | Continuous integration | **未验证** | no CI has been run |
+
+## Self-check: the report is checked against its own data
+
+Step 8 of `omicsflow demo` writes a **crosscheck pack** beside the report and hands it to
+[agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) 0.1.0 (MIT, pure
+standard library, written by the same author). crosscheck is **optional**: OmicsFlow never imports
+it and does not need it — when it is not there the step prints one line, the report says
+"未运行", and the command still exits 0.
+
+```mermaid
+flowchart LR
+  A["OmicsFlow demo"] --> B["6.Report/report.html<br/>给人看的中文报告"]
+  A --> C["0.SupFile/crosscheck_pack/<br/>report.md · claims.json · manifest.json · data/*.csv"]
+  C --> D["agent-crosscheck verify<br/>确定性核对"]
+  D --> E["verify_report.json<br/>+ 报告第 7 节 数值核对"]
+  C --> F["heuristic-baseline<br/>规则程序，不是 AI"]
+  F --> E
+```
+
+What the pack holds (real, from `deliverables/demo`): `report.md` with 11 one-line sentences that
+contain numbers; `claims.json` with 24 claims — each sentence has one claim against the data
+(`sample_n`, `csv_shape`, `csv_cell`) and one against the text (`text_number`), plus two `file_hash`
+claims over the two CSV files; and `data/samples.csv` + `data/differential.csv`, a cell-for-cell
+copy of the package's own tables. Every `expected` / `value` is read from the same variables that
+render `report.html`; none of them is typed in by hand.
+
+Enable it by cloning crosscheck where OmicsFlow looks for it (`CROSSCHECK_DIR` also works):
+
+```bash
+git clone --depth 1 https://github.com/yuhangzhang068-afk/agent-crosscheck .cache/vendor/agent-crosscheck
+.venv/bin/omicsflow demo --out deliverables/demo
+```
+
+```
+[8/8] 数值核对 … 完成（耗时 0.15 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染
+```
+
+### What it catches
+
+`scripts/tamper_demo.sh` copies the package into `.cache/tamper_demo/`, changes one number in
+`report.md` and one value in `data/differential.csv`, and verifies again. Real output, not edited:
+
+```
+== 工具 ==
+crosscheck 0.1.0
+
+== 1. 未改动的副本（verify 的 24 行逐条结果只留最后一行汇总） ==
+24/24 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID
+（crosscheck verify 退出码 0）
+
+== 2. 改动两处（各一处；改哪里由 claims.json 决定，不写死） ==
+report.md（C004）："共 6 个样本" → "共 8 个样本"
+data/differential.csv（C015）：gene_id=ENSMUSG00000076613 的 log2FoldChange 10.91085169648322 → 11.91085169648322
+
+== 3. 改动后再核对（完整输出） ==
+✓ C001 file_hash VERIFIED
+✗ C002 file_hash REFUTED  expected='b99613c4917fa632b9006da2cd8ca734dfd00bb4d812820077f8a46a1dfe04b3' actual='8bc04e92db69c7e9b09cc42d085ba7ed05d07cb28c6cafd6b25a40ccd2d41a90'  (sha256 differs)
+✓ C003 sample_n VERIFIED
+? C004 text_number UNVERIFIABLE  expected=6 actual=None  (quote not found)
+✓ C005 sample_n VERIFIED
+✓ C006 text_number VERIFIED
+✓ C007 sample_n VERIFIED
+✓ C008 text_number VERIFIED
+✓ C009 csv_shape VERIFIED
+✓ C010 text_number VERIFIED
+✓ C011 csv_shape VERIFIED
+✓ C012 text_number VERIFIED
+✓ C013 sample_n VERIFIED
+✓ C014 text_number VERIFIED
+✗ C015 csv_cell REFUTED  expected=10.91085169648322 actual=11.91085169648322  (value differs)
+✓ C016 text_number VERIFIED
+✓ C017 csv_cell VERIFIED
+✓ C018 text_number VERIFIED
+✓ C019 csv_cell VERIFIED
+✓ C020 text_number VERIFIED
+✓ C021 csv_cell VERIFIED
+✓ C022 text_number VERIFIED
+✓ C023 csv_cell VERIFIED
+✓ C024 text_number VERIFIED
+21/24 VERIFIED, 2 REFUTED, 1 UNVERIFIABLE, 0 INVALID
+（crosscheck verify 退出码 1）
+
+== 4. 同一份被改的包跑 heuristic-baseline（规则程序，不是 AI） ==
+heuristic-baseline (rule program, not an AI)
+0 finding(s)
+（crosscheck heuristic-baseline 退出码 0）
+```
+
+Read it as: the sentence about the sample count no longer exists, so its text claim is
+**UNVERIFIABLE** — crosscheck does not guess; the tampered CSV cell no longer matches its claim and
+the file no longer matches its hash, so both are **REFUTED**. The other 21 claims still hold, which
+is the point: it says *which* statement stopped matching *which* file.
+
+### What it does not show
+
+- It checks that the numbers in the report agree with the data files. It does **not** show that the
+  analysis method is correct, and it does **not** support any biological conclusion.
+- crosscheck has been run on this one pipeline's output and nowhere else; it is not a broadly
+  validated tool.
+- `heuristic-baseline` is a rule program (causal words, direction words) and does not look at
+  numbers: the tampered pack above still gives `0 finding(s)`.
+- The pack covers the first contrast only, and uses five of the six primitives
+  (`csv_column_mean` is unused because the report makes no "mean" statement).
+- crosscheck's two reports are written **inside** the pack, so replaying `verify` later reports a
+  different `pack_sha256` (v0.1 hashes every file in the pack and does not check `manifest.json`).
 
 ## Architecture
 
@@ -153,15 +267,17 @@ which engine produced them. Design rationale: [docs/ARCHITECTURE_DRAFT.md](docs/
 | [PyDESeq2](https://github.com/scverse/PyDESeq2) | 0.7.0 | MIT | default differential expression engine |
 | [gseapy](https://github.com/zqfang/GSEApy) | 1.3.2 | BSD-3-Clause | offline prerank GSEA against a local GMT |
 | [Jinja2](https://github.com/pallets/jinja) | 3.1.6 | BSD-3-Clause | report and folder-tree templates |
+| [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) | 0.1.0 (`e1e451b`) | MIT | optional step 8: verifies the report's numbers against the package data; run as a subprocess, never imported, not vendored |
 | [matplotlib](https://github.com/matplotlib/matplotlib) | 3.11.2 | matplotlib licence | PCA, sample distance, volcano, MA, enrichment bar (colour-blind-safe Okabe-Ito palette) |
 | MultiQC | 1.35 | GPL-3.0-or-later | only as the upstream rnaseq report; we do not copy or call it |
 | Nextflow | 26.04.9 | Apache-2.0 | pipeline engine, pinned by `scripts/nf` |
 
-**What we write ourselves** (about 2,300 lines, package plus report template): the `omicsflow` CLI
+**What we write ourselves** (about 2,700 lines, package plus report template): the `omicsflow` CLI
 (`init` / `prepare` / `differential` / `enrichment` / `deliver` / `report` / `demo`), the
 `design.yaml` questionnaire, the input generator with per-sample-ID de-duplication, the delivery
-mapping to `0.SupFile … 6.Report`, the per-folder `readme.txt`, `result_tree.html`, and the Chinese
-report layer. Full register with licences and checksums: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md);
+mapping to `0.SupFile … 6.Report`, the per-folder `readme.txt`, `result_tree.html`, the Chinese
+report layer, and the crosscheck pack generator (`claims_pack.py`) with its optional caller
+(`crosscheck.py`). Full register with licences and checksums: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md);
 why each component was chosen: [docs/research/BORROW_LIST_M1.md](docs/research/BORROW_LIST_M1.md).
 
 ## Limits — please read before using this
@@ -190,6 +306,10 @@ why each component was chosen: [docs/research/BORROW_LIST_M1.md](docs/research/B
   plugin, but no real run has used it — that needs the 28 GB rnaseq image set. Contact fields (agent,
   organization) are deliberately left out because they need personal data; supply them from an uncommitted
   override file.
+- **The numeric self-check is narrow on purpose** — see
+  [Self-check](#self-check-the-report-is-checked-against-its-own-data): agreement between report
+  numbers and data files, nothing about method or biology, and crosscheck itself has only been
+  exercised on this one pipeline's output.
 - **No CI**, and no measurement supports the "20 minutes / 10 GB per run" figures from earlier notes.
 - First run in a freshly created environment takes about 60 s (JIT and font caches); afterwards the
   demo takes about 3 s.
@@ -201,8 +321,9 @@ omicsflow/                     the package: cli, inputs, engine, enrichment, plo
   datasets/demo/               4 demo files (56.8 KB) + demo_registry.json with sha256
   datasets/fetch_demo_data.py  download the demo files from pinned commits
   templates/report.html.j2     single-file Chinese report template
-tests/                         53 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
+tests/                         63 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
 scripts/precommit_check.py     pre-commit gate: no /Users/ paths, no e-mails, no tokens, no file > 2 MB
+scripts/tamper_demo.sh         tamper demo: what crosscheck catches when report and data disagree
 scripts/nf, scripts/summarise_run.py, workflows/   Day-1 upstream runner and configs
 docs/ARCHITECTURE_DRAFT.md     architecture sketch and the §7 change (PyDESeq2 default, DA optional)
 docs/BENCHMARK_DAY1.md         measured Day-1 numbers, including what could not be measured
