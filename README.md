@@ -10,6 +10,18 @@ uv pip install --python .venv/bin/python -e .                # 2. install (pinne
 .venv/bin/omicsflow demo --out deliverables/demo              # 3. data -> design -> DE -> GSEA -> package -> report
 ```
 
+Delivery packages from a matrix and a sample sheet (RNA-seq counts or a 16S feature table):
+
+```bash
+omicsflow deliver --matrix counts.tsv --metadata samplesheet.csv --group-column treatment --reference Control --out deliverables/rna_run
+omicsflow amplicon --deliver --table table.tsv --observations obs.tsv --taxonomy taxonomy.tsv --reference AFR --target AAM --out deliverables/16s_run
+python scripts/accept_t1.py      # acceptance run of both paths on public data
+```
+
+Each package has numbered folders with guides, a Chinese report, a numeric-check record and
+`MD5.txt` (`md5sum -c MD5.txt`). `repro/run.sh` reruns the analysis from the bundled inputs.
+A rework with a different comparison goes to a new directory and leaves the first package untouched.
+
 From a clean clone, `./scripts/bootstrap.sh` restores the whole environment in one command:
 `.venv` from `requirements.lock` (every package pinned with a sha256, `--require-hashes`) plus the
 R library from `renv.lock` into a project-local `.Rlibrary` (see `docs/ENVIRONMENT.md`).

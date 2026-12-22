@@ -18,6 +18,17 @@ omicsflow offline-check --out .cache/offline_check      # 拦截 Python 网络�
 omicsflow gate --registry datasets/gate_registry.json --out .cache/gate --report-dir .  # 公开数据集一键通关
 ```
 
+## 交付包：矩阵加分组表，一条命令
+
+```bash
+omicsflow deliver --matrix counts.tsv --metadata samplesheet.csv --group-column treatment --reference Control --out deliverables/rna_run
+omicsflow amplicon --deliver --table table.tsv --observations obs.tsv --taxonomy taxonomy.tsv --reference AFR --target AAM --out deliverables/16s_run
+python scripts/accept_t1.py      # 两条线在公开数据上的交付验收
+```
+
+交付包含编号目录、各层说明、中文报告、数值核对记录和 `MD5.txt`（`md5sum -c MD5.txt`）。
+包内 `repro/run.sh` 可用随包输入重跑。改分组或换比较方向时输出到新目录，原包保持不变。
+
 
 第三条命令每步打印一行，然后打印交付目录树，最后——如果
 [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) 恰好克隆在 `.cache/vendor/`
