@@ -1,0 +1,9 @@
+# borrow smoke: collectri
+date: 2026-12-19
+env: python
+cmd: .venv/bin/python -c "import hashlib, pathlib; [print(n, 'sha256', hashlib.sha256((pathlib.Path('.cache/advanced_data')/f'collectri_{n}.tsv').read_bytes()).hexdigest()[:16], 'bytes', (pathlib.Path('.cache/advanced_data')/f'collectri_{n}.tsv').stat().st_size, 'rows', len((pathlib.Path('.cache/advanced_data')/f'collectri_{n}.tsv').read_text().splitlines())-1, 'header', (pathlib.Path('.cache/advanced_data')/f'collectri_{n}.tsv').read_text().splitlines()[0]) for n in ['human','mouse']]"
+exit_code: 0
+elapsed_s: 0.04
+--- output ---
+human sha256 ad489cfbbd82e8da bytes 1845804 rows 62411 header source	target	mor	mode	confidence
+mouse sha256 351a6c5d0197b9cc bytes 1162152 rows 39521 header source	target	mor	mode	confidence

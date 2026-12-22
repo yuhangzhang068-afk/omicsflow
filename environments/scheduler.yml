@@ -1,0 +1,9 @@
+# For hosts that already have a functioning Nextflow and JVM.
+name: omicsflow-scheduler
+channels: [conda-forge, bioconda, nodefaults]
+dependencies:
+  - python=3.12
+  - mamba=2.10.0
+  - snakemake=9.27.2
+  - pip
+  - pyyaml

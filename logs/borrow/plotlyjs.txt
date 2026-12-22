@@ -1,0 +1,8 @@
+# borrow smoke: plotly.js-dist-min
+date: 2026-12-18
+env: web
+cmd: node -e const fs=require("fs"); console.log("plotly.js", JSON.parse(fs.readFileSync("node_modules/plotly.js-dist-min/package.json","utf8")).version)
+exit_code: 0
+elapsed_s: 0.05
+--- output ---
+plotly.js 2.35.3

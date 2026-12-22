@@ -1,0 +1,8 @@
+# borrow smoke: mixomics
+date: 2026-12-19
+env: R
+cmd: Rscript --vanilla -e 'suppressPackageStartupMessages(library(mixOmics)); data(nutrimouse, package="mixOmics"); cat("mixOmics", as.character(packageVersion("mixOmics")), "nutrimouse", paste(dim(nutrimouse$gene), collapse="x"), paste(dim(nutrimouse$lipid), collapse="x"), "\n")'
+exit_code: 0
+elapsed_s: 0.87
+--- output ---
+mixOmics 6.36.0 nutrimouse 40x120 40x21

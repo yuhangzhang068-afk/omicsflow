@@ -1,0 +1,229 @@
+工具名,类型,用途,模态,许可证,冒烟测试方法,实现,核对版本,提交号,许可依据,核对层级
+fastp,conda,测序数据质控与接头过滤,RNA-seq;16S,MIT,fastp --version,fastp,1.4.0,,https://api.anaconda.org/package/bioconda/fastp,metadata
+TrimGalore,conda,接头修剪与质控,RNA-seq,GPL-3.0-only,trim_galore --version,trim-galore,2.7.0,,https://api.anaconda.org/package/bioconda/trim-galore,metadata
+FastQC,conda,原始测序质量报告,RNA-seq;16S,GPL >=3,fastqc --version,fastqc,0.13.0,,https://api.anaconda.org/package/bioconda/fastqc,metadata
+MultiQC,conda,多样本质控报告汇总,RNA-seq;16S,GPL-3,multiqc --version,multiqc,1.35,,https://pypi.org/pypi/multiqc/json,metadata
+fq lint,conda,FASTQ 格式校验,RNA-seq,MIT,fq lint --help,fq,0.12.0,,https://api.anaconda.org/package/bioconda/fq,metadata
+STAR,conda,RNA-seq 比对,RNA-seq,GPLv3,STAR --version,star,2.7.11b,,https://api.anaconda.org/package/bioconda/star,metadata
+Salmon,conda,转录本定量,RNA-seq,BSD-3-Clause,salmon --version,salmon,2.13.0,,https://api.anaconda.org/package/bioconda/salmon,metadata
+HISAT2,conda,RNA-seq 比对,RNA-seq,GPL-3.0-or-later,hisat2 --version,hisat2,2.2.3,,https://api.anaconda.org/package/bioconda/hisat2,metadata
+featureCounts,conda,基因水平计数,RNA-seq,GPL-3.0-only,featureCounts -v,subread,2.1.1,,https://api.anaconda.org/package/bioconda/subread,metadata
+Rsubread,Bioconductor,R 端计数与比对,RNA-seq,GPL (>= 3),Rscript --vanilla scripts/doctor.R,Rsubread,2.26.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+RSEM,conda,转录本定量,RNA-seq,GPL3,rsem-calculate-expression --version,rsem,1.3.3,,https://api.anaconda.org/package/bioconda/rsem,metadata
+Kallisto,conda,伪比对定量,RNA-seq,BSD-2-Clause,kallisto version,kallisto,0.52.0,,https://api.anaconda.org/package/bioconda/kallisto,metadata
+tximport,Bioconductor,转录本定量导入为基因水平,RNA-seq,LGPL (>= 2),Rscript --vanilla scripts/doctor.R,tximport,1.40.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+tximeta,Bioconductor,定量结果导入与注释,RNA-seq,GPL-2,Rscript --vanilla scripts/doctor.R,tximeta,1.30.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+SAMtools,conda,BAM 处理与统计,RNA-seq,MIT,samtools --version,samtools,1.25,,https://api.anaconda.org/package/bioconda/samtools,metadata
+Picard MarkDuplicates,conda,重复读段标记,RNA-seq,MIT,make doctor (SAM duplicate metrics),picard,3.5.0,,https://api.anaconda.org/package/bioconda/picard,metadata
+RSeQC,conda,比对后质控（区域分布等）,RNA-seq,GPL-3,read_distribution.py --help,rseqc,5.0.6,,https://pypi.org/pypi/rseqc/json,metadata
+Qualimap,conda,BAM 质量评估,RNA-seq,GPL-2.0-or-later,qualimap -h,qualimap,2.3,,https://api.anaconda.org/package/bioconda/qualimap,metadata
+dupRadar,Bioconductor,重复率评估,RNA-seq,GPL-3,Rscript --vanilla scripts/doctor.R,dupRadar,1.42.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+Preseq,conda,文库复杂度估计,RNA-seq,GPL-3.0-or-later,preseq --help,preseq,3.2.0,,https://api.anaconda.org/package/bioconda/preseq,metadata
+Kraken2,conda,物种分类/污染检测,RNA-seq;16S,GPL-3.0-or-later,kraken2 --version,kraken2,2.17.2,,https://api.anaconda.org/package/bioconda/kraken2,metadata
+Bracken,conda,物种丰度重估计,RNA-seq;16S,GPL-3.0-or-later,bracken -v,bracken,3.1p1,,https://api.anaconda.org/package/bioconda/bracken,metadata
+Sylph,conda,快速物种谱分析,RNA-seq,MIT,sylph --version,sylph,1.1.0,,https://api.anaconda.org/package/bioconda/sylph,metadata
+RustQC,conda,RNA-seq 质控,RNA-seq,GPL-3.0-or-later,rustqc --version,rustqc,1.0.0,,https://api.anaconda.org/package/bioconda/rustqc,metadata
+StringTie,conda,转录本组装与定量,RNA-seq,MIT,stringtie --version,stringtie,3.0.3,,https://api.anaconda.org/package/bioconda/stringtie,metadata
+BEDTools,conda,基因组区间操作,RNA-seq,MIT,bedtools --version,bedtools,2.31.1,,https://api.anaconda.org/package/bioconda/bedtools,metadata
+bedGraphToBigWig,conda,信号轨道格式转换,RNA-seq,Varies; see https://genome.ucsc.edu/license,make doctor (BigWig conversion),ucsc-bedgraphtobigwig,502,,https://api.anaconda.org/package/bioconda/ucsc-bedgraphtobigwig,metadata
+DESeq2,Bioconductor,差异表达分析,RNA-seq;16S,LGPL (>= 3),Rscript --vanilla scripts/doctor.R,DESeq2,1.52.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+edgeR,Bioconductor,差异表达分析,RNA-seq,GPL (>= 2),Rscript --vanilla scripts/doctor.R,edgeR,4.10.7,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+limma,Bioconductor,线性模型差异分析（含 voom）,RNA-seq;16S;代谢组,GPL (>= 2),Rscript --vanilla scripts/doctor.R,limma,3.68.5,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+dream,Bioconductor,混合模型差异分析,RNA-seq,GPL-2,Rscript --vanilla scripts/doctor.R,variancePartition,1.42.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+DSS,Bioconductor,差异表达分析（甲基化/RNA）,RNA-seq,GPL,Rscript --vanilla scripts/doctor.R,DSS,2.60.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+EBSeq,Bioconductor,差异表达分析,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,EBSeq,2.10.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+baySeq,Bioconductor,差异表达分析,RNA-seq,GPL-3,Rscript --vanilla scripts/doctor.R,baySeq,2.46.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+vsn,Bioconductor,方差稳定标准化,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,vsn,3.80.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+sva,Bioconductor,批次/混杂变量估计,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,sva,3.60.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+RUVSeq,Bioconductor,隐藏混杂因素校正,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,RUVSeq,1.46.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+IHW,Bioconductor,独立假设加权,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,IHW,1.40.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+clusterProfiler,Bioconductor,GO/KEGG/Reactome 富集,RNA-seq;scRNA;空间;多组学,Artistic-2.0,Rscript --vanilla scripts/doctor.R,clusterProfiler,4.20.3,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+enrichplot,Bioconductor,富集结果可视化,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,enrichplot,1.32.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+DOSE,Bioconductor,疾病本体富集,RNA-seq,Artistic-2.0,Rscript --vanilla scripts/doctor.R,DOSE,4.6.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+ReactomePA,Bioconductor,Reactome 通路富集,RNA-seq,GPL-2,Rscript --vanilla scripts/doctor.R,ReactomePA,1.56.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+pathview,Bioconductor,KEGG 通路图染色,RNA-seq;代谢组,GPL (>= 3.0),Rscript --vanilla scripts/doctor.R,pathview,1.52.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+fgsea,Bioconductor,快速 GSEA,RNA-seq;scRNA;代谢组,MIT + file LICENCE,Rscript --vanilla scripts/doctor.R,fgsea,1.38.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+GSVA,Bioconductor,基因集变异分析,RNA-seq;scRNA;空间,Artistic-2.0,Rscript --vanilla scripts/doctor.R,GSVA,2.6.15,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+gprofiler2,CRAN,g:Profiler 富集接口,RNA-seq,GPL (>= 2),Rscript --vanilla scripts/doctor.R,gprofiler2,0.2.4,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+GSEA（Broad）,命令行,GSEA 桌面版,RNA-seq,Broad BSD-style,gsea-cli.sh --help,GSEA（Broad）,,db1bde5593d96098eef9b237cb3c1fb05483884e,https://github.com/GSEA-MSigDB/gsea-desktop/blob/db1bde5593d96098eef9b237cb3c1fb05483884e/LICENSE.txt,upstream
+decoupleR,Bioconductor,转录因子/通路活性推断,RNA-seq,GPL-3 + file LICENSE,Rscript --vanilla scripts/doctor.R,decoupleR,2.17.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+rMATS,conda,差异可变剪切,RNA-seq,Custom research-only BSD-2; commercial license required,rmats.py --help,rMATS,,015c0305f87cdeec0edd56a99d5ab1689832fa40,https://github.com/Xinglab/rmats-turbo/blob/015c0305f87cdeec0edd56a99d5ab1689832fa40/LICENSE,upstream
+PrimerSeq,conda,剪切事件引物设计,RNA-seq,GPL-3,primerseq --help,PrimerSeq,,9aff71f97e39c7e8cd02c328812a93247ec9f467,https://github.com/ctokheim/PrimerSeq/blob/9aff71f97e39c7e8cd02c328812a93247ec9f467/README.md,upstream
+ASprofile,conda,可变剪切概况统计,RNA-seq,UNRESOLVED: no explicit grant on project page,ASprofile --help,ASprofile,,,https://ccb.jhu.edu/software/ASprofile/,terms
+GATK,conda,变异检测,RNA-seq,BSD-3-Clause,gatk --version,gatk4,4.6.2.0,,https://api.anaconda.org/package/bioconda/gatk4,metadata
+bcftools,conda,VCF 处理与统计,RNA-seq,GPL-3.0-or-later,bcftools --version,bcftools,1.25,,https://api.anaconda.org/package/bioconda/bcftools,metadata
+SnpEff,conda,变异功能注释,RNA-seq,LGPLv3,snpEff -version,snpeff,5.4.0c,,https://api.anaconda.org/package/bioconda/snpeff,metadata
+VEP,conda,变异功能注释,RNA-seq,Apache-2.0,vep --help,ensembl-vep,116.3,,https://api.anaconda.org/package/bioconda/ensembl-vep,metadata
+WGCNA,CRAN,加权共表达网络,RNA-seq;代谢组;多组学,GPL (>= 2),Rscript --vanilla scripts/doctor.R,WGCNA,1.74,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+hdWGCNA,GitHub,单细胞共表达网络,scRNA,GNU GPLv3,Rscript --vanilla scripts/doctor.R,hdWGCNA,0.4.13,099a331b2d93e39b349f381905d422bfd11f97b2,https://raw.githubusercontent.com/smorabit/hdWGCNA/099a331b2d93e39b349f381905d422bfd11f97b2/DESCRIPTION,R
+Quarto,conda,可复现报告生成,通用,MIT,quarto --version,quarto,1.11.9,,https://api.anaconda.org/package/conda-forge/quarto,metadata
+shinyngs,GitHub,交互式 RNA-seq 报告,RNA-seq,AGPL (>= 3),Rscript --vanilla scripts/doctor.R,shinyngs,3.3.1,aca79b00bf831263a966621fe223a2a939b2fd9b,https://raw.githubusercontent.com/pinin4fjords/shinyngs/aca79b00bf831263a966621fe223a2a939b2fd9b/DESCRIPTION,R
+dorothea,Bioconductor,转录因子调控网络先验,RNA-seq,GPL-3 + file LICENSE,Rscript --vanilla scripts/doctor.R,dorothea,1.23.0,,https://bioconductor.org/packages/3.23/data/experiment/src/contrib/PACKAGES.rds,R
+xCell,GitHub,免疫/基质细胞浸润估计,RNA-seq,GPL-3,Rscript --vanilla scripts/doctor.R,xCell,1.1.0,20e2919eefd37e15af35f29f4944e30697098a28,https://raw.githubusercontent.com/dviraran/xCell/20e2919eefd37e15af35f29f4944e30697098a28/DESCRIPTION,R
+MCPcounter,GitHub,免疫细胞去卷积,RNA-seq,GPL-3,Rscript --vanilla scripts/doctor.R,MCPcounter,1.2.0,b6eac73e91c246fcff0bb1a5c68a816cd588fc48,https://raw.githubusercontent.com/ebecht/MCPcounter/b6eac73e91c246fcff0bb1a5c68a816cd588fc48/Source/DESCRIPTION,R
+immunedeconv,GitHub,多种免疫去卷积方法统一接口,RNA-seq,GPL-2 + file LICENSE,Rscript --vanilla scripts/doctor.R,immunedeconv,2.1.4,b3fce49bb27b5ae14127e98d94ec95b75b57f94b,https://raw.githubusercontent.com/omnideconv/immunedeconv/b3fce49bb27b5ae14127e98d94ec95b75b57f94b/DESCRIPTION,R
+glmnet,CRAN,LASSO/弹性网模型,RNA-seq,GPL-2,Rscript --vanilla scripts/doctor.R,glmnet,5.2,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+randomForest,CRAN,随机森林,RNA-seq;16S;代谢组,GPL (>= 2),Rscript --vanilla scripts/doctor.R,randomForest,4.7-1.2,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+pROC,CRAN,ROC 曲线与 AUC,RNA-seq;16S;代谢组,GPL (>= 3),Rscript --vanilla scripts/doctor.R,pROC,1.19.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+cutadapt,conda,引物/接头修剪,16S,MIT,cutadapt --version,cutadapt,5.2,,https://pypi.org/pypi/cutadapt/json,metadata
+dada2,Bioconductor,ASV 去噪与注释,16S,LGPL-2,Rscript --vanilla scripts/doctor.R,dada2,1.40.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+VSEARCH,conda,序列聚类与比对,16S,GPL-3.0-or-later OR BSD-2-Clause,vsearch --version,vsearch,2.33.0,,https://api.anaconda.org/package/bioconda/vsearch,metadata
+decontam,Bioconductor,污染序列识别,16S,Artistic-2.0,Rscript --vanilla scripts/doctor.R,decontam,1.32.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+barrnap,conda,rRNA 基因预测,16S,GPLv3,barrnap --version,barrnap,1.10.6,,https://api.anaconda.org/package/bioconda/barrnap,metadata
+Porechop_ABI,conda,长读接头去除,16S,GPL-3.0-or-later,porechop_abi --version,porechop_abi,0.5.1,,https://api.anaconda.org/package/bioconda/porechop_abi,metadata
+Savont,conda,长读扩增子分类,16S,MIT,savont --help,savont,0.9.1,,https://api.anaconda.org/package/bioconda/savont,metadata
+SINTAX,conda,分类学注释,16S,GPL-3.0-or-later OR BSD-2-Clause,vsearch --help,vsearch,2.33.0,,https://api.anaconda.org/package/bioconda/vsearch,metadata
+QIIME2,conda,扩增子全流程,16S,BSD-3-Clause,qiime --version,QIIME2,,5b1747c6e59a07682546f38b90f2931dff35e265,https://github.com/qiime2/qiime2/blob/5b1747c6e59a07682546f38b90f2931dff35e265/LICENSE,upstream
+assignSH,conda,UNITE 分类注释,16S,MIT (nf-core workflow only),核对 nf-core/ampliseq 的 UNITE SH 输出和数据库条款,assignSH,,1a94ab4d0e084230b66cfca3dfe12a78f2d441e7,https://github.com/nf-core/ampliseq/blob/1a94ab4d0e084230b66cfca3dfe12a78f2d441e7/LICENSE,upstream
+HMMER,conda,序列比对与搜索,16S,BSD,hmmscan -h,hmmer,3.4,,https://api.anaconda.org/package/bioconda/hmmer,metadata
+MAFFT,conda,多序列比对,16S,BSD,mafft --version,mafft,7.525,,https://api.anaconda.org/package/bioconda/mafft,metadata
+EPA-NG,conda,系统发育定位,16S,GNU Affero General Public License v3.0,epa-ng --version,epa-ng,0.3.8,,https://api.anaconda.org/package/bioconda/epa-ng,metadata
+Gappa,conda,系统发育定位结果整理,16S,GPL-3.0-only,gappa --version,gappa,0.9.0,,https://api.anaconda.org/package/bioconda/gappa,metadata
+Sidle,conda,多区域扩增子分析,16S,BSD-3-Clause,qiime sidle --help,Sidle,,a1df3223465a606e2670b87340a6eb48c4a60e1c,https://github.com/jwdebelius/q2-sidle/blob/a1df3223465a606e2670b87340a6eb48c4a60e1c/LICENSE,upstream
+Emperor,conda,排序结果交互可视化,16S,BSD-3-Clause,emperor --version,emperor,1.0.5,,https://pypi.org/pypi/emperor/json,metadata
+ANCOM,conda,差异丰度分析,16S,BSD-3-Clause,qiime composition ancom --help,ANCOM,,5260db2a27cd07ce55048e86602170f63d08a891,https://github.com/qiime2/q2-composition/blob/5260db2a27cd07ce55048e86602170f63d08a891/LICENSE,upstream
+ANCOMBC,Bioconductor,ANCOM-BC 差异丰度,16S,Artistic-2.0,Rscript --vanilla scripts/doctor.R,ANCOMBC,2.14.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+vegan,CRAN,生态统计（多样性/排序/检验）,16S,GPL-2,Rscript --vanilla scripts/doctor.R,vegan,2.7-8,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+phyloseq,Bioconductor,微生物组数据对象与分析,16S,AGPL-3,Rscript --vanilla scripts/doctor.R,phyloseq,1.56.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+TreeSummarizedExperiment,Bioconductor,带树结构的数据容器,16S,GPL (>= 2),Rscript --vanilla scripts/doctor.R,TreeSummarizedExperiment,2.20.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+mia,Bioconductor,微生物组分析工具集,16S,Artistic-2.0 | file LICENSE,Rscript --vanilla scripts/doctor.R,mia,1.20.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+miaViz,Bioconductor,微生物组可视化,16S,Artistic-2.0 | file LICENSE,Rscript --vanilla scripts/doctor.R,miaViz,1.20.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+microbiome,Bioconductor,微生物组分析工具,16S,BSD_2_clause + file LICENSE,Rscript --vanilla scripts/doctor.R,microbiome,1.34.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+microeco,CRAN,微生物群落生态分析,16S,GPL-3,Rscript --vanilla scripts/doctor.R,microeco,2.5.0,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+ggClusterNet,GitHub,微生物共现网络可视化,16S,UNRESOLVED (DESCRIPTION contains a question),Rscript --vanilla scripts/doctor.R,ggClusterNet,2.00,c82a2d722126cd1c1f0df5bccc7b32f8818f5473,https://raw.githubusercontent.com/taowenmicro/ggClusterNet/c82a2d722126cd1c1f0df5bccc7b32f8818f5473/DESCRIPTION,R
+picante,CRAN,群落系统发育多样性,16S,GPL-2,Rscript --vanilla scripts/doctor.R,picante,1.8.4,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+ape,CRAN,系统发育与聚类,16S,GPL-2 | GPL-3,Rscript --vanilla scripts/doctor.R,ape,5.8-1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+ggtree,Bioconductor,系统发育树可视化,16S,Artistic-2.0,Rscript --vanilla scripts/doctor.R,ggtree,4.2.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+Maaslin2,Bioconductor,多变量差异丰度,16S,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,Maaslin2,1.26.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+LimROTS,Bioconductor,差异丰度分析,16S,GPL (>= 2),Rscript --vanilla scripts/doctor.R,LimROTS,1.4.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+ALDEx2,Bioconductor,组成数据差异分析,16S,GPL (>= 3),Rscript --vanilla scripts/doctor.R,ALDEx2,1.44.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+LinDA,CRAN,组成数据差异分析,16S,GPL-3,Rscript --vanilla scripts/doctor.R,MicrobiomeStat,1.4,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+benchdamic,Bioconductor,差异丰度方法评测,16S,Artistic-2.0,Rscript --vanilla scripts/doctor.R,benchdamic,1.18.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+lefser,Bioconductor,LEfSe 差异物种,16S,Artistic-2.0,Rscript --vanilla scripts/doctor.R,lefser,1.22.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+OMA,reference,微生物组工作流教材,16S,"Reference book only, no redistribution",核对教材与 mia 对应章节,OMA,,,https://microbiome.github.io/OMA/,terms
+RPCA,Bioconductor,稳健 PCA,16S,Artistic-2.0 | file LICENSE,mia::getRPCA,mia,1.20.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+PICRUSt2,conda,功能预测,16S,GPL-3,picrust2_pipeline.py --help,PICRUSt2,,d8335a0fb6a36ea7bf05ffbf1626f2809ecc27e4,https://github.com/picrust/picrust2/blob/d8335a0fb6a36ea7bf05ffbf1626f2809ecc27e4/LICENSE,upstream
+FAPROTAX,conda,生态功能注释,16S,"Custom: retain notices, mark modifications, no endorsement",collapse_table.py --help,FAPROTAX,,,https://pages.uoregon.edu/slouca/LoucaLab/archive/FAPROTAX/lib/php/index.php?section=License,terms
+Tax4Fun2,GitHub,功能预测,16S,GPL v3,Rscript --vanilla scripts/doctor.R,Tax4Fun2,1.1.5,71bbb24633911e2078f0f3393810d5aeab1b5078,https://raw.githubusercontent.com/ZihaoShu/Tax4Fun2/71bbb24633911e2078f0f3393810d5aeab1b5078/Tax4Fun2_1.1.5.tar.gz,R
+BugBase,命令行,表型预测,16S,UNRESOLVED: no grant in README,run.bugbase.r --help,BugBase,,,https://github.com/knights-lab/BugBase/blob/083790c4c5a90c198f3ee3d0d1a577a03fe05d3e/README.md,terms
+MicroPITA,命令行,代表性样本选择,16S,UNRESOLVED: no grant in README,micropita.py --help,MicroPITA,,,https://github.com/biobakery/micropita/blob/19b8b65b9d828913d65459440ec1ccfe58959af9/README.md,terms
+SparCC,conda,组成数据相关推断,16S,MIT,SparCC.py --help,sparcc,0.1.0,,https://api.anaconda.org/package/bioconda/sparcc,metadata
+SpiecEasi,Bioconductor,稀疏逆协方差网络,16S,GPL (>= 3),Rscript --vanilla scripts/doctor.R,SpiecEasi,2.0.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+xcms,Bioconductor,质谱峰检测与对齐,代谢组,GPL (>= 2) + file LICENSE,Rscript --vanilla scripts/doctor.R,xcms,4.10.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+MsExperiment,Bioconductor,质谱实验数据容器,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,MsExperiment,1.14.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+Spectra,Bioconductor,质谱谱图数据容器,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,Spectra,1.22.2,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+MsFeatures,Bioconductor,质谱特征聚合,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,MsFeatures,1.20.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+MetaboCoreUtils,Bioconductor,代谢组基础工具,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,MetaboCoreUtils,1.20.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+notame,Bioconductor,非靶向代谢组流程,代谢组,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,notame,1.2.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+pyOpenMS,PyPI,质谱数据处理,代谢组,BSD-3-Clause,"python -c ""import pyopenms""",pyopenms,3.6.0,,https://pypi.org/pypi/pyopenms/json,metadata
+nf-core/metaboigniter,命令行,代谢组 Nextflow 流程,代谢组,MIT,nextflow run nf-core/metaboigniter --help,nf-core/metaboigniter,,e0e612cb24a674bdc637df95cf4d5bfc2ec4ebc8,https://github.com/nf-core/metaboigniter/blob/e0e612cb24a674bdc637df95cf4d5bfc2ec4ebc8/LICENSE,upstream
+MetaboAnnotation,Bioconductor,代谢物注释,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,MetaboAnnotation,1.16.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+CompoundDb,Bioconductor,化合物数据库接口,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,CompoundDb,1.16.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+AnnotationHub,Bioconductor,注释资源获取,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,AnnotationHub,4.2.2,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+MassBank,database,MassBank 谱图库,代谢组,"Per record LICENSE, example CC0 only",核对数据版本、逐条许可和校验和,MassBank,,,https://massbank.eu/MassBank/RecordDisplay?id=MSBNK-NaToxAq-NA002537&raw=,terms
+HMDB,database,HMDB 代谢物数据库,代谢组,Commercial use requires permission,核对数据版本、逐条许可和校验和,HMDB,,,https://www.hmdb.ca/downloads,terms
+KEGG,database,KEGG 化合物/通路数据库,代谢组;16S,Non-academic license required,核对数据版本、逐条许可和校验和,KEGG,,,https://www.genome.jp/kegg/legal.html,terms
+LIPID MAPS,database,脂质数据库,代谢组,CC BY 4.0 (databases),核对数据版本、逐条许可和校验和,LIPID MAPS,,,https://www.lipidmaps.org/terms-of-use,terms
+SpectriPy,Bioconductor,Spectra 与 Python 桥接,代谢组,Artistic-2.0,Rscript --vanilla scripts/doctor.R,SpectriPy,1.2.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+RuSirius,GitHub,SIRIUS 注释封装,代谢组,Apache License 2.0,Rscript --vanilla scripts/doctor.R,RuSirius,1.1.0,92190aaa302ccbe779da781809ecba8c5e489d78,https://raw.githubusercontent.com/rformassspectrometry/RuSirius/92190aaa302ccbe779da781809ecba8c5e489d78/DESCRIPTION,R
+SIRIUS,命令行,代谢物结构注释,代谢组,Custom academic/commercial terms,sirius --version,SIRIUS,,,https://v6.docs.sirius-ms.io/account-and-license/,terms
+FingerID,命令行,代谢物结构预测,代谢组,"SIRIUS web service terms, account required",核对 CSI:FingerID 服务授权（本地禁用）,FingerID,,,https://v6.docs.sirius-ms.io/account-and-license/,terms
+MS2Query,PyPI,谱图相似性注释,代谢组,Apache Software License 2.0,"python -c ""import ms2query""",ms2query,1.5.4,,https://pypi.org/pypi/ms2query/json,metadata
+ropls,Bioconductor,多元统计（PCA/PLS-DA/OPLS-DA）,代谢组,CeCILL,Rscript --vanilla scripts/doctor.R,ropls,1.44.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+mixOmics,Bioconductor,多组学整合与多元统计,代谢组;多组学,GPL (>= 2),Rscript --vanilla scripts/doctor.R,mixOmics,6.36.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+MetaboAnalystR,GitHub,代谢组分析流程,代谢组,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,MetaboAnalystR,4.3.0,bf662b5e29a62d1e9af68ee24c2f9f46d78bc693,https://raw.githubusercontent.com/xia-lab/MetaboAnalystR/bf662b5e29a62d1e9af68ee24c2f9f46d78bc693/DESCRIPTION,R
+Mfuzz,Bioconductor,模糊聚类,代谢组,GPL-2,Rscript --vanilla scripts/doctor.R,Mfuzz,2.72.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+circlize,CRAN,和弦图/环形图,代谢组;通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,circlize,0.4.18,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+ggVennDiagram,CRAN,Venn 图,代谢组;通用,GPL-3,Rscript --vanilla scripts/doctor.R,ggVennDiagram,1.5.7,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+UpSetR,CRAN,UpSet 图,代谢组;通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,UpSetR,1.4.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+STARsolo,conda,单细胞比对定量,scRNA,GPLv3,STAR --version,star,2.7.11b,,https://api.anaconda.org/package/bioconda/star,metadata
+alevin-fry,conda,单细胞定量,scRNA,BSD 3-Clause,alevin-fry --version,alevin-fry,0.19.0,,https://api.anaconda.org/package/bioconda/alevin-fry,metadata
+Simpleaf,conda,单细胞定量流程,scRNA,BSD-3-Clause,simpleaf --version,simpleaf,0.31.0,,https://api.anaconda.org/package/bioconda/simpleaf,metadata
+qcatch,conda,单细胞定量质控,scRNA,BSD-3-Clause,qcatch --help,qcatch,0.2.14,,https://api.anaconda.org/package/bioconda/qcatch,metadata
+Kallisto-bustools,conda,单细胞定量,scRNA,"BSD-2-Clause ""Simplified"" License",bustools version,bustools,0.45.1,,https://api.anaconda.org/package/bioconda/bustools,metadata
+Cell Ranger,命令行,10x 单细胞定量,scRNA,10x EULA,cellranger --version,Cell Ranger,,,https://www.10xgenomics.com/products/cell-ranger/downloads/eula,terms
+CellBender,conda,单细胞去背景,scRNA,BSD (3-Clause),cellbender --version,cellbender,0.4.0,,https://pypi.org/pypi/cellbender/json,metadata
+Seurat,CRAN,单细胞分析,scRNA;空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,Seurat,6.0.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+scanpy,PyPI,单细胞分析,scRNA,BSD-3-Clause,"python -c ""import scanpy""",scanpy,1.13.1,,https://pypi.org/pypi/scanpy/json,metadata
+SCTransform,CRAN,单细胞方差稳定标准化,scRNA;空间,GPL-3 | file LICENSE,Rscript --vanilla scripts/doctor.R,sctransform,0.4.3,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+harmony,CRAN,批次整合,scRNA;空间,GPL-3,Rscript --vanilla scripts/doctor.R,harmony,2.0.5,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+scVI,PyPI,深度生成模型整合,scRNA,BSD-3-Clause,"python -c ""import scvi""",scvi-tools,1.5.3,,https://pypi.org/pypi/scvi-tools/json,metadata
+BBKNN,PyPI,批次整合,scRNA,MIT License,"python -c ""import bbknn""",bbknn,1.6.0,,https://pypi.org/pypi/bbknn/json,metadata
+scANVI,PyPI,半监督整合与注释,scRNA,BSD-3-Clause,"python -c ""from scvi.model import SCANVI""",scvi-tools,1.5.3,,https://pypi.org/pypi/scvi-tools/json,metadata
+SingleR,Bioconductor,单细胞类型注释,scRNA;空间,GPL-3,Rscript --vanilla scripts/doctor.R,SingleR,2.14.2,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+CellTypist,PyPI,单细胞类型注释,scRNA,MIT,"python -c ""import celltypist""",CellTypist,,fe357564a6625d3b1732a022fd39f18e55696e80,https://github.com/Teichlab/celltypist/blob/fe357564a6625d3b1732a022fd39f18e55696e80/LICENSE,upstream
+scType,GitHub,marker 数据库注释,scRNA,GPL-3,Rscript --vanilla scripts/doctor.R,scType,,630e15cf1e51f2612eda4ad0406dfb17503fa8c9,https://raw.githubusercontent.com/IanevskiAleksandr/sc-type/630e15cf1e51f2612eda4ad0406dfb17503fa8c9/LICENSE,R
+CellAssign,PyPI,marker 矩阵注释,scRNA,BSD-3-Clause,"python -c ""from scvi.external import CellAssign""",scvi-tools,1.5.3,,https://pypi.org/pypi/scvi-tools/json,metadata
+MAST,Bioconductor,单细胞差异表达,scRNA,GPL (>= 2),Rscript --vanilla scripts/doctor.R,MAST,1.38.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+AggregateExpression,CRAN,伪批量聚合,scRNA,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,Seurat,6.0.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+FindMarkers,CRAN,单细胞 marker 鉴定,scRNA,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,Seurat,6.0.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+FindConservedMarkers,CRAN,跨组保守 marker,scRNA,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,Seurat,6.0.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+CellPhoneDB,PyPI,受配体互作推断,scRNA;空间,MIT,"python -c ""import cellphonedb""",cellphonedb,5.0.1,,https://pypi.org/pypi/cellphonedb/json,metadata
+pySCENIC,PyPI,转录因子调控子推断,scRNA,GPL-3.0+,"python -c ""import pyscenic""",pyscenic,0.12.1,,https://pypi.org/pypi/pyscenic/json,metadata
+infercnv,Bioconductor,拷贝数推断,scRNA;空间,BSD_3_clause + file LICENSE,Rscript --vanilla scripts/doctor.R,infercnv,1.28.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+infercnvpy,PyPI,拷贝数推断,scRNA;空间,BSD-3-Clause,"python -c ""import infercnvpy""",infercnvpy,0.7.0,,https://pypi.org/pypi/infercnvpy/json,metadata
+scVelo,PyPI,RNA 速度,scRNA,BSD-3-Clause,"python -c ""import scvelo""",scvelo,0.3.4,,https://pypi.org/pypi/scvelo/json,metadata
+PAGA,PyPI,细胞群连接图,scRNA,BSD-3-Clause,"python -c ""from scanpy.tl import paga""",scanpy,1.13.1,,https://pypi.org/pypi/scanpy/json,metadata
+monocle3,GitHub,拟时序轨迹,scRNA;空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,monocle3,1.4.27,536f1033d6de7c957f26a1f403f81efbd825e0db,https://raw.githubusercontent.com/cole-trapnell-lab/monocle3/536f1033d6de7c957f26a1f403f81efbd825e0db/DESCRIPTION,R
+CellChat,GitHub,细胞通讯,scRNA,GPL-3,Rscript --vanilla scripts/doctor.R,CellChat,2.2.0.9001,75253cd0c9e68410e6e721a6d3a0419a1d7e358f,https://raw.githubusercontent.com/jinworks/CellChat/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/DESCRIPTION,R
+liana,GitHub,受配体方法整合,scRNA,GPL-3 + file LICENSE,Rscript --vanilla scripts/doctor.R,liana,0.1.14,6cab46c54234f861ea176c3de77c4b8aa45ecb3d,https://raw.githubusercontent.com/saezlab/liana/6cab46c54234f861ea176c3de77c4b8aa45ecb3d/DESCRIPTION,R
+nichenetr,GitHub,配体-靶基因调控,scRNA,GPL-3,Rscript --vanilla scripts/doctor.R,nichenetr,2.2.1.1,66f90d5eeafef280b2b2f339b3fd70ffec1781dd,https://raw.githubusercontent.com/saeyslab/nichenetr/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/DESCRIPTION,R
+scCODA,PyPI,细胞比例差异检验,scRNA,BSD,"python -c ""import sccoda""",sccoda,0.1.9,,https://pypi.org/pypi/sccoda/json,metadata
+propeller,Bioconductor,细胞比例差异检验,scRNA,GPL-3,Rscript --vanilla scripts/doctor.R,speckle,1.12.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+AUCell,Bioconductor,基因集活性打分,scRNA,GPL-3,Rscript --vanilla scripts/doctor.R,AUCell,1.34.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+UCell,Bioconductor,基因集活性打分,scRNA,GPL-3 + file LICENSE,Rscript --vanilla scripts/doctor.R,UCell,2.16.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+scMetabolism,GitHub,单细胞代谢活性评分,scRNA,GPL-3,Rscript --vanilla scripts/doctor.R,scMetabolism,0.2.2,59d6d2b35482013a0ad8bc4db9d588aa8bb37b75,https://raw.githubusercontent.com/wu-yc/scMetabolism/59d6d2b35482013a0ad8bc4db9d588aa8bb37b75/DESCRIPTION,R
+SoupX,CRAN,环境 RNA 校正,scRNA,GPL-2,Rscript --vanilla scripts/doctor.R,SoupX,1.6.2,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+scrublet,PyPI,双细胞检测,scRNA,MIT,"python -c ""import scrublet""",scrublet,,67f8ecbad14e8e1aa9c89b43dac6638cebe38640,https://github.com/swolock/scrublet/blob/67f8ecbad14e8e1aa9c89b43dac6638cebe38640/LICENSE,upstream
+DoubletFinder,GitHub,双细胞检测,scRNA,CC0,Rscript --vanilla scripts/doctor.R,DoubletFinder,2.0.6,1b244d8f0d54b4b1cb4365639931bbb16f01e1cd,https://raw.githubusercontent.com/chris-mcginnis-ucsf/DoubletFinder/1b244d8f0d54b4b1cb4365639931bbb16f01e1cd/DESCRIPTION,R
+Space Ranger,命令行,空间转录组定量,空间,10x software terms,spaceranger --version,Space Ranger,,,https://www.10xgenomics.com/support/software/space-ranger/downloads/space-ranger-installation,terms
+Cellpose,PyPI,细胞分割,空间,BSD,"python -c ""import cellpose""",cellpose,4.2.1.1,,https://pypi.org/pypi/cellpose/json,metadata
+bin2cell,PyPI,bin 级空间数据处理,空间,MIT License,"python -c ""import bin2cell""",bin2cell,0.3.5,,https://pypi.org/pypi/bin2cell/json,metadata
+nf-core/spatialvi,命令行,空间转录组 Nextflow 流程,空间,MIT,nextflow run nf-core/spatialvi --help,nf-core/spatialvi,,8413b77f45e9f9d9a00a30218a1ffa59ae243ad2,https://github.com/nf-core/spatialvi/blob/8413b77f45e9f9d9a00a30218a1ffa59ae243ad2/LICENSE,upstream
+scrapper,Bioconductor,空间转录组 QC 与分析,空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,scrapper,1.6.3,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+SpotSweeper,Bioconductor,spot 局部异常检测,空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,SpotSweeper,1.8.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+ggspavis,Bioconductor,空间可视化,空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,ggspavis,1.18.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+scater,Bioconductor,单细胞/空间 QC 与可视化,空间,GPL-3,Rscript --vanilla scripts/doctor.R,scater,1.40.2,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+BayesSpace,Bioconductor,空间域识别,空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,BayesSpace,1.22.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+Banksy,Bioconductor,空间域聚类,空间,Academic MIT - commercial restrictions (LICENSE),Rscript --vanilla scripts/doctor.R,Banksy,1.8.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+CellCharter,PyPI,空间聚类,空间,BSD-3-Clause,"python -c ""import cellcharter""",cellcharter,0.4.0,,https://pypi.org/pypi/cellcharter/json,metadata
+SpaGCN,PyPI,空间域识别,空间,MIT License,"python -c ""import SpaGCN""",spagcn,1.2.7,,https://pypi.org/pypi/spagcn/json,metadata
+STAGATE,PyPI,空间域识别,空间,MIT,"python -c ""import STAGATE""",STAGATE,,d6dd9f4747ff4f0356347ee9f662d9404bd68143,https://github.com/zhanglabtools/STAGATE/blob/d6dd9f4747ff4f0356347ee9f662d9404bd68143/LICENSE,upstream
+Squidpy,PyPI,空间邻域/共定位/受配体,空间,BSD-3-Clause,"python -c ""import squidpy""",squidpy,1.8.5,,https://pypi.org/pypi/squidpy/json,metadata
+SPARK-X,GitHub,空间可变基因,空间,GPL-3,Rscript --vanilla scripts/doctor.R,SPARK,1.1.1,a8b4bf27b804604dfda53da42992f100b8e4e727,https://raw.githubusercontent.com/xzhoulab/SPARK/a8b4bf27b804604dfda53da42992f100b8e4e727/DESCRIPTION,R
+SPARK,GitHub,空间可变基因,空间,GPL-3,Rscript --vanilla scripts/doctor.R,SPARK,1.1.1,a8b4bf27b804604dfda53da42992f100b8e4e727,https://raw.githubusercontent.com/xzhoulab/SPARK/a8b4bf27b804604dfda53da42992f100b8e4e727/DESCRIPTION,R
+SpatialDE,PyPI,空间可变基因,空间,MIT,"python -c ""import SpatialDE""",spatialde,1.1.3,,https://pypi.org/pypi/spatialde/json,metadata
+cell2location,PyPI,空间去卷积,空间,"Apache License, Version 2.0","python -c ""import cell2location""",cell2location,0.1.5,,https://pypi.org/pypi/cell2location/json,metadata
+RCTD,Bioconductor,空间去卷积,空间,GPL (>= 3),Rscript --vanilla scripts/doctor.R,spacexr,1.4.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+Tangram,PyPI,单细胞到空间映射,空间,BSD-3-Clause,"python -c ""import tangram""",Tangram,,4c68995a418f41dc8caef567598c4d9b47781a13,https://github.com/broadinstitute/Tangram/blob/4c68995a418f41dc8caef567598c4d9b47781a13/LICENSE.md,upstream
+Stereoscope,PyPI,空间去卷积,空间,BSD-3-Clause,"python -c ""from scvi.external import RNAStereoscope""",scvi-tools,1.5.3,,https://pypi.org/pypi/scvi-tools/json,metadata
+clustermole,CRAN,细胞类型注释,空间,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,clustermole,1.2.0,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+monocle2,Bioconductor,拟时序轨迹,空间,Artistic-2.0,Rscript --vanilla scripts/doctor.R,monocle,2.40.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+msigdb,Bioconductor,肿瘤/功能基因集,空间;RNA-seq,CC BY 4.0,Rscript --vanilla scripts/doctor.R,msigdb,1.20.0,,https://bioconductor.org/packages/3.23/data/experiment/src/contrib/PACKAGES.rds,R
+Scanorama,PyPI,多样本整合,空间,MIT,"python -c ""import scanorama""",scanorama,1.7.4,,https://pypi.org/pypi/scanorama/json,metadata
+SPATA2,GitHub,空间转录组分析,空间,GPL-3,Rscript --vanilla scripts/doctor.R,SPATA2,3.1.4,17c632fc4d6f28240fd29b42c84642784a227a8d,https://raw.githubusercontent.com/theMILOlab/SPATA2/17c632fc4d6f28240fd29b42c84642784a227a8d/DESCRIPTION,R
+MOFA2,Bioconductor,多组学因子分析,多组学,LGPL-3 (LICENSE),Rscript --vanilla scripts/doctor.R,MOFA2,1.22.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+OmicsPLS,CRAN,O2PLS 整合,多组学,GPL-3,Rscript --vanilla scripts/doctor.R,OmicsPLS,2.1.0,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+iCluster,Bioconductor,多组学聚类分型,多组学,GPL (>= 2),Rscript --vanilla scripts/doctor.R,iClusterPlus,1.48.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+SNFtool,CRAN,相似性网络融合,多组学,GPL,Rscript --vanilla scripts/doctor.R,SNFtool,2.3.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+Cytoscape,命令行,网络可视化,通用,LGPL,cytoscape --version,Cytoscape,,,https://cytoscape.org/download.php,terms
+ComplexHeatmap,Bioconductor,复杂热图,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,ComplexHeatmap,2.28.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+ggplot2,CRAN,统计绘图,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,ggplot2,4.0.5,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+patchwork,CRAN,图形拼接,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,patchwork,1.3.2,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+ggsci,CRAN,期刊配色,通用,GPL (>= 3),Rscript --vanilla scripts/doctor.R,ggsci,5.2.0,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+Nextflow,conda,工作流引擎,通用,Apache-2.0,nextflow -version,nextflow,26.10.8,,https://api.anaconda.org/package/bioconda/nextflow,metadata
+Snakemake,conda,工作流引擎,通用,MIT,snakemake --version,snakemake,9.27.2,,https://pypi.org/pypi/snakemake/json,metadata
+mamba,conda,快速包管理,通用,BSD-3-Clause,mamba --version,mamba,2.10.0,,https://api.anaconda.org/package/conda-forge/mamba,metadata
+renv,CRAN,R 包环境锁定,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,renv,1.3.1,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+BiocManager,CRAN,R 依赖与参考实现,通用,Artistic-2.0,Rscript --vanilla scripts/doctor.R,BiocManager,1.30.27,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+ChIPseeker,Bioconductor,R 依赖与参考实现,通用,Artistic-2.0,Rscript --vanilla scripts/doctor.R,ChIPseeker,1.48.1,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+MicrobiomeAnalystR,GitHub,R 依赖与参考实现,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,MicrobiomeAnalystR,2.0,d6d4326ce51389fb2ec476752775e3a0dc247afb,https://raw.githubusercontent.com/xia-lab/MicrobiomeAnalystR/d6d4326ce51389fb2ec476752775e3a0dc247afb/DESCRIPTION,R
+SCENIC,GitHub,R 依赖与参考实现,通用,GPL-3,Rscript --vanilla scripts/doctor.R,SCENIC,1.3.1,7a74341745cecd3505310c6c5755cad456756cf9,https://raw.githubusercontent.com/aertslab/SCENIC/7a74341745cecd3505310c6c5755cad456756cf9/LICENSE,R
+digest,CRAN,R 依赖与参考实现,通用,GPL (>= 2),Rscript --vanilla scripts/doctor.R,digest,0.6.39,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+maftools,Bioconductor,R 依赖与参考实现,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,maftools,2.28.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R
+qiime2R,GitHub,R 依赖与参考实现,通用,MIT,Rscript --vanilla scripts/doctor.R,qiime2R,0.99.6,fb7a907fcf7db00762acfaec4c041b652906beaa,https://raw.githubusercontent.com/jbisanz/qiime2R/fb7a907fcf7db00762acfaec4c041b652906beaa/DESCRIPTION,R
+reactome.db,Bioconductor,R 依赖与参考实现,通用,CC BY 4.0,Rscript --vanilla scripts/doctor.R,reactome.db,1.96.0,,https://bioconductor.org/packages/3.23/data/annotation/src/contrib/PACKAGES.rds,R
+remotes,CRAN,R 依赖与参考实现,通用,MIT + file LICENSE,Rscript --vanilla scripts/doctor.R,remotes,2.5.0,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+MuSiC,GitHub,多供体单细胞参考的 bulk 去卷积（主）,bulk+scRNA联合,GPL (>= 3),Rscript --vanilla scripts/doctor.R,MuSiC,1.0.0,f21fe67f5670d5e9fca0ad7550abaae3423eb59c,https://raw.githubusercontent.com/xuranw/MuSiC/f21fe67f5670d5e9fca0ad7550abaae3423eb59c/DESCRIPTION,R
+BisqueRNA,CRAN,bulk 去卷积独立交叉核对（副）,bulk+scRNA联合,GPL-3,Rscript --vanilla scripts/doctor.R,BisqueRNA,1.0.5,,https://cloud.r-project.org/src/contrib/PACKAGES.rds,R
+muscat,Bioconductor,pseudo-bulk 差异表达,bulk+scRNA联合,GPL-3,Rscript --vanilla scripts/doctor.R,muscat,1.26.0,,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,R

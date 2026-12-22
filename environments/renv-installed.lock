@@ -1,0 +1,5561 @@
+{
+  "R": {
+    "Version": "4.6.1",
+    "Repositories": [
+      {
+        "Name": "CRAN",
+        "URL": "https://cloud.r-project.org"
+      }
+    ]
+  },
+  "Bioconductor": {
+    "Version": "3.23"
+  },
+  "Packages": {
+    "ALDEx2": {
+      "Package": "ALDEx2",
+      "Version": "1.44.0",
+      "Source": "Bioconductor",
+      "biocViews": "DifferentialExpression, RNASeq, Transcriptomics, GeneExpression, DNASeq, ChIPSeq, Bayesian, Sequencing, Software, Microbiome, Metagenomics, ImmunoOncology, Scale simulation, Posterior p-value",
+      "License": "GPL (>=3)",
+      "Repository": "Bioconductor 3.23"
+    },
+    "ANCOMBC": {
+      "Package": "ANCOMBC",
+      "Version": "2.14.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "DifferentialExpression, Microbiome, Normalization, Sequencing, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "AUCell": {
+      "Package": "AUCell",
+      "Version": "1.34.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "SingleCell, GeneSetEnrichment, Transcriptomics, Transcription, GeneExpression, WorkflowStep, Normalization",
+      "Repository": "Bioconductor 3.23"
+    },
+    "AnnotationDbi": {
+      "Package": "AnnotationDbi",
+      "Version": "1.74.0",
+      "Source": "Bioconductor",
+      "biocViews": "Annotation, Microarray, Sequencing, GenomeAnnotation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "AnnotationFilter": {
+      "Package": "AnnotationFilter",
+      "Version": "1.36.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, Infrastructure, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "AnnotationHub": {
+      "Package": "AnnotationHub",
+      "Version": "4.2.2",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataImport, GUI, ThirdPartyClient",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/AnnotationHub",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "982a32f3b0f9fbe486ee0a4cabffa794398b3f35"
+    },
+    "BBmisc": {
+      "Package": "BBmisc",
+      "Version": "1.13.2",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "BH": {
+      "Package": "BH",
+      "Version": "1.90.0-1",
+      "Source": "Repository",
+      "License": "BSL-1.0",
+      "Repository": "CRAN"
+    },
+    "BSgenome": {
+      "Package": "BSgenome",
+      "Version": "1.80.0",
+      "Source": "Bioconductor",
+      "biocViews": "Genetics, Infrastructure, DataRepresentation, SequenceMatching, Annotation, SNP",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "BayesSpace": {
+      "Package": "BayesSpace",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Software, Clustering, Transcriptomics, GeneExpression, SingleCell, ImmunoOncology, DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Biobase": {
+      "Package": "Biobase",
+      "Version": "2.72.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "BiocBaseUtils": {
+      "Package": "BiocBaseUtils",
+      "Version": "1.14.2",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Software, Infrastructure",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/BiocBaseUtils",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "7b86ff91ee18a1c2ce93a5e42389e4ebd1e3a1f1"
+    },
+    "BiocFileCache": {
+      "Package": "BiocFileCache",
+      "Version": "3.2.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "BiocGenerics": {
+      "Package": "BiocGenerics",
+      "Version": "0.58.1",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "Artistic-2.0",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/BiocGenerics",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "995c7b312290a0776eb7c575b88d6c4d3f8d7524"
+    },
+    "BiocIO": {
+      "Package": "BiocIO",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation,DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "BiocManager": {
+      "Package": "BiocManager",
+      "Version": "1.30.27",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "BiocNeighbors": {
+      "Package": "BiocNeighbors",
+      "Version": "2.6.0",
+      "Source": "Bioconductor",
+      "biocViews": "Clustering, Classification",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "BiocParallel": {
+      "Package": "BiocParallel",
+      "Version": "1.46.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "GPL-2 | GPL-3 | BSL-1.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "BiocSingular": {
+      "Package": "BiocSingular",
+      "Version": "1.28.1",
+      "Source": "Bioconductor",
+      "biocViews": "Software, DimensionReduction, PrincipalComponent",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/BiocSingular",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "6f819465dbf5b279d176240786186a8c9a54750d"
+    },
+    "BiocVersion": {
+      "Package": "BiocVersion",
+      "Version": "3.23.1",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "Artistic-2.0",
+      "Repository": "https://bioc.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/BiocVersion",
+      "RemoteRef": "HEAD",
+      "RemoteSha": "252d7c8f03a39a9b83f6de7e9dbf9a5ee6584365"
+    },
+    "Biostrings": {
+      "Package": "Biostrings",
+      "Version": "2.80.2",
+      "Source": "Bioconductor",
+      "biocViews": "SequenceMatching, Alignment, Sequencing, Genetics, DataImport, DataRepresentation, Infrastructure",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/Biostrings",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "655464c29a43f22bd3e6e40cb4184fcd4ad0fb84"
+    },
+    "BisqueRNA": {
+      "Package": "BisqueRNA",
+      "Version": "1.0.5",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "biocViews": "",
+      "Repository": "CRAN"
+    },
+    "Cairo": {
+      "Package": "Cairo",
+      "Version": "1.7-0",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "CellChat": {
+      "Package": "CellChat",
+      "Version": "2.2.0.9001",
+      "Source": "GitHub",
+      "License": "GPL-3",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "CellChat",
+      "RemoteUsername": "jinworks",
+      "RemoteRef": "75253cd0c9e68410e6e721a6d3a0419a1d7e358f",
+      "RemoteSha": "75253cd0c9e68410e6e721a6d3a0419a1d7e358f"
+    },
+    "ChIPseeker": {
+      "Package": "ChIPseeker",
+      "Version": "1.48.1",
+      "Source": "Bioconductor",
+      "Remotes": "GuangchuangYu/enrichplot",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, ChIPSeq, Software, Visualization, MultipleComparison",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/ChIPseeker",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "75b255fcef40b8273377ed4a2dc751c00bf01572"
+    },
+    "ChemmineR": {
+      "Package": "ChemmineR",
+      "Version": "3.64.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Cheminformatics, BiomedicalInformatics, Pharmacogenetics, Pharmacogenomics, MicrotitrePlateAssay, CellBasedAssays, Visualization, Infrastructure, DataImport, Clustering, Proteomics,Metabolomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "CompQuadForm": {
+      "Package": "CompQuadForm",
+      "Version": "1.4.4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ComplexHeatmap": {
+      "Package": "ComplexHeatmap",
+      "Version": "2.28.0",
+      "Source": "Bioconductor",
+      "biocViews": "Software, Visualization, Sequencing",
+      "License": "MIT + file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "CompoundDb": {
+      "Package": "CompoundDb",
+      "Version": "1.16.0",
+      "Source": "Bioconductor",
+      "biocViews": "MassSpectrometry, Metabolomics, Annotation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "DBI": {
+      "Package": "DBI",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "DDRTree": {
+      "Package": "DDRTree",
+      "Version": "0.1.6",
+      "Source": "Repository",
+      "License": "Artistic License 2.0",
+      "Repository": "CRAN"
+    },
+    "DECIPHER": {
+      "Package": "DECIPHER",
+      "Version": "3.8.1",
+      "Source": "Bioconductor",
+      "biocViews": "Clustering, Genetics, Sequencing, DataImport, Visualization, Microarray, QualityControl, qPCR, Alignment, WholeGenome, Microbiome, ImmunoOncology, GenePrediction, Phylogenetics, ComparativeGenomics",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/DECIPHER",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "d31d3ebf2fa00cdc96e07f14a7c99c9b284452ab"
+    },
+    "DESeq2": {
+      "Package": "DESeq2",
+      "Version": "1.52.0",
+      "Source": "Bioconductor",
+      "License": "LGPL (>= 3)",
+      "biocViews": "Sequencing, RNASeq, ChIPSeq, GeneExpression, Transcription, Normalization, DifferentialExpression, Bayesian, Regression, PrincipalComponent, Clustering, ImmunoOncology",
+      "Repository": "Bioconductor 3.23"
+    },
+    "DEoptimR": {
+      "Package": "DEoptimR",
+      "Version": "1.2-2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "DNAcopy": {
+      "Package": "DNAcopy",
+      "Version": "1.86.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "Microarray, CopyNumberVariation",
+      "Repository": "Bioconductor 3.23"
+    },
+    "DOSE": {
+      "Package": "DOSE",
+      "Version": "4.6.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, Visualization, MultipleComparison, GeneSetEnrichment, Pathways, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "DSS": {
+      "Package": "DSS",
+      "Version": "2.60.0",
+      "Source": "Bioconductor",
+      "License": "GPL",
+      "biocViews": "Sequencing, RNASeq, DNAMethylation,GeneExpression, DifferentialExpression,DifferentialMethylation",
+      "Repository": "Bioconductor 3.23"
+    },
+    "DT": {
+      "Package": "DT",
+      "Version": "0.34.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "DelayedArray": {
+      "Package": "DelayedArray",
+      "Version": "0.38.2",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation, Annotation, GenomeAnnotation",
+      "License": "Artistic-2.0",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/DelayedArray",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "63285a4ab9f3b74c894e5f709e9cde408fca78c0"
+    },
+    "DelayedMatrixStats": {
+      "Package": "DelayedMatrixStats",
+      "Version": "1.34.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Infrastructure, DataRepresentation, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Deriv": {
+      "Package": "Deriv",
+      "Version": "4.3.6",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "DescTools": {
+      "Package": "DescTools",
+      "Version": "0.99.60",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "DiagrammeR": {
+      "Package": "DiagrammeR",
+      "Version": "1.0.12",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "DiceKriging": {
+      "Package": "DiceKriging",
+      "Version": "1.6.1",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "DirichletMultinomial": {
+      "Package": "DirichletMultinomial",
+      "Version": "1.54.1",
+      "Source": "Bioconductor",
+      "License": "LGPL-3",
+      "biocViews": "ImmunoOncology, Microbiome, Sequencing, Clustering, Classification, Metagenomics",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/DirichletMultinomial",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "87fc3ae49df6261afad441764267bf71996d72f5"
+    },
+    "DirichletReg": {
+      "Package": "DirichletReg",
+      "Version": "0.7-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "DoubletFinder": {
+      "Package": "DoubletFinder",
+      "Version": "2.0.6",
+      "Source": "GitHub",
+      "License": "CC0",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "DoubletFinder",
+      "RemoteUsername": "chris-mcginnis-ucsf",
+      "RemoteRef": "1b244d8f0d54b4b1cb4365639931bbb16f01e1cd",
+      "RemoteSha": "1b244d8f0d54b4b1cb4365639931bbb16f01e1cd"
+    },
+    "DynDoc": {
+      "Package": "DynDoc",
+      "Version": "1.90.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ReportWriting, Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "EBSeq": {
+      "Package": "EBSeq",
+      "Version": "2.10.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, StatisticalMethod, DifferentialExpression, MultipleComparison, RNASeq, Sequencing",
+      "Repository": "Bioconductor 3.23"
+    },
+    "EDASeq": {
+      "Package": "EDASeq",
+      "Version": "2.46.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Sequencing, RNASeq, Preprocessing, QualityControl, DifferentialExpression",
+      "Repository": "Bioconductor 3.23"
+    },
+    "EnvStats": {
+      "Package": "EnvStats",
+      "Version": "3.1.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "EpiDISH": {
+      "Package": "EpiDISH",
+      "Version": "2.28.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "DNAMethylation, MethylationArray, Epigenetics, DifferentialMethylation, ImmunoOncology",
+      "Repository": "Bioconductor 3.23"
+    },
+    "ExPosition": {
+      "Package": "ExPosition",
+      "Version": "2.11.0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "Exact": {
+      "Package": "Exact",
+      "Version": "3.3",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "ExperimentHub": {
+      "Package": "ExperimentHub",
+      "Version": "3.2.2",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, DataImport, GUI, ThirdPartyClient",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/ExperimentHub",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "9ab42ace054fa6e4e38ee4e297797ba05601ab0b"
+    },
+    "FNN": {
+      "Package": "FNN",
+      "Version": "1.1.4.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "Formula": {
+      "Package": "Formula",
+      "Version": "1.2-6",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "GGally": {
+      "Package": "GGally",
+      "Version": "2.5.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2.0)",
+      "Repository": "CRAN"
+    },
+    "GO.db": {
+      "Package": "GO.db",
+      "Version": "3.23.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "AnnotationData, FunctionalAnnotation"
+    },
+    "GOSemSim": {
+      "Package": "GOSemSim",
+      "Version": "2.38.3",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, GO, Clustering, Pathways, Network, Software",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/GOSemSim",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "6979ad7531563d8d0d91acf450d208fabd93b05d"
+    },
+    "GSEABase": {
+      "Package": "GSEABase",
+      "Version": "1.74.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "GeneExpression, GeneSetEnrichment, GraphAndNetwork, GO, KEGG",
+      "Repository": "Bioconductor 3.23"
+    },
+    "GSVA": {
+      "Package": "GSVA",
+      "Version": "2.6.15",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "FunctionalGenomics, Microarray, RNASeq, Pathways, GeneSetEnrichment",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/GSVA",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "d2fdc554b5578be78a54aa59c50efd62bff46b5a"
+    },
+    "GUniFrac": {
+      "Package": "GUniFrac",
+      "Version": "1.9",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "GeneOverlap": {
+      "Package": "GeneOverlap",
+      "Version": "1.48.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "MultipleComparison, Visualization",
+      "Repository": "Bioconductor 3.23"
+    },
+    "GenomeInfoDb": {
+      "Package": "GenomeInfoDb",
+      "Version": "1.48.0",
+      "Source": "Bioconductor",
+      "biocViews": "Genetics, DataRepresentation, Annotation, GenomeAnnotation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "GenomicAlignments": {
+      "Package": "GenomicAlignments",
+      "Version": "1.48.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataImport, Genetics, Sequencing, RNASeq, SNP, Coverage, Alignment, ImmunoOncology",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "GenomicFeatures": {
+      "Package": "GenomicFeatures",
+      "Version": "1.64.0",
+      "Source": "Bioconductor",
+      "biocViews": "Genetics, Infrastructure, Annotation, Sequencing, GenomeAnnotation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "GenomicRanges": {
+      "Package": "GenomicRanges",
+      "Version": "1.64.0",
+      "Source": "Bioconductor",
+      "biocViews": "Genetics, Infrastructure, DataRepresentation, Sequencing, Annotation, GenomeAnnotation, Coverage",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "GetoptLong": {
+      "Package": "GetoptLong",
+      "Version": "1.1.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "GlobalOptions": {
+      "Package": "GlobalOptions",
+      "Version": "0.1.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "HDF5Array": {
+      "Package": "HDF5Array",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation, DataImport, Sequencing, RNASeq, Coverage, Annotation, GenomeAnnotation, SingleCell, ImmunoOncology",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "HSMMSingleCell": {
+      "Package": "HSMMSingleCell",
+      "Version": "1.32.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ExperimentData, RNASeqData",
+      "Repository": "Bioconductor 3.23"
+    },
+    "HiddenMarkov": {
+      "Package": "HiddenMarkov",
+      "Version": "1.8-14",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "Hmisc": {
+      "Package": "Hmisc",
+      "Version": "5.3-0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "IHW": {
+      "Package": "IHW",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, MultipleComparison, RNASeq",
+      "Repository": "Bioconductor 3.23"
+    },
+    "IRanges": {
+      "Package": "IRanges",
+      "Version": "2.46.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "KEGGREST": {
+      "Package": "KEGGREST",
+      "Version": "1.52.2",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, Pathways, ThirdPartyClient, KEGG",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/KEGGREST",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "873423d620049e78e3ce2a9ad4a627367185f8fc"
+    },
+    "KEGGgraph": {
+      "Package": "KEGGgraph",
+      "Version": "1.72.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "Pathways, GraphAndNetwork, Visualization, KEGG",
+      "Repository": "Bioconductor 3.23"
+    },
+    "KernSmooth": {
+      "Package": "KernSmooth",
+      "Version": "2.23-26",
+      "Source": "Repository",
+      "License": "Unlimited",
+      "Repository": "CRAN"
+    },
+    "LimROTS": {
+      "Package": "LimROTS",
+      "Version": "1.4.1",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "Software, GeneExpression, DifferentialExpression, Microarray, RNASeq, Proteomics, ImmunoOncology, Metabolomics, mRNAMicroarray",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/LimROTS",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "845ae22b87b88e595c36b4635f03da007bf03264"
+    },
+    "MALDIquant": {
+      "Package": "MALDIquant",
+      "Version": "1.22.3",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "MASS": {
+      "Package": "MASS",
+      "Version": "7.3-65",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "MAST": {
+      "Package": "MAST",
+      "Version": "1.38.0",
+      "Source": "Bioconductor",
+      "License": "GPL(>= 2)",
+      "biocViews": "GeneExpression, DifferentialExpression, GeneSetEnrichment, RNASeq, Transcriptomics, SingleCell",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MCMCpack": {
+      "Package": "MCMCpack",
+      "Version": "1.7-2",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "MCPcounter": {
+      "Package": "MCPcounter",
+      "Version": "1.2.0",
+      "Source": "GitHub",
+      "License": "GPL-3",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "MCPcounter",
+      "RemoteUsername": "ebecht",
+      "RemoteRef": "b6eac73e91c246fcff0bb1a5c68a816cd588fc48",
+      "RemoteSha": "b6eac73e91c246fcff0bb1a5c68a816cd588fc48",
+      "RemoteSubdir": "Source"
+    },
+    "MGLM": {
+      "Package": "MGLM",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "License": "GPL (>= 2)"
+    },
+    "MOFA2": {
+      "Package": "MOFA2",
+      "Version": "1.22.1",
+      "Source": "Bioconductor",
+      "License": "file LICENSE",
+      "biocViews": "DimensionReduction, Bayesian, Visualization",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/MOFA2",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "6f1b319824205a1ef20fac25717f0df394f69311"
+    },
+    "MSnbase": {
+      "Package": "MSnbase",
+      "Version": "2.38.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Infrastructure, Proteomics, MassSpectrometry, QualityControl, DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Maaslin2": {
+      "Package": "Maaslin2",
+      "Version": "1.26.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Metagenomics, Software, Microbiome, Normalization",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MassSpecWavelet": {
+      "Package": "MassSpecWavelet",
+      "Version": "1.78.2",
+      "Source": "Bioconductor",
+      "License": "LGPL (>= 2)",
+      "biocViews": "ImmunoOncology, MassSpectrometry, Proteomics, PeakDetection",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/MassSpecWavelet",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "37682e0ba0de640160595148c0c781f1026ee297"
+    },
+    "Matrix": {
+      "Package": "Matrix",
+      "Version": "1.7-5",
+      "Source": "Repository",
+      "License": "GPL (>= 2) | file LICENCE",
+      "Repository": "CRAN"
+    },
+    "MatrixGenerics": {
+      "Package": "MatrixGenerics",
+      "Version": "1.24.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, Software",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MatrixModels": {
+      "Package": "MatrixModels",
+      "Version": "0.5-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "MetaboAnalystR": {
+      "Package": "MetaboAnalystR",
+      "Version": "4.3.0",
+      "Source": "GitHub",
+      "License": "MIT + file LICENSE",
+      "Remotes": "xia-lab/OptiLCMS",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "MetaboAnalystR",
+      "RemoteUsername": "xia-lab",
+      "RemoteRef": "bf662b5e29a62d1e9af68ee24c2f9f46d78bc693",
+      "RemoteSha": "bf662b5e29a62d1e9af68ee24c2f9f46d78bc693"
+    },
+    "MetaboAnnotation": {
+      "Package": "MetaboAnnotation",
+      "Version": "1.16.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Metabolomics, MassSpectrometry",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MetaboCoreUtils": {
+      "Package": "MetaboCoreUtils",
+      "Version": "1.20.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Metabolomics, MassSpectrometry",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Mfuzz": {
+      "Package": "Mfuzz",
+      "Version": "2.72.0",
+      "Source": "Bioconductor",
+      "biocViews": "Microarray, Clustering, TimeCourse, Preprocessing, Visualization",
+      "License": "GPL-2",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MicrobiomeStat": {
+      "Package": "MicrobiomeStat",
+      "Version": "1.4",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "MsCoreUtils": {
+      "Package": "MsCoreUtils",
+      "Version": "1.24.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Proteomics, MassSpectrometry, Metabolomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MsExperiment": {
+      "Package": "MsExperiment",
+      "Version": "1.14.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Proteomics, MassSpectrometry, Metabolomics, ExperimentalDesign, DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MsFeatures": {
+      "Package": "MsFeatures",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, MassSpectrometry, Metabolomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MuSiC": {
+      "Package": "MuSiC",
+      "Version": "1.0.0",
+      "Source": "GitHub",
+      "License": "GPL (>= 3)",
+      "Remotes": "",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "MuSiC",
+      "RemoteUsername": "xuranw",
+      "RemoteRef": "f21fe67f5670d5e9fca0ad7550abaae3423eb59c",
+      "RemoteSha": "f21fe67f5670d5e9fca0ad7550abaae3423eb59c"
+    },
+    "MultiAssayExperiment": {
+      "Package": "MultiAssayExperiment",
+      "Version": "1.38.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, DataRepresentation",
+      "Repository": "Bioconductor 3.23"
+    },
+    "MultiDataSet": {
+      "Package": "MultiDataSet",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "License": "file LICENSE",
+      "biocViews": "Software, DataRepresentation",
+      "Repository": "Bioconductor 3.23"
+    },
+    "NADA": {
+      "Package": "NADA",
+      "Version": "1.6-1.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "NMF": {
+      "Package": "NMF",
+      "Version": "0.28",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "NOISeq": {
+      "Package": "NOISeq",
+      "Version": "2.56.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, RNASeq, DifferentialExpression, Visualization, Sequencing",
+      "Repository": "Bioconductor 3.23"
+    },
+    "OmicsPLS": {
+      "Package": "OmicsPLS",
+      "Version": "2.1.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "OmnipathR": {
+      "Package": "OmnipathR",
+      "Version": "4.0.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "GraphAndNetwork, Network, Pathways, Software, ThirdPartyClient, DataImport, DataRepresentation, GeneSignaling, GeneRegulation, SystemsBiology, Transcriptomics, SingleCell, Annotation, KEGG",
+      "Repository": "Bioconductor 3.23"
+    },
+    "PRROC": {
+      "Package": "PRROC",
+      "Version": "1.4",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "PSMatch": {
+      "Package": "PSMatch",
+      "Version": "1.16.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Proteomics, MassSpectrometry",
+      "Repository": "Bioconductor 3.23"
+    },
+    "PTMods": {
+      "Package": "PTMods",
+      "Version": "1.0.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "Proteomics, MassSpectrometry",
+      "Repository": "Bioconductor 3.23"
+    },
+    "ParamHelpers": {
+      "Package": "ParamHelpers",
+      "Version": "1.14.2",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ProtGenerics": {
+      "Package": "ProtGenerics",
+      "Version": "1.44.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, Proteomics, MassSpectrometry",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "QFeatures": {
+      "Package": "QFeatures",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, MassSpectrometry, Proteomics, Metabolomics",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "R.methodsS3": {
+      "Package": "R.methodsS3",
+      "Version": "1.8.2",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "R.oo": {
+      "Package": "R.oo",
+      "Version": "1.27.1",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "R.utils": {
+      "Package": "R.utils",
+      "Version": "2.13.0",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "R6": {
+      "Package": "R6",
+      "Version": "2.6.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "RANN": {
+      "Package": "RANN",
+      "Version": "2.6.3",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "RBGL": {
+      "Package": "RBGL",
+      "Version": "1.88.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "GraphAndNetwork, Network",
+      "Repository": "Bioconductor 3.23"
+    },
+    "RColorBrewer": {
+      "Package": "RColorBrewer",
+      "Version": "1.1-3",
+      "Source": "Repository",
+      "License": "Apache License 2.0",
+      "Repository": "CRAN"
+    },
+    "RCurl": {
+      "Package": "RCurl",
+      "Version": "1.98-1.20",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ROCR": {
+      "Package": "ROCR",
+      "Version": "1.0-12",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ROI": {
+      "Package": "ROI",
+      "Version": "1.0-2",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ROI.plugin.lpsolve": {
+      "Package": "ROI.plugin.lpsolve",
+      "Version": "1.0-3",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "RSQLite": {
+      "Package": "RSQLite",
+      "Version": "3.53.3",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "RSpectra": {
+      "Package": "RSpectra",
+      "Version": "0.16-2",
+      "Source": "Repository",
+      "License": "MPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RTMB": {
+      "Package": "RTMB",
+      "Version": "2.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RUVSeq": {
+      "Package": "RUVSeq",
+      "Version": "1.46.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, DifferentialExpression, Preprocessing, RNASeq, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "RUnit": {
+      "Package": "RUnit",
+      "Version": "0.4.33.1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "Rcpp": {
+      "Package": "Rcpp",
+      "Version": "1.1.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RcppAnnoy": {
+      "Package": "RcppAnnoy",
+      "Version": "0.0.23",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RcppArmadillo": {
+      "Package": "RcppArmadillo",
+      "Version": "15.6.2-1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RcppDist": {
+      "Package": "RcppDist",
+      "Version": "0.1.1.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2.0)",
+      "Repository": "CRAN"
+    },
+    "RcppEigen": {
+      "Package": "RcppEigen",
+      "Version": "0.3.4.0.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2) | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "RcppHNSW": {
+      "Package": "RcppHNSW",
+      "Version": "0.7.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "RcppML": {
+      "Package": "RcppML",
+      "Version": "0.3.7.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RcppParallel": {
+      "Package": "RcppParallel",
+      "Version": "6.2.1",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "RcppProgress": {
+      "Package": "RcppProgress",
+      "Version": "0.4.2",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "RcppTOML": {
+      "Package": "RcppTOML",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "RcppThread": {
+      "Package": "RcppThread",
+      "Version": "2.4.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "Rdpack": {
+      "Package": "Rdpack",
+      "Version": "2.6.6",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ReactomePA": {
+      "Package": "ReactomePA",
+      "Version": "1.56.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "Pathways, Visualization, Annotation, MultipleComparison, GeneSetEnrichment, Reactome",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Rfast": {
+      "Package": "Rfast",
+      "Version": "2.1.5.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2.0)",
+      "Repository": "CRAN"
+    },
+    "Rgraphviz": {
+      "Package": "Rgraphviz",
+      "Version": "2.56.0",
+      "Source": "Bioconductor",
+      "License": "EPL",
+      "biocViews": "GraphAndNetwork, Visualization",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Rhdf5lib": {
+      "Package": "Rhdf5lib",
+      "Version": "2.0.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "RhpcBLASctl": {
+      "Package": "RhpcBLASctl",
+      "Version": "0.23-42",
+      "Source": "Repository",
+      "License": "AGPL-3",
+      "Repository": "CRAN"
+    },
+    "Rhtslib": {
+      "Package": "Rhtslib",
+      "Version": "3.8.0",
+      "Source": "Bioconductor",
+      "biocViews": "DataImport, Sequencing",
+      "License": "LGPL (>= 2)",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Rigraphlib": {
+      "Package": "Rigraphlib",
+      "Version": "1.4.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "Clustering, GraphAndNetwork",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Rsamtools": {
+      "Package": "Rsamtools",
+      "Version": "2.28.0",
+      "Source": "Bioconductor",
+      "biocViews": "DataImport, Sequencing, Coverage, Alignment, QualityControl",
+      "License": "Artistic-2.0 | file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Rserve": {
+      "Package": "Rserve",
+      "Version": "1.8-19.1",
+      "Source": "Repository",
+      "License": "GPL-2 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "Rsubread": {
+      "Package": "Rsubread",
+      "Version": "2.26.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>=3)",
+      "biocViews": "Sequencing, Alignment, SequenceMatching, RNASeq, ChIPSeq, SingleCell, GeneExpression, GeneRegulation, Genetics, ImmunoOncology, SNP, GeneticVariability, Preprocessing, QualityControl, GenomeAnnotation, GeneFusionDetection, IndelDetection, VariantAnnotation, VariantDetection, MultipleSequenceAlignment",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Rtsne": {
+      "Package": "Rtsne",
+      "Version": "0.17",
+      "Source": "Repository",
+      "License": "file LICENSE",
+      "Repository": "CRAN"
+    },
+    "S4Arrays": {
+      "Package": "S4Arrays",
+      "Version": "1.12.1",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/S4Arrays",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "fd4e6c339dc25b7c4e29c3d8d3d0fa95f41a08f4"
+    },
+    "S4Vectors": {
+      "Package": "S4Vectors",
+      "Version": "0.50.3",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/S4Vectors",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "3bee4a2167a24942046cce364772eb59ef37fd44"
+    },
+    "S7": {
+      "Package": "S7",
+      "Version": "1.0.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "SNFtool": {
+      "Package": "SNFtool",
+      "Version": "2.3.1",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "SPARK": {
+      "Package": "SPARK",
+      "Version": "1.1.1",
+      "Source": "GitHub",
+      "License": "GPL-3",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "SPARK",
+      "RemoteUsername": "xzhoulab",
+      "RemoteRef": "a8b4bf27b804604dfda53da42992f100b8e4e727",
+      "RemoteSha": "a8b4bf27b804604dfda53da42992f100b8e4e727"
+    },
+    "SQUAREM": {
+      "Package": "SQUAREM",
+      "Version": "2026.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ScaledMatrix": {
+      "Package": "ScaledMatrix",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "biocViews": "Software, DataRepresentation",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Seqinfo": {
+      "Package": "Seqinfo",
+      "Version": "1.2.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation, GenomeAssembly, Annotation, GenomeAnnotation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Seurat": {
+      "Package": "Seurat",
+      "Version": "6.0.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "SeuratObject": {
+      "Package": "SeuratObject",
+      "Version": "5.4.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ShortRead": {
+      "Package": "ShortRead",
+      "Version": "1.70.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "DataImport, Sequencing, QualityControl",
+      "Repository": "Bioconductor 3.23"
+    },
+    "SingleCellExperiment": {
+      "Package": "SingleCellExperiment",
+      "Version": "1.34.0",
+      "Source": "Bioconductor",
+      "biocViews": "ImmunoOncology, DataRepresentation, DataImport, Infrastructure, SingleCell",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "SingleR": {
+      "Package": "SingleR",
+      "Version": "2.14.2",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "Software, SingleCell, GeneExpression, Transcriptomics, Classification, Clustering, Annotation",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/SingleR",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "5d34db9ec8f12bc8c078733e575cb0d5aa93ee31"
+    },
+    "SnowballC": {
+      "Package": "SnowballC",
+      "Version": "0.7.1",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "SoupX": {
+      "Package": "SoupX",
+      "Version": "1.6.2",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "SparseArray": {
+      "Package": "SparseArray",
+      "Version": "1.12.3",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/SparseArray",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "48f90efbca8f62328b9ab10cd30ac79b917afa2a"
+    },
+    "SparseM": {
+      "Package": "SparseM",
+      "Version": "1.84-2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "SpatialExperiment": {
+      "Package": "SpatialExperiment",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "DataRepresentation, DataImport, Infrastructure, ImmunoOncology, GeneExpression, Transcriptomics, SingleCell, Spatial",
+      "Repository": "Bioconductor 3.23"
+    },
+    "Spectra": {
+      "Package": "Spectra",
+      "Version": "1.22.2",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Proteomics, MassSpectrometry, Metabolomics",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/Spectra",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "357d35646e96fe665f7797a62ff449b715bf4632"
+    },
+    "SpectriPy": {
+      "Package": "SpectriPy",
+      "Version": "1.2.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, Metabolomics, MassSpectrometry, Proteomics",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/SpectriPy",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "9d21f216a83b1ce1d0e0092a16b296fc3afcbe2c"
+    },
+    "SpiecEasi": {
+      "Package": "SpiecEasi",
+      "Version": "2.0.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 3)",
+      "biocViews": "Software, Microbiome, Metagenomics, GraphAndNetwork, NetworkInference",
+      "Repository": "Bioconductor 3.23"
+    },
+    "SpotSweeper": {
+      "Package": "SpotSweeper",
+      "Version": "1.8.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Software, Spatial, Transcriptomics, QualityControl, GeneExpression,",
+      "Repository": "Bioconductor 3.23"
+    },
+    "SummarizedExperiment": {
+      "Package": "SummarizedExperiment",
+      "Version": "1.42.0",
+      "Source": "Bioconductor",
+      "biocViews": "Genetics, Infrastructure, Sequencing, Annotation, Coverage, GenomeAnnotation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "TH.data": {
+      "Package": "TH.data",
+      "Version": "1.1-5",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "TMB": {
+      "Package": "TMB",
+      "Version": "1.9.25",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "TOAST": {
+      "Package": "TOAST",
+      "Version": "1.26.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "DNAMethylation, GeneExpression, DifferentialExpression, DifferentialMethylation, Microarray, GeneTarget, Epigenetics, MethylationArray",
+      "Repository": "Bioconductor 3.23"
+    },
+    "TSP": {
+      "Package": "TSP",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "TreeSummarizedExperiment": {
+      "Package": "TreeSummarizedExperiment",
+      "Version": "2.20.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>=2)",
+      "biocViews": "DataRepresentation, Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "TxDb.Hsapiens.UCSC.hg19.knownGene": {
+      "Package": "TxDb.Hsapiens.UCSC.hg19.knownGene",
+      "Version": "3.22.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "AnnotationData, Genetics, TxDb, Homo_sapiens"
+    },
+    "UCSC.utils": {
+      "Package": "UCSC.utils",
+      "Version": "1.8.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, GenomeAssembly, Annotation, GenomeAnnotation, DataImport",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "UCell": {
+      "Package": "UCell",
+      "Version": "2.16.0",
+      "Source": "Bioconductor",
+      "biocViews": "SingleCell, GeneSetEnrichment, Transcriptomics, GeneExpression, CellBasedAssays",
+      "License": "GPL-3 + file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "UpSetR": {
+      "Package": "UpSetR",
+      "Version": "1.4.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "VGAM": {
+      "Package": "VGAM",
+      "Version": "1.1-14",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "WGCNA": {
+      "Package": "WGCNA",
+      "Version": "1.74",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "Wrench": {
+      "Package": "Wrench",
+      "Version": "1.30.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Normalization, Sequencing, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "WriteXLS": {
+      "Package": "WriteXLS",
+      "Version": "6.8.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "XML": {
+      "Package": "XML",
+      "Version": "3.99-0.25",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "XVector": {
+      "Package": "XVector",
+      "Version": "0.52.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "abind": {
+      "Package": "abind",
+      "Version": "1.4-8",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ade4": {
+      "Package": "ade4",
+      "Version": "1.7-24",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "admisc": {
+      "Package": "admisc",
+      "Version": "0.43",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "affy": {
+      "Package": "affy",
+      "Version": "1.90.0",
+      "Source": "Bioconductor",
+      "License": "LGPL (>= 2.0)",
+      "biocViews": "Microarray, OneChannel, Preprocessing",
+      "Repository": "Bioconductor 3.23"
+    },
+    "affyio": {
+      "Package": "affyio",
+      "Version": "1.82.0",
+      "Source": "Bioconductor",
+      "License": "LGPL (>= 2)",
+      "biocViews": "Microarray, DataImport, Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "aisdk": {
+      "Package": "aisdk",
+      "Version": "1.4.12",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "alluvial": {
+      "Package": "alluvial",
+      "Version": "0.1-2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "annotate": {
+      "Package": "annotate",
+      "Version": "1.90.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, Pathways, GO",
+      "Repository": "Bioconductor 3.23"
+    },
+    "aod": {
+      "Package": "aod",
+      "Version": "1.3.3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ape": {
+      "Package": "ape",
+      "Version": "5.8-1",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "aplot": {
+      "Package": "aplot",
+      "Version": "0.3.2",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "argparse": {
+      "Package": "argparse",
+      "Version": "2.3.3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "aroma.light": {
+      "Package": "aroma.light",
+      "Version": "3.42.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "Infrastructure, Microarray, OneChannel, TwoChannel, MultiChannel, Visualization, Preprocessing",
+      "Repository": "Bioconductor 3.23"
+    },
+    "arrow": {
+      "Package": "arrow",
+      "Version": "26.0.1.1",
+      "Source": "Repository",
+      "License": "Apache License (>= 2.0)",
+      "Repository": "CRAN"
+    },
+    "askpass": {
+      "Package": "askpass",
+      "Version": "1.2.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "assertthat": {
+      "Package": "assertthat",
+      "Version": "0.2.1",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "assorthead": {
+      "Package": "assorthead",
+      "Version": "1.6.4",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "SingleCell, QualityControl, Normalization, DataRepresentation, DataImport, DifferentialExpression, Alignment",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/assorthead",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "fb2bf57ccbdee70e276e95fbd3aacd4a9a7d985f"
+    },
+    "backports": {
+      "Package": "backports",
+      "Version": "1.5.1",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "base64enc": {
+      "Package": "base64enc",
+      "Version": "0.1-6",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "basilisk": {
+      "Package": "basilisk",
+      "Version": "1.24.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "basilisk.utils": {
+      "Package": "basilisk.utils",
+      "Version": "1.24.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "baySeq": {
+      "Package": "baySeq",
+      "Version": "2.46.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "Sequencing, DifferentialExpression, MultipleComparison, SAGE, Bayesian, Coverage",
+      "Repository": "Bioconductor 3.23"
+    },
+    "bayesm": {
+      "Package": "bayesm",
+      "Version": "3.1-7",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "bbotk": {
+      "Package": "bbotk",
+      "Version": "1.13.1",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "bcellViper": {
+      "Package": "bcellViper",
+      "Version": "1.48.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>=2)",
+      "biocViews": "ExperimentData, Genome, Homo_sapiens_Data, CancerData",
+      "Repository": "Bioconductor 3.23"
+    },
+    "beachmat": {
+      "Package": "beachmat",
+      "Version": "2.28.0",
+      "Source": "Bioconductor",
+      "biocViews": "DataRepresentation, DataImport, Infrastructure",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "beeswarm": {
+      "Package": "beeswarm",
+      "Version": "0.4.0",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "benchdamic": {
+      "Package": "benchdamic",
+      "Version": "1.18.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Metagenomics, Microbiome, DifferentialExpression, MultipleComparison, Normalization, Preprocessing, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "biglm": {
+      "Package": "biglm",
+      "Version": "0.9-3",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "biocViews": {
+      "Package": "biocViews",
+      "Version": "1.80.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "biocmake": {
+      "Package": "biocmake",
+      "Version": "1.4.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "biomaRt": {
+      "Package": "biomaRt",
+      "Version": "2.68.6",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/biomaRt",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "0253b04dcb5836448938ab9d109a621e20063058"
+    },
+    "biomformat": {
+      "Package": "biomformat",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "ImmunoOncology, DataImport, Metagenomics, Microbiome",
+      "Repository": "Bioconductor 3.23"
+    },
+    "bit": {
+      "Package": "bit",
+      "Version": "4.6.0",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "bit64": {
+      "Package": "bit64",
+      "Version": "4.8.2",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "bitops": {
+      "Package": "bitops",
+      "Version": "1.0-9",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "blme": {
+      "Package": "blme",
+      "Version": "1.0-8",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "blob": {
+      "Package": "blob",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "blockmodeling": {
+      "Package": "blockmodeling",
+      "Version": "1.1.9",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "bluster": {
+      "Package": "bluster",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "biocViews": "ImmunoOncology, Software, GeneExpression, Transcriptomics, SingleCell, Clustering",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "boot": {
+      "Package": "boot",
+      "Version": "1.3-32",
+      "Source": "Repository",
+      "License": "Unlimited",
+      "Repository": "CRAN"
+    },
+    "brio": {
+      "Package": "brio",
+      "Version": "1.1.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "broom": {
+      "Package": "broom",
+      "Version": "1.0.13",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "bslib": {
+      "Package": "bslib",
+      "Version": "0.12.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "bsseq": {
+      "Package": "bsseq",
+      "Version": "1.48.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "DNAMethylation",
+      "Repository": "Bioconductor 3.23"
+    },
+    "ca": {
+      "Package": "ca",
+      "Version": "0.72",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "caTools": {
+      "Package": "caTools",
+      "Version": "1.18.4",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "cachem": {
+      "Package": "cachem",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "calibrate": {
+      "Package": "calibrate",
+      "Version": "1.7.7",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "callr": {
+      "Package": "callr",
+      "Version": "3.8.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "car": {
+      "Package": "car",
+      "Version": "3.1-5",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "carData": {
+      "Package": "carData",
+      "Version": "3.0-6",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "caret": {
+      "Package": "caret",
+      "Version": "7.1-0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "cellranger": {
+      "Package": "cellranger",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "checkmate": {
+      "Package": "checkmate",
+      "Version": "2.3.4",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "chemometrics": {
+      "Package": "chemometrics",
+      "Version": "1.4.4",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "cigarillo": {
+      "Package": "cigarillo",
+      "Version": "1.2.1",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, Alignment, SequenceMatching, Sequencing",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/cigarillo",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "f6d2ae7d90f926f44ebde8112deb3baa13bb3103"
+    },
+    "circlize": {
+      "Package": "circlize",
+      "Version": "0.4.18",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "class": {
+      "Package": "class",
+      "Version": "7.3-23",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "classInt": {
+      "Package": "classInt",
+      "Version": "0.4-11",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "cli": {
+      "Package": "cli",
+      "Version": "3.6.6",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "clipr": {
+      "Package": "clipr",
+      "Version": "0.8.1",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "clock": {
+      "Package": "clock",
+      "Version": "0.7.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "clue": {
+      "Package": "clue",
+      "Version": "0.3-68",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "cluster": {
+      "Package": "cluster",
+      "Version": "2.1.8.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "clusterProfiler": {
+      "Package": "clusterProfiler",
+      "Version": "4.20.3",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, Clustering, GeneSetEnrichment, GO, KEGG, MultipleComparison, Pathways, Reactome, Visualization",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/clusterProfiler",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "72bb1f4bc6dc15bc4d311c1c182d450ba0740086"
+    },
+    "clustermole": {
+      "Package": "clustermole",
+      "Version": "1.2.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "biocViews": "",
+      "Repository": "CRAN"
+    },
+    "cmprsk": {
+      "Package": "cmprsk",
+      "Version": "2.2-12",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "coda": {
+      "Package": "coda",
+      "Version": "0.19-4.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "codetools": {
+      "Package": "codetools",
+      "Version": "0.2-20",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "coin": {
+      "Package": "coin",
+      "Version": "1.4-6",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "collapse": {
+      "Package": "collapse",
+      "Version": "2.1.9",
+      "Source": "Repository",
+      "License": "GPL (>= 2) | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "colorspace": {
+      "Package": "colorspace",
+      "Version": "2.1-4",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "combinat": {
+      "Package": "combinat",
+      "Version": "0.0-9",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "commonmark": {
+      "Package": "commonmark",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "compositions": {
+      "Package": "compositions",
+      "Version": "2.0-9",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "conflicted": {
+      "Package": "conflicted",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "corncob": {
+      "Package": "corncob",
+      "Version": "0.4.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "corpcor": {
+      "Package": "corpcor",
+      "Version": "1.6.10",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "corrplot": {
+      "Package": "corrplot",
+      "Version": "0.95",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "cowplot": {
+      "Package": "cowplot",
+      "Version": "1.2.0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "cplm": {
+      "Package": "cplm",
+      "Version": "0.7-12.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "cpp11": {
+      "Package": "cpp11",
+      "Version": "0.5.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "crayon": {
+      "Package": "crayon",
+      "Version": "1.5.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "crmn": {
+      "Package": "crmn",
+      "Version": "0.0.22",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "crosstalk": {
+      "Package": "crosstalk",
+      "Version": "1.2.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "curl": {
+      "Package": "curl",
+      "Version": "8.1.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "dada2": {
+      "Package": "dada2",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "License": "LGPL-2",
+      "biocViews": "ImmunoOncology, Microbiome, Sequencing, Classification, Metagenomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "data.table": {
+      "Package": "data.table",
+      "Version": "1.18.6.1",
+      "Source": "Repository",
+      "License": "MPL-2.0 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "dbplyr": {
+      "Package": "dbplyr",
+      "Version": "2.6.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "dearseq": {
+      "Package": "dearseq",
+      "Version": "1.24.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2 | file LICENSE",
+      "biocViews": "BiomedicalInformatics, CellBiology, DifferentialExpression, DNASeq, GeneExpression, Genetics, GeneSetEnrichment, ImmunoOncology, KEGG, Regression, RNASeq, Sequencing, SystemsBiology, TimeCourse, Transcription, Transcriptomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "decontam": {
+      "Package": "decontam",
+      "Version": "1.32.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Microbiome, Sequencing, Classification, Metagenomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "decoupleR": {
+      "Package": "decoupleR",
+      "Version": "2.17.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3 + file LICENSE",
+      "biocViews": "DifferentialExpression, FunctionalGenomics, GeneExpression, GeneRegulation, Network, Software, StatisticalMethod, Transcription,",
+      "Repository": "Bioconductor 3.23"
+    },
+    "deldir": {
+      "Package": "deldir",
+      "Version": "2.0-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "dendextend": {
+      "Package": "dendextend",
+      "Version": "1.19.1",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "desc": {
+      "Package": "desc",
+      "Version": "1.4.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "detectseparation": {
+      "Package": "detectseparation",
+      "Version": "0.4.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "diagram": {
+      "Package": "diagram",
+      "Version": "1.6.5",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "diffobj": {
+      "Package": "diffobj",
+      "Version": "0.3.8",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "digest": {
+      "Package": "digest",
+      "Version": "0.6.39",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "dir.expiry": {
+      "Package": "dir.expiry",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "Software, Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "directlabels": {
+      "Package": "directlabels",
+      "Version": "2026.8.27",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "dirmult": {
+      "Package": "dirmult",
+      "Version": "0.1.3-5",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "doBy": {
+      "Package": "doBy",
+      "Version": "4.7.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "doParallel": {
+      "Package": "doParallel",
+      "Version": "1.0.17",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "doRNG": {
+      "Package": "doRNG",
+      "Version": "1.8.6.3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "dorothea": {
+      "Package": "dorothea",
+      "Version": "1.23.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3 + file LICENSE",
+      "biocViews": "ExperimentData, Homo_sapiens_Data, Mus_musculus_Data",
+      "Repository": "Bioconductor 3.23"
+    },
+    "dotCall64": {
+      "Package": "dotCall64",
+      "Version": "1.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "dplyr": {
+      "Package": "dplyr",
+      "Version": "1.2.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "dqrng": {
+      "Package": "dqrng",
+      "Version": "0.4.1",
+      "Source": "Repository",
+      "License": "AGPL-3",
+      "Repository": "CRAN"
+    },
+    "dtplyr": {
+      "Package": "dtplyr",
+      "Version": "1.3.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "dupRadar": {
+      "Package": "dupRadar",
+      "Version": "1.42.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "Technology, Sequencing, RNASeq, QualityControl, ImmunoOncology",
+      "Repository": "Bioconductor 3.23"
+    },
+    "dynamicTreeCut": {
+      "Package": "dynamicTreeCut",
+      "Version": "1.63-1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "e1071": {
+      "Package": "e1071",
+      "Version": "1.7-17",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "ecodive": {
+      "Package": "ecodive",
+      "Version": "2.3.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "edgeR": {
+      "Package": "edgeR",
+      "Version": "4.10.7",
+      "Source": "Bioconductor",
+      "License": "GPL (>=2)",
+      "biocViews": "AlternativeSplicing, BatchEffect, Bayesian, BiomedicalInformatics, CellBiology, ChIPSeq, Clustering, Coverage, DifferentialExpression, DifferentialMethylation, DifferentialSplicing, DNAMethylation, Epigenetics, FunctionalGenomics, GeneExpression, GeneSetEnrichment, Genetics, Genetics, ImmunoOncology, MultipleComparison, Normalization, Pathways, Proteomics, QualityControl, Regression, RNASeq, SAGE, Sequencing, SingleCell, SystemsBiology, TimeCourse, Transcription, Transcriptomics",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/edgeR",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "27ba7b39d819e68df2ecdea9f32a4b6039b2a0b5"
+    },
+    "egg": {
+      "Package": "egg",
+      "Version": "0.4.5",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ellipse": {
+      "Package": "ellipse",
+      "Version": "0.5.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "emoa": {
+      "Package": "emoa",
+      "Version": "0.5-3",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "energy": {
+      "Package": "energy",
+      "Version": "1.7-12",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "enrichR": {
+      "Package": "enrichR",
+      "Version": "3.4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "enrichit": {
+      "Package": "enrichit",
+      "Version": "0.2.8",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "enrichplot": {
+      "Package": "enrichplot",
+      "Version": "1.32.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Annotation, GeneSetEnrichment, GO, KEGG, Pathways, Software, Visualization",
+      "Repository": "Bioconductor 3.23"
+    },
+    "ensembldb": {
+      "Package": "ensembldb",
+      "Version": "2.36.1",
+      "Source": "Bioconductor",
+      "biocViews": "Genetics, AnnotationData, Sequencing, Coverage",
+      "License": "LGPL",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/ensembldb",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "5c98c2bf9b076b963d13d136ba7631668b8a1db2"
+    },
+    "escheR": {
+      "Package": "escheR",
+      "Version": "1.12.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Spatial, SingleCell, Transcriptomics, Visualization, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "evaluate": {
+      "Package": "evaluate",
+      "Version": "1.0.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "expm": {
+      "Package": "expm",
+      "Version": "1.0-1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "fANCOVA": {
+      "Package": "fANCOVA",
+      "Version": "0.6-1",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "fBasics": {
+      "Package": "fBasics",
+      "Version": "4052.98",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "farver": {
+      "Package": "farver",
+      "Version": "2.1.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fastDummies": {
+      "Package": "fastDummies",
+      "Version": "1.7.6",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fastICA": {
+      "Package": "fastICA",
+      "Version": "1.2-8",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "fastcluster": {
+      "Package": "fastcluster",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "FreeBSD | GPL-2 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fastmap": {
+      "Package": "fastmap",
+      "Version": "1.2.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fastmatch": {
+      "Package": "fastmatch",
+      "Version": "1.1-8",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "fdrtool": {
+      "Package": "fdrtool",
+      "Version": "1.2.18",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "fgsea": {
+      "Package": "fgsea",
+      "Version": "1.38.0",
+      "Source": "Bioconductor",
+      "biocViews": "GeneExpression, DifferentialExpression, GeneSetEnrichment, Pathways",
+      "License": "MIT + file LICENCE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "fields": {
+      "Package": "fields",
+      "Version": "18.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "filelock": {
+      "Package": "filelock",
+      "Version": "1.0.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "findpython": {
+      "Package": "findpython",
+      "Version": "1.0.9",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fitdistrplus": {
+      "Package": "fitdistrplus",
+      "Version": "1.2-6",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "fontBitstreamVera": {
+      "Package": "fontBitstreamVera",
+      "Version": "0.1.1",
+      "Source": "Repository",
+      "License": "file LICENCE",
+      "Repository": "CRAN"
+    },
+    "fontLiberation": {
+      "Package": "fontLiberation",
+      "Version": "0.1.0",
+      "Source": "Repository",
+      "License": "file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fontawesome": {
+      "Package": "fontawesome",
+      "Version": "0.5.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "fontquiver": {
+      "Package": "fontquiver",
+      "Version": "0.2.1",
+      "Source": "Repository",
+      "License": "GPL-3 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "forcats": {
+      "Package": "forcats",
+      "Version": "1.0.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "foreach": {
+      "Package": "foreach",
+      "Version": "1.5.2",
+      "Source": "Repository",
+      "License": "Apache License (== 2.0)",
+      "Repository": "CRAN"
+    },
+    "forecast": {
+      "Package": "forecast",
+      "Version": "9.0.2",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "foreign": {
+      "Package": "foreign",
+      "Version": "0.8-91",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "formatR": {
+      "Package": "formatR",
+      "Version": "1.14",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "fracdiff": {
+      "Package": "fracdiff",
+      "Version": "1.5-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "fs": {
+      "Package": "fs",
+      "Version": "2.1.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "futile.logger": {
+      "Package": "futile.logger",
+      "Version": "1.4.9",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "futile.options": {
+      "Package": "futile.options",
+      "Version": "1.0.1",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "future": {
+      "Package": "future",
+      "Version": "1.82.0",
+      "Source": "Repository",
+      "License": "Apache License (>= 2)",
+      "Repository": "CRAN"
+    },
+    "future.apply": {
+      "Package": "future.apply",
+      "Version": "1.21.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "gargle": {
+      "Package": "gargle",
+      "Version": "1.7.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "gclus": {
+      "Package": "gclus",
+      "Version": "1.3.3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "gdtools": {
+      "Package": "gdtools",
+      "Version": "0.5.1",
+      "Source": "Repository",
+      "License": "GPL-3 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "genefilter": {
+      "Package": "genefilter",
+      "Version": "1.94.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Microarray",
+      "Repository": "Bioconductor 3.23"
+    },
+    "generics": {
+      "Package": "generics",
+      "Version": "0.1.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggVennDiagram": {
+      "Package": "ggVennDiagram",
+      "Version": "1.5.7",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ggalluvial": {
+      "Package": "ggalluvial",
+      "Version": "0.12.6",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ggbeeswarm": {
+      "Package": "ggbeeswarm",
+      "Version": "0.7.3",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "ggdendro": {
+      "Package": "ggdendro",
+      "Version": "0.2.0",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "ggforce": {
+      "Package": "ggforce",
+      "Version": "0.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggfun": {
+      "Package": "ggfun",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "ggiraph": {
+      "Package": "ggiraph",
+      "Version": "0.9.9",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ggnetwork": {
+      "Package": "ggnetwork",
+      "Version": "0.5.14",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ggnewscale": {
+      "Package": "ggnewscale",
+      "Version": "0.5.2",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "ggplot2": {
+      "Package": "ggplot2",
+      "Version": "4.0.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggplotify": {
+      "Package": "ggplotify",
+      "Version": "0.1.4",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "ggpubr": {
+      "Package": "ggpubr",
+      "Version": "1.0.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ggraph": {
+      "Package": "ggraph",
+      "Version": "2.2.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggrepel": {
+      "Package": "ggrepel",
+      "Version": "0.9.8",
+      "Source": "Repository",
+      "License": "GPL-3 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggridges": {
+      "Package": "ggridges",
+      "Version": "0.5.7",
+      "Source": "Repository",
+      "License": "GPL-2 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggsci": {
+      "Package": "ggsci",
+      "Version": "5.2.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "ggside": {
+      "Package": "ggside",
+      "Version": "0.4.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggsignif": {
+      "Package": "ggsignif",
+      "Version": "0.6.4",
+      "Source": "Repository",
+      "License": "GPL-3 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ggspavis": {
+      "Package": "ggspavis",
+      "Version": "1.18.1",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Spatial, SingleCell, Transcriptomics, GeneExpression, QualityControl, DimensionReduction",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/ggspavis",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "37e2c4a62daeffa87ab27ef161125a4ffa0a1072"
+    },
+    "ggstats": {
+      "Package": "ggstats",
+      "Version": "0.14.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "ggtangle": {
+      "Package": "ggtangle",
+      "Version": "0.1.6",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "ggtree": {
+      "Package": "ggtree",
+      "Version": "4.2.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Alignment, Annotation, Clustering, DataImport, MultipleSequenceAlignment, Phylogenetics, ReproducibleResearch, Software, Visualization",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/ggtree",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "90c87eeda3c3aad9465597ee981d934fdfad8a53"
+    },
+    "glasso": {
+      "Package": "glasso",
+      "Version": "1.11",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "gld": {
+      "Package": "gld",
+      "Version": "2.6.8",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "glmmTMB": {
+      "Package": "glmmTMB",
+      "Version": "1.1.15.2",
+      "Source": "Repository",
+      "License": "AGPL-3",
+      "Repository": "CRAN"
+    },
+    "glmnet": {
+      "Package": "glmnet",
+      "Version": "5.2",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "globals": {
+      "Package": "globals",
+      "Version": "0.20.0",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "glue": {
+      "Package": "glue",
+      "Version": "1.8.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "googledrive": {
+      "Package": "googledrive",
+      "Version": "2.2.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "googlesheets4": {
+      "Package": "googlesheets4",
+      "Version": "1.1.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "gower": {
+      "Package": "gower",
+      "Version": "1.0.2",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "gplots": {
+      "Package": "gplots",
+      "Version": "3.3.0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "gprofiler2": {
+      "Package": "gprofiler2",
+      "Version": "0.2.4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "graph": {
+      "Package": "graph",
+      "Version": "1.90.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "GraphAndNetwork",
+      "Repository": "Bioconductor 3.23"
+    },
+    "graphite": {
+      "Package": "graphite",
+      "Version": "1.58.0",
+      "Source": "Bioconductor",
+      "License": "AGPL-3",
+      "biocViews": "Pathways, ThirdPartyClient, GraphAndNetwork, Network, Reactome, KEGG, Metabolomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "graphlayouts": {
+      "Package": "graphlayouts",
+      "Version": "1.3.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "gridBase": {
+      "Package": "gridBase",
+      "Version": "0.4-7",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "gridExtra": {
+      "Package": "gridExtra",
+      "Version": "2.3.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "gridGraphics": {
+      "Package": "gridGraphics",
+      "Version": "0.5-1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "gsl": {
+      "Package": "gsl",
+      "Version": "2.1-9",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "gson": {
+      "Package": "gson",
+      "Version": "0.2.2",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "gss": {
+      "Package": "gss",
+      "Version": "3.0-0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "gtable": {
+      "Package": "gtable",
+      "Version": "0.3.6",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "gtools": {
+      "Package": "gtools",
+      "Version": "3.9.5",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "h5mread": {
+      "Package": "h5mread",
+      "Version": "1.4.1",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataRepresentation, DataImport",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/h5mread",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "13dfc9b2293de730d6a6a79dc345bc59b4b05b04"
+    },
+    "hardhat": {
+      "Package": "hardhat",
+      "Version": "1.4.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "harmony": {
+      "Package": "harmony",
+      "Version": "2.0.5",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "hash": {
+      "Package": "hash",
+      "Version": "2.2.6.4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "haven": {
+      "Package": "haven",
+      "Version": "2.5.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "hdWGCNA": {
+      "Package": "hdWGCNA",
+      "Version": "0.4.13",
+      "Source": "GitHub",
+      "License": "GNU GPLv3",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "hdWGCNA",
+      "RemoteUsername": "smorabit",
+      "RemoteRef": "099a331b2d93e39b349f381905d422bfd11f97b2",
+      "RemoteSha": "099a331b2d93e39b349f381905d422bfd11f97b2"
+    },
+    "heatmaply": {
+      "Package": "heatmaply",
+      "Version": "1.6.0",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "here": {
+      "Package": "here",
+      "Version": "1.0.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "highr": {
+      "Package": "highr",
+      "Version": "0.12",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "hms": {
+      "Package": "hms",
+      "Version": "1.1.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "htmlTable": {
+      "Package": "htmlTable",
+      "Version": "2.5.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "htmltools": {
+      "Package": "htmltools",
+      "Version": "0.5.9",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "htmlwidgets": {
+      "Package": "htmlwidgets",
+      "Version": "1.6.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "httpuv": {
+      "Package": "httpuv",
+      "Version": "1.6.17",
+      "Source": "Repository",
+      "License": "GPL (>= 2) | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "httr": {
+      "Package": "httr",
+      "Version": "1.4.9",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "httr2": {
+      "Package": "httr2",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "huge": {
+      "Package": "huge",
+      "Version": "2.0.1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "hwriter": {
+      "Package": "hwriter",
+      "Version": "1.3.2.1",
+      "Source": "Repository",
+      "License": "LGPL-2.1",
+      "Repository": "CRAN"
+    },
+    "iClusterPlus": {
+      "Package": "iClusterPlus",
+      "Version": "1.48.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "Multi-omics, Clustering",
+      "Repository": "Bioconductor 3.23"
+    },
+    "ica": {
+      "Package": "ica",
+      "Version": "1.0-3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ids": {
+      "Package": "ids",
+      "Version": "1.0.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "igraph": {
+      "Package": "igraph",
+      "Version": "2.3.4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "impute": {
+      "Package": "impute",
+      "Version": "1.86.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "Microarray",
+      "Repository": "Bioconductor 3.23"
+    },
+    "infercnv": {
+      "Package": "infercnv",
+      "Version": "1.28.0",
+      "Source": "Bioconductor",
+      "biocViews": "Software, CopyNumberVariation, VariantDetection, StructuralVariation, GenomicVariation, Genetics, Transcriptomics, StatisticalMethod, Bayesian, HiddenMarkovModel, SingleCell",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "inline": {
+      "Package": "inline",
+      "Version": "0.3.21",
+      "Source": "Repository",
+      "License": "LGPL",
+      "Repository": "CRAN"
+    },
+    "interp": {
+      "Package": "interp",
+      "Version": "1.1-6",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ipred": {
+      "Package": "ipred",
+      "Version": "0.9-16",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "irlba": {
+      "Package": "irlba",
+      "Version": "2.4.1",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "isoband": {
+      "Package": "isoband",
+      "Version": "0.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "iterators": {
+      "Package": "iterators",
+      "Version": "1.0.14",
+      "Source": "Repository",
+      "License": "Apache License (== 2.0)",
+      "Repository": "CRAN"
+    },
+    "janeaustenr": {
+      "Package": "janeaustenr",
+      "Version": "1.0.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "jpeg": {
+      "Package": "jpeg",
+      "Version": "0.1-11",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "jquerylib": {
+      "Package": "jquerylib",
+      "Version": "0.1.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "jsonlite": {
+      "Package": "jsonlite",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "kernlab": {
+      "Package": "kernlab",
+      "Version": "0.9-33",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "knitr": {
+      "Package": "knitr",
+      "Version": "1.52",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "labeling": {
+      "Package": "labeling",
+      "Version": "0.4.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE | Unlimited",
+      "Repository": "CRAN"
+    },
+    "lambda.r": {
+      "Package": "lambda.r",
+      "Version": "1.2.6",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "lars": {
+      "Package": "lars",
+      "Version": "1.3",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "later": {
+      "Package": "later",
+      "Version": "1.4.8",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "lattice": {
+      "Package": "lattice",
+      "Version": "0.22-9",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "latticeExtra": {
+      "Package": "latticeExtra",
+      "Version": "0.6-31",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "lava": {
+      "Package": "lava",
+      "Version": "1.11",
+      "Source": "Repository",
+      "License": "Apache License (== 2.0)",
+      "Repository": "CRAN"
+    },
+    "lazyeval": {
+      "Package": "lazyeval",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "lefser": {
+      "Package": "lefser",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Software, Sequencing, DifferentialExpression, Microbiome, StatisticalMethod, Classification",
+      "Repository": "Bioconductor 3.23"
+    },
+    "leidenbase": {
+      "Package": "leidenbase",
+      "Version": "0.1.37",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "lgr": {
+      "Package": "lgr",
+      "Version": "0.5.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "lhs": {
+      "Package": "lhs",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "liana": {
+      "Package": "liana",
+      "Version": "0.1.14",
+      "Source": "GitHub",
+      "License": "GPL-3 + file LICENSE",
+      "biocViews": "scater, scran, SingleCellExperiment, ComplexHeatmap, muscData, ExperimentHub",
+      "Remotes": "sqjin/CellChat, saezlab/OmnipathR, saezlab/decoupleR, LTLA/basilisk.utils, LTLA/basilisk",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "liana",
+      "RemoteUsername": "saezlab",
+      "RemoteRef": "6cab46c54234f861ea176c3de77c4b8aa45ecb3d",
+      "RemoteSha": "6cab46c54234f861ea176c3de77c4b8aa45ecb3d"
+    },
+    "libcoin": {
+      "Package": "libcoin",
+      "Version": "1.0-13",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "lifecycle": {
+      "Package": "lifecycle",
+      "Version": "1.0.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "limSolve": {
+      "Package": "limSolve",
+      "Version": "2.0.3",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "limma": {
+      "Package": "limma",
+      "Version": "3.68.5",
+      "Source": "Bioconductor",
+      "License": "GPL (>=2)",
+      "biocViews": "ExonArray, GeneExpression, Transcription, AlternativeSplicing, DifferentialExpression, DifferentialSplicing, GeneSetEnrichment, DataImport, Bayesian, Clustering, Regression, TimeCourse, Microarray, MicroRNAArray, mRNAMicroarray, OneChannel, ProprietaryPlatforms, TwoChannel, Sequencing, RNASeq, BatchEffect, MultipleComparison, Normalization, Preprocessing, QualityControl, BiomedicalInformatics, CellBiology, Cheminformatics, Epigenetics, FunctionalGenomics, Genetics, ImmunoOncology, Metabolomics, Proteomics, SystemsBiology, Transcriptomics",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/limma",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "825d1c8330d024adb6c54af66d79b0f4ec258530"
+    },
+    "listenv": {
+      "Package": "listenv",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "Apache License (>= 2)",
+      "Repository": "CRAN"
+    },
+    "litedown": {
+      "Package": "litedown",
+      "Version": "0.10",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "lme4": {
+      "Package": "lme4",
+      "Version": "2.1-0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "lmerTest": {
+      "Package": "lmerTest",
+      "Version": "3.2-1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "lmom": {
+      "Package": "lmom",
+      "Version": "3.3",
+      "Source": "Repository",
+      "License": "Common Public License Version 1.0",
+      "Repository": "CRAN"
+    },
+    "lmtest": {
+      "Package": "lmtest",
+      "Version": "0.9-40",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "locfdr": {
+      "Package": "locfdr",
+      "Version": "1.1-8",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "locfit": {
+      "Package": "locfit",
+      "Version": "1.5-9.12",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "logger": {
+      "Package": "logger",
+      "Version": "0.4.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "logging": {
+      "Package": "logging",
+      "Version": "0.10-111",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "lpSolve": {
+      "Package": "lpSolve",
+      "Version": "5.6.23",
+      "Source": "Repository",
+      "License": "LGPL-2",
+      "Repository": "CRAN"
+    },
+    "lpSolveAPI": {
+      "Package": "lpSolveAPI",
+      "Version": "5.5.2.0-17.15",
+      "Source": "Repository",
+      "License": "LGPL-2",
+      "Repository": "CRAN"
+    },
+    "lpsymphony": {
+      "Package": "lpsymphony",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "License": "EPL",
+      "biocViews": "Infrastructure, ThirdPartyClient",
+      "Repository": "Bioconductor 3.23"
+    },
+    "lubridate": {
+      "Package": "lubridate",
+      "Version": "1.9.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "maaslin3": {
+      "Package": "maaslin3",
+      "Version": "1.4.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Metagenomics, Software, Microbiome, Normalization, MultipleComparison",
+      "Repository": "Bioconductor 3.23"
+    },
+    "maftools": {
+      "Package": "maftools",
+      "Version": "2.28.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "DataRepresentation, DNASeq, Visualization, DriverMutation, VariantAnnotation, FeatureExtraction, Classification, SomaticMutation, Sequencing, FunctionalGenomics, Survival",
+      "Repository": "Bioconductor 3.23"
+    },
+    "magick": {
+      "Package": "magick",
+      "Version": "2.9.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "magrittr": {
+      "Package": "magrittr",
+      "Version": "2.0.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "maps": {
+      "Package": "maps",
+      "Version": "3.4.4",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "markdown": {
+      "Package": "markdown",
+      "Version": "2.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "matlab": {
+      "Package": "matlab",
+      "Version": "1.0.4.1",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "matrixStats": {
+      "Package": "matrixStats",
+      "Version": "1.5.0",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "maxLik": {
+      "Package": "maxLik",
+      "Version": "1.6-10",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "mclust": {
+      "Package": "mclust",
+      "Version": "6.1.3",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "mcmc": {
+      "Package": "mcmc",
+      "Version": "0.9-8",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "memoise": {
+      "Package": "memoise",
+      "Version": "2.0.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "memuse": {
+      "Package": "memuse",
+      "Version": "4.2-3",
+      "Source": "Repository",
+      "License": "BSD 2-clause License + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "metagenomeSeq": {
+      "Package": "metagenomeSeq",
+      "Version": "1.54.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Classification, Clustering, GeneticVariability, DifferentialExpression, Microbiome, Metagenomics, Normalization, Visualization, MultipleComparison, Sequencing, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "metapod": {
+      "Package": "metapod",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "biocViews": "MultipleComparison, DifferentialPeakCalling",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "mgcv": {
+      "Package": "mgcv",
+      "Version": "1.9-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "mia": {
+      "Package": "mia",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "biocViews": "Microbiome, Software, DataImport",
+      "License": "Artistic-2.0 | file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "miaViz": {
+      "Package": "miaViz",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "biocViews": "Microbiome, Software, Visualization",
+      "License": "Artistic-2.0 | file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "microbenchmark": {
+      "Package": "microbenchmark",
+      "Version": "1.5.0",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "microbiome": {
+      "Package": "microbiome",
+      "Version": "1.34.0",
+      "Source": "Bioconductor",
+      "biocViews": "Metagenomics,Microbiome,Sequencing,SystemsBiology",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "Bioconductor 3.23"
+    },
+    "microeco": {
+      "Package": "microeco",
+      "Version": "2.5.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "mime": {
+      "Package": "mime",
+      "Version": "0.13",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "minqa": {
+      "Package": "minqa",
+      "Version": "1.2.8",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "mirai": {
+      "Package": "mirai",
+      "Version": "2.7.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "miscTools": {
+      "Package": "miscTools",
+      "Version": "0.6-30",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "mitools": {
+      "Package": "mitools",
+      "Version": "2.7",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "mixOmics": {
+      "Package": "mixOmics",
+      "Version": "6.36.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "ImmunoOncology, Microarray, Sequencing, Metabolomics, Metagenomics, Proteomics, GenePrediction, MultipleComparison, Classification, Regression",
+      "Repository": "Bioconductor 3.23"
+    },
+    "mixtools": {
+      "Package": "mixtools",
+      "Version": "2.0.0.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "mlbench": {
+      "Package": "mlbench",
+      "Version": "2.1-11",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "mlr": {
+      "Package": "mlr",
+      "Version": "2.19.4",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "mlr3": {
+      "Package": "mlr3",
+      "Version": "1.8.0",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "mlr3mbo": {
+      "Package": "mlr3mbo",
+      "Version": "1.2.1",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "mlr3measures": {
+      "Package": "mlr3measures",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "mlr3misc": {
+      "Package": "mlr3misc",
+      "Version": "0.23.0",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "mlr3tuning": {
+      "Package": "mlr3tuning",
+      "Version": "1.7.0",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "mlrMBO": {
+      "Package": "mlrMBO",
+      "Version": "1.1.6",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "modeest": {
+      "Package": "modeest",
+      "Version": "2.5.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "modelr": {
+      "Package": "modelr",
+      "Version": "0.1.11",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "modeltools": {
+      "Package": "modeltools",
+      "Version": "0.2-25",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "monocle": {
+      "Package": "monocle",
+      "Version": "2.40.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Sequencing, RNASeq, GeneExpression, DifferentialExpression, Infrastructure, DataImport, DataRepresentation, Visualization, Clustering, MultipleComparison, QualityControl",
+      "Repository": "Bioconductor 3.23"
+    },
+    "moocore": {
+      "Package": "moocore",
+      "Version": "0.3.2",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "msigdb": {
+      "Package": "msigdb",
+      "Version": "1.20.0",
+      "Source": "Bioconductor",
+      "biocViews": "ExperimentHub, Homo_sapiens_Data, Mus_musculus_Data",
+      "License": "CC BY 4.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "multcomp": {
+      "Package": "multcomp",
+      "Version": "1.4-32",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "multtest": {
+      "Package": "multtest",
+      "Version": "2.68.0",
+      "Source": "Bioconductor",
+      "License": "LGPL",
+      "biocViews": "Microarray, DifferentialExpression, MultipleComparison",
+      "Repository": "Bioconductor 3.23"
+    },
+    "muscat": {
+      "Package": "muscat",
+      "Version": "1.26.0",
+      "Source": "Bioconductor",
+      "biocViews": "ImmunoOncology, DifferentialExpression, Sequencing, SingleCell, Software, StatisticalMethod, Visualization",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "mvtnorm": {
+      "Package": "mvtnorm",
+      "Version": "1.4-2",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "mzID": {
+      "Package": "mzID",
+      "Version": "1.50.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2)",
+      "biocViews": "ImmunoOncology, DataImport, MassSpectrometry, Proteomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "mzR": {
+      "Package": "mzR",
+      "Version": "2.46.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Infrastructure, DataImport, Proteomics, Metabolomics, MassSpectrometry",
+      "Repository": "Bioconductor 3.23"
+    },
+    "nanonext": {
+      "Package": "nanonext",
+      "Version": "1.10.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ncdf4": {
+      "Package": "ncdf4",
+      "Version": "1.24",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "network": {
+      "Package": "network",
+      "Version": "1.20.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "nichenetr": {
+      "Package": "nichenetr",
+      "Version": "2.2.1.1",
+      "Source": "GitHub",
+      "License": "GPL-3",
+      "biocViews": "",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "nichenetr",
+      "RemoteUsername": "saeyslab",
+      "RemoteRef": "66f90d5eeafef280b2b2f339b3fd70ffec1781dd",
+      "RemoteSha": "66f90d5eeafef280b2b2f339b3fd70ffec1781dd"
+    },
+    "nlme": {
+      "Package": "nlme",
+      "Version": "3.1-169",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "nloptr": {
+      "Package": "nloptr",
+      "Version": "2.2.1",
+      "Source": "Repository",
+      "License": "LGPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "nnet": {
+      "Package": "nnet",
+      "Version": "7.3-20",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "nnls": {
+      "Package": "nnls",
+      "Version": "1.6",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "nortest": {
+      "Package": "nortest",
+      "Version": "1.0-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "notame": {
+      "Package": "notame",
+      "Version": "1.2.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "BiomedicalInformatics, Metabolomics, DataImport, MassSpectrometry, BatchEffect, MultipleComparison, Normalization, QualityControl, Visualization, Preprocessing",
+      "Repository": "Bioconductor 3.23"
+    },
+    "numDeriv": {
+      "Package": "numDeriv",
+      "Version": "2016.8-1.1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "openssl": {
+      "Package": "openssl",
+      "Version": "2.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "openxlsx": {
+      "Package": "openxlsx",
+      "Version": "4.2.9",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "optparse": {
+      "Package": "optparse",
+      "Version": "1.8.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "org.Hs.eg.db": {
+      "Package": "org.Hs.eg.db",
+      "Version": "3.23.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "OrgDb, AnnotationData, Homo_sapiens, humanLLMappings"
+    },
+    "org.Mm.eg.db": {
+      "Package": "org.Mm.eg.db",
+      "Version": "3.23.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "OrgDb, AnnotationData, Mus_musculus, mouseLLMappings"
+    },
+    "otel": {
+      "Package": "otel",
+      "Version": "0.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pROC": {
+      "Package": "pROC",
+      "Version": "1.19.1",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "palmerpenguins": {
+      "Package": "palmerpenguins",
+      "Version": "0.1.1",
+      "Source": "Repository",
+      "License": "CC0",
+      "Repository": "CRAN"
+    },
+    "paradox": {
+      "Package": "paradox",
+      "Version": "1.0.1",
+      "Source": "Repository",
+      "License": "LGPL-3",
+      "Repository": "CRAN"
+    },
+    "parallelDist": {
+      "Package": "parallelDist",
+      "Version": "0.2.7",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "parallelMap": {
+      "Package": "parallelMap",
+      "Version": "1.5.1",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "parallelly": {
+      "Package": "parallelly",
+      "Version": "1.50.0",
+      "Source": "Repository",
+      "License": "LGPL (>= 2.1)",
+      "Repository": "CRAN"
+    },
+    "patchwork": {
+      "Package": "patchwork",
+      "Version": "1.3.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pathview": {
+      "Package": "pathview",
+      "Version": "1.52.0",
+      "Source": "Bioconductor",
+      "biocViews": "Pathways, GraphAndNetwork, Visualization, GeneSetEnrichment, DifferentialExpression, GeneExpression, Microarray, RNASeq, Genetics, Metabolomics, Proteomics, SystemsBiology, Sequencing",
+      "License": "GPL (>=3.0)",
+      "Repository": "Bioconductor 3.23"
+    },
+    "pbapply": {
+      "Package": "pbapply",
+      "Version": "1.7-5",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "pbkrtest": {
+      "Package": "pbkrtest",
+      "Version": "0.5.5",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "pcaMethods": {
+      "Package": "pcaMethods",
+      "Version": "2.4.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 3)",
+      "biocViews": "Bayesian",
+      "Repository": "Bioconductor 3.23"
+    },
+    "pcaPP": {
+      "Package": "pcaPP",
+      "Version": "2.0-7",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "permute": {
+      "Package": "permute",
+      "Version": "0.10-0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "pheatmap": {
+      "Package": "pheatmap",
+      "Version": "1.0.13",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "phyclust": {
+      "Package": "phyclust",
+      "Version": "0.1-34",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "phyloseq": {
+      "Package": "phyloseq",
+      "Version": "1.56.0",
+      "Source": "Bioconductor",
+      "License": "AGPL-3",
+      "biocViews": "ImmunoOncology, Sequencing, Microbiome, Metagenomics, Clustering, Classification, MultipleComparison, GeneticVariability",
+      "Repository": "Bioconductor 3.23"
+    },
+    "picante": {
+      "Package": "picante",
+      "Version": "1.8.4",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "pillar": {
+      "Package": "pillar",
+      "Version": "1.11.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pixmap": {
+      "Package": "pixmap",
+      "Version": "0.4-14",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "pkgbuild": {
+      "Package": "pkgbuild",
+      "Version": "1.4.8",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pkgconfig": {
+      "Package": "pkgconfig",
+      "Version": "2.0.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pkgload": {
+      "Package": "pkgload",
+      "Version": "1.5.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "plotly": {
+      "Package": "plotly",
+      "Version": "4.12.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "plotrix": {
+      "Package": "plotrix",
+      "Version": "3.8-14",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "pls": {
+      "Package": "pls",
+      "Version": "2.9-0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "plyr": {
+      "Package": "plyr",
+      "Version": "1.8.9",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "png": {
+      "Package": "png",
+      "Version": "0.1-9",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "polyclip": {
+      "Package": "polyclip",
+      "Version": "1.10-7",
+      "Source": "Repository",
+      "License": "BSL",
+      "Repository": "CRAN"
+    },
+    "polynom": {
+      "Package": "polynom",
+      "Version": "1.4-1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "pracma": {
+      "Package": "pracma",
+      "Version": "2.4.6",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "praise": {
+      "Package": "praise",
+      "Version": "1.0.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "preprocessCore": {
+      "Package": "preprocessCore",
+      "Version": "1.74.0",
+      "Source": "Bioconductor",
+      "License": "LGPL (>= 2)",
+      "biocViews": "Infrastructure",
+      "Repository": "Bioconductor 3.23"
+    },
+    "prettyGraphs": {
+      "Package": "prettyGraphs",
+      "Version": "2.2.0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "prettyunits": {
+      "Package": "prettyunits",
+      "Version": "1.2.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "processx": {
+      "Package": "processx",
+      "Version": "3.9.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "prodlim": {
+      "Package": "prodlim",
+      "Version": "2026.03.11",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "progress": {
+      "Package": "progress",
+      "Version": "1.2.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "progressr": {
+      "Package": "progressr",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "Apache License (>= 2)",
+      "Repository": "CRAN"
+    },
+    "promises": {
+      "Package": "promises",
+      "Version": "1.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "proxy": {
+      "Package": "proxy",
+      "Version": "0.4-29",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "ps": {
+      "Package": "ps",
+      "Version": "1.9.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pscl": {
+      "Package": "pscl",
+      "Version": "1.5.9",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "pulsar": {
+      "Package": "pulsar",
+      "Version": "0.3.14",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "purrr": {
+      "Package": "purrr",
+      "Version": "1.2.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "pwalign": {
+      "Package": "pwalign",
+      "Version": "1.8.0",
+      "Source": "Bioconductor",
+      "biocViews": "Alignment, SequenceMatching, Sequencing, Genetics",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "qap": {
+      "Package": "qap",
+      "Version": "0.2-0",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "License": "GPL-3"
+    },
+    "qiime2R": {
+      "Package": "qiime2R",
+      "Version": "0.99.6",
+      "Source": "GitHub",
+      "License": "MIT",
+      "biocViews": "Microbiome, DataImport",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "qiime2R",
+      "RemoteUsername": "jbisanz",
+      "RemoteRef": "fb7a907fcf7db00762acfaec4c041b652906beaa",
+      "RemoteSha": "fb7a907fcf7db00762acfaec4c041b652906beaa"
+    },
+    "qqman": {
+      "Package": "qqman",
+      "Version": "0.1.9",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "quadprog": {
+      "Package": "quadprog",
+      "Version": "1.5-8",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "quantreg": {
+      "Package": "quantreg",
+      "Version": "6.1",
+      "Source": "Repository",
+      "Repository": "CRAN",
+      "License": "GPL (>= 2)"
+    },
+    "qvalue": {
+      "Package": "qvalue",
+      "Version": "2.44.0",
+      "Source": "Bioconductor",
+      "biocViews": "MultipleComparisons",
+      "License": "LGPL",
+      "Repository": "Bioconductor 3.23"
+    },
+    "rARPACK": {
+      "Package": "rARPACK",
+      "Version": "0.11-0",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "ragg": {
+      "Package": "ragg",
+      "Version": "1.5.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "randomForest": {
+      "Package": "randomForest",
+      "Version": "4.7-1.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "rappdirs": {
+      "Package": "rappdirs",
+      "Version": "0.3.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rbibutils": {
+      "Package": "rbibutils",
+      "Version": "2.4.1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "reactome.db": {
+      "Package": "reactome.db",
+      "Version": "1.96.0",
+      "Source": "Bioconductor",
+      "License": "CC BY 4.0",
+      "biocViews": "AnnotationData, FunctionalAnnotation"
+    },
+    "readr": {
+      "Package": "readr",
+      "Version": "2.2.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "readxl": {
+      "Package": "readxl",
+      "Version": "1.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "recipes": {
+      "Package": "recipes",
+      "Version": "1.4.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "reformulas": {
+      "Package": "reformulas",
+      "Version": "0.4.4",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "registry": {
+      "Package": "registry",
+      "Version": "0.5-1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "remaCor": {
+      "Package": "remaCor",
+      "Version": "0.0.20",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "rematch": {
+      "Package": "rematch",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rematch2": {
+      "Package": "rematch2",
+      "Version": "2.1.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "remotes": {
+      "Package": "remotes",
+      "Version": "2.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "renv": {
+      "Package": "renv",
+      "Version": "1.3.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "reprex": {
+      "Package": "reprex",
+      "Version": "2.1.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "reshape2": {
+      "Package": "reshape2",
+      "Version": "1.4.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "restfulr": {
+      "Package": "restfulr",
+      "Version": "0.0.17",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "reticulate": {
+      "Package": "reticulate",
+      "Version": "1.48.0",
+      "Source": "Repository",
+      "License": "Apache License 2.0",
+      "Repository": "CRAN"
+    },
+    "rgl": {
+      "Package": "rgl",
+      "Version": "1.3.36",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "rhdf5": {
+      "Package": "rhdf5",
+      "Version": "2.56.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Infrastructure, DataImport",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/rhdf5",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "c642b602292a361ff1ebd371101556585f2f5bd0"
+    },
+    "rhdf5filters": {
+      "Package": "rhdf5filters",
+      "Version": "1.24.1",
+      "Source": "Bioconductor",
+      "License": "BSD_2_clause + file LICENSE",
+      "biocViews": "Infrastructure, DataImport",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/rhdf5filters",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "997ad765fb2694e99a8c201359df7f00e41afb59"
+    },
+    "rjags": {
+      "Package": "rjags",
+      "Version": "5-6",
+      "Source": "Repository",
+      "License": "GPL (== 2)",
+      "Repository": "CRAN"
+    },
+    "rjson": {
+      "Package": "rjson",
+      "Version": "0.2.23",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "rlang": {
+      "Package": "rlang",
+      "Version": "1.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rmarkdown": {
+      "Package": "rmarkdown",
+      "Version": "2.32",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rmutil": {
+      "Package": "rmutil",
+      "Version": "1.1.10",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "rngtools": {
+      "Package": "rngtools",
+      "Version": "1.5.2",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "robustbase": {
+      "Package": "robustbase",
+      "Version": "0.99-7",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "rootSolve": {
+      "Package": "rootSolve",
+      "Version": "1.8.2.4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "ropls": {
+      "Package": "ropls",
+      "Version": "1.44.0",
+      "Source": "Bioconductor",
+      "biocViews": "Regression, Classification, PrincipalComponent, Transcriptomics, Proteomics, Metabolomics, Lipidomics, MassSpectrometry, ImmunoOncology",
+      "License": "CeCILL",
+      "Repository": "Bioconductor 3.23"
+    },
+    "rpart": {
+      "Package": "rpart",
+      "Version": "4.1.27",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "rprojroot": {
+      "Package": "rprojroot",
+      "Version": "2.1.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rstatix": {
+      "Package": "rstatix",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "rstudioapi": {
+      "Package": "rstudioapi",
+      "Version": "0.19.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rsvd": {
+      "Package": "rsvd",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "rsvg": {
+      "Package": "rsvg",
+      "Version": "2.7.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "rtracklayer": {
+      "Package": "rtracklayer",
+      "Version": "1.72.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0 + file LICENSE",
+      "biocViews": "Annotation,Visualization,DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "rvest": {
+      "Package": "rvest",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "s2": {
+      "Package": "s2",
+      "Version": "1.1.11",
+      "Source": "Repository",
+      "License": "Apache License (== 2.0)",
+      "Repository": "CRAN"
+    },
+    "sandwich": {
+      "Package": "sandwich",
+      "Version": "3.1-3",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "sass": {
+      "Package": "sass",
+      "Version": "0.4.10",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "scales": {
+      "Package": "scales",
+      "Version": "1.4.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "scater": {
+      "Package": "scater",
+      "Version": "1.40.2",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "ImmunoOncology, SingleCell, RNASeq, QualityControl, Preprocessing, Normalization, Visualization, DimensionReduction, Transcriptomics, GeneExpression, Sequencing, Software, DataImport, DataRepresentation, Infrastructure, Coverage",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/scater",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "ca4fc15bb520ebbc7dd3a889217209061c68f3af"
+    },
+    "scattermore": {
+      "Package": "scattermore",
+      "Version": "1.2",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "scatterpie": {
+      "Package": "scatterpie",
+      "Version": "0.2.6",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "scatterplot3d": {
+      "Package": "scatterplot3d",
+      "Version": "0.3-45",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "scran": {
+      "Package": "scran",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "biocViews": "ImmunoOncology, Normalization, Sequencing, RNASeq, Software, GeneExpression, Transcriptomics, SingleCell, Clustering",
+      "License": "GPL-3",
+      "Repository": "Bioconductor 3.23"
+    },
+    "scrapper": {
+      "Package": "scrapper",
+      "Version": "1.6.3",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Normalization, RNASeq, Software, GeneExpression, Transcriptomics, SingleCell, BatchEffect, QualityControl, DifferentialExpression, FeatureExtraction, PrincipalComponent, Clustering",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/scrapper",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "c1b691a3ca5c90cced62bb375f7afce0fcf22b7b"
+    },
+    "scrime": {
+      "Package": "scrime",
+      "Version": "1.3.7",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "sctransform": {
+      "Package": "sctransform",
+      "Version": "0.4.3",
+      "Source": "Repository",
+      "License": "GPL-3 | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "scuttle": {
+      "Package": "scuttle",
+      "Version": "1.22.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "ImmunoOncology, SingleCell, RNASeq, QualityControl, Preprocessing, Normalization, Transcriptomics, GeneExpression, Sequencing, Software, DataImport",
+      "Repository": "Bioconductor 3.23"
+    },
+    "segmented": {
+      "Package": "segmented",
+      "Version": "2.2-2",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "selectr": {
+      "Package": "selectr",
+      "Version": "0.8-1",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENCE",
+      "Repository": "CRAN"
+    },
+    "seriation": {
+      "Package": "seriation",
+      "Version": "1.6.0",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "sessioninfo": {
+      "Package": "sessioninfo",
+      "Version": "1.2.4",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "sf": {
+      "Package": "sf",
+      "Version": "1.1-2",
+      "Source": "Repository",
+      "License": "GPL-2 | MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "shadowtext": {
+      "Package": "shadowtext",
+      "Version": "0.1.6",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "shape": {
+      "Package": "shape",
+      "Version": "1.4.6.1",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "shiny": {
+      "Package": "shiny",
+      "Version": "1.14.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "shinycssloaders": {
+      "Package": "shinycssloaders",
+      "Version": "1.1.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "shinyjs": {
+      "Package": "shinyjs",
+      "Version": "2.1.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "shinyngs": {
+      "Package": "shinyngs",
+      "Version": "3.3.1",
+      "Source": "GitHub",
+      "License": "AGPL (>= 3)",
+      "Remotes": "pinin4fjords/zhangneurons",
+      "biocViews": "Software",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "shinyngs",
+      "RemoteUsername": "pinin4fjords",
+      "RemoteRef": "aca79b00bf831263a966621fe223a2a939b2fd9b",
+      "RemoteSha": "aca79b00bf831263a966621fe223a2a939b2fd9b"
+    },
+    "siggenes": {
+      "Package": "siggenes",
+      "Version": "1.86.0",
+      "Source": "Bioconductor",
+      "License": "LGPL (>= 2)",
+      "biocViews": "MultipleComparison, Microarray, GeneExpression, SNP, ExonArray, DifferentialExpression",
+      "Repository": "Bioconductor 3.23"
+    },
+    "sitmo": {
+      "Package": "sitmo",
+      "Version": "2.0.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "slam": {
+      "Package": "slam",
+      "Version": "0.1-57",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "smoof": {
+      "Package": "smoof",
+      "Version": "1.7.0",
+      "Source": "Repository",
+      "License": "BSD_2_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "sna": {
+      "Package": "sna",
+      "Version": "2.8",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "snakecase": {
+      "Package": "snakecase",
+      "Version": "0.11.1",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "snow": {
+      "Package": "snow",
+      "Version": "0.4-4",
+      "Source": "Repository",
+      "License": "GPL",
+      "Repository": "CRAN"
+    },
+    "softImpute": {
+      "Package": "softImpute",
+      "Version": "1.4-3",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "som": {
+      "Package": "som",
+      "Version": "0.3-5.2",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "sourcetools": {
+      "Package": "sourcetools",
+      "Version": "0.1.7-2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "sp": {
+      "Package": "sp",
+      "Version": "2.2-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "spacefillr": {
+      "Package": "spacefillr",
+      "Version": "0.4.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "spacexr": {
+      "Package": "spacexr",
+      "Version": "1.4.0",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 3)",
+      "biocViews": "GeneExpression, DifferentialExpression, SingleCell, RNASeq, Software, Spatial, Transcriptomics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "spam": {
+      "Package": "spam",
+      "Version": "2.11-4",
+      "Source": "Repository",
+      "License": "LGPL-2 | BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "sparseMatrixStats": {
+      "Package": "sparseMatrixStats",
+      "Version": "1.24.0",
+      "Source": "Bioconductor",
+      "License": "MIT + file LICENSE",
+      "biocViews": "Infrastructure, Software, DataRepresentation",
+      "Repository": "Bioconductor 3.23"
+    },
+    "sparsevctrs": {
+      "Package": "sparsevctrs",
+      "Version": "0.4.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "spatial": {
+      "Package": "spatial",
+      "Version": "7.3-18",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "spatialEco": {
+      "Package": "spatialEco",
+      "Version": "2.0-5",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "speckle": {
+      "Package": "speckle",
+      "Version": "1.12.0",
+      "Source": "Bioconductor",
+      "License": "GPL-3",
+      "biocViews": "SingleCell, RNASeq, Regression, GeneExpression",
+      "Repository": "Bioconductor 3.23"
+    },
+    "stable": {
+      "Package": "stable",
+      "Version": "1.1.7",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "stabledist": {
+      "Package": "stabledist",
+      "Version": "0.7-2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "statip": {
+      "Package": "statip",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "statmod": {
+      "Package": "statmod",
+      "Version": "1.5.2",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "statnet.common": {
+      "Package": "statnet.common",
+      "Version": "4.13.0",
+      "Source": "Repository",
+      "License": "GPL-3 + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "stringi": {
+      "Package": "stringi",
+      "Version": "1.8.9",
+      "Source": "Repository",
+      "License": "file LICENSE",
+      "Repository": "CRAN"
+    },
+    "stringr": {
+      "Package": "stringr",
+      "Version": "1.6.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "survey": {
+      "Package": "survey",
+      "Version": "4.5",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    },
+    "survival": {
+      "Package": "survival",
+      "Version": "3.8-6",
+      "Source": "Repository",
+      "License": "LGPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "sva": {
+      "Package": "sva",
+      "Version": "3.60.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, Microarray, StatisticalMethod, Preprocessing, MultipleComparison, Sequencing, RNASeq, BatchEffect, Normalization",
+      "Repository": "https://bioc-release.r-universe.dev",
+      "RemoteUrl": "https://github.com/bioc/sva",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "87a4798db8134fd0952a516489dd555545a92d36"
+    },
+    "svglite": {
+      "Package": "svglite",
+      "Version": "2.2.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "sys": {
+      "Package": "sys",
+      "Version": "3.4.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "systemfonts": {
+      "Package": "systemfonts",
+      "Version": "1.3.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tensorA": {
+      "Package": "tensorA",
+      "Version": "0.36.2.1",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "terra": {
+      "Package": "terra",
+      "Version": "1.9-67",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "tester": {
+      "Package": "tester",
+      "Version": "0.3.1",
+      "Source": "Repository",
+      "License": "GPL-3",
+      "Repository": "CRAN"
+    },
+    "testthat": {
+      "Package": "testthat",
+      "Version": "3.3.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "textshaping": {
+      "Package": "textshaping",
+      "Version": "1.0.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tibble": {
+      "Package": "tibble",
+      "Version": "3.3.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tidydr": {
+      "Package": "tidydr",
+      "Version": "0.0.7",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "tidygraph": {
+      "Package": "tidygraph",
+      "Version": "1.3.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tidyr": {
+      "Package": "tidyr",
+      "Version": "1.3.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tidyselect": {
+      "Package": "tidyselect",
+      "Version": "1.2.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tidytext": {
+      "Package": "tidytext",
+      "Version": "0.4.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tidytree": {
+      "Package": "tidytree",
+      "Version": "0.4.9",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "tidyverse": {
+      "Package": "tidyverse",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "timeDate": {
+      "Package": "timeDate",
+      "Version": "4052.112",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "timeSeries": {
+      "Package": "timeSeries",
+      "Version": "4052.112",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "timechange": {
+      "Package": "timechange",
+      "Version": "0.4.0",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "tinytex": {
+      "Package": "tinytex",
+      "Version": "0.61",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tkWidgets": {
+      "Package": "tkWidgets",
+      "Version": "1.90.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "tokenizers": {
+      "Package": "tokenizers",
+      "Version": "0.3.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "treeio": {
+      "Package": "treeio",
+      "Version": "1.36.1",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Software, Annotation, Clustering, DataImport, DataRepresentation, Alignment, MultipleSequenceAlignment, Phylogenetics",
+      "Repository": "Bioconductor 3.23"
+    },
+    "truncnorm": {
+      "Package": "truncnorm",
+      "Version": "1.0-9",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "trust": {
+      "Package": "trust",
+      "Version": "0.1-9",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "tweedie": {
+      "Package": "tweedie",
+      "Version": "3.1.0",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "tweenr": {
+      "Package": "tweenr",
+      "Version": "2.0.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "txdbmaker": {
+      "Package": "txdbmaker",
+      "Version": "1.8.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure, DataImport, Annotation, GenomeAnnotation, GenomeAssembly, Genetics, Sequencing",
+      "License": "Artistic-2.0",
+      "Repository": "Bioconductor 3.23"
+    },
+    "tximeta": {
+      "Package": "tximeta",
+      "Version": "1.30.1",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "Annotation, GenomeAnnotation, DataImport, Preprocessing, RNASeq, LongRead, SingleCell, Transcriptomics, Transcription, GeneExpression, FunctionalGenomics, ReproducibleResearch, ReportWriting, ImmunoOncology",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/tximeta",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "ac40a55ed94d33b258114dc446c4f0bb538a5c37"
+    },
+    "tximport": {
+      "Package": "tximport",
+      "Version": "1.40.0",
+      "Source": "Bioconductor",
+      "License": "LGPL (>=2)",
+      "biocViews": "DataImport, Preprocessing, RNASeq, Transcriptomics, Transcription, GeneExpression, ImmunoOncology",
+      "Repository": "Bioconductor 3.23"
+    },
+    "tzdb": {
+      "Package": "tzdb",
+      "Version": "0.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "units": {
+      "Package": "units",
+      "Version": "1.0-1",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "urca": {
+      "Package": "urca",
+      "Version": "1.3-4",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "utf8": {
+      "Package": "utf8",
+      "Version": "1.2.6",
+      "Source": "Repository",
+      "License": "Apache License (== 2.0) | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "uuid": {
+      "Package": "uuid",
+      "Version": "1.2-2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "uwot": {
+      "Package": "uwot",
+      "Version": "0.2.5",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "variancePartition": {
+      "Package": "variancePartition",
+      "Version": "1.42.0",
+      "Source": "Bioconductor",
+      "License": "GPL-2",
+      "biocViews": "RNASeq, GeneExpression, GeneSetEnrichment, DifferentialExpression, BatchEffect, QualityControl, Regression, Epigenetics, FunctionalGenomics, Transcriptomics, Normalization, Preprocessing, Microarray, ImmunoOncology, Software",
+      "Repository": "Bioconductor 3.23"
+    },
+    "vctrs": {
+      "Package": "vctrs",
+      "Version": "0.7.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "vegan": {
+      "Package": "vegan",
+      "Version": "2.7-8",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "venn": {
+      "Package": "venn",
+      "Version": "1.13",
+      "Source": "Repository",
+      "License": "GPL (>= 3)",
+      "Repository": "CRAN"
+    },
+    "vipor": {
+      "Package": "vipor",
+      "Version": "0.4.7",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "viridis": {
+      "Package": "viridis",
+      "Version": "0.6.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "viridisLite": {
+      "Package": "viridisLite",
+      "Version": "0.4.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "visNetwork": {
+      "Package": "visNetwork",
+      "Version": "2.1.4",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "vroom": {
+      "Package": "vroom",
+      "Version": "1.7.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "vsn": {
+      "Package": "vsn",
+      "Version": "3.80.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "Microarray, OneChannel, TwoChannel, Preprocessing",
+      "Repository": "Bioconductor 3.23"
+    },
+    "waldo": {
+      "Package": "waldo",
+      "Version": "0.6.2",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "webshot": {
+      "Package": "webshot",
+      "Version": "0.5.5",
+      "Source": "Repository",
+      "License": "GPL-2",
+      "Repository": "CRAN"
+    },
+    "widgetTools": {
+      "Package": "widgetTools",
+      "Version": "1.90.0",
+      "Source": "Bioconductor",
+      "biocViews": "Infrastructure",
+      "License": "LGPL",
+      "Repository": "Bioconductor 3.23"
+    },
+    "withr": {
+      "Package": "withr",
+      "Version": "3.0.3",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "wk": {
+      "Package": "wk",
+      "Version": "0.9.5",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "xCell": {
+      "Package": "xCell",
+      "Version": "1.1.0",
+      "Source": "GitHub",
+      "License": "GPL-3",
+      "biocViews": "",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "xCell",
+      "RemoteUsername": "dviraran",
+      "RemoteRef": "20e2919eefd37e15af35f29f4944e30697098a28",
+      "RemoteSha": "20e2919eefd37e15af35f29f4944e30697098a28"
+    },
+    "xcms": {
+      "Package": "xcms",
+      "Version": "4.10.1",
+      "Source": "Bioconductor",
+      "License": "GPL (>= 2) + file LICENSE",
+      "biocViews": "ImmunoOncology, MassSpectrometry, Metabolomics",
+      "Repository": "Bioconductor 3.23",
+      "RemoteUrl": "https://github.com/bioc/xcms",
+      "RemoteRef": "RELEASE_3_23",
+      "RemoteSha": "3b2063b5098a88011d54c237846f23450b32901d"
+    },
+    "xfun": {
+      "Package": "xfun",
+      "Version": "0.62",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "xgboost": {
+      "Package": "xgboost",
+      "Version": "3.2.1.1",
+      "Source": "Repository",
+      "License": "Apache License (== 2.0) | file LICENSE",
+      "Repository": "CRAN"
+    },
+    "xml2": {
+      "Package": "xml2",
+      "Version": "1.6.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "xtable": {
+      "Package": "xtable",
+      "Version": "1.8-8",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "yaml": {
+      "Package": "yaml",
+      "Version": "2.3.12",
+      "Source": "Repository",
+      "License": "BSD_3_clause + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "yardstick": {
+      "Package": "yardstick",
+      "Version": "1.5.0",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "yulab.utils": {
+      "Package": "yulab.utils",
+      "Version": "0.2.5",
+      "Source": "Repository",
+      "License": "Artistic-2.0",
+      "Repository": "CRAN"
+    },
+    "zCompositions": {
+      "Package": "zCompositions",
+      "Version": "1.6.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "zigg": {
+      "Package": "zigg",
+      "Version": "0.0.2",
+      "Source": "Repository",
+      "License": "GPL (>= 2)",
+      "Repository": "CRAN"
+    },
+    "zinbwave": {
+      "Package": "zinbwave",
+      "Version": "1.34.0",
+      "Source": "Bioconductor",
+      "License": "Artistic-2.0",
+      "biocViews": "ImmunoOncology, DimensionReduction, GeneExpression, RNASeq, Software, Transcriptomics, Sequencing, SingleCell",
+      "Repository": "Bioconductor 3.23"
+    },
+    "zip": {
+      "Package": "zip",
+      "Version": "3.0.1",
+      "Source": "Repository",
+      "License": "MIT + file LICENSE",
+      "Repository": "CRAN"
+    },
+    "zoo": {
+      "Package": "zoo",
+      "Version": "1.8-15",
+      "Source": "Repository",
+      "License": "GPL-2 | GPL-3",
+      "Repository": "CRAN"
+    }
+  }
+}

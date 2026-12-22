@@ -10,6 +10,37 @@ uv pip install --python .venv/bin/python -e .                # 2. install (pinne
 .venv/bin/omicsflow demo --out deliverables/demo              # 3. data -> design -> DE -> GSEA -> package -> report
 ```
 
+From a clean clone, `./scripts/bootstrap.sh` restores the whole environment in one command:
+`.venv` from `requirements.lock` (every package pinned with a sha256, `--require-hashes`) plus the
+R library from `renv.lock` into a project-local `.Rlibrary` (see `docs/ENVIRONMENT.md`).
+
+Since 0.2.0 there is also a project layer on top of the same steps
+(see [CHANGELOG.md](CHANGELOG.md) for the full list):
+
+```bash
+omicsflow project init --dir proj --counts counts.tsv --samplesheet samplesheet.csv --yes
+omicsflow validate --dir proj              # every input problem at once, coded errors/warnings
+omicsflow project run --dir proj           # project.yaml -> work/ -> results/ -> run_manifest.json
+omicsflow project run --dir proj --resume  # skip stages whose fingerprint and outputs are unchanged
+omicsflow project status --dir proj        # checkpoint state per stage (missing / current / stale)
+omicsflow serve --project proj             # optional read-only API on 127.0.0.1: /health /version /validate /status /manifest
+omicsflow version --json                   # version, Python, platform
+
+# Expansions (0.2.0, all local; optional R only for consistency / amplicon DA)
+omicsflow amplicon --table table.tsv --observations obs.tsv --out amplicon_out --skip-da
+omicsflow metabolomics --table quant.tsv --observations obs.tsv --out meta_out
+omicsflow report --package deliverables/demo --lang zh|en|both
+omicsflow templates --out deliverables/templates        # intake/scope/manifest/change/destruction templates
+omicsflow quote --samples 24 --analyses rnaseq,enrichment          # draft quote from configurable rates
+omicsflow offline-check --out .cache/offline_check      # demo with Python sockets blocked + static audit
+omicsflow gate --registry datasets/gate_registry.json --out .cache/gate --report-dir .  # public dataset gate
+```
+
+**Public dataset gate (0.3.0)**: `omicsflow gate` runs the pre-registered public datasets in `datasets/gate_registry.json`: the 0.2.0 datasets (bulk RNA-seq, 16S, metabolomics) plus six T7/T8 datasets (single-cell `sc_simulated` / `sc_pbmc3k` / `sc_pbmc_multi`, spatial `sp_simulated` / `sp_dlpfc` / `sp_mouse_brain`), for **10 datasets total**. Each runs input validation → QC → analysis → numbered delivery package → bilingual report → agent-crosscheck numeric verification → independent R reference comparison → two-run reproducibility → time/memory budget. Results and pre-registered deviations are reported honestly in `gate_report.md` and `docs/GATE_REPORT.md`; the pre-registered manifest is `datasets/gate_registry.json`. `benchmark_pack/` carries reproducible prompts/fixtures.
+
+Release steps (version is defined once, in `omicsflow/__init__.py`) are in
+[docs/RELEASE.md](docs/RELEASE.md) and checked by `scripts/release_check.py`.
+
 That third command prints one line per step, then the delivery tree, then — if
 [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) happens to be cloned
 under `.cache/vendor/` — a numeric self-check of the report (see
@@ -332,11 +363,17 @@ Built with AI coding agents under human direction, and its report checks itself.
   plugin, but no real run has used it — that needs the 28 GB rnaseq image set. Contact fields (agent,
   organization) are deliberately left out because they need personal data; supply them from an uncommitted
   override file.
+- **Demo data licence is not verified** (see `docs/LICENCE_AUDIT.md` §5): it is for evaluation only and
+  is not a commercial redistribution asset; production runs use the customer's own authorised data.
 - **The numeric self-check is narrow on purpose** — see
   [Self-check](#self-check-the-report-is-checked-against-its-own-data): agreement between report
   numbers and data files, nothing about method or biology, and crosscheck itself has only been
   exercised on this one pipeline's output.
-- **No CI**, and no measurement supports the "20 minutes / 10 GB per run" figures from earlier notes.
+- **No measurement supports** the "20 minutes / 10 GB per run" figures from earlier notes. CI
+  (`.github/workflows/ci.yml`) runs the pre-commit gate, golden regression fixtures, all unit tests
+  and the demo numeric self-check on pushes and pull requests; see `docs/GOLDEN_TESTS.md`,
+  `docs/FUZZ_TESTING.md`, `docs/PERFORMANCE_BUDGET.md`, `docs/LICENCE_AUDIT.md` and
+  `docs/COMMERCIAL_BOUNDARY.md` and `docs/GATE.md` / `docs/CLIENT_DRILL.md` for the commercial-grade checks and public-dataset gate added in 0.2.0.
 - First run in a freshly created environment takes about 60 s (JIT and font caches); afterwards the
   demo takes about 3 s.
 
@@ -347,14 +384,25 @@ omicsflow/                     the package: cli, inputs, engine, enrichment, plo
   datasets/demo/               4 demo files (56.8 KB) + demo_registry.json with sha256
   datasets/fetch_demo_data.py  download the demo files from pinned commits
   templates/report.html.j2     single-file Chinese report template
-tests/                         95 unit tests + fixtures (incl. a synthetic rnaseq_day1 tree)
+  templates/report_en.html.j2  single-file English report template
+tests/                         unit, golden, fuzz tests + fixtures (incl. synthetic rnaseq_day1 tree)
 scripts/precommit_check.py     pre-commit gate: no /Users/ paths, no e-mails, no tokens, no file > 2 MB
+scripts/make_golden.py         regenerate synthetic golden fixtures
 scripts/tamper_demo.sh         tamper demo: what crosscheck catches when report and data disagree
 scripts/nf, scripts/summarise_run.py, workflows/   Day-1 upstream runner and configs
 docs/ARCHITECTURE_DRAFT.md     architecture sketch and the §7 change (PyDESeq2 default, DA optional)
 docs/BENCHMARK_DAY1.md         measured Day-1 numbers, including what could not be measured
 docs/DATASETS.md               test data: source, licence, checksums
 docs/THIRD_PARTY.md            every borrowed component, version, licence
+docs/LICENCE_AUDIT.md          commercial-use / redistribution licence matrix
+docs/COMMERCIAL_BOUNDARY.md    ownership, open-source core vs paid services, risk notes
+docs/DISCLAIMER.md             report disclaimer and verified scope
+docs/STATISTICAL_REVIEW.md     independent statistical review brief (<= 10,000 chars, synthetic only)
+docs/PERFORMANCE_BUDGET.md     measured runtimes, memory budgets, unmeasured items
+docs/GOLDEN_TESTS.md           golden regression fixtures for each analysis
+docs/FUZZ_TESTING.md           malformed-input and mutation tests
+docs/OFFLINE_CHECK.md          network-blocked demo verification
+docs/templates/                contract/delivery templates
 docs/ROADMAP.md                scope, later lines, and what will not run on this machine
 docs/research/                 borrow surveys
 ```

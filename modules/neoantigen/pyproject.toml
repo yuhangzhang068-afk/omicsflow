@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neoagflow"
+version = "0.1.0"
+description = "Transparent, reproducible class-I neoantigen candidate discovery for interview demo and public-data validation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "NeoAgFlow contributors"}]
+dependencies = [
+  "pandas>=2.0",
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "matplotlib>=3.8",
+  "jinja2>=3.1",
+  "biopython>=1.83",
+  "mhcflurry>=2.5",
+]
+
+[project.optional-dependencies]
+cpu = ["torch>=2.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+neoagflow = "neoagflow.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["neoagflow*"]
+
+[tool.setuptools.package-data]
+neoagflow = ["templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

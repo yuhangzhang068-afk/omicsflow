@@ -1,0 +1,529 @@
+{
+  "base": "http://127.0.0.1:8791",
+  "started": "2026-12-18T14:09:17.101Z",
+  "G4": {
+    "steps": [
+      {
+        "step": "1 选择模态 RNA-seq",
+        "ms": 31
+      },
+      {
+        "step": "2 选择内置公开示例",
+        "ms": 35
+      },
+      {
+        "step": "3 填写项目名称",
+        "ms": 8
+      },
+      {
+        "step": "4 点击运行",
+        "ms": 38
+      },
+      {
+        "step": "5 等待并看到图版墙（18 图）",
+        "ms": 15391
+      }
+    ],
+    "total_ms": 15503,
+    "steps_count": 5,
+    "figures": 18,
+    "pass": true
+  },
+  "G5": {
+    "wizard_tab_sequence": [
+      {
+        "tag": "BUTTON",
+        "cls": "icon-btn",
+        "text": "切换深浅主题",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "nav-item active",
+        "text": "I 新建分析 WIZARD",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "nav-item ",
+        "text": "II 结果图版墙 PLATES",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "nav-item ",
+        "text": "III 与诺禾对照 LEDGER",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "nav-item ",
+        "text": "IV 设置 SETTINGS",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "project-item ",
+        "text": "dietswap_demo_web_e2e AMPLIC",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "project-item ",
+        "text": "airway_demo_web_e2e RNASEQ 完",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "project-item ",
+        "text": "pbmc3k_subset_web_e2e SCRNA ",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "mod-card active",
+        "text": "单细胞转录组 SCRNA · SINGLE-CELL R",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "mod-card ",
+        "text": "空间转录组 SPATIAL · SPATIAL TRAN",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "mod-card ",
+        "text": "转录组差异（RNA-seq） RNASEQ · BULK",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "mod-card ",
+        "text": "16S 扩增子 AMPLICON · 16S AMPLI",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "mod-card ",
+        "text": "代谢组 METABOLOMICS · METABOLOM",
+        "outline": "solid 2px",
+        "visible": true
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn secondary",
+        "text": "选择文件",
+        "outline": "solid 2px",
+        "visible": true
+      }
+    ],
+    "all_focus_visible": true,
+    "plate_viewer_keyboard": {
+      "start": "Plate 01 / 21",
+      "after_right": "Plate 02 / 21",
+      "after_left": "Plate 01 / 21",
+      "esc_closed": true,
+      "pass": true
+    }
+  },
+  "G6": {
+    "wizard_1440_light_ms": 592,
+    "gallery_1440_light_ms": 228
+  },
+  "G7": [
+    {
+      "page": "wizard",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "wizard",
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "gallery",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "viewer",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "archive",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "tables",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "interactive",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "compat",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "settings",
+      "width": 1440,
+      "theme": "light",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "gallery",
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "viewer",
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "archive",
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "compat",
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "settings",
+      "width": 1440,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1440,
+      "winW": 1440,
+      "offenders": []
+    },
+    {
+      "page": "wizard",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "wizard",
+      "width": 1024,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "gallery",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "viewer",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "archive",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "tables",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "interactive",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "compat",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "settings",
+      "width": 1024,
+      "theme": "light",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "gallery",
+      "width": 1024,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "viewer",
+      "width": 1024,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "archive",
+      "width": 1024,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "compat",
+      "width": 1024,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "settings",
+      "width": 1024,
+      "theme": "dark",
+      "ok": true,
+      "docW": 1024,
+      "winW": 1024,
+      "offenders": []
+    },
+    {
+      "page": "wizard",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "wizard",
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "gallery",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "viewer",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "archive",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "tables",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "interactive",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "compat",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "settings",
+      "width": 390,
+      "theme": "light",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "gallery",
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "viewer",
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "archive",
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "compat",
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    },
+    {
+      "page": "settings",
+      "width": 390,
+      "theme": "dark",
+      "ok": true,
+      "docW": 390,
+      "winW": 390,
+      "offenders": []
+    }
+  ],
+  "page_errors": [],
+  "ok": true,
+  "finished": "2026-12-18T14:09:56.103Z"
+}

@@ -1,0 +1,123 @@
+R 4.6.1
+OK ALDEx2 loaded 1.44.0
+OK ANCOMBC loaded 2.14.0
+OK AUCell loaded 1.34.0
+OK AnnotationHub loaded 4.2.2
+FAIL Banksy missing or wrong revision
+OK BayesSpace loaded 1.22.0
+OK BiocManager loaded 1.30.27
+FAIL CellChat missing or wrong revision
+OK ChIPseeker loaded 1.48.1
+OK ComplexHeatmap loaded 2.28.0
+OK CompoundDb loaded 1.16.0
+OK DESeq2 loaded 1.52.0
+OK DOSE loaded 4.6.0
+OK DSS loaded 2.60.0
+FAIL DoubletFinder missing or wrong revision
+OK EBSeq loaded 2.10.0
+OK GSVA loaded 2.6.15
+OK IHW loaded 1.40.0
+OK LimROTS loaded 1.4.1
+OK MAST loaded 1.38.0
+FAIL MCPcounter missing or wrong revision
+OK MOFA2 loaded 1.22.1
+OK Maaslin2 loaded 1.26.0
+FAIL MetaboAnalystR missing or wrong revision
+OK MetaboAnnotation loaded 1.16.0
+OK MetaboCoreUtils loaded 1.20.1
+FAIL Mfuzz error missing X11 backend
+FAIL MicrobiomeAnalystR missing or wrong revision
+OK MicrobiomeStat loaded 1.4
+OK MsExperiment loaded 1.14.0
+OK MsFeatures loaded 1.20.0
+OK OmicsPLS loaded 2.1.0
+OK RUVSeq loaded 1.46.0
+OK ReactomePA loaded 1.56.0
+OK Rsubread loaded 2.26.0
+FAIL RuSirius missing or wrong revision
+FAIL SCENIC missing or wrong revision
+OK SNFtool loaded 2.3.1
+FAIL SPARK missing or wrong revision
+FAIL SPATA2 missing or wrong revision
+OK Seurat loaded 6.0.1
+OK SingleR loaded 2.14.2
+OK SoupX loaded 1.6.2
+OK Spectra loaded 1.22.2
+FAIL SpectriPy error missing Python module matchms
+OK SpiecEasi loaded 2.0.0
+OK SpotSweeper loaded 1.8.0
+FAIL Tax4Fun2 missing or wrong revision
+OK TreeSummarizedExperiment loaded 2.20.0
+OK UCell loaded 2.16.0
+OK UpSetR loaded 1.4.1
+OK WGCNA loaded 1.74
+OK ape loaded 5.8.1
+OK baySeq loaded 2.46.0
+OK benchdamic loaded 1.18.0
+OK circlize loaded 0.4.18
+OK clusterProfiler loaded 4.20.3
+OK clustermole loaded 1.2.0
+OK dada2 loaded 1.40.0
+OK decontam loaded 1.32.0
+OK decoupleR loaded 2.17.0
+OK digest loaded 0.6.39
+OK dorothea loaded 1.23.0
+OK dupRadar loaded 1.42.0
+OK edgeR loaded 4.10.7
+OK enrichplot loaded 1.32.1
+OK fgsea loaded 1.38.0
+FAIL ggClusterNet missing or wrong revision
+OK ggVennDiagram loaded 1.5.7
+OK ggplot2 loaded 4.0.5
+OK ggsci loaded 5.2.0
+OK ggspavis loaded 1.18.1
+OK ggtree loaded 4.2.1
+OK glmnet loaded 5.2
+OK gprofiler2 loaded 0.2.4
+OK harmony loaded 2.0.5
+FAIL hdWGCNA missing or wrong revision
+OK iClusterPlus loaded 1.48.0
+FAIL immunedeconv missing or wrong revision
+FAIL infercnv error loading rjags
+OK lefser loaded 1.22.0
+FAIL liana missing or wrong revision
+OK limma loaded 3.68.5
+OK maftools loaded 2.28.0
+OK mia loaded 1.20.0
+OK miaViz loaded 1.20.0
+OK microbiome loaded 1.34.0
+OK microeco loaded 2.5.0
+OK mixOmics loaded 6.36.0
+OK monocle loaded 2.40.0
+FAIL monocle3 missing or wrong revision
+OK msigdb loaded 1.20.0
+FAIL nichenetr missing or wrong revision
+OK notame loaded 1.2.0
+OK pROC loaded 1.19.1
+OK patchwork loaded 1.3.2
+OK pathview loaded 1.52.0
+OK phyloseq loaded 1.56.0
+OK picante loaded 1.8.4
+FAIL qiime2R missing or wrong revision
+OK randomForest loaded 4.7.1.2
+OK reactome.db loaded 1.96.0
+OK remotes loaded 2.5.0
+OK renv loaded 1.3.1
+OK ropls loaded 1.44.0
+FAIL scMetabolism missing or wrong revision
+OK scType scripts loaded
+OK scater loaded 1.40.2
+OK scrapper loaded 1.6.3
+OK sctransform loaded 0.4.3
+FAIL shinyngs missing or wrong revision
+OK spacexr loaded 1.4.0
+OK speckle loaded 1.12.0
+OK sva loaded 3.60.0
+OK tximeta loaded 1.30.1
+OK tximport loaded 1.40.0
+OK variancePartition loaded 1.42.0
+OK vegan loaded 2.7.8
+OK vsn loaded 3.80.0
+FAIL xCell missing or wrong revision
+OK xcms loaded 4.10.1
+R smoke 97 / 121

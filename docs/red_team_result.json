@@ -1,0 +1,118 @@
+{
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "all_pass": true,
+  "results": [
+    {
+      "check": "cli.version_json_0_3_0",
+      "pass": true,
+      "detail": "{\"omicsflow\": \"0.3.0\", \"python\": \"3.12.14\", \"platform\": \"macOS-27.2.1-arm64-arm-64bit\", \"api\": \"omicsflow.api/1\"}"
+    },
+    {
+      "check": "cli.serve_rejects_non_loopback",
+      "pass": true,
+      "detail": "[omicsflow] 错误（需人工）[E_INPUT] serve 只允许绑定本机回环地址（127.0.0.1, ::1, localhost），收到 '0.0.0.0'\n           建议：默认 127.0.0.1 即可；工作台数据只留在本机，不对外开放。"
+    },
+    {
+      "check": "cli.differential_empty_counts_graceful",
+      "pass": true,
+      "detail": "rc=3 [omicsflow] 错误（需人工）[E_ENGINE] 计数矩阵 读取失败（空文件/格式损坏/编码错误）：No columns to parse from file\n           建议：检查计数矩阵 / 样本表 / 对比定义；omicsflow validate 能提前发现大多数问题"
+    },
+    {
+      "check": "cli.differential_malformed_counts_graceful",
+      "pass": true,
+      "detail": "rc=3 [omicsflow] 错误（需人工）[E_ENGINE] bad.tsv 含非数值计数：Unable to parse string 'y' at position 0\n           建议：检查计数矩阵 / 样本表 / 对比定义；omicsflow validate 能提前发现大多数问题"
+    },
+    {
+      "check": "cli.scrna_missing_input_graceful",
+      "pass": true,
+      "detail": "rc=3 [omicsflow] 错误（需人工）[E_SCRNA_INPUT] 输入路径不存在：/var/folders/r_/407dcd2d7jx_n_2260hx4vkc0000gn/T/of_redteam_hvmt66cc/nope.h5ad"
+    },
+    {
+      "check": "cli.quote_negative_samples_graceful",
+      "pass": true,
+      "detail": "rc=3 [omicsflow] 错误（需人工）[E_COMMERCIAL] 样本数必须 ≥ 1\n           建议：检查样本数、分析类型、复杂度选项或费率文件"
+    },
+    {
+      "check": "cli.gate_unknown_dataset_graceful",
+      "pass": true,
+      "detail": "rc=1 [gate] 错误：unknown dataset id(s): ['no_such_dataset']"
+    },
+    {
+      "check": "web.server_ready",
+      "pass": true,
+      "detail": "uvicorn up"
+    },
+    {
+      "check": "web.health_local_only",
+      "pass": true,
+      "detail": "{'status': 'ok', 'service': 'omicsflow-web', 'version': '0.3.0', 'local_only': True, 'host': '127.0.0.1', 'workspace': '/private/var/folders/r_/407dcd2d7jx_n_2260hx4vkc0000gn/T/of_redteam_hvmt66cc/wor"
+    },
+    {
+      "check": "web.upload_traversal_sanitised",
+      "pass": true,
+      "detail": "{'upload_id': '92138f3281', 'files': ['evil.tsv'], 'bytes': 8}"
+    },
+    {
+      "check": "web.detect_traversal_rejected_400",
+      "pass": true,
+      "detail": "400 b'{\"detail\":\"\\xe9\\x9d\\x9e\\xe6\\xb3\\x95 upload_id\"}'"
+    },
+    {
+      "check": "web.create_run_traversal_rejected_400",
+      "pass": true,
+      "detail": "400 b'{\"detail\":\"\\xe9\\x9d\\x9e\\xe6\\xb3\\x95 upload_id\"}'"
+    },
+    {
+      "check": "web.create_run_unknown_source_400",
+      "pass": true,
+      "detail": "400 b'{\"detail\":\"\\xe6\\x9c\\xaa\\xe7\\x9f\\xa5 source\"}'"
+    },
+    {
+      "check": "web.unknown_run_404",
+      "pass": true,
+      "detail": "404"
+    },
+    {
+      "check": "web.cancel_finished_is_noop",
+      "pass": true,
+      "detail": "{\"ok\":false,\"status\":\"succeeded\"}"
+    },
+    {
+      "check": "web.file_traversal_404",
+      "pass": true,
+      "detail": "404"
+    },
+    {
+      "check": "web.table_traversal_404",
+      "pass": true,
+      "detail": "404"
+    },
+    {
+      "check": "web.table_preview_ok",
+      "pass": true,
+      "detail": "{\"header\":[\"a\",\"b\"],\"rows\":[[\"1\",\"2\"]],\"n_rows_shown\":1,\"truncated\":false}"
+    },
+    {
+      "check": "web.plotdata_html_escapes_title",
+      "pass": true,
+      "detail": "len=4559344"
+    },
+    {
+      "check": "web.cancel_queued_stays_cancelled",
+      "pass": true,
+      "detail": "cancel=b'{\"ok\":true,\"status\":\"cancelled\"}' after=cancelled final=cancelled"
+    },
+    {
+      "check": "web.cancel_running_final_cancelled_persisted",
+      "pass": true,
+      "detail": "status=cancelled req=True err=用户中止运行 disk=cancelled"
+    },
+    {
+      "check": "web.empty_upload_400",
+      "pass": true,
+      "detail": "400 b'{\"detail\":\"\\xe6\\x9c\\xaa\\xe9\\x80\\x89\\xe6\\x8b\\xa9\\xe6\\x96\\x87\\xe4\\xbb\\xb6\"}'"
+    }
+  ]
+}

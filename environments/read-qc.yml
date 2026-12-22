@@ -1,0 +1,17 @@
+name: omicsflow-read-qc
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- fastp
+- fastqc
+- multiqc
+- trimmomatic
+- cutadapt
+- seqtk
+- seqkit
+- vsearch
+- pigz
+- parallel
+- aria2

@@ -1,0 +1,7 @@
+name: omicsflow-splicing
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- rmats

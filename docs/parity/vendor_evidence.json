@@ -1,0 +1,893 @@
+[
+  {
+    "url": "https://cn.novogene.com/novo/10xdxbzlz_jgzs_210.html",
+    "dataset": "sc_pbmc3k",
+    "name": "10X 单细胞",
+    "modality": "scrna",
+    "entries": [
+      {
+        "heading_sha256": "4d99d9d58755a19cc1a6b2b8d945c013df350c24ca7ca7938552366560d43fc6",
+        "items": [
+          "SC07",
+          "SC33"
+        ],
+        "historical": {
+          "id": "umap_by_cluster",
+          "method": "读取 clusters.tsv 的 umap/umap 坐标，按 cluster 着色；确定性流程，关联统计量 2564。",
+          "png": {
+            "path": "05.DimReduction_Clustering/deep/figures/umap_by_cluster.png",
+            "sha256": "672ad7d0815436274d520d484040354bdd78ffe1829ff9f2bee2891d93b5227c"
+          },
+          "pdf": {
+            "path": "05.DimReduction_Clustering/deep/figures/umap_by_cluster.pdf",
+            "sha256": "d178fe623ad3189cb9fe207797d72ba46ef9c4d73bcf9d01bee4ccd41a3a1132"
+          }
+        }
+      },
+      {
+        "heading_sha256": "dff6034132ca1309677cfebb4a967a47b778cacb50364cf5fc0652277b1b5586",
+        "items": [
+          "SC08"
+        ],
+        "historical": {
+          "id": "tsne_by_cluster",
+          "method": "读取 clusters.tsv 的 tsne/tsne 坐标，按 cluster 着色；确定性流程，关联统计量 2564。",
+          "png": {
+            "path": "05.DimReduction_Clustering/deep/figures/tsne_by_cluster.png",
+            "sha256": "9ca0f14d8a51a33404a46837626c9b23d99e2d2b257f42389ae64275c7bb360f"
+          },
+          "pdf": {
+            "path": "05.DimReduction_Clustering/deep/figures/tsne_by_cluster.pdf",
+            "sha256": "e7d8e6b903bca020e56fecd1eba2621fba27b0df28a731e17ff345dab19cf1f5"
+          }
+        }
+      },
+      {
+        "heading_sha256": "3fefd91bf162d011f402ca7545f21a97091775520a536dfad5f4931f6dcf190c",
+        "items": [
+          "SC15"
+        ],
+        "historical": {
+          "id": "markers_violin_top",
+          "method": "逐细胞 log-normalised 表达按簇绘制小提琴图；确定性流程，关联统计量 4。",
+          "png": {
+            "path": "06.MarkerGenes/deep/figures/markers_violin_top.png",
+            "sha256": "e6537eda8288b4281f78d00050accd35866a65faf5368350c963c761761176f9"
+          },
+          "pdf": {
+            "path": "06.MarkerGenes/deep/figures/markers_violin_top.pdf",
+            "sha256": "1df7ce9cefe046adc3a6923379c97c9cc962767dcb09580828f0ca6f82a16770"
+          }
+        }
+      },
+      {
+        "heading_sha256": "f3669dad421f217272f43596251e24f77bb0d9356d989a92f624c146c5a6d30d",
+        "items": [
+          "SC14",
+          "SC16"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "4632c6a91f62f1bab70998b231158905d2e1482e0ab75a3dcc6ee3c3c3792f5d",
+        "items": [
+          "SC11",
+          "SC41"
+        ],
+        "historical": {
+          "id": "umap_by_celltype",
+          "method": "读取 clusters.tsv 的 umap/umap 坐标，按 cell_type 着色；确定性流程，关联统计量 8。",
+          "png": {
+            "path": "05.DimReduction_Clustering/deep/figures/umap_by_celltype.png",
+            "sha256": "01fd0e6be1c880852205e84de73cb32aa891dddaf92c57edcbb15ac3d386882e"
+          },
+          "pdf": {
+            "path": "05.DimReduction_Clustering/deep/figures/umap_by_celltype.pdf",
+            "sha256": "81abcc63050db285255e6bb34f140e140f6f1db8d8ea82900a0e916ceac42241"
+          }
+        }
+      },
+      {
+        "heading_sha256": "847d3d9bdbbbceb1f04ed939695959c7c0900f1bc5ffbaa48a00537377e888ed",
+        "items": [
+          "SC21",
+          "SC46",
+          "SC47"
+        ],
+        "historical": {
+          "id": "pseudotime_umap",
+          "method": "读取 pseudotime.tsv 的伪时间并映射到 UMAP 坐标，叠加簇质心编号；确定性流程，关联统计量 2564。",
+          "png": {
+            "path": "11.Trajectory/deep/figures/pseudotime_umap.png",
+            "sha256": "ef5e67e4e5ded23aeba8174130dad2a1d2c5c855f287f50e317d989b5a0c5dad"
+          },
+          "pdf": {
+            "path": "11.Trajectory/deep/figures/pseudotime_umap.pdf",
+            "sha256": "9568e77766b1d28e24bc62db4c28f5f86b26957672a61e50c2b2f0d045daa9ed"
+          }
+        }
+      },
+      {
+        "heading_sha256": "4fbf5bc8a325758be729d75be140278d037ce63f4086584376cd596d5c2d7737",
+        "items": [
+          "SC22"
+        ],
+        "historical": {
+          "id": "ccc_network_graph",
+          "method": "curated ligand-receptor list + cluster mean log-normalised expression product (sender ligand mean x receiver receptor mean; co-expression score, no permutation p-value)；以簇间总分绘制边；确定性流程，关联统计量 9。",
+          "png": {
+            "path": "12.CellCellCommunication/deep/figures/ccc_network_graph.png",
+            "sha256": "87845b2af5d38c528b1e283320f1e9ac111248f28ded09ea22b07ae39b2d59a7"
+          },
+          "pdf": {
+            "path": "12.CellCellCommunication/deep/figures/ccc_network_graph.pdf",
+            "sha256": "ea124352ba50aebf24b12ff7585d830d82d9f6dcd15600f570940793a4a836ff"
+          }
+        }
+      },
+      {
+        "heading_sha256": "a39964fc4153cbbcdb2bea7b9055e78576097c1c630339221fcaf66c6246beb8",
+        "items": [
+          "SC24",
+          "SC52",
+          "SC54"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "662fd88e2c6f550e714fa44c6c2ab0d1a39062b14f68534a0b942cf738b03922",
+        "items": [
+          "SC23"
+        ],
+        "historical": {
+          "id": "ccc_top_pairs_dotplot",
+          "method": "计算方法：curated ligand-receptor list + cluster mean log-normalised expression product (sender ligand mean x receiver receptor mean; co-expression score, no permutation p-value)；对应结果统计量 25。",
+          "png": {
+            "path": "12.CellCellCommunication/deep/figures/ccc_top_pairs_dotplot.png",
+            "sha256": "d3bed4d58b0be960851a4d7dfa3cfc41a79131d4d0af8e74c16e968c2c0edc07"
+          },
+          "pdf": {
+            "path": "12.CellCellCommunication/deep/figures/ccc_top_pairs_dotplot.pdf",
+            "sha256": "98f52e4caa831e735567c90221c741e7a022086f08068a1c7cdb97ea7183246d"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://cn.novogene.com/novo/10xvisiumffpe_jgzs_380.html",
+    "dataset": "sp_mouse_brain",
+    "name": "Visium FFPE",
+    "modality": "spatial",
+    "entries": [
+      {
+        "heading_sha256": "f688e689f43450874bd5eb22dce2d3c2e39a21742876c4f2fce33d90ff65ccff",
+        "items": [
+          "SP04",
+          "SP06",
+          "SP33"
+        ],
+        "historical": {
+          "id": "domain_spatial_map_a",
+          "method": "使用 spatial_domains.tsv 的 x/y 坐标与 spatial_cluster 标签绘制分类散点。",
+          "png": {
+            "path": "04.Clustering_SpatialDomains/deep/figures/domain_spatial_map_a.png",
+            "sha256": "7c2adeaf585dad8faf8f1d27614d82c327cece643e5903a66601453353818939"
+          },
+          "pdf": {
+            "path": "04.Clustering_SpatialDomains/deep/figures/domain_spatial_map_a.pdf",
+            "sha256": "ac70c82a93b5929318aa1d238766d93c5c81151fae0fbb9b32aa71a3f457bd40"
+          }
+        }
+      },
+      {
+        "heading_sha256": "051f9aa5b85525007173763fdd5c4041a8bcb0f12834ce00db38e0715eb1e0a8",
+        "items": [
+          "SP03",
+          "SP30"
+        ],
+        "historical": {
+          "id": "norm_hvg_rank_curve",
+          "method": "对 hvg.tsv 的方差列排序并绘制秩–值曲线。",
+          "png": {
+            "path": "03.Normalization/deep/figures/norm_hvg_rank_curve.png",
+            "sha256": "c867094733d9533efe59c92ae915d12d19150eb170192cb7f86eabf55a517759"
+          },
+          "pdf": {
+            "path": "03.Normalization/deep/figures/norm_hvg_rank_curve.pdf",
+            "sha256": "370ef803f965d37a51afc57cde4a75bd968af8feacda2ca00e76a90b73e518b2"
+          }
+        }
+      },
+      {
+        "heading_sha256": "a143c06f5681b6bb9521c09e57d5bca942951d75cc5414612aa4e9f049cc127e",
+        "items": [
+          "SP07"
+        ],
+        "historical": {
+          "id": "marker_domain_heatmap",
+          "method": "markers.tsv 每域 top 2 与 domain_mean_expression.tsv 合并后行 z-score 热图。",
+          "png": {
+            "path": "07.Markers_Overlay/deep/figures/marker_domain_heatmap.png",
+            "sha256": "f619ef10799ba88b0f7a3f03c7a922866068a54a99db4d8daefc83c9ea2e127e"
+          },
+          "pdf": {
+            "path": "07.Markers_Overlay/deep/figures/marker_domain_heatmap.pdf",
+            "sha256": "bfd0fa357f2ccc32592f851ee26b2481cd22097704ac8b1b4376b7cd2d06b0dd"
+          }
+        }
+      },
+      {
+        "heading_sha256": "1e53bd5bdc9e538ac3e6dc9de4340d913ae79e98c524f706ca805ac61cc12a4c",
+        "items": [
+          "SP08",
+          "SP49"
+        ],
+        "historical": {
+          "id": "marker_top_spatial_grid",
+          "method": "markers.tsv 每域 top 1 marker，空间坐标连续色阶散点。",
+          "png": {
+            "path": "07.Markers_Overlay/deep/figures/marker_top_spatial_grid.png",
+            "sha256": "9ab1f23b0b0e465f1fb8d89a9c5bbef77f250f2b91af26bbab8418e0459b5d29"
+          },
+          "pdf": {
+            "path": "07.Markers_Overlay/deep/figures/marker_top_spatial_grid.pdf",
+            "sha256": "988631074969a759834450835cf33ec324b0277c4dfeb748296ea73de5d95872"
+          }
+        }
+      },
+      {
+        "heading_sha256": "3e204726638e38432dd4b348b62986edb8216ce170fceb601981f94e57c5a4b4",
+        "items": [
+          "SP09",
+          "SP41",
+          "SP42"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "f5a7f3b4eec54a8b4144fff8d7ffd913909dcc4c00505d34d873cb6e617af7af",
+        "items": [
+          "SP10"
+        ],
+        "historical": {
+          "id": "spot_annotation_map",
+          "method": "逐 spot marker 面板 z-score 经 softmax 生成相对比例，取最大比例面板标签着色。",
+          "png": {
+            "path": "07.Markers_Overlay/deep/figures/spot_annotation_map.png",
+            "sha256": "4df813ba22d325a5dccab2bfe4924aafd9acfce2c8ab9af11caeca3256589fb4"
+          },
+          "pdf": {
+            "path": "07.Markers_Overlay/deep/figures/spot_annotation_map.pdf",
+            "sha256": "910b08459e717f53e1dbb46f28e0cf058db243cda1cbcd8cdc8d3ba875f247da"
+          }
+        }
+      },
+      {
+        "heading_sha256": "5b87773486b49a1d3797ad5890215e73b756c87d91b5a9076e4517fd5329005a",
+        "items": [
+          "SP11"
+        ],
+        "historical": {
+          "id": "trajectory_spatial_map",
+          "method": "拟时序推断：diffusion pseudotime on combined spatial-kNN + expression-kNN graph (first non-trivial diffusion component, sign oriented by PC1; exploratory)；按 spot 对齐组织坐标绘制空间图。",
+          "png": {
+            "path": "04.Clustering_SpatialDomains/deep/figures/trajectory_spatial_map.png",
+            "sha256": "0a1194cd1d603cd06415f4fef10f9d2885228b7a476d6fd1de26ed578d209d07"
+          },
+          "pdf": {
+            "path": "04.Clustering_SpatialDomains/deep/figures/trajectory_spatial_map.pdf",
+            "sha256": "8664d88896ccf09b95a22f3f7795ae45357a5f88a12b115fffdbad50fe0371a5"
+          }
+        }
+      },
+      {
+        "heading_sha256": "408e2ae9d5ea5cf8de2857a4bf250ac196c6e3604cde1b9e088e6ff8fa14568b",
+        "items": [
+          "SP12",
+          "SP43"
+        ],
+        "historical": {
+          "id": "lr_dotplot_domains",
+          "method": "对基因做跨 spot z-score，按域汇总均值与检出比例后绘制点图。",
+          "png": {
+            "path": "08.LigandReceptor/deep/figures/lr_dotplot_domains.png",
+            "sha256": "190d85a397a9c3d89ee2237fdadbdc1472dc12d794128e4a7be3bea7f2fa4a5a"
+          },
+          "pdf": {
+            "path": "08.LigandReceptor/deep/figures/lr_dotplot_domains.pdf",
+            "sha256": "8dda74586b5a23434f071d3280ec9b109098f7820ae1a47d3654f61d3133d581"
+          }
+        }
+      },
+      {
+        "heading_sha256": "9bd952502a2966351450866daddde05716f0f3a1c6316d59aab6fc0070f8fa2a",
+        "items": [
+          "SP13"
+        ],
+        "historical": {
+          "id": "cnv_window_heatmap",
+          "method": "滑窗 50 基因（步长 25）按染色体/位置排序，基因 z-score 后窗口平均；取跨域方差 top 40。",
+          "png": {
+            "path": "07.Markers_Overlay/deep/figures/cnv_window_heatmap.png",
+            "sha256": "d79e7e65624dfcee05dcdeb269165516cc1f5792e6ad2bb9f1ae67ca5df765b9"
+          },
+          "pdf": {
+            "path": "07.Markers_Overlay/deep/figures/cnv_window_heatmap.pdf",
+            "sha256": "2a04b916d2d3193377025996539dc2ebe8fcea2a2bfd8953f1e820e0246379c2"
+          }
+        }
+      },
+      {
+        "heading_sha256": "757e675609c2267e31d5f8245ec31c99a61f6bfe05f0f15a719a6f8e7b2d8220",
+        "items": [
+          "SP14"
+        ],
+        "historical": {
+          "id": "tumor_signature_spatial_grid",
+          "method": "rank-based ssGSEA-style 评分：逐 spot 基因平均秩标准化到 [-1,1]，空间坐标连续色阶。",
+          "png": {
+            "path": "07.Markers_Overlay/deep/figures/tumor_signature_spatial_grid.png",
+            "sha256": "2690f7123899d5fe11e29b165579f4488c14e1a5d6854d859a1d32f73139a992"
+          },
+          "pdf": {
+            "path": "07.Markers_Overlay/deep/figures/tumor_signature_spatial_grid.pdf",
+            "sha256": "3fb4885ce6f92005e2f1d53932a81f732209d19a26a5e5724a1a3a5fcddc38a2"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://cn.novogene.com/novo/fbxdx_jgzs_271.html",
+    "dataset": "metabolomics_nutrimouse",
+    "name": "非靶向代谢组",
+    "modality": "metabolomics",
+    "entries": [
+      {
+        "heading_sha256": "3f6aea8c5028c46752037c21f98f3c263e640bb2cb4cfd03f901e2e389e9328a",
+        "items": [
+          "ME06"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "1eb6559559682524472f6a0ccab046310f8ecf60ab073d09cd0675167ba7fcea",
+        "items": [
+          "ME04"
+        ],
+        "historical": {
+          "id": "pca_scores_2d",
+          "method": "processed log2 矩阵 auto-scaling（ddof=0）后 SVD；95% 置信椭圆按组协方差 χ² 缩放",
+          "png": {
+            "path": "4.Differential/deep/figures/pca_scores_2d.png",
+            "sha256": "65e749ef33e96659a3aa96b6eb9e06c8d97eccd30b67d0528ce17a08db8f2de5"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/pca_scores_2d.pdf",
+            "sha256": "7b49eb7b2d7760d9f817c0c496975c48af657d77adc552a80ecf1a03791e9e37"
+          }
+        }
+      },
+      {
+        "heading_sha256": "b7309100d2952ab941e9eeae260b3ed06f4db8bd43eb9838f9a6e15baadcbd54",
+        "items": [
+          "ME07"
+        ],
+        "historical": {
+          "id": "plsda_scores_2d",
+          "method": "PLSRegression（1 个 target 指示变量，训练/全数据 auto-scaling）；外层 CV 选成分",
+          "png": {
+            "path": "4.Differential/deep/figures/plsda_scores_2d.png",
+            "sha256": "12298c8a6e6cc955f0f5fa550698fe53d84bb690696f10389d747f87cc73b62c"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/plsda_scores_2d.pdf",
+            "sha256": "4c39a8e2d61cd91464a95eaf6f51cd56317e30913c3567b8cf12df3df4470901"
+          }
+        }
+      },
+      {
+        "heading_sha256": "761ad96c7b03ca05fdaf47d2c0db0b8843cb19c123e3b45e68446d6e48935fcf",
+        "items": [
+          "ME10"
+        ],
+        "historical": {
+          "id": "volcano_q_vip",
+          "method": "OLS 线性模型 log2FC 与 BH q 值；点大小叠加 PLS-DA/OPLS-DA VIP（不可用时固定大小）",
+          "png": {
+            "path": "4.Differential/deep/figures/volcano_q_vip.png",
+            "sha256": "64a2761854d27440fbf4e7ac7ed9dd08dad23aca10ddefb3a2b17c33ab8210e0"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/volcano_q_vip.pdf",
+            "sha256": "d6c0357eda56177be612f31d1f252db4cc2ccda69d07dfa0a5a8ed4f74104e30"
+          }
+        }
+      },
+      {
+        "heading_sha256": "e57ba85fb556cf2f8e5b8c51a6a558fd1e64e8bd2bd460641328d2dbb7d96746",
+        "items": [
+          "ME11"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "963b25e5583e9de1b047d5144b79575c9164acc50d699f745b7e34163c4aee11",
+        "items": [
+          "ME12"
+        ],
+        "historical": {
+          "id": "boxplot_top12",
+          "method": "processed log2 值按组箱线图 + 固定种子抖动散点",
+          "png": {
+            "path": "4.Differential/deep/figures/boxplot_top12.png",
+            "sha256": "d5682085eee3b2206e8e473af525f423bdd70cf8fe1adc3f2c08b670d3a06b87"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/boxplot_top12.pdf",
+            "sha256": "11bf24de6014e99053f9045741f995da10d408432bd424687446b915906724a2"
+          }
+        }
+      },
+      {
+        "heading_sha256": "0ad43c314ec55596b68577795b63c4113b5b8d624e03329a446193ae5cc4ed37",
+        "items": [
+          "ME13"
+        ],
+        "historical": {
+          "id": "violin_top10",
+          "method": "processed log2 水平按组绘制小提琴 + 箱线；选择规则为 q 值升序前 10",
+          "png": {
+            "path": "4.Differential/deep/figures/violin_top10.png",
+            "sha256": "74e2ade6141d559c359998ae760abfb7dd388c163c70290cca2a01080ff29c40"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/violin_top10.pdf",
+            "sha256": "b5dc190f5b696d0786c56f43717f4f4b9642b0e765ea9abf15ea9574e39eca27"
+          }
+        }
+      },
+      {
+        "heading_sha256": "e38cb5db14ec9f6160b8624ffc79150e0dc9a0691a025d342c63907aaeeb4535",
+        "items": [
+          "ME15"
+        ],
+        "historical": {
+          "id": "kmeans_centers_k3",
+          "method": "sklearn KMeans（n_init=10, fixed seed）对特征 z-score profile 聚类；k 由轮廓系数选择并报告 BIC 代理",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/kmeans_centers_k3.png",
+            "sha256": "dda8616ff58bb0a4e83f68a9df9975ce1e573c0429c5396687f040558dddd242"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/kmeans_centers_k3.pdf",
+            "sha256": "e7ade054fb3e4a22c9cfc25248fe371c90f5b2613c2a7c1de558f032f19cf06f"
+          }
+        }
+      },
+      {
+        "heading_sha256": "4d3bebd8c633af0907c7ba760213276c2aa3140a23ccf75c62ffe6b2f69f5841",
+        "items": [
+          "ME16"
+        ],
+        "historical": {
+          "id": "correlation_pearson_heatmap",
+          "method": "processed log2 矩阵逐对 Pearson 相关；平均连接层次聚类重排",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/correlation_pearson_heatmap.png",
+            "sha256": "9541dd4bcb3c2c8c575f8e832524ca6b64967f2cb88f5194e4008e664d3275e6"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/correlation_pearson_heatmap.pdf",
+            "sha256": "5db34545097ec79beec4ccc39c67f95e63405057e782d6ac7319a18f26290cdd"
+          }
+        }
+      },
+      {
+        "heading_sha256": "140efe38442dbfbf7699cc09638c7bc9b8f8db1a10a0a283e90179c12e2323dc",
+        "items": [
+          "ME17"
+        ],
+        "historical": {
+          "id": "correlation_chord",
+          "method": "matplotlib 扇形/贝塞尔弦图；选取 |Pearson r| 最大 top 12 对（见 chord_pairs.tsv）",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/correlation_chord.png",
+            "sha256": "87ace37e1ea0528d91b2d775d6c3856897e5165cbd309d59be0f5eddcc1ed48e"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/correlation_chord.pdf",
+            "sha256": "2c916ec5a80e9417ce6f071120309f360b0f2afea49ce7c7831507a01ff33ba6"
+          }
+        }
+      },
+      {
+        "heading_sha256": "e4abfd1d9ac50be092779171fd73284b776e117b23609cb62f277c75534f85fa",
+        "items": [
+          "ME18"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "56e57a136c62e00960d3da40c9fdbbaeb15e234c9a70aa2f77f7f40bd4113fd7",
+        "items": [
+          "ME19"
+        ],
+        "historical": {
+          "id": "heatmap_all",
+          "method": "processed log2 矩阵行 z-score；列按 reference 后 target 顺序，行按 q 升序",
+          "png": {
+            "path": "4.Differential/deep/figures/heatmap_all.png",
+            "sha256": "2a54de67e1753ca9542fa46407eed1b5d2cd11d5365525374af79dc22900a600"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/heatmap_all.pdf",
+            "sha256": "4e3024ee9436fda5606bf2ddefe4ba94432d8fe1da2c8970f93785f21d1b72a8"
+          }
+        }
+      },
+      {
+        "heading_sha256": "0b1bdd3124a67f6aad9382bdf16ce50e1589658b9bfba33848be67c05435d23c",
+        "items": [
+          "ME20"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "215d669d325fa66c737de9a80df81e3266998ed2e9f75495d87ac45f6596111a",
+        "items": [
+          "ME22"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "8d8374dece77f845bac0b9c74b50644abe2bbd4f22bae33d7cf1d836990f24be",
+        "items": [
+          "ME23"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "add15b7415570ba3555a5fa63649a32fc66327c30df2e52b6eb826dc9fe89f7d",
+        "items": [
+          "ME24"
+        ],
+        "historical": {
+          "id": "roc_curves",
+          "method": "固定分层 K 折 OOF：PLS-DA、OPLS-DA、单一 top 差异代谢物（训练折定向/标准化）、top-5 logistic 组合；AUC 用梯形法",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/roc_curves.png",
+            "sha256": "a1aad970ac2b0f97b63bb9688e5e55c1f8e15ca42de22e02c3e8c6bae005e2ca"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/roc_curves.pdf",
+            "sha256": "26a6ce6bbcf8922eea87562bf4d2995dff2ea68d3087a250ba7732e89b69b74f"
+          }
+        }
+      },
+      {
+        "heading_sha256": "2f650e671fb855ba35c51a3ac7117a4fb936027aaf39d78a409a839f850f593f",
+        "items": [
+          "ME25"
+        ],
+        "historical": {
+          "id": "stage_specific_heatmap",
+          "method": "KMeans 簇标签 + 代谢物 profile 行 z-score（探索性；无时间元数据时明确标注）",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/stage_specific_heatmap.png",
+            "sha256": "85529b6b7effeb19d63ef36ff4cec46ccc6856de8d551d1df31251ee414d4bb8"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/stage_specific_heatmap.pdf",
+            "sha256": "bdcb0c3144bb08a31fe2ac92c03f6754b721c77d95d2b50f98a38d18f500a69f"
+          }
+        }
+      },
+      {
+        "heading_sha256": "e9b924fae901d96b959e7c914abb170d63283416d7d431abcb9d6f2c4ea794bf",
+        "items": [
+          "ME26"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "19e7ec3833a88b50b66222e0a0ffdbdf9b0fbf63d752e60fea9f1a3f792f8be6",
+        "items": [
+          "ME27"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "103e1626cf5ff7001707ad4513889342060861e42a9cab7b621512677d83c7ef",
+        "items": [
+          "ME28"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "9b1a7aba42980753c0c3da821ee96ce84175d42336b4243b1bf617ed623caea5",
+        "items": [
+          "ME29"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "cb92812664ac18b4bf6a6242ddf5a7109f087f920f97989ce42cc7bae4cac225",
+        "items": [
+          "ME30"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "d8d6aa691548af3271886a935f849bfe63a22fae35cb028e267617edefb61ea2",
+        "items": [
+          "ME31"
+        ],
+        "historical": null
+      }
+    ]
+  },
+  {
+    "url": "https://www.novogene.cn/novo/lbxdx_jgzs_274.html",
+    "dataset": "metabolomics_nutrimouse",
+    "name": "类靶向代谢组",
+    "modality": "metabolomics",
+    "entries": [
+      {
+        "heading_sha256": "3f6aea8c5028c46752037c21f98f3c263e640bb2cb4cfd03f901e2e389e9328a",
+        "items": [
+          "ME06"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "622d0ded60dae56e184d9f3e83c998c27b62bff8ec8c9b6874b9c99e68833317",
+        "items": [
+          "ME40"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "1eb6559559682524472f6a0ccab046310f8ecf60ab073d09cd0675167ba7fcea",
+        "items": [
+          "ME04"
+        ],
+        "historical": {
+          "id": "pca_scores_2d",
+          "method": "processed log2 矩阵 auto-scaling（ddof=0）后 SVD；95% 置信椭圆按组协方差 χ² 缩放",
+          "png": {
+            "path": "4.Differential/deep/figures/pca_scores_2d.png",
+            "sha256": "65e749ef33e96659a3aa96b6eb9e06c8d97eccd30b67d0528ce17a08db8f2de5"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/pca_scores_2d.pdf",
+            "sha256": "7b49eb7b2d7760d9f817c0c496975c48af657d77adc552a80ecf1a03791e9e37"
+          }
+        }
+      },
+      {
+        "heading_sha256": "6dfdf8a6956dfe0b9e37278907887cbb7aebcffd5c31b6bab65e1c548d302ea0",
+        "items": [
+          "ME07"
+        ],
+        "historical": {
+          "id": "plsda_scores_2d",
+          "method": "PLSRegression（1 个 target 指示变量，训练/全数据 auto-scaling）；外层 CV 选成分",
+          "png": {
+            "path": "4.Differential/deep/figures/plsda_scores_2d.png",
+            "sha256": "12298c8a6e6cc955f0f5fa550698fe53d84bb690696f10389d747f87cc73b62c"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/plsda_scores_2d.pdf",
+            "sha256": "4c39a8e2d61cd91464a95eaf6f51cd56317e30913c3567b8cf12df3df4470901"
+          }
+        }
+      },
+      {
+        "heading_sha256": "761ad96c7b03ca05fdaf47d2c0db0b8843cb19c123e3b45e68446d6e48935fcf",
+        "items": [
+          "ME10"
+        ],
+        "historical": {
+          "id": "volcano_q_vip",
+          "method": "OLS 线性模型 log2FC 与 BH q 值；点大小叠加 PLS-DA/OPLS-DA VIP（不可用时固定大小）",
+          "png": {
+            "path": "4.Differential/deep/figures/volcano_q_vip.png",
+            "sha256": "64a2761854d27440fbf4e7ac7ed9dd08dad23aca10ddefb3a2b17c33ab8210e0"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/volcano_q_vip.pdf",
+            "sha256": "d6c0357eda56177be612f31d1f252db4cc2ccda69d07dfa0a5a8ed4f74104e30"
+          }
+        }
+      },
+      {
+        "heading_sha256": "e57ba85fb556cf2f8e5b8c51a6a558fd1e64e8bd2bd460641328d2dbb7d96746",
+        "items": [
+          "ME11"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "ad3f8d92c1f07acae8b89854ff60cbf0d9eaa6c48f4db6cfa03f328bacfd80f0",
+        "items": [
+          "ME32"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "963b25e5583e9de1b047d5144b79575c9164acc50d699f745b7e34163c4aee11",
+        "items": [
+          "ME12"
+        ],
+        "historical": {
+          "id": "boxplot_top12",
+          "method": "processed log2 值按组箱线图 + 固定种子抖动散点",
+          "png": {
+            "path": "4.Differential/deep/figures/boxplot_top12.png",
+            "sha256": "d5682085eee3b2206e8e473af525f423bdd70cf8fe1adc3f2c08b670d3a06b87"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/boxplot_top12.pdf",
+            "sha256": "11bf24de6014e99053f9045741f995da10d408432bd424687446b915906724a2"
+          }
+        }
+      },
+      {
+        "heading_sha256": "0ad43c314ec55596b68577795b63c4113b5b8d624e03329a446193ae5cc4ed37",
+        "items": [
+          "ME13"
+        ],
+        "historical": {
+          "id": "violin_top10",
+          "method": "processed log2 水平按组绘制小提琴 + 箱线；选择规则为 q 值升序前 10",
+          "png": {
+            "path": "4.Differential/deep/figures/violin_top10.png",
+            "sha256": "74e2ade6141d559c359998ae760abfb7dd388c163c70290cca2a01080ff29c40"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/violin_top10.pdf",
+            "sha256": "b5dc190f5b696d0786c56f43717f4f4b9642b0e765ea9abf15ea9574e39eca27"
+          }
+        }
+      },
+      {
+        "heading_sha256": "1f01e97a49c9e7c8c74ad9a788ec164c8a81741f96f2bdd751335d6bc19efce8",
+        "items": [
+          "ME33"
+        ],
+        "historical": {
+          "id": "heatmap_significant",
+          "method": "processed log2 矩阵按行 z-score 后双向平均连接聚类（Euclidean）",
+          "png": {
+            "path": "4.Differential/deep/figures/heatmap_significant.png",
+            "sha256": "aea8b7de8d283060711e85eda4505e6be90080d3e22c39ac0331d44e91fab02e"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/heatmap_significant.pdf",
+            "sha256": "392a9dd181e902d3e3c45eea9ab84374b0b0d57ebe8b7450ee125dd0478bffdc"
+          }
+        }
+      },
+      {
+        "heading_sha256": "97e9040c0044e6028bea323ff9ae64d90e66452ba94f64dd60a9d5355fda430d",
+        "items": [
+          "ME19"
+        ],
+        "historical": {
+          "id": "heatmap_all",
+          "method": "processed log2 矩阵行 z-score；列按 reference 后 target 顺序，行按 q 升序",
+          "png": {
+            "path": "4.Differential/deep/figures/heatmap_all.png",
+            "sha256": "2a54de67e1753ca9542fa46407eed1b5d2cd11d5365525374af79dc22900a600"
+          },
+          "pdf": {
+            "path": "4.Differential/deep/figures/heatmap_all.pdf",
+            "sha256": "4e3024ee9436fda5606bf2ddefe4ba94432d8fe1da2c8970f93785f21d1b72a8"
+          }
+        }
+      },
+      {
+        "heading_sha256": "e38cb5db14ec9f6160b8624ffc79150e0dc9a0691a025d342c63907aaeeb4535",
+        "items": [
+          "ME15"
+        ],
+        "historical": {
+          "id": "kmeans_centers_k3",
+          "method": "sklearn KMeans（n_init=10, fixed seed）对特征 z-score profile 聚类；k 由轮廓系数选择并报告 BIC 代理",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/kmeans_centers_k3.png",
+            "sha256": "dda8616ff58bb0a4e83f68a9df9975ce1e573c0429c5396687f040558dddd242"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/kmeans_centers_k3.pdf",
+            "sha256": "e7ade054fb3e4a22c9cfc25248fe371c90f5b2613c2a7c1de558f032f19cf06f"
+          }
+        }
+      },
+      {
+        "heading_sha256": "3626c84746dfcaa2947b8cdb978f1d81e220ca85ebc676f31336aa719750c37f",
+        "items": [
+          "ME16"
+        ],
+        "historical": {
+          "id": "correlation_pearson_heatmap",
+          "method": "processed log2 矩阵逐对 Pearson 相关；平均连接层次聚类重排",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/correlation_pearson_heatmap.png",
+            "sha256": "9541dd4bcb3c2c8c575f8e832524ca6b64967f2cb88f5194e4008e664d3275e6"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/correlation_pearson_heatmap.pdf",
+            "sha256": "5db34545097ec79beec4ccc39c67f95e63405057e782d6ac7319a18f26290cdd"
+          }
+        }
+      },
+      {
+        "heading_sha256": "140efe38442dbfbf7699cc09638c7bc9b8f8db1a10a0a283e90179c12e2323dc",
+        "items": [
+          "ME17"
+        ],
+        "historical": {
+          "id": "correlation_chord",
+          "method": "matplotlib 扇形/贝塞尔弦图；选取 |Pearson r| 最大 top 12 对（见 chord_pairs.tsv）",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/correlation_chord.png",
+            "sha256": "87ace37e1ea0528d91b2d775d6c3856897e5165cbd309d59be0f5eddcc1ed48e"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/correlation_chord.pdf",
+            "sha256": "2c916ec5a80e9417ce6f071120309f360b0f2afea49ce7c7831507a01ff33ba6"
+          }
+        }
+      },
+      {
+        "heading_sha256": "8e184086f04e8b3b3b46c40df1c16951ac26d07ea43d0b75e17b50090f79b0d9",
+        "items": [
+          "ME18"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "038a9a1fcfeebfec1a6d3b791ac4469ffd7a1798d0032b41c80a92447a08da69",
+        "items": [
+          "ME20"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "215d669d325fa66c737de9a80df81e3266998ed2e9f75495d87ac45f6596111a",
+        "items": [
+          "ME22"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "8d8374dece77f845bac0b9c74b50644abe2bbd4f22bae33d7cf1d836990f24be",
+        "items": [
+          "ME23"
+        ],
+        "historical": null
+      },
+      {
+        "heading_sha256": "add15b7415570ba3555a5fa63649a32fc66327c30df2e52b6eb826dc9fe89f7d",
+        "items": [
+          "ME24"
+        ],
+        "historical": {
+          "id": "roc_curves",
+          "method": "固定分层 K 折 OOF：PLS-DA、OPLS-DA、单一 top 差异代谢物（训练折定向/标准化）、top-5 logistic 组合；AUC 用梯形法",
+          "png": {
+            "path": "9.Advanced/metabolomics/figures/roc_curves.png",
+            "sha256": "a1aad970ac2b0f97b63bb9688e5e55c1f8e15ca42de22e02c3e8c6bae005e2ca"
+          },
+          "pdf": {
+            "path": "9.Advanced/metabolomics/figures/roc_curves.pdf",
+            "sha256": "26a6ce6bbcf8922eea87562bf4d2995dff2ea68d3087a250ba7732e89b69b74f"
+          }
+        }
+      }
+    ]
+  }
+]

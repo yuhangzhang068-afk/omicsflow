@@ -1,0 +1,11 @@
+name: omicsflow-assembly
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- spades
+- megahit
+- flye
+- quast
+- prokka

@@ -1,0 +1,8 @@
+# borrow smoke: DESeq2
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(DESeq2)); cat("DESeq2", as.character(packageVersion("DESeq2")), "\n")
+exit_code: 0
+elapsed_s: 3.79
+--- output ---
+DESeq2 1.52.0

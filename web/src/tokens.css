@@ -1,0 +1,48 @@
+/* OmicsFlow Web 工作台 · 设计令牌（纸面 / 铅字夜校）。与套件其他产品不共用令牌文件。 */
+:root{
+  /* palette · light「纸面」 */
+  --paper:#f0e6d2; --paper-2:#f4ecda; --paper-3:#fbf6e8;
+  --ink:#181715; --ink-2:#2c2a25; --muted:#67635a; --faint:#8b8678;
+  --rule:#d8d2c4; --rule-strong:#b3ab98;
+  --accent:#8c2f1b; --accent-ink:#6f2414; --accent-soft:#f0e3d8;
+  --green:#1f4e3d; --green-soft:#e4ede8;
+  --amber:#855b10; --amber-soft:#f3ead6;
+  --red:#9c2b21; --red-soft:#f4e2de;
+  --code-bg:#17160f; --code-ink:#e9e3d5;
+  --shadow:0 1px 0 rgba(24,23,21,.06);
+  --overlay:rgba(24,23,21,.86);
+  /* masthead · 油墨报头（深底浅字，与冷灰台面的 crosscheck 拉开第一眼色调） */
+  --masthead-bg:#1b1913; --masthead-ink:#f3ecdb; --masthead-muted:#bdb29a;
+  --masthead-rule:#3b372c; --masthead-accent:#e58a6a; --masthead-good:#8fd0b4;
+  /* type */
+  --serif:"Source Serif 4","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-display:44px; --fs-h1:30px; --fs-h2:22px; --fs-h3:17px;
+  --fs-body:15px; --fs-small:12.5px; --fs-micro:10.5px;
+  --lh-body:1.65; --measure:38em;
+  /* space · 4px base */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
+  /* layout */
+  --rail-left:236px; --rail-right:220px; --masthead-h:74px; --radius:0px;
+  /* motion */
+  --dur-fast:120ms; --dur-base:200ms; --dur-slow:360ms; --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  /* palette · dark「铅字夜校」 */
+  --paper:#14130f; --paper-2:#1b1a15; --paper-3:#100f0c;
+  --ink:#ece6d8; --ink-2:#d9d2c1; --muted:#a7a08f; --faint:#7f7868;
+  --rule:#2e2c24; --rule-strong:#4c4839;
+  --accent:#e58a6a; --accent-ink:#f2aa8e; --accent-soft:#2c1f18;
+  --green:#74c3a4; --green-soft:#17271f;
+  --amber:#d9a84a; --amber-soft:#2a2213;
+  --red:#e27667; --red-soft:#2e1a17;
+  --code-bg:#0c0b08; --code-ink:#e6dfcf;
+  --shadow:none;
+  --overlay:rgba(0,0,0,.82);
+  /* masthead · 夜校报头（比纸底更深一档，仍为浅字） */
+  --masthead-bg:#0b0a07; --masthead-ink:#ece6d8; --masthead-muted:#9a9382;
+  --masthead-rule:#2a2820; --masthead-accent:#e58a6a; --masthead-good:#8fd0b4;
+  color-scheme:dark;
+}

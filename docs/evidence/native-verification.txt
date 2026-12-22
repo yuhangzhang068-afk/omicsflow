@@ -1,0 +1,17 @@
+control 147 verified
+python311 18 verified
+native-read-qc 136 verified
+native-alignment 53 verified
+native-phylogeny 40 verified
+native-alignment-qc-a 239 verified
+native-alignment-qc-b-a 99 verified
+native-core 110 verified
+native-splicing 31 verified
+native-variation 25 verified
+native-taxonomy 567 verified
+native-assembly-a 29 verified
+native-assembly-b-a 20 verified
+native-extra-jags 10 verified
+native-extra-x11 11 verified
+native-extra-qc 27 verified
+native-extra-single 149 verified

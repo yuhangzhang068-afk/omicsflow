@@ -16,6 +16,7 @@ contains the seven numbered directories and the two metadata files.
 """
 
 from __future__ import annotations
+from .errors import OmicsFlowError, Severity
 
 import argparse
 import contextlib
@@ -39,8 +40,12 @@ REGISTRY = DATASETS / "demo_registry.json"
 STEPS = 8
 
 
-class DemoError(RuntimeError):
+class DemoError(OmicsFlowError, RuntimeError):
     """Raised when a demo step cannot be completed."""
+
+    code = "E_DEMO"
+    severity = Severity.RECOVERABLE
+    hint = "重跑 omicsflow demo；数据校验失败会重新下载演示数据"
 
 
 def _step(index: int, name: str, seconds: float, detail: str = "") -> None:
@@ -97,9 +102,15 @@ def cmd_demo(args) -> int:
     design.project = out.name
     design.write_yaml(design_path)
     summary = prepare_inputs(design, samplesheet, work / "inputs", design_path=design_path)
+    from .qc import run_qc
+
+    qc = run_qc(counts, work / "inputs" / "observations.tsv", work / "inputs" / "qc.json",
+                sample_column=design.sample_id_column, group_column=design.group_column,
+                species="mouse", covariates=design.all_covariates)
     _step(2, "实验设计", time.time() - step,
           f"{summary['samples']} 个样本，{len(design.contrasts)} 个对比"
-          f"（{design.contrasts[0].target} vs {design.contrasts[0].reference}）")
+          f"（{design.contrasts[0].target} vs {design.contrasts[0].reference}）；"
+          f"样本级 QC 状态 {qc['status']}（{len(qc['issues'])} 条提示）")
 
     # 3 ---------------------------------------------------------------
     step = time.time()
@@ -127,7 +138,7 @@ def cmd_demo(args) -> int:
 
     # 6 ---------------------------------------------------------------
     step = time.time()
-    report = render_report(out)
+    report = render_report(out, lang="both")
     _step(6, "中文报告", time.time() - step, f"{report.relative_to(out)}（{report.stat().st_size / 1024:.1f} KB）")
 
     # 7 ---------------------------------------------------------------
@@ -146,7 +157,7 @@ def cmd_demo(args) -> int:
         record.update({"ran": False, "reason": "未检测到 crosscheck（环境变量 CROSSCHECK_DIR "
                                                "或 .cache/vendor/agent-crosscheck）"})
         write_run_record(out, record)
-        render_report(out)
+        render_report(out, lang="both")
         print(f"[{STEPS}/{STEPS}] 数值核对 … 未检测到 crosscheck，跳过（可选步骤）", flush=True)
     else:
         try:
@@ -154,13 +165,13 @@ def cmd_demo(args) -> int:
         except CrosscheckError as exc:
             record.update({"ran": False, "reason": f"crosscheck 运行失败：{exc}"})
             write_run_record(out, record)
-            render_report(out)
+            render_report(out, lang="both")
             print(f"[{STEPS}/{STEPS}] 数值核对 … crosscheck 运行失败，"
                   f"已记录在 0.SupFile/crosscheck_run.json（可选步骤）", flush=True)
         else:
             record.update({"ran": True, **result})
             write_run_record(out, record)
-            render_report(out)
+            render_report(out, lang="both")
             summary = result["verify"]["summary"]
             _step(8, "数值核对", time.time() - step,
                   f"{summary['verified']}/{summary['total']} VERIFIED，{summary['refuted']} REFUTED，"

@@ -1,0 +1,218 @@
+{
+  "standard": "WCAG 2.1 AA normal text ≥ 4.5:1",
+  "themes": {
+    "light": [
+      {
+        "fg": "--ink",
+        "bg": "--paper",
+        "fg_hex": "#181715",
+        "bg_hex": "#f0e6d2",
+        "ratio": 14.46,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--ink",
+        "bg": "--paper-2",
+        "fg_hex": "#181715",
+        "bg_hex": "#f4ecda",
+        "ratio": 15.23,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--muted",
+        "bg": "--paper",
+        "fg_hex": "#67635a",
+        "bg_hex": "#f0e6d2",
+        "ratio": 4.83,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--muted",
+        "bg": "--paper-2",
+        "fg_hex": "#67635a",
+        "bg_hex": "#f4ecda",
+        "ratio": 5.09,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--muted",
+        "bg": "--paper-3",
+        "fg_hex": "#67635a",
+        "bg_hex": "#fbf6e8",
+        "ratio": 5.54,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--accent",
+        "bg": "--paper",
+        "fg_hex": "#8c2f1b",
+        "bg_hex": "#f0e6d2",
+        "ratio": 6.68,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--accent-ink",
+        "bg": "--paper",
+        "fg_hex": "#6f2414",
+        "bg_hex": "#f0e6d2",
+        "ratio": 8.75,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--accent-ink",
+        "bg": "--accent-soft",
+        "fg_hex": "#6f2414",
+        "bg_hex": "#f0e3d8",
+        "ratio": 8.61,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--green",
+        "bg": "--paper",
+        "fg_hex": "#1f4e3d",
+        "bg_hex": "#f0e6d2",
+        "ratio": 7.65,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--amber",
+        "bg": "--paper",
+        "fg_hex": "#855b10",
+        "bg_hex": "#f0e6d2",
+        "ratio": 4.84,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--red",
+        "bg": "--paper",
+        "fg_hex": "#9c2b21",
+        "bg_hex": "#f0e6d2",
+        "ratio": 6.1,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--paper-2",
+        "bg": "--ink",
+        "fg_hex": "#f4ecda",
+        "bg_hex": "#181715",
+        "ratio": 15.23,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--paper-2",
+        "bg": "--accent",
+        "fg_hex": "#f4ecda",
+        "bg_hex": "#8c2f1b",
+        "ratio": 7.04,
+        "pass_4_5": true
+      }
+    ],
+    "dark": [
+      {
+        "fg": "--ink",
+        "bg": "--paper",
+        "fg_hex": "#ece6d8",
+        "bg_hex": "#14130f",
+        "ratio": 14.94,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--ink",
+        "bg": "--paper-2",
+        "fg_hex": "#ece6d8",
+        "bg_hex": "#1b1a15",
+        "ratio": 14.0,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--muted",
+        "bg": "--paper",
+        "fg_hex": "#a7a08f",
+        "bg_hex": "#14130f",
+        "ratio": 7.14,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--muted",
+        "bg": "--paper-2",
+        "fg_hex": "#a7a08f",
+        "bg_hex": "#1b1a15",
+        "ratio": 6.69,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--muted",
+        "bg": "--paper-3",
+        "fg_hex": "#a7a08f",
+        "bg_hex": "#100f0c",
+        "ratio": 7.36,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--accent",
+        "bg": "--paper",
+        "fg_hex": "#e58a6a",
+        "bg_hex": "#14130f",
+        "ratio": 7.24,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--accent-ink",
+        "bg": "--paper",
+        "fg_hex": "#f2aa8e",
+        "bg_hex": "#14130f",
+        "ratio": 9.66,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--accent-ink",
+        "bg": "--accent-soft",
+        "fg_hex": "#f2aa8e",
+        "bg_hex": "#2c1f18",
+        "ratio": 8.29,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--green",
+        "bg": "--paper",
+        "fg_hex": "#74c3a4",
+        "bg_hex": "#14130f",
+        "ratio": 8.93,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--amber",
+        "bg": "--paper",
+        "fg_hex": "#d9a84a",
+        "bg_hex": "#14130f",
+        "ratio": 8.54,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--red",
+        "bg": "--paper",
+        "fg_hex": "#e27667",
+        "bg_hex": "#14130f",
+        "ratio": 6.21,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--paper-2",
+        "bg": "--ink",
+        "fg_hex": "#1b1a15",
+        "bg_hex": "#ece6d8",
+        "ratio": 14.0,
+        "pass_4_5": true
+      },
+      {
+        "fg": "--paper-2",
+        "bg": "--accent",
+        "fg_hex": "#1b1a15",
+        "bg_hex": "#e58a6a",
+        "ratio": 6.78,
+        "pass_4_5": true
+      }
+    ]
+  },
+  "all_pass_4_5": true
+}

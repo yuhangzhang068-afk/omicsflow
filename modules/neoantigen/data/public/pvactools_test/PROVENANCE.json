@@ -1,0 +1,16 @@
+{
+  "dataset": "pVACtools pVACseq public test fixture (24 variants incl. missense, FS, inframe indel)",
+  "source": "https://github.com/griffithlab/pVACtools/tree/master/tests/test_data",
+  "files": {
+    "variants": "https://raw.githubusercontent.com/griffithlab/pVACtools/master/tests/test_data/pvacseq/MHC_Class_I/Test.tsv",
+    "expected": "https://raw.githubusercontent.com/griffithlab/pVACtools/master/tests/test_data/pvacseq/MHC_Class_I/Test.MHC_I.all_epitopes.tsv"
+  },
+  "retrieved": "2026-12-17",
+  "raw_sha256": {
+    "pvac_Test.tsv": "e43396fb0b2c2c0b4ca93619af31f509ff9ebe0f1361c591a7aaa76e20cca23c",
+    "pvac_all_epitopes.tsv": "0856b10d09124e265001dc5424e629fa258b1f9db317d3e3317a34abad18db1f",
+    "pvac_input.tsv": "05f20f976b1ad0ea391582d1b4895d1340653e4e9c0de6626ee4f0451a3e151b",
+    "pvac_short.tsv": "6b3885eba91d942872c8db0f1ff17edc143a02e7952725bc70b91d059aea4184"
+  },
+  "notes": "Upstream test fixture evaluates HLA-E*01:01 / HLA-G*01:09 (non-classical alleles not supported by MHCflurry). Used here for variant-to-peptide equivalence validation; binding prediction validation uses the Neoantimon dataset with classical HLA alleles."
+}

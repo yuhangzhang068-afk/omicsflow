@@ -1,0 +1,787 @@
+{
+  "dossier": "DOSSIER_OmicsFlow.md",
+  "generated_at": "2026-12-19T15:43:40Z",
+  "total": 49,
+  "counts": {
+    "VERBATIM": 49,
+    "NOT_VERBATIM": 0,
+    "NEEDS_BROWSER": 0,
+    "UNREACHABLE": 0,
+    "NO_URL": 0
+  },
+  "entries": [
+    {
+      "id": "E-S1-01",
+      "section": "4",
+      "label": "E-S1-01",
+      "quote": "(meta)data are associated with detailed provenance",
+      "line": 287,
+      "urls": [
+        "https://www.gofair.foundation/fair-principles"
+      ],
+      "url": "https://www.gofair.foundation/fair-principles",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-01b",
+      "section": "4",
+      "label": "E-S1-01b",
+      "quote": "a license that cannot be found by an agent",
+      "line": 291,
+      "urls": [
+        "https://www.gofair.foundation/r1-1"
+      ],
+      "url": "https://www.gofair.foundation/r1-1",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-01c",
+      "section": "4",
+      "label": "E-S1-01c",
+      "quote": "how the resource was generated, why it was generated",
+      "line": 295,
+      "urls": [
+        "https://www.gofair.foundation/r1-2"
+      ],
+      "url": "https://www.gofair.foundation/r1-2",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-02",
+      "section": "4",
+      "label": "E-S1-02",
+      "quote": "More than 500 organisations connected to genomics",
+      "line": 299,
+      "urls": [
+        "https://www.ga4gh.org/"
+      ],
+      "url": "https://www.ga4gh.org/",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-02b",
+      "section": "4",
+      "label": "E-S1-02b",
+      "quote": "Our Strategic Road Map defines strategies",
+      "line": 303,
+      "urls": [
+        "https://www.ga4gh.org/"
+      ],
+      "url": "https://www.ga4gh.org/",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-03",
+      "section": "4",
+      "label": "E-S1-03",
+      "quote": "The SRA accepts genetic data",
+      "line": 307,
+      "urls": [
+        "https://www.ncbi.nlm.nih.gov/sra/docs/submit/"
+      ],
+      "url": "https://www.ncbi.nlm.nih.gov/sra/docs/submit/",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-03b",
+      "section": "4",
+      "label": "E-S1-03b",
+      "quote": "make sure that you have consent from the donating individual",
+      "line": 311,
+      "urls": [
+        "https://www.ncbi.nlm.nih.gov/sra/docs/submit/"
+      ],
+      "url": "https://www.ncbi.nlm.nih.gov/sra/docs/submit/",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S1-04",
+      "section": "4",
+      "label": "E-S1-04",
+      "quote": "Galaxy is a community-driven web-based analysis platform",
+      "line": 315,
+      "urls": [
+        "https://usegalaxy.org/"
+      ],
+      "url": "https://usegalaxy.org/",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-04",
+      "section": "4",
+      "label": "E-S2-04",
+      "quote": "330 commits, 546 files changed since 3.22.2.",
+      "line": 321,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/1717"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/1717",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-05",
+      "section": "4",
+      "label": "E-S2-05",
+      "quote": "Adds --gencode flag which splits the fasta IDs on |",
+      "line": 325,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/242"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/242",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-06",
+      "section": "4",
+      "label": "E-S2-06",
+      "quote": "It's difficult to trace options in large workflows",
+      "line": 329,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/701"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/701",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-07",
+      "section": "4",
+      "label": "E-S2-07",
+      "quote": "/bin/bash: line 10: .command.run: Permission denied",
+      "line": 333,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/1554"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/1554",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-08",
+      "section": "4",
+      "label": "E-S2-08",
+      "quote": "the container suggested in the untar and the gunzip",
+      "line": 337,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/764"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/764",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-09",
+      "section": "4",
+      "label": "E-S2-09",
+      "quote": "multiqc runs for 4+ hours before failing",
+      "line": 341,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/420"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/420",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-10",
+      "section": "4",
+      "label": "E-S2-10",
+      "quote": "The gpu profile set docker.runOptions",
+      "line": 345,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/1711"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/1711",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-11",
+      "section": "4",
+      "label": "E-S2-11",
+      "quote": "it checks that the FastQ fields",
+      "line": 349,
+      "urls": [
+        "https://api.github.com/repos/nf-core/rnaseq/issues/623"
+      ],
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/623",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-12",
+      "section": "4",
+      "label": "E-S2-12",
+      "quote": "Validates structure",
+      "line": 353,
+      "urls": [
+        "https://api.github.com/repos/nextflow-io/nextflow/issues/6650"
+      ],
+      "url": "https://api.github.com/repos/nextflow-io/nextflow/issues/6650",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S2-13",
+      "section": "4",
+      "label": "E-S2-13",
+      "quote": "centralize the definition of published outputs",
+      "line": 357,
+      "urls": [
+        "https://api.github.com/repos/nextflow-io/nextflow/issues/4784"
+      ],
+      "url": "https://api.github.com/repos/nextflow-io/nextflow/issues/4784",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-01",
+      "section": "4",
+      "label": "E-S3-01",
+      "quote": "fail to fully enforce the FAIR principles",
+      "line": 363,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-01b",
+      "section": "4",
+      "label": "E-S3-01b",
+      "quote": "a self-contained digital artifact",
+      "line": 367,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-02",
+      "section": "4",
+      "label": "E-S3-02",
+      "quote": "robust digital infrastructures like RO-Crate",
+      "line": 371,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42576726%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42576726%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-03",
+      "section": "4",
+      "label": "E-S3-03",
+      "quote": "structured stability assessments",
+      "line": 375,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42108631%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42108631%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-04",
+      "section": "4",
+      "label": "E-S3-04",
+      "quote": "Bioconductor Workflow for Microbiome Data Analysis",
+      "line": 379,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27508062%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27508062%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-05",
+      "section": "4",
+      "label": "E-S3-05",
+      "quote": "15% of reviewed studies including independent validation",
+      "line": 383,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41878747%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41878747%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-06",
+      "section": "4",
+      "label": "E-S3-06",
+      "quote": "a systematic audit of computational reproducibility",
+      "line": 387,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:43141303%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:43141303%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-07",
+      "section": "4",
+      "label": "E-S3-07",
+      "quote": "practices that enable reproducible research",
+      "line": 391,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42811190%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42811190%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-08",
+      "section": "4",
+      "label": "E-S3-08",
+      "quote": "from raw sequences to biological insights",
+      "line": 395,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42621058%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42621058%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-09",
+      "section": "4",
+      "label": "E-S3-09",
+      "quote": "An integrated platform for single‐omics",
+      "line": 399,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PMC13674410%20AND%20SRC:PMC&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PMC13674410%20AND%20SRC:PMC&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-10",
+      "section": "4",
+      "label": "E-S3-10",
+      "quote": "standardized FAIR metadata generation",
+      "line": 403,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42498726%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42498726%20AND%20SRC:MED&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S3-11",
+      "section": "4",
+      "label": "E-S3-11",
+      "quote": "a decentralized hub for single-cell RNA-Seq data",
+      "line": 407,
+      "urls": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1248289%20AND%20SRC:PPR&resultType=core&format=json"
+      ],
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1248289%20AND%20SRC:PPR&resultType=core&format=json",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    },
+    {
+      "id": "E-S4-01",
+      "section": "4",
+      "label": "E-S4-01",
+      "quote": "I only have myself to check code with",
+      "line": 413,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S4-02",
+      "section": "4",
+      "label": "E-S4-02",
+      "quote": "how much user interface and user experience design",
+      "line": 417,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S4-03",
+      "section": "4",
+      "label": "E-S4-03",
+      "quote": "without citing anything",
+      "line": 421,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S4-03b",
+      "section": "4",
+      "label": "E-S4-03b",
+      "quote": "Benchmark / Ablation - Biological Validation",
+      "line": 425,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S4-04",
+      "section": "4",
+      "label": "E-S4-04",
+      "quote": "reads link to many different chromosomes",
+      "line": 429,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-10-02T22%3A00%3A34.337282Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-10-02T22%3A00%3A34.337282Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-01",
+      "section": "5",
+      "label": "E-S5-01",
+      "quote": "Is this something that happens frequently or no?",
+      "line": 462,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-02",
+      "section": "5",
+      "label": "E-S5-02",
+      "quote": "a personal heuristic being presented as a hard rule",
+      "line": 466,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-02b",
+      "section": "5",
+      "label": "E-S5-02b",
+      "quote": "Is filtering per-sample peaks by q-value",
+      "line": 470,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-03",
+      "section": "5",
+      "label": "E-S5-03",
+      "quote": "Also are you even supposed to share your code?",
+      "line": 474,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-04",
+      "section": "5",
+      "label": "E-S5-04",
+      "quote": "the underlying science is already complex",
+      "line": 478,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-05",
+      "section": "5",
+      "label": "E-S5-05",
+      "quote": "there are no confidence intervals",
+      "line": 482,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-06",
+      "section": "5",
+      "label": "E-S5-06",
+      "quote": "the impact will probably still be there",
+      "line": 486,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-07",
+      "section": "5",
+      "label": "E-S5-07",
+      "quote": "very uneven by cell type",
+      "line": 490,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-08",
+      "section": "5",
+      "label": "E-S5-08",
+      "quote": "seriously inflated with germline variants",
+      "line": 494,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-09",
+      "section": "5",
+      "label": "E-S5-09",
+      "quote": "I'm trying to get the processed scRNA-seq object from HPAP",
+      "line": 498,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-10",
+      "section": "5",
+      "label": "E-S5-10",
+      "quote": "they've indefinitely paused all dataset downloads",
+      "line": 502,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-11",
+      "section": "5",
+      "label": "E-S5-11",
+      "quote": "the same bioinformatics project can be described",
+      "line": 506,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-12",
+      "section": "5",
+      "label": "E-S5-12",
+      "quote": "Are AlphaFold predictions being used",
+      "line": 510,
+      "urls": [
+        "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-04-09T17%3A58%3A00.654638Z"
+      ],
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-04-09T17%3A58%3A00.654638Z",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "Chrome innerText"
+    },
+    {
+      "id": "E-S5-13",
+      "section": "5",
+      "label": "E-S5-13",
+      "quote": "\"averageUserRating\":5",
+      "line": 514,
+      "urls": [
+        "https://itunes.apple.com/search?term=bioinformatics&entity=software&limit=3"
+      ],
+      "url": "https://itunes.apple.com/search?term=bioinformatics&entity=software&limit=3",
+      "status": "VERBATIM",
+      "match": "exact",
+      "detail": "",
+      "via": "HTTP snapshot"
+    }
+  ],
+  "engine": "crosscheck.sources.verify_dossier",
+  "module_sha256": "b38ea4a4f4a9e94ceae05ef4c0254016a2d6d6c918083a94a5dc02b2ed1f7430",
+  "dossier_sha256": "f53238b07b8448eb17f93de0e03a6806df111dcbd4a1496bd7b0aba825fab144",
+  "snapshot_sha256": {
+    "https://api.github.com/repos/nextflow-io/nextflow/issues/4784": "8d2fd67b11e3e92f685fc6827513bad5bd40c844c447392ff5c145751650cdf3",
+    "https://api.github.com/repos/nextflow-io/nextflow/issues/6650": "19a2df112914ab1f881d6066331bb38a5cdec7b396db11dd03202b74fe02a528",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/1554": "af8c342fb700820a14e34c0c41bc1a68a53c5d3cfe7c74493be2729a04272185",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/1711": "fe5e487374f5e068704446f38081bf6a7b16a2fdc6a9f11ad965276f622f8fc1",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/1717": "5cae93f17539ea191c977f9ab60c8b7fe8e3ac31da69b8251bd6f8666b03c1ec",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/242": "4d22964c0d4a26552e56393789d24fef13d40dbb48902267484c17b1cfcf4b80",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/420": "eb80aeb614ed287e3f5b4ca222f6f42fc533a15c8757f1fcd0d1b638bca30c4f",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/623": "78d68c4cd4fd4d62c24d206eb6dff4e9074dcf58fad935388ce870359f1d7548",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/701": "c8678f6568d36554811d367e6ab881d9235293eb3dbb13e2b23825357cb35384",
+    "https://api.github.com/repos/nf-core/rnaseq/issues/764": "758c9e102e506a35f24d13972cc95d0ebf845ed8643bedfcbcda6b92b71487c9",
+    "https://itunes.apple.com/search?term=bioinformatics&entity=software&limit=3": "c69ae3614664e593958be670f95122a1700c822dc27be258e2bb7d2b1bf45b9e",
+    "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z": "8b21422d2e09c0d77f226e1275e4502df1397c8fd57d191da48e9a5d6119fb5a",
+    "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-04-09T17%3A58%3A00.654638Z": "e3f2b0d73215305cfa4dd2b2749bb6ecfac848cb030068346d948b5b56d3f544",
+    "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z": "da972d12a270275d96df5ef751fd42551d75baa1c8292fdca424e680496f22dc",
+    "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z": "27d0b870cace9fff35088d1663d0dde75f2424ad4ac567a7b34ff81f6e864d50",
+    "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-10-02T22%3A00%3A34.337282Z": "4dd29a7067cf9729f33b615a67cf32a242fa4d2b7ffd5afe88f4d074dec64ff2",
+    "https://usegalaxy.org/": "1ab386b90711f3cc52701657a236250d09365448775f25a830538196bb12f84e",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27508062%20AND%20SRC:MED&resultType=core&format=json": "8969e60e01d39ba2ca1ce418fe50616620106fdbfd4e90a1a2bab3200ffcc41b",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41878747%20AND%20SRC:MED&resultType=core&format=json": "4af92e432ca1344710ea7c8dfec9283a826a2da1798530cd536552b8c3a275bd",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42108631%20AND%20SRC:MED&resultType=core&format=json": "2a7c3f7c9cde83eecf8dd6e8a679c67576f2e4dece33544402f7e9e26c011936",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42498726%20AND%20SRC:MED&resultType=core&format=json": "d7d9ccba16eea984e0ae3a43a2f67fde835bba33fa0f0b8d77af703c851c2ad9",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42576726%20AND%20SRC:MED&resultType=core&format=json": "c468817fd48174b67be9c7ec4f49e06ad113fe92a823a60633dce0fa1a2b7df6",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42621058%20AND%20SRC:MED&resultType=core&format=json": "39e7f5045a1e003b4076e9a8dbaef2950975128269760705d0002450fb1da072",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42811190%20AND%20SRC:MED&resultType=core&format=json": "818cb41f1a38f5087d3512efbdd4696d3734d0c4513f10d2b370a4561b19b962",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:43141303%20AND%20SRC:MED&resultType=core&format=json": "3714278d19c465fc41de93a25d78f2aaaf6746e56b7f3db7b6ea938e009a65e0",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PMC13674410%20AND%20SRC:PMC&resultType=core&format=json": "d6981f2e74d2967bfb6dd0b440d5cfe59aa6f934ee55e1af2c5f524dc7664593",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1248289%20AND%20SRC:PPR&resultType=core&format=json": "16954868a5399fb1fc123254e6ed2ab506960ab7bf788df97585c7514f8dd4cb",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json": "e84dc158f82c0651003a91e54cefef3528c6136e7c3b7c2eb39e8b0fdb0761a0",
+    "https://www.ga4gh.org/": "7b7ce6866ff76fa1cfd383013750a14783b18774045501cb254f0ae8abf6cfc6",
+    "https://www.gofair.foundation/fair-principles": "f77ad595be9002d455c0535a8ba150ee255602e1ed3edd45257f4b932be773a2",
+    "https://www.gofair.foundation/r1-1": "5c68438504c439d755bcf0c8da52e76f81cb5c96521e29d0ad5dcfd390205b1e",
+    "https://www.gofair.foundation/r1-2": "f5c6af1841e7073deb287cf65ac4a91f0efb2ba486eda31d8877107cad1a532b",
+    "https://www.ncbi.nlm.nih.gov/sra/docs/submit/": "85d90046e23e3f332a796283d5404acd7ada7866bb07b4b05b5d60d46045c430"
+  }
+}

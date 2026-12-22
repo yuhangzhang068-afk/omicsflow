@@ -1,0 +1,8 @@
+# borrow smoke: decoupler
+date: 2026-12-19
+env: R
+cmd: Rscript --vanilla -e '.libPaths(c(".cache/Rlib", .libPaths())); suppressPackageStartupMessages(library(decoupleR)); mat <- matrix(c(3,2,1,0.5,0.2, 0.2,0.5,1,2,3), nrow=5, dimnames=list(paste0("g",1:5), c("s1","s2"))); net <- data.frame(source=rep("TF1",5), target=paste0("g",1:5), mor=c(1,1,1,-1,-1)); res <- decoupleR::run_ulm(mat=mat, network=net, minsize=3); cat("decoupleR", as.character(packageVersion("decoupleR")), "rows", nrow(res), "score", round(as.numeric(res$score[1]),4), "\n")'
+exit_code: 0
+elapsed_s: 0.67
+--- output ---
+decoupleR 2.17.0 rows 2 score 2.1892

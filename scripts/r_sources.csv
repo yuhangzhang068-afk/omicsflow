@@ -1,0 +1,125 @@
+package,source,version,license,evidence,repo,commit,subdir,kind
+ALDEx2,Bioconductor,1.44.0,GPL (>= 3),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+ANCOMBC,Bioconductor,2.14.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+AUCell,Bioconductor,1.34.0,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+AnnotationHub,Bioconductor,4.2.2,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+Banksy,Bioconductor,1.8.1,Academic MIT - commercial restrictions (LICENSE),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+BayesSpace,Bioconductor,1.22.0,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+BiocManager,CRAN,1.30.27,Artistic-2.0,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+CellChat,GitHub,2.2.0.9001,GPL-3,https://raw.githubusercontent.com/jinworks/CellChat/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/DESCRIPTION,jinworks/CellChat,75253cd0c9e68410e6e721a6d3a0419a1d7e358f,,package
+ChIPseeker,Bioconductor,1.48.1,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+ComplexHeatmap,Bioconductor,2.28.0,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+CompoundDb,Bioconductor,1.16.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+DESeq2,Bioconductor,1.52.0,LGPL (>= 3),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+DOSE,Bioconductor,4.6.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+DSS,Bioconductor,2.60.0,GPL,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+DoubletFinder,GitHub,2.0.6,CC0,https://raw.githubusercontent.com/chris-mcginnis-ucsf/DoubletFinder/1b244d8f0d54b4b1cb4365639931bbb16f01e1cd/DESCRIPTION,chris-mcginnis-ucsf/DoubletFinder,1b244d8f0d54b4b1cb4365639931bbb16f01e1cd,,package
+EBSeq,Bioconductor,2.10.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+GSVA,Bioconductor,2.6.15,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+IHW,Bioconductor,1.40.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+LimROTS,Bioconductor,1.4.1,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+MAST,Bioconductor,1.38.0,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+MCPcounter,GitHub,1.2.0,GPL-3,https://raw.githubusercontent.com/ebecht/MCPcounter/b6eac73e91c246fcff0bb1a5c68a816cd588fc48/Source/DESCRIPTION,ebecht/MCPcounter,b6eac73e91c246fcff0bb1a5c68a816cd588fc48,Source,package
+MOFA2,Bioconductor,1.22.1,LGPL-3 (LICENSE),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+Maaslin2,Bioconductor,1.26.0,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+MetaboAnalystR,GitHub,4.3.0,MIT + file LICENSE,https://raw.githubusercontent.com/xia-lab/MetaboAnalystR/bf662b5e29a62d1e9af68ee24c2f9f46d78bc693/DESCRIPTION,xia-lab/MetaboAnalystR,bf662b5e29a62d1e9af68ee24c2f9f46d78bc693,,package
+MetaboAnnotation,Bioconductor,1.16.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+MetaboCoreUtils,Bioconductor,1.20.1,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+Mfuzz,Bioconductor,2.72.0,GPL-2,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+MicrobiomeAnalystR,GitHub,2.0,MIT + file LICENSE,https://raw.githubusercontent.com/xia-lab/MicrobiomeAnalystR/d6d4326ce51389fb2ec476752775e3a0dc247afb/DESCRIPTION,xia-lab/MicrobiomeAnalystR,d6d4326ce51389fb2ec476752775e3a0dc247afb,,package
+MicrobiomeStat,CRAN,1.4,GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+MsExperiment,Bioconductor,1.14.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+MsFeatures,Bioconductor,1.20.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+OmicsPLS,CRAN,2.1.0,GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+RUVSeq,Bioconductor,1.46.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+ReactomePA,Bioconductor,1.56.0,GPL-2,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+Rsubread,Bioconductor,2.26.0,GPL (>= 3),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+RuSirius,GitHub,1.1.0,Apache License 2.0,https://raw.githubusercontent.com/rformassspectrometry/RuSirius/92190aaa302ccbe779da781809ecba8c5e489d78/DESCRIPTION,rformassspectrometry/RuSirius,92190aaa302ccbe779da781809ecba8c5e489d78,,package
+SCENIC,GitHub,1.3.1,GPL-3,https://raw.githubusercontent.com/aertslab/SCENIC/7a74341745cecd3505310c6c5755cad456756cf9/LICENSE,aertslab/SCENIC,7a74341745cecd3505310c6c5755cad456756cf9,,package
+SNFtool,CRAN,2.3.1,GPL,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+SPARK,GitHub,1.1.1,GPL-3,https://raw.githubusercontent.com/xzhoulab/SPARK/a8b4bf27b804604dfda53da42992f100b8e4e727/DESCRIPTION,xzhoulab/SPARK,a8b4bf27b804604dfda53da42992f100b8e4e727,,package
+SPATA2,GitHub,3.1.4,GPL-3,https://raw.githubusercontent.com/theMILOlab/SPATA2/17c632fc4d6f28240fd29b42c84642784a227a8d/DESCRIPTION,theMILOlab/SPATA2,17c632fc4d6f28240fd29b42c84642784a227a8d,,package
+Seurat,CRAN,6.0.1,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+SingleR,Bioconductor,2.14.2,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+SoupX,CRAN,1.6.2,GPL-2,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+Spectra,Bioconductor,1.22.2,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+SpectriPy,Bioconductor,1.2.1,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+SpiecEasi,Bioconductor,2.0.0,GPL (>= 3),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+SpotSweeper,Bioconductor,1.8.0,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+Tax4Fun2,GitHub,1.1.5,GPL v3,https://raw.githubusercontent.com/ZihaoShu/Tax4Fun2/71bbb24633911e2078f0f3393810d5aeab1b5078/Tax4Fun2_1.1.5.tar.gz,ZihaoShu/Tax4Fun2,71bbb24633911e2078f0f3393810d5aeab1b5078,,archive
+TreeSummarizedExperiment,Bioconductor,2.20.0,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+UCell,Bioconductor,2.16.0,GPL-3 + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+UpSetR,CRAN,1.4.1,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+WGCNA,CRAN,1.74,GPL (>= 2),https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+ape,CRAN,5.8-1,GPL-2 | GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+baySeq,Bioconductor,2.46.0,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+benchdamic,Bioconductor,1.18.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+circlize,CRAN,0.4.18,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+clusterProfiler,Bioconductor,4.20.3,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+clustermole,CRAN,1.2.0,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+dada2,Bioconductor,1.40.0,LGPL-2,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+decontam,Bioconductor,1.32.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+decoupleR,Bioconductor,2.17.0,GPL-3 + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+digest,CRAN,0.6.39,GPL (>= 2),https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+BisqueRNA,CRAN,1.0.5,GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+MuSiC,GitHub,1.0.0,GPL (>= 3),https://raw.githubusercontent.com/xuranw/MuSiC/f21fe67f5670d5e9fca0ad7550abaae3423eb59c/DESCRIPTION,xuranw/MuSiC,f21fe67f5670d5e9fca0ad7550abaae3423eb59c,,package
+muscat,Bioconductor,1.26.0,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+dorothea,Bioconductor,1.23.0,GPL-3 + file LICENSE,https://bioconductor.org/packages/3.23/data/experiment/src/contrib/PACKAGES.rds,,,,package
+dupRadar,Bioconductor,1.42.0,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+edgeR,Bioconductor,4.10.7,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+enrichplot,Bioconductor,1.32.1,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+fgsea,Bioconductor,1.38.0,MIT + file LICENCE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+ggClusterNet,GitHub,2.00,UNRESOLVED (DESCRIPTION contains a question),https://raw.githubusercontent.com/taowenmicro/ggClusterNet/c82a2d722126cd1c1f0df5bccc7b32f8818f5473/DESCRIPTION,taowenmicro/ggClusterNet,c82a2d722126cd1c1f0df5bccc7b32f8818f5473,,package
+ggVennDiagram,CRAN,1.5.7,GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+ggplot2,CRAN,4.0.5,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+ggsci,CRAN,5.2.0,GPL (>= 3),https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+ggspavis,Bioconductor,1.18.1,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+ggtree,Bioconductor,4.2.1,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+glmnet,CRAN,5.2,GPL-2,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+gprofiler2,CRAN,0.2.4,GPL (>= 2),https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+harmony,CRAN,2.0.5,GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+hdWGCNA,GitHub,0.4.13,GNU GPLv3,https://raw.githubusercontent.com/smorabit/hdWGCNA/099a331b2d93e39b349f381905d422bfd11f97b2/DESCRIPTION,smorabit/hdWGCNA,099a331b2d93e39b349f381905d422bfd11f97b2,,package
+iClusterPlus,Bioconductor,1.48.0,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+immunedeconv,GitHub,2.1.4,GPL-2 + file LICENSE,https://raw.githubusercontent.com/omnideconv/immunedeconv/b3fce49bb27b5ae14127e98d94ec95b75b57f94b/DESCRIPTION,omnideconv/immunedeconv,b3fce49bb27b5ae14127e98d94ec95b75b57f94b,,package
+infercnv,Bioconductor,1.28.0,BSD_3_clause + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+lefser,Bioconductor,1.22.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+liana,GitHub,0.1.14,GPL-3 + file LICENSE,https://raw.githubusercontent.com/saezlab/liana/6cab46c54234f861ea176c3de77c4b8aa45ecb3d/DESCRIPTION,saezlab/liana,6cab46c54234f861ea176c3de77c4b8aa45ecb3d,,package
+limma,Bioconductor,3.68.5,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+maftools,Bioconductor,2.28.0,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+mia,Bioconductor,1.20.0,Artistic-2.0 | file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+miaViz,Bioconductor,1.20.0,Artistic-2.0 | file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+microbiome,Bioconductor,1.34.0,BSD_2_clause + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+microeco,CRAN,2.5.0,GPL-3,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+mixOmics,Bioconductor,6.36.0,GPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+monocle,Bioconductor,2.40.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+monocle3,GitHub,1.4.27,MIT + file LICENSE,https://raw.githubusercontent.com/cole-trapnell-lab/monocle3/536f1033d6de7c957f26a1f403f81efbd825e0db/DESCRIPTION,cole-trapnell-lab/monocle3,536f1033d6de7c957f26a1f403f81efbd825e0db,,package
+msigdb,Bioconductor,1.20.0,CC BY 4.0,https://bioconductor.org/packages/3.23/data/experiment/src/contrib/PACKAGES.rds,,,,package
+nichenetr,GitHub,2.2.1.1,GPL-3,https://raw.githubusercontent.com/saeyslab/nichenetr/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/DESCRIPTION,saeyslab/nichenetr,66f90d5eeafef280b2b2f339b3fd70ffec1781dd,,package
+notame,Bioconductor,1.2.0,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+pROC,CRAN,1.19.1,GPL (>= 3),https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+patchwork,CRAN,1.3.2,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+pathview,Bioconductor,1.52.0,GPL (>= 3.0),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+phyloseq,Bioconductor,1.56.0,AGPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+picante,CRAN,1.8.4,GPL-2,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+qiime2R,GitHub,0.99.6,MIT,https://raw.githubusercontent.com/jbisanz/qiime2R/fb7a907fcf7db00762acfaec4c041b652906beaa/DESCRIPTION,jbisanz/qiime2R,fb7a907fcf7db00762acfaec4c041b652906beaa,,package
+randomForest,CRAN,4.7-1.2,GPL (>= 2),https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+reactome.db,Bioconductor,1.96.0,CC BY 4.0,https://bioconductor.org/packages/3.23/data/annotation/src/contrib/PACKAGES.rds,,,,package
+remotes,CRAN,2.5.0,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+renv,CRAN,1.3.1,MIT + file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+ropls,Bioconductor,1.44.0,CeCILL,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+scMetabolism,GitHub,0.2.2,GPL-3,https://raw.githubusercontent.com/wu-yc/scMetabolism/59d6d2b35482013a0ad8bc4db9d588aa8bb37b75/DESCRIPTION,wu-yc/scMetabolism,59d6d2b35482013a0ad8bc4db9d588aa8bb37b75,,package
+scType,GitHub,,GPL-3,https://raw.githubusercontent.com/IanevskiAleksandr/sc-type/630e15cf1e51f2612eda4ad0406dfb17503fa8c9/LICENSE,IanevskiAleksandr/sc-type,630e15cf1e51f2612eda4ad0406dfb17503fa8c9,,scripts
+scater,Bioconductor,1.40.2,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+scrapper,Bioconductor,1.6.3,MIT + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+sctransform,CRAN,0.4.3,GPL-3 | file LICENSE,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+shinyngs,GitHub,3.3.1,AGPL (>= 3),https://raw.githubusercontent.com/pinin4fjords/shinyngs/aca79b00bf831263a966621fe223a2a939b2fd9b/DESCRIPTION,pinin4fjords/shinyngs,aca79b00bf831263a966621fe223a2a939b2fd9b,,package
+spacexr,Bioconductor,1.4.0,GPL (>= 3),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+speckle,Bioconductor,1.12.0,GPL-3,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+sva,Bioconductor,3.60.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+tximeta,Bioconductor,1.30.1,GPL-2,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+tximport,Bioconductor,1.40.0,LGPL (>= 2),https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+variancePartition,Bioconductor,1.42.0,GPL-2,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+vegan,CRAN,2.7-8,GPL-2,https://cloud.r-project.org/src/contrib/PACKAGES.rds,,,,package
+vsn,Bioconductor,3.80.0,Artistic-2.0,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package
+xCell,GitHub,1.1.0,GPL-3,https://raw.githubusercontent.com/dviraran/xCell/20e2919eefd37e15af35f29f4944e30697098a28/DESCRIPTION,dviraran/xCell,20e2919eefd37e15af35f29f4944e30697098a28,,package
+xcms,Bioconductor,4.10.1,GPL (>= 2) + file LICENSE,https://bioconductor.org/packages/3.23/bioc/src/contrib/PACKAGES.rds,,,,package

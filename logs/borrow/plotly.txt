@@ -1,0 +1,8 @@
+# borrow smoke: plotly
+date: 2026-12-18
+env: sc
+cmd: .venv-sc/bin/python -c import plotly, plotly.graph_objects as go; f=go.Figure(go.Bar(y=[1,2,3])); print('plotly', plotly.__version__, len(f.to_json())>10)
+exit_code: 0
+elapsed_s: 0.14
+--- output ---
+plotly 7.2.0 True

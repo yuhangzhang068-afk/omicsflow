@@ -1,0 +1,620 @@
+{
+  "checked": "2026-12-19",
+  "dossier_sha256": "f53238b07b8448eb17f93de0e03a6806df111dcbd4a1496bd7b0aba825fab144",
+  "counts": {
+    "quotes": 49,
+    "matches": 49,
+    "sources": 56,
+    "S1_S2": 39,
+    "extra": 23
+  },
+  "quotes": [
+    {
+      "id": "S1-01",
+      "url": "https://www.gofair.foundation/fair-principles",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "(meta)data are associated with detailed provenance",
+      "offset": 2588,
+      "sha256": "2fb095fbbdc8d6eb3f761ae23a24cd9e61aa056763d596bf5b2167b49f886b8b",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-01b",
+      "url": "https://www.gofair.foundation/r1-1",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "a license that cannot be found by an agent",
+      "offset": 660,
+      "sha256": "4dbf0c94d5e777ac4badfa1929460fbe1a6097b9315d75b4b8f33aa01604bf04",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-01c",
+      "url": "https://www.gofair.foundation/r1-2",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "how the resource was generated, why it was generated",
+      "offset": 457,
+      "sha256": "3a6581faea6d856fa7fd18f5cd1215bd0fae92eeecba1a2e0af82899633ade7d",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-02",
+      "url": "https://www.ga4gh.org/",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "More than 500 organisations connected to genomics",
+      "offset": 2247,
+      "sha256": "271f5864f8c8f36e0ea6827549849f6d69ca8b6ac83fa3d21b7ee94e549e876e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-02b",
+      "url": "https://www.ga4gh.org/",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "Our Strategic Road Map defines strategies",
+      "offset": 1133,
+      "sha256": "271f5864f8c8f36e0ea6827549849f6d69ca8b6ac83fa3d21b7ee94e549e876e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-03",
+      "url": "https://www.ncbi.nlm.nih.gov/sra/docs/submit/",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "The SRA accepts genetic data",
+      "offset": 1202,
+      "sha256": "eb14345977d9dbd357a5b08e46a47819737a7a12c482b79331d58bea9b9e6f1a",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-03b",
+      "url": "https://www.ncbi.nlm.nih.gov/sra/docs/submit/",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "make sure that you have consent from the donating individual",
+      "offset": 2143,
+      "sha256": "eb14345977d9dbd357a5b08e46a47819737a7a12c482b79331d58bea9b9e6f1a",
+      "status": "MATCH"
+    },
+    {
+      "id": "S1-04",
+      "url": "https://usegalaxy.org/",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "Galaxy is a community-driven web-based analysis platform",
+      "offset": 0,
+      "sha256": "22256219a998df60fb37437000f0109e948b726b1d3ef080b8d7a6b1e4f93875",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-04",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/1717",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "330 commits, 546 files changed since 3.22.2.",
+      "offset": 15,
+      "sha256": "8449322e8ad8e4700ff573e5ae874d19c6684eb6e9cf58673179efe46d49ca56",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-05",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/242",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "Adds --gencode flag which splits the fasta IDs on |",
+      "offset": 0,
+      "sha256": "0d0807180ada070c74586ca9e30c6bdba81104879f09c51de312b26e4a1291fc",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-06",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/701",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "It's difficult to trace options in large workflows",
+      "offset": 339,
+      "sha256": "708ab0ad56e425dc1f6ea0fa4d9127f75dba70bd3b53c96d7419fc1f5d6453d6",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-07",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/1554",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "/bin/bash: line 10: .command.run: Permission denied",
+      "offset": 1314,
+      "sha256": "230186cb0f857e301f9be9cc81050ba5ce33b728e911c3156f864721cbb75f20",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-08",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/764",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "the container suggested in the untar and the gunzip",
+      "offset": 130,
+      "sha256": "b45b32f0ff7fff8917e0f6d45b6ba113ca2a3076f9bb449026aa500323fcf0cc",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-09",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/420",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "multiqc runs for 4+ hours before failing",
+      "offset": 183,
+      "sha256": "b445a6ecc542c4cd77c3d0514fcd522c42a1e87262cce3d4ac5faaed2d2fb1ca",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-10",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/1711",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "The gpu profile set docker.runOptions",
+      "offset": 9,
+      "sha256": "b3c459305653d23b641b94610dda3d5d45fc350dbe6b57058cce3835f40e15c7",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-11",
+      "url": "https://api.github.com/repos/nf-core/rnaseq/issues/623",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "it checks that the FastQ fields",
+      "offset": 494,
+      "sha256": "365c53fc25b87f4ca08a9a14c218673cbb3ffb91f8b1ac6a7d53533d450cd144",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-12",
+      "url": "https://api.github.com/repos/nextflow-io/nextflow/issues/6650",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "Validates structure",
+      "offset": 1082,
+      "sha256": "b0db2d803e885f51f4b891a12f4748cc840f8a48ab7af51eb2222eb8cfe9b999",
+      "status": "MATCH"
+    },
+    {
+      "id": "S2-13",
+      "url": "https://api.github.com/repos/nextflow-io/nextflow/issues/4784",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "centralize the definition of published outputs",
+      "offset": 105,
+      "sha256": "c50e92183ebc4763737598ea5441302ab7d1ea368d4d7aa9f6574482969b7149",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-01",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "fail to fully enforce the FAIR principles",
+      "offset": 235,
+      "sha256": "90495bc95852cd4a6f73feab393a2e35905b48c8e1f5c6a503765ada5ab88106",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-01b",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1279865%20AND%20SRC:PPR&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "a self-contained digital artifact",
+      "offset": 486,
+      "sha256": "90495bc95852cd4a6f73feab393a2e35905b48c8e1f5c6a503765ada5ab88106",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-02",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42576726%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "robust digital infrastructures like RO-Crate",
+      "offset": 725,
+      "sha256": "417e63d9075b06defa9d63803fcc4ef1cb50998fcd67acf688c882c26728b0ca",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-03",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42108631%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "structured stability assessments",
+      "offset": 871,
+      "sha256": "3176882a59da6b90fcdfb3f254e32aaa7766b9c22e0d375de8935f29e3a51c29",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-04",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27508062%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "Bioconductor Workflow for Microbiome Data Analysis",
+      "offset": 0,
+      "sha256": "4c2808170194d4cd5303fa8fc7feeb8f296dd6d3573d9241a5b8f7c0eae9f7ce",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-05",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41878747%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "15% of reviewed studies including independent validation",
+      "offset": 1589,
+      "sha256": "e92de34c37a651564fda090dab16f49157da1200f49f2ced23cd5f2c7d2aadbf",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-06",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:43141303%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "a systematic audit of computational reproducibility",
+      "offset": 77,
+      "sha256": "225109c65e4a11bac715d092ef428c68303ef160bace7e4c93ab3c3fbea478fc",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-07",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42811190%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "practices that enable reproducible research",
+      "offset": 107,
+      "sha256": "ee478867e36022f045bf849e4af7e12065f393cef89895353a8a5d67b415f212",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-08",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42621058%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "from raw sequences to biological insights",
+      "offset": 40,
+      "sha256": "211d315a1cbb121e63cabd5e54567bb7ba3a941c728eb0d8d87c678fa26633d1",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-09",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PMC13674410%20AND%20SRC:PMC&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "An integrated platform for single‐omics",
+      "offset": 14,
+      "sha256": "6eba60fcba87078a92ee205f8e3688e2ebfcdfe9e4443a13a5e2de6d27fd9d3c",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-10",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42498726%20AND%20SRC:MED&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "standardized FAIR metadata generation",
+      "offset": 11,
+      "sha256": "cea864474057ceed7f7da7e2dc9871438e1a757cfcfd40ab29e088a07a34171f",
+      "status": "MATCH"
+    },
+    {
+      "id": "S3-11",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1248289%20AND%20SRC:PPR&resultType=core&format=json",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "a decentralized hub for single-cell RNA-Seq data",
+      "offset": 17,
+      "sha256": "68657960eb20f11dbb60ad4c7929b6147a1bccdfe81fe5c3d32f84d81b72bdae",
+      "status": "MATCH"
+    },
+    {
+      "id": "S4-01",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "I only have myself to check code with",
+      "offset": 1369,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S4-02",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "how much user interface and user experience design",
+      "offset": 2806,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S4-03",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "without citing anything",
+      "offset": 9410,
+      "sha256": "0f7fea68b8ad704c2a626a43f4d6cb3278aa6fde79fbccc9d66d4c6eda11e0fa",
+      "status": "MATCH"
+    },
+    {
+      "id": "S4-03b",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-02-21T03%3A44%3A21.558745Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "Benchmark / Ablation - Biological Validation",
+      "offset": 8658,
+      "sha256": "0f7fea68b8ad704c2a626a43f4d6cb3278aa6fde79fbccc9d66d4c6eda11e0fa",
+      "status": "MATCH"
+    },
+    {
+      "id": "S4-04",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-10-02T22%3A00%3A34.337282Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "reads link to many different chromosomes",
+      "offset": 18148,
+      "sha256": "83314ea6c1b755c6d9412a6f99fdd2e17028ccd375a09b1ed291f32627031819",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-01",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "Is this something that happens frequently or no?",
+      "offset": 1446,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-02",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "a personal heuristic being presented as a hard rule",
+      "offset": 17075,
+      "sha256": "c020d1c137a718d8d217160110508cb03d77d6cf14753cce3edd52a100104001",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-02b",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-09-05T12%3A36%3A47.150208Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "Is filtering per-sample peaks by q-value",
+      "offset": 17189,
+      "sha256": "c020d1c137a718d8d217160110508cb03d77d6cf14753cce3edd52a100104001",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-03",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "Also are you even supposed to share your code?",
+      "offset": 6633,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-04",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "the underlying science is already complex",
+      "offset": 2922,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-05",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "there are no confidence intervals",
+      "offset": 13231,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-06",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "the impact will probably still be there",
+      "offset": 8953,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-07",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "very uneven by cell type",
+      "offset": 18916,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-08",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "seriously inflated with germline variants",
+      "offset": 9498,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-09",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "I'm trying to get the processed scRNA-seq object from HPAP",
+      "offset": 24800,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-10",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "they've indefinitely paused all dataset downloads",
+      "offset": 4676,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-11",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-08-07T09%3A08%3A12.005153Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "the same bioinformatics project can be described",
+      "offset": 6848,
+      "sha256": "ae48d97993f72a5dd3dc9126447233f1e92bce7e5ec57703a5b3d832c3c1640e",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-12",
+      "url": "https://reddit.sentinel-team.org/subreddits/bioinformatics/snapshots/2026-04-09T17%3A58%3A00.654638Z",
+      "date": "2026-12-19",
+      "method": "Chrome innerText",
+      "quote": "Are AlphaFold predictions being used",
+      "offset": 5522,
+      "sha256": "f4d85085ccadf0405e099ca8e2a94f9abd1178e6b0c4bcb49b20a005f82cd00a",
+      "status": "MATCH"
+    },
+    {
+      "id": "S5-13",
+      "url": "https://itunes.apple.com/search?term=bioinformatics&entity=software&limit=3",
+      "date": "2026-12-19",
+      "method": "HTTP",
+      "quote": "\"averageUserRating\":5",
+      "offset": 8113,
+      "sha256": "1c0a1c828b2f36847342b4d14a517209341d525b3085dab44fa30408690876d2",
+      "status": "MATCH"
+    }
+  ],
+  "repositories": [
+    {
+      "url": "https://api.github.com/repos/nf-core/ampliseq",
+      "pushed_at": "2026-12-19T12:34:16Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/nf-core/scrnaseq",
+      "pushed_at": "2026-12-17T18:39:20Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/nf-core/spatialvi",
+      "pushed_at": "2026-12-11T13:58:24Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/nf-core/differentialabundance",
+      "pushed_at": "2026-12-18T12:56:33Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/nf-core/metaboigniter",
+      "pushed_at": "2026-12-08T09:35:01Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/nf-core/modules",
+      "pushed_at": "2026-12-19T15:02:42Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/nf-core/tools",
+      "pushed_at": "2026-12-18T03:10:34Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/rstudio/renv",
+      "pushed_at": "2026-12-19T06:35:54Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/bioconda/bioconda-recipes",
+      "pushed_at": "2026-12-19T14:56:50Z",
+      "license": "MIT"
+    },
+    {
+      "url": "https://api.github.com/repos/mamba-org/mamba",
+      "pushed_at": "2026-12-18T16:13:58Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/satijalab/seurat",
+      "pushed_at": "2026-12-11T17:09:42Z",
+      "license": "NOASSERTION"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/scanpy",
+      "pushed_at": "2026-12-17T10:26:03Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/squidpy",
+      "pushed_at": "2026-12-16T20:04:18Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/anndata",
+      "pushed_at": "2026-12-18T16:40:45Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/scvi-tools",
+      "pushed_at": "2026-12-15T19:25:48Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/mudata",
+      "pushed_at": "2026-12-18T14:14:40Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/muon",
+      "pushed_at": "2026-12-18T15:01:04Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/spatialdata",
+      "pushed_at": "2026-12-17T17:23:36Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/immunogenomics/harmony",
+      "pushed_at": "2026-10-15T18:54:12Z",
+      "license": "NOASSERTION"
+    },
+    {
+      "url": "https://api.github.com/repos/scverse/infercnvpy",
+      "pushed_at": "2026-12-11T10:45:10Z",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "url": "https://api.github.com/repos/saeyslab/nichenetr",
+      "pushed_at": "2026-11-05T10:06:21Z",
+      "license": null
+    },
+    {
+      "url": "https://api.github.com/repos/aertslab/pySCENIC",
+      "pushed_at": "2025-06-26T09:57:37Z",
+      "license": "GPL-3.0"
+    },
+    {
+      "url": "https://api.github.com/repos/cole-trapnell-lab/monocle3",
+      "pushed_at": "2026-09-22T15:43:52Z",
+      "license": "NOASSERTION"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ never used (it only matters for the online Enrichr gene-set names).
 """
 
 from __future__ import annotations
+from .errors import OmicsFlowError, Severity
 
 import hashlib
 import json
@@ -15,7 +16,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from .plots import enrichment_barplot
+from .plots import build_rnaseq_figures, enrichment_barplot
+from .genesets import describe_gene_set, resolve_gene_set
 
 DATASETS = Path(__file__).resolve().parent / "datasets"
 
@@ -29,8 +31,12 @@ BUNDLED_GENE_SETS = {
 }
 
 
-class EnrichmentError(RuntimeError):
+class EnrichmentError(OmicsFlowError, RuntimeError):
     """Raised when the enrichment step cannot run on the given inputs."""
+
+    code = "E_ENRICHMENT"
+    severity = Severity.NEEDS_HUMAN
+    hint = "检查基因集 GMT 与物种是否匹配、min_size/max_size 是否合适"
 
 
 def bundled_gene_set(organism: str) -> Path:
@@ -44,12 +50,14 @@ def bundled_gene_set(organism: str) -> Path:
 
 
 def identify_gene_set(gmt: str | Path) -> tuple[str | None, str | None]:
-    """Which bundled gene set a GMT file is — by content (sha256), not by path."""
-    digest = hashlib.sha256(Path(gmt).read_bytes()).hexdigest()
-    for organism, entry in BUNDLED_GENE_SETS.items():
-        bundled = entry["file"]
-        if bundled.is_file() and hashlib.sha256(bundled.read_bytes()).hexdigest() == digest:
-            return organism, entry["label"]
+    """Which registered gene set a GMT file is — by content (sha256), not by path.
+
+    Covers every collection in ``genesets_registry.json`` (Hallmark, GO CC/MF/BP); a GMT the
+    registry does not know (e.g. a user-supplied licensed KEGG file) returns ``(None, None)``.
+    """
+    meta = describe_gene_set(gmt)
+    if meta.get("registered"):
+        return meta.get("organism"), meta.get("label")
     return None, None
 
 
@@ -68,8 +76,12 @@ def build_ranking(table: pd.DataFrame, metric: str = "stat") -> pd.Series:
 def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | Path,
                    min_size: int = 10, max_size: int = 500, permutation_num: int = 1000,
                    seed: int = 123, threads: int = 4, metric: str = "stat",
-                   fdr: float = 0.25, organism: str | None = None) -> dict:
-    """Run prerank GSEA for every contrast found in ``differential_dir/engine.json``."""
+                   fdr: float = 0.25, organism: str | None = None,
+                   reproducible: bool = False, gene_set_metadata: dict | None = None) -> dict:
+    """Run prerank GSEA for every contrast found in ``differential_dir/engine.json``.
+
+    ``reproducible=True`` writes ``0.0`` for every timing field in ``enrichment.json``.
+    """
     import gseapy
 
     differential_dir = Path(differential_dir)
@@ -82,7 +94,10 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
     if not gmt_path.is_file():
         raise EnrichmentError(f"找不到 GMT 文件：{gmt}")
     gene_sets = [line.split("\t", 1)[0] for line in gmt_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    detected_organism, detected_label = identify_gene_set(gmt_path)
+    if gene_set_metadata is None:
+        gene_set_metadata = describe_gene_set(gmt_path)
+    detected_organism = gene_set_metadata.get("organism") if gene_set_metadata.get("registered") else None
+    detected_label = gene_set_metadata.get("label") if gene_set_metadata.get("registered") else None
     organism = organism or detected_organism
     label = detected_label or (BUNDLED_GENE_SETS[organism]["label"] if organism in BUNDLED_GENE_SETS else None)
 
@@ -129,7 +144,7 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
                 {"term": str(row["Term"]), "nes": float(row["NES"]), "fdr": float(row["FDR q-val"])}
                 for _, row in frame.head(5).iterrows()
             ],
-            "seconds": round(time.time() - contrast_started, 2),
+            "seconds": 0.0 if reproducible else round(time.time() - contrast_started, 2),
         })
 
     info = {
@@ -138,13 +153,28 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
         "gmt": gmt_path.name,
         "organism": organism,
         "gene_set_label": label,
+        "gene_set": gene_set_metadata,
         "n_gene_sets_in_gmt": len(gene_sets),
         "parameters": {"metric": metric, "min_size": min_size, "max_size": max_size,
                        "permutation_num": permutation_num, "seed": seed, "threads": threads,
                        "fdr_threshold": fdr, "offline": True},
         "contrasts": summaries,
-        "seconds": round(time.time() - started, 2),
+        "seconds": 0.0 if reproducible else round(time.time() - started, 2),
     }
+    (outdir / "enrichment.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n",
+                                            encoding="utf-8")
+    # T5 first-tier RNA-seq figure suite (PCA, volcano, MA, heatmaps, GSEA curves/bubble,
+    # contrast overlap) + figures_manifest.json; rendered from the differential + enrichment
+    # tables so every caption number matches the drawn data.
+    try:
+        figures = build_rnaseq_figures(differential_dir, outdir / "plots", gmt=gmt_path,
+                                       enrichment_dir=outdir)
+        info["figures_manifest"] = "plots/figures_manifest.json"
+        info["n_figures"] = len(figures)
+    except Exception as exc:  # noqa: BLE001 - figure failure must not drop the statistics
+        info["figures_manifest"] = None
+        info["n_figures"] = 0
+        info["figures_error"] = f"{type(exc).__name__}: {exc}"
     (outdir / "enrichment.json").write_text(json.dumps(info, indent=2, ensure_ascii=False) + "\n",
                                             encoding="utf-8")
     return info
@@ -153,18 +183,26 @@ def run_enrichment(differential_dir: str | Path, gmt: str | Path, outdir: str | 
 def cmd_enrichment(args) -> int:
     gmt = getattr(args, "gmt", None)
     organism = getattr(args, "organism", None)
-    if gmt and organism:
-        raise EnrichmentError("--gmt 与 --organism 只能给一个：--gmt 用你指定的 GMT，"
-                              "--organism 用内置的 Hallmark")
-    if organism:
-        gmt = bundled_gene_set(organism)
-    if not gmt:
-        raise EnrichmentError("请给 --gmt <本地 GMT 文件>，或 --organism mouse|human（内置 Hallmark）")
+    collection = getattr(args, "gene_set", None)
+    if gmt and (organism or collection):
+        raise EnrichmentError("--gmt 与 --organism/--gene-set 只能给一个：--gmt 用你指定的 GMT，"
+                              "--organism + --gene-set 用登记的内置/可下载基因集")
+    metadata = None
+    if gmt:
+        if not Path(gmt).is_file():
+            raise EnrichmentError(f"找不到 GMT 文件：{gmt}")
+    else:
+        if not organism:
+            raise EnrichmentError("请给 --gmt <本地 GMT 文件>，或 --organism mouse|human 配合 "
+                                  "--gene-set hallmark|go:cc|go:mf|go:bp（默认 hallmark）")
+        resolved = resolve_gene_set(collection or "hallmark", organism)
+        gmt = resolved["path"]
+        metadata = resolved["metadata"]
     info = run_enrichment(
         args.differential, gmt, args.out,
         min_size=getattr(args, "min_size", 10), max_size=getattr(args, "max_size", 500),
         permutation_num=getattr(args, "permutations", 1000), seed=getattr(args, "seed", 123),
-        organism=organism,
+        organism=organism, gene_set_metadata=metadata,
     )
     species = f"，物种 {info['organism']}" if info.get("organism") else ""
     print(f"[enrichment] gseapy {info['gseapy_version']}，GMT {info['gmt']}"

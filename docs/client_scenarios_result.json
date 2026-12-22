@@ -1,0 +1,273 @@
+{
+  "schema": "omicsflow.client_scenarios/1",
+  "date": "2026-12-18",
+  "omicsflow_version": "0.2.0",
+  "note": "公开数据演练；不读取客户或课题组真实数据。",
+  "total_seconds": 165.526,
+  "scenarios": [
+    {
+      "scenario": "16s",
+      "dataset": "client_16s",
+      "samples": 222,
+      "inputs": [
+        {
+          "name": "table.tsv",
+          "bytes": 79872,
+          "sha256": "3158bdd64fcab09ff1f7c1d3be29c8eff10e0fad778744ddc0f059f87f65cdc1"
+        },
+        {
+          "name": "observations.tsv",
+          "bytes": 4801,
+          "sha256": "138f6b33e3976922256eb14bb1fc7994e5e8cdf48c88b135e6d40c2db2d16902"
+        }
+      ],
+      "delivery": ".cache/client_scenarios/16s/gate_out/client_16s/run1/delivery",
+      "files": 79,
+      "report": "6.Report/report.html",
+      "crosscheck": {
+        "ran": true,
+        "total": 34,
+        "verified": 34,
+        "refuted": 0,
+        "partial": 0,
+        "record": "0.SupFile/crosscheck_run.json"
+      },
+      "quote": {
+        "samples": 222,
+        "analyses": [
+          "amplicon"
+        ],
+        "complexity": "standard",
+        "labor_hours": {
+          "amplicon": 37.3
+        },
+        "labor_hours_total": 37.3,
+        "complexity_multiplier": 1.0,
+        "currency": "CNY",
+        "items": [
+          {
+            "analysis": "amplicon",
+            "label": "16S 扩增子下游（多样性与四方法差异丰度共识）",
+            "base": 1200.0,
+            "per_sample": 90.0,
+            "samples": 222,
+            "subtotal": 21180.0,
+            "assumptions": "含 R 端四方法（ANCOM-BC2/MaAsLin2/LinDA/ALDEx2）；不含 DADA2/ampliseq 上游。"
+          }
+        ],
+        "subtotal": 21180.0,
+        "complexity_fee": 0.0,
+        "expert_hours": 0.0,
+        "hour_rate": 500.0,
+        "expert_fee": 0.0,
+        "total": 21180.0,
+        "assumptions": [
+          "默认单价是可调整的示例费率，不是市场报价；用 --rates-json 或 --hour-rate 覆盖。",
+          "样本数按样本表行数计；重复/技术重复也计为样本。",
+          "复杂度系数：basic 0.8、standard 1.0、complex 1.5，作用于分析小计。",
+          "额外专家工时按 --extra-hours × --hour-rate 单独计。",
+          "不包含测序、湿实验、耗材、税费、差旅与未列出的分析类型。",
+          "范围与排除项以《范围声明》为准；已验证/未验证内容见 docs/DISCLAIMER.md。"
+        ]
+      },
+      "steps": [
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow gate --registry .cache/client_scenarios/16s/registry.json --dataset client_16s --out .cache/client_scenarios/16s/gate_out --report-dir .cache/client_scenarios/16s/gate_out",
+          "exit_code": 0,
+          "seconds": 58.013,
+          "stdout_tail": "[gate] client_16s …\n[gate] client_16s: 通过\n[gate] 通过 1/1；报告：.cache/client_scenarios/16s/gate_out/gate_report.md 与 gate_report.json\n",
+          "stderr_tail": ""
+        },
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow quote --samples 222 --analyses amplicon --out .cache/client_scenarios/16s/quote.json",
+          "exit_code": 0,
+          "seconds": 0.039
+        }
+      ],
+      "seconds": 58.052,
+      "blockers": [],
+      "passed": true,
+      "onepager": ".cache/client_scenarios/16s/onepager.md"
+    },
+    {
+      "scenario": "rnaseq",
+      "dataset": "rnaseq_o19",
+      "samples": 12,
+      "inputs": [
+        {
+          "name": "counts.tsv",
+          "bytes": 4724309,
+          "sha256": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4"
+        },
+        {
+          "name": "samplesheet.csv",
+          "bytes": 225,
+          "sha256": "6640d4e9e95ef80a4a9aa2db245bd2d116efac639392e9119880f09d2ffda679"
+        }
+      ],
+      "delivery": ".cache/client_scenarios/rnaseq/project/results",
+      "files": 71,
+      "report": "6.Report/report.html",
+      "crosscheck": {
+        "ran": true,
+        "total": 24,
+        "verified": 24,
+        "refuted": 0,
+        "partial": null,
+        "record": "0.SupFile/crosscheck_run.json"
+      },
+      "quote": {
+        "samples": 12,
+        "analyses": [
+          "rnaseq"
+        ],
+        "complexity": "standard",
+        "labor_hours": {
+          "rnaseq": 7.0
+        },
+        "labor_hours_total": 7.0,
+        "complexity_multiplier": 1.0,
+        "currency": "CNY",
+        "items": [
+          {
+            "analysis": "rnaseq",
+            "label": "RNA-seq 差异分析（计数矩阵→差异+交付）",
+            "base": 1500.0,
+            "per_sample": 60.0,
+            "samples": 12,
+            "subtotal": 2220.0,
+            "assumptions": "输入为已给定的计数矩阵；不含测序与湿实验。"
+          }
+        ],
+        "subtotal": 2220.0,
+        "complexity_fee": 0.0,
+        "expert_hours": 0.0,
+        "hour_rate": 500.0,
+        "expert_fee": 0.0,
+        "total": 2220.0,
+        "assumptions": [
+          "默认单价是可调整的示例费率，不是市场报价；用 --rates-json 或 --hour-rate 覆盖。",
+          "样本数按样本表行数计；重复/技术重复也计为样本。",
+          "复杂度系数：basic 0.8、standard 1.0、complex 1.5，作用于分析小计。",
+          "额外专家工时按 --extra-hours × --hour-rate 单独计。",
+          "不包含测序、湿实验、耗材、税费、差旅与未列出的分析类型。",
+          "范围与排除项以《范围声明》为准；已验证/未验证内容见 docs/DISCLAIMER.md。"
+        ]
+      },
+      "steps": [
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow project init --dir .cache/client_scenarios/rnaseq/project --name client_rnaseq --counts .cache/client_scenarios/rnaseq/received/counts.tsv --samplesheet .cache/client_scenarios/rnaseq/received/samplesheet.csv --yes",
+          "exit_code": 0,
+          "seconds": 0.712,
+          "stdout_tail": "[project init] 项目目录：.cache/client_scenarios/rnaseq/project\n               参数文件：.cache/client_scenarios/rnaseq/project/project.yaml\n               分组水平：Control, Treated；1 个对比；基因集：mouse\n               下一步：omicsflow project validate --dir .cache/client_scenarios/rnaseq/project，然后 omicsflow project run --dir .cache/client_scenarios/rnaseq/project\n",
+          "stderr_tail": ""
+        },
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow project run --dir .cache/client_scenarios/rnaseq/project",
+          "exit_code": 0,
+          "seconds": 55.45,
+          "stdout_tail": "[validate] 警告 [W_ALL_ZERO_GENES] 计数矩阵 inputs/counts.tsv 有 21319 个基因在所有样本里都是 0\n[validate] 警告 [W_EXTRA_SAMPLE_COLUMN] 计数矩阵里有 12 个样本列不在样本表里：Sample13, Sample14, Sample15, Sample16, Sample17 等 12 个\n[qc] 状态 warn：1 项警告，可交付但需在报告中说明\n[project run] 项目：client_rnaseq（OmicsFlow 0.2.0）\n  prepare      完成（0.14 秒）\n  differential 完成（41.61 秒）\n  enrichment   完成（7.96 秒）\n  package      完成（3.42 秒）\n  交付包：.cache/client_scenarios/rnaseq/project/results（71 个文件，40643220 字节）\n  运行清单：.cache/client_scenarios/rnaseq/project/run_manifest.json\n  质控：warn（1 项警告，可交付但需在报告中说明）\n",
+          "stderr_tail": "findfont: Failed to find font weight semibold for DejaVu Sans, now using 700.\n2026-12-18 00:46:55,981 [WARNING] Duplicated values found in preranked stats: 18.39% of genes\nThe order of those genes will be arbitrary, which may produce unexpected results.\nfindfont: Failed to find font weight semibold for DejaVu Sans, now using 700.\n"
+        },
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow quote --samples 12 --analyses rnaseq --out .cache/client_scenarios/rnaseq/quote.json",
+          "exit_code": 0,
+          "seconds": 0.067
+        }
+      ],
+      "seconds": 56.229,
+      "blockers": [],
+      "passed": true,
+      "onepager": ".cache/client_scenarios/rnaseq/onepager.md"
+    },
+    {
+      "scenario": "scrna",
+      "dataset": "sc_pbmc3k",
+      "samples": 1,
+      "inputs": [
+        {
+          "name": "10x/barcodes.tsv",
+          "bytes": 45900,
+          "sha256": "58c2a224a2b4258f7e8799a18890bda6d23824b247b80db2b08a0dcc36a4c660"
+        },
+        {
+          "name": "10x/genes.tsv",
+          "bytes": 816952,
+          "sha256": "8778dd78085086be6dcafa8334f95f7cf76b25526e8ef2b63186db5127a1492c"
+        },
+        {
+          "name": "10x/matrix.mtx",
+          "bytes": 28179564,
+          "sha256": "7d92358b9d29128a225c50f2a662d6ccca9c71bc665e0af82692ed1361eb94e4"
+        }
+      ],
+      "delivery": ".cache/client_scenarios/scrna/delivery",
+      "files": 100,
+      "report": "report.html",
+      "crosscheck": {
+        "ran": true,
+        "total": 99,
+        "verified": 99,
+        "refuted": 0,
+        "partial": null,
+        "record": "98.SupFile/crosscheck_run.json"
+      },
+      "quote": {
+        "samples": 1,
+        "analyses": [
+          "scrna"
+        ],
+        "complexity": "standard",
+        "labor_hours": {
+          "scrna": 10.75
+        },
+        "labor_hours_total": 10.75,
+        "complexity_multiplier": 1.0,
+        "currency": "CNY",
+        "items": [
+          {
+            "analysis": "scrna",
+            "label": "单细胞转录组（QC/聚类/注释/伪批量差异/交付）",
+            "base": 4500.0,
+            "per_sample": 350.0,
+            "samples": 1,
+            "subtotal": 4850.0,
+            "assumptions": "--samples 按生物学样本数计（不是细胞数）；输入为计数矩阵或 10x 矩阵，不含 FASTQ 上游；含 ≤5 万细胞；>10 万细胞或深挖掘按 complex。"
+          }
+        ],
+        "subtotal": 4850.0,
+        "complexity_fee": 0.0,
+        "expert_hours": 0.0,
+        "hour_rate": 500.0,
+        "expert_fee": 0.0,
+        "total": 4850.0,
+        "assumptions": [
+          "默认单价是可调整的示例费率，不是市场报价；用 --rates-json 或 --hour-rate 覆盖。",
+          "样本数按样本表行数计；重复/技术重复也计为样本。",
+          "复杂度系数：basic 0.8、standard 1.0、complex 1.5，作用于分析小计。",
+          "额外专家工时按 --extra-hours × --hour-rate 单独计。",
+          "不包含测序、湿实验、耗材、税费、差旅与未列出的分析类型。",
+          "范围与排除项以《范围声明》为准；已验证/未验证内容见 docs/DISCLAIMER.md。"
+        ]
+      },
+      "steps": [
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow scrna --input .cache/client_scenarios/scrna/received/10x --out .cache/client_scenarios/scrna/delivery --name client_pbmc3k --organism human",
+          "exit_code": 0,
+          "seconds": 51.137,
+          "stdout_tail": "[scrna] delivery: .cache/client_scenarios/scrna/delivery\n[scrna] cells=2564 genes=13672 clusters=9 figures=21 claims=99 verified=99 refuted=0 seconds=48.199\n",
+          "stderr_tail": "hangyuhang/WORK/GitHub_Staging/omicsflow/omicsflow/scrna/preprocess.py:263: UserWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.\n  sc.tl.leiden(sub, resolution=float(res), random_state=seed, key_added=\"leiden_tmp\",\nomicsflow/scrna/preprocess.py:263: UserWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.\n  sc.tl.leiden(sub, resolution=float(res), random_state=seed, key_added=\"leiden_tmp\",\nomicsflow/scrna/preprocess.py:263: UserWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.\n  sc.tl.leiden(sub, resolution=float(res), random_state=seed, key_added=\"leiden_tmp\",\n"
+        },
+        {
+          "cmd": ".venv-sc/bin/python -m omicsflow quote --samples 1 --analyses scrna --out .cache/client_scenarios/scrna/quote.json",
+          "exit_code": 0,
+          "seconds": 0.053
+        }
+      ],
+      "seconds": 51.19,
+      "blockers": [],
+      "passed": true,
+      "onepager": ".cache/client_scenarios/scrna/onepager.md"
+    }
+  ]
+}

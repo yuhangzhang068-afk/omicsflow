@@ -1,0 +1,10 @@
+(version 1)
+(allow default)
+; Constrain the installer and descendants, including conda activation hooks.
+(deny file-write*
+  (subpath "/Library/Frameworks")
+  (subpath "/Library/Java")
+  (subpath "/opt")
+  (subpath "/usr/local")
+  (subpath (param "USER_R"))
+  (subpath (param "CANARY")))

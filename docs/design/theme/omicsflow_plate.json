@@ -1,0 +1,121 @@
+{
+  "theme": "omicsflow_plate",
+  "version": "1.0.0",
+  "status": "canonical",
+  "description": "OmicsFlow 图件主题 `omicsflow_plate`：期刊编辑部气质（衬线标题 + 无衬线正文）。R 与 Python 双端读取本同一份 JSON，不允许两端各写一套色板、字号或 cmap。",
+  "palette_rationale": {
+    "categorical": "分类色板取 Okabe-Ito 色盲友好色系的 8 色浆料版（降饱和、向暖纸底收拢，避免默认 8 色在高亮纸面上抢过品牌朱红），固定顺序、按类别序号循环；≤8 色，并辅以点形/面板标注做冗余编码，色觉障碍下可区分。",
+    "continuous": "全模态唯一连续色板：米白 -> 砖红，用于丰度/表达/Moran's I 等单向数值。",
+    "diverging": "全模态唯一发散色板：蓝 -> 纸白 -> 红，用于 z 分数/相关系数等以 0 为中心的双向数值。"
+  },
+  "fonts": {
+    "latin": {
+      "family": "IBM Plex Sans",
+      "license": "SIL OFL 1.1",
+      "files": {
+        "regular": "assets/fonts/IBMPlexSans[wdth,wght].ttf"
+      },
+      "fallback": "DejaVu Sans"
+    },
+    "cjk": {
+      "family": "Noto Sans SC",
+      "license": "SIL OFL 1.1",
+      "files": {
+        "regular": "assets/fonts/NotoSansSC-Regular.otf"
+      },
+      "fallback": "PingFang SC"
+    },
+    "fallback_chain": ["Noto Sans SC", "IBM Plex Sans", "PingFang SC", "Heiti SC", "DejaVu Sans"],
+    "register_bundled": true
+  },
+  "type_scale": {
+    "base": 10,
+    "title": 12,
+    "subtitle": 9.5,
+    "axis_label": 10,
+    "tick": 8.5,
+    "legend": 8,
+    "annotation": 7.5,
+    "note": 7
+  },
+  "colors": {
+    "categorical": [
+      "#1F5A7A",
+      "#B0452A",
+      "#2E7D63",
+      "#9C5B86",
+      "#B87A22",
+      "#5E93AD",
+      "#A89B3F",
+      "#3F3B35"
+    ],
+    "up": "#D55E00",
+    "down": "#0072B2",
+    "neutral": "#B3B3B3",
+    "accent": "#9c3d2d",
+    "ink": "#1c1b18",
+    "muted": "#6b6b66",
+    "grid": "#e6e2d9",
+    "spine": "#8a8880",
+    "background": "#ffffff",
+    "continuous": {
+      "name": "plate_seq",
+      "stops": ["#f7f3ec", "#e6c9bb", "#d9b8a8", "#b97a6a", "#9c3d2d", "#4b1f18"]
+    },
+    "diverging": {
+      "name": "plate_div",
+      "stops": ["#2166AC", "#92c5de", "#f7f3ec", "#f4a582", "#B2182B"]
+    }
+  },
+  "line": {
+    "axis": 0.8,
+    "tick": 0.6,
+    "grid": 0.5,
+    "threshold": 0.9,
+    "series": 1.6
+  },
+  "markers": {
+    "point": 18,
+    "point_large": 28,
+    "point_cell": 4,
+    "edge_width": 0.4,
+    "alpha": 0.85
+  },
+  "axes": {
+    "grid": true,
+    "grid_axis": "y",
+    "grid_alpha": 0.6,
+    "spines_top": false,
+    "spines_right": false,
+    "axis_margin": 0.10,
+    "tick_length": 3
+  },
+  "legend": {
+    "position": "outside_right",
+    "frame": false,
+    "title_bold": true,
+    "marker_scale": 1.0
+  },
+  "panel": {
+    "letters": ["A", "B", "C", "D", "E", "F"],
+    "weight": "bold",
+    "size": 11,
+    "x": 0.02,
+    "y": 0.98,
+    "ha": "left",
+    "va": "top"
+  },
+  "caption_template": {
+    "title": "{title}",
+    "method": "方法：{method}",
+    "how_to_read": "如何阅读：{how_to_read}",
+    "data_file": "数据文件：{data_file}"
+  },
+  "figure": {
+    "width_in": 6.4,
+    "height_in": 5.0,
+    "dpi": 300,
+    "pdf_sidecar": true,
+    "facecolor": "#ffffff"
+  }
+}

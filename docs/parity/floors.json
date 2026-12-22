@@ -1,0 +1,275 @@
+{
+  "updated": "2026-12-19",
+  "schema": "omicsflow.parity.floors/2",
+  "counting_rules": {
+    "files": "交付包内所有普通文件（递归，含所有扩展名与无扩展名文件）",
+    "distinct_figures": "扩展名 png/pdf/svg/jpg/jpeg 的文件，按相对路径去掉扩展名后的 stem 去重（同 stem 多格式只计 1）",
+    "distinct_tables": "扩展名 tsv/csv/xls/xlsx 的文件，按相对路径去掉扩展名后的 stem 去重（同 stem 多格式只计 1）",
+    "note": "dedup 只跨格式，不跨目录；不同目录下的同 stem 视为不同图/表。真实交付只读计数，不读取文件内容。"
+  },
+  "excluded_note_markers": [
+    "可选插件",
+    "说明文件",
+    "镜像",
+    "非独立分析层级",
+    "非分析层级",
+    "本机副本未包含"
+  ],
+  "rnaseq": {
+    "display_name": "bulk RNA-seq",
+    "floor": {
+      "files": 2123,
+      "distinct_figures": 786,
+      "distinct_tables": 243
+    },
+    "novogene_measured": {
+      "files": 709,
+      "distinct_figures": 205,
+      "distinct_tables": 126,
+      "all_files": 12000
+    },
+    "required_levels": [
+      "0.SupFile",
+      "1.QC",
+      "2.Mapping",
+      "3.Quant",
+      "4.Differential",
+      "5.Enrichment",
+      "5.Enrichment/3.Reactome",
+      "6.AS",
+      "7.SNP",
+      "8.WGCNA"
+    ],
+    "calculation": "公式值 files=625 / figs=125 / tables=125（35 分析项，items 注册表 docs/parity/items_rnaseq.yaml）；标准下限 files=2123 / figs=786 / tables=243（P1 O1：原核心下游 709/205/126 + 诺禾 1.QC、2.Mapping、6.AS、7.SNP 四层 1414/581/117 = 2123/786/243（Claude 重算冻结，执行窗口不得调低））；地板 = max(实测, 公式) 逐项取大",
+    "verified": true,
+    "formula": {
+      "files": 625,
+      "distinct_figures": 125,
+      "distinct_tables": 125
+    },
+    "formula_basis": {
+      "items_file": "docs/parity/items_rnaseq.yaml",
+      "analysis_items": 35,
+      "min_items": 0,
+      "reference_design": "3 组 × 6 样本（n=18）、3 个两两比较；scRNA 12 cluster × 3 样本"
+    },
+    "measured_floor": {
+      "files": 2123,
+      "distinct_figures": 786,
+      "distinct_tables": 243
+    },
+    "measured_source": "P1 O1：原核心下游 709/205/126 + 诺禾 1.QC、2.Mapping、6.AS、7.SNP 四层 1414/581/117 = 2123/786/243（Claude 重算冻结，执行窗口不得调低）",
+    "unverified": [],
+    "items_registry": "docs/parity/items_rnaseq.yaml",
+    "analysis_items": 35,
+    "review_status": "pending-independent-review"
+  },
+  "amplicon": {
+    "display_name": "16S/扩增子",
+    "floor": {
+      "files": 2305,
+      "distinct_figures": 461,
+      "distinct_tables": 461
+    },
+    "novogene_measured": {
+      "files": 122,
+      "distinct_figures": 0,
+      "distinct_tables": 86,
+      "all_table_like_files": 122
+    },
+    "required_levels": [
+      "01.DataInfo",
+      "02.FeatureAnalysis",
+      "03.TaxonVisual",
+      "04.AlphaDiversity",
+      "05.BetaDiversity",
+      "06.StatTest",
+      "07.CorrelationAnalysis",
+      "08.FunctionPrediction"
+    ],
+    "calculation": "公式值 files=2305 / figs=461 / tables=461（88 分析项，items 注册表 docs/parity/items_amplicon.yaml）；标准下限 files=122 / figs=60 / tables=86（P1 O1 + P1附录 2：作者本机诺禾 16S 实测文件 122 / 图 60（提案下限）/ 表 86；地板取 max(实测, 公式)）；地板 = max(实测, 公式) 逐项取大",
+    "verified": true,
+    "unverified": [],
+    "formula": {
+      "files": 2305,
+      "distinct_figures": 461,
+      "distinct_tables": 461
+    },
+    "formula_basis": {
+      "items_file": "docs/parity/items_amplicon.yaml",
+      "analysis_items": 88,
+      "min_items": 70,
+      "reference_design": "3 组 × 6 样本（n=18）、3 个两两比较；scRNA 12 cluster × 3 样本"
+    },
+    "measured_floor": {
+      "files": 122,
+      "distinct_figures": 60,
+      "distinct_tables": 86
+    },
+    "measured_source": "P1 O1 + P1附录 2：作者本机诺禾 16S 实测文件 122 / 图 60（提案下限）/ 表 86；地板取 max(实测, 公式)",
+    "items_registry": "docs/parity/items_amplicon.yaml",
+    "analysis_items": 88,
+    "review_status": "pending-independent-review"
+  },
+  "metabolomics": {
+    "display_name": "代谢组",
+    "floor": {
+      "files": 551,
+      "distinct_figures": 110,
+      "distinct_tables": 110
+    },
+    "novogene_measured": null,
+    "required_levels": [
+      "1.QC",
+      "2.Mapping",
+      "3.Quant",
+      "4.Differential",
+      "5.Enrichment",
+      "8.WGCNA",
+      "9.Advanced"
+    ],
+    "calculation": "公式值 files=551 / figs=110 / tables=110（57 分析项，items 注册表 docs/parity/items_metabolomics.yaml）；地板 = max(实测, 公式) 逐项取大",
+    "verified": false,
+    "unverified": [
+      "无本机实测交付；地板取附录第 2 节公式值，待取得厂商实物后按实测上调"
+    ],
+    "formula": {
+      "files": 551,
+      "distinct_figures": 110,
+      "distinct_tables": 110
+    },
+    "formula_basis": {
+      "items_file": "docs/parity/items_metabolomics.yaml",
+      "analysis_items": 57,
+      "min_items": 0,
+      "reference_design": "3 组 × 6 样本（n=18）、3 个两两比较；scRNA 12 cluster × 3 样本"
+    },
+    "measured_floor": null,
+    "measured_source": null,
+    "items_registry": "docs/parity/items_metabolomics.yaml",
+    "analysis_items": 57,
+    "review_status": "pending-independent-review"
+  },
+  "scrna": {
+    "display_name": "单细胞转录组",
+    "floor": {
+      "files": 1602,
+      "distinct_figures": 320,
+      "distinct_tables": 320
+    },
+    "novogene_measured": null,
+    "required_levels": [
+      "02.QC",
+      "03.Normalization_HVG",
+      "04.Integration",
+      "05.DimReduction_Clustering",
+      "06.MarkerGenes",
+      "07.CellAnnotation",
+      "08.DifferentialExpression",
+      "09.Composition",
+      "10.Enrichment",
+      "11.Trajectory",
+      "12.CellCellCommunication"
+    ],
+    "calculation": "公式值 files=1602 / figs=320 / tables=320（64 分析项，items 注册表 docs/parity/items_scrna.yaml）；地板 = max(实测, 公式) 逐项取大",
+    "verified": false,
+    "unverified": [
+      "无本机实测交付；地板取附录第 2 节公式值，待取得厂商实物后按实测上调"
+    ],
+    "formula": {
+      "files": 1602,
+      "distinct_figures": 320,
+      "distinct_tables": 320
+    },
+    "formula_basis": {
+      "items_file": "docs/parity/items_scrna.yaml",
+      "analysis_items": 64,
+      "min_items": 0,
+      "reference_design": "3 组 × 6 样本（n=18）、3 个两两比较；scRNA 12 cluster × 3 样本"
+    },
+    "measured_floor": null,
+    "measured_source": null,
+    "items_registry": "docs/parity/items_scrna.yaml",
+    "analysis_items": 64,
+    "review_status": "pending-independent-review"
+  },
+  "spatial": {
+    "display_name": "空间转录组",
+    "floor": {
+      "files": 752,
+      "distinct_figures": 150,
+      "distinct_tables": 150
+    },
+    "novogene_measured": null,
+    "required_levels": [
+      "01.RawData",
+      "02.QC",
+      "03.Normalization",
+      "04.Clustering_SpatialDomains",
+      "05.SpatiallyVariableGenes",
+      "06.Neighborhood_CoOccurrence",
+      "07.Markers_Overlay",
+      "08.LigandReceptor",
+      "09.Deconvolution"
+    ],
+    "calculation": "公式值 files=752 / figs=150 / tables=150（56 分析项，items 注册表 docs/parity/items_spatial.yaml）；地板 = max(实测, 公式) 逐项取大",
+    "verified": false,
+    "unverified": [
+      "无本机实测交付；地板取附录第 2 节公式值，待取得厂商实物后按实测上调"
+    ],
+    "formula": {
+      "files": 752,
+      "distinct_figures": 150,
+      "distinct_tables": 150
+    },
+    "formula_basis": {
+      "items_file": "docs/parity/items_spatial.yaml",
+      "analysis_items": 56,
+      "min_items": 0,
+      "reference_design": "3 组 × 6 样本（n=18）、3 个两两比较；scRNA 12 cluster × 3 样本"
+    },
+    "measured_floor": null,
+    "measured_source": null,
+    "items_registry": "docs/parity/items_spatial.yaml",
+    "analysis_items": 56,
+    "review_status": "pending-independent-review"
+  },
+  "multi_omics": {
+    "display_name": "多组学整合",
+    "floor": {
+      "files": 394,
+      "distinct_figures": 78,
+      "distinct_tables": 78
+    },
+    "novogene_measured": null,
+    "required_levels": [
+      "1.QC",
+      "3.Quant",
+      "4.Differential",
+      "5.Enrichment",
+      "8.WGCNA",
+      "9.Advanced"
+    ],
+    "calculation": "公式值 files=394 / figs=78 / tables=78（36 分析项，items 注册表 docs/parity/items_multi_omics.yaml）；地板 = max(实测, 公式) 逐项取大",
+    "verified": false,
+    "unverified": [
+      "无本机实测交付；地板取附录第 2 节公式值，待取得厂商实物后按实测上调"
+    ],
+    "formula": {
+      "files": 394,
+      "distinct_figures": 78,
+      "distinct_tables": 78
+    },
+    "formula_basis": {
+      "items_file": "docs/parity/items_multi_omics.yaml",
+      "analysis_items": 36,
+      "min_items": 0,
+      "reference_design": "3 组 × 6 样本（n=18）、3 个两两比较；scRNA 12 cluster × 3 样本"
+    },
+    "measured_floor": null,
+    "measured_source": null,
+    "items_registry": "docs/parity/items_multi_omics.yaml",
+    "analysis_items": 36,
+    "review_status": "pending-independent-review"
+  }
+}

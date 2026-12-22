@@ -1,0 +1,10 @@
+name: omicsflow-alignment-qc
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- rseqc
+- qualimap
+- picard
+- preseq

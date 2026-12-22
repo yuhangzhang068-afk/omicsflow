@@ -1,0 +1,215 @@
+{
+  "schema": "omicsflow.metabolomics_benchmark/1",
+  "generated": "2026-12-16 11:58:21",
+  "seconds": 1.56,
+  "seeds": {
+    "mixed": 20261220,
+    "null": 20261221
+  },
+  "design": {
+    "n_features": 120,
+    "n_per_group": 12,
+    "n_qc": 6,
+    "n_de_each": 10,
+    "alpha": 0.05,
+    "module_sd_log2": 0.25,
+    "noise_sd_log2": 0.25,
+    "missing_rate": 0.05,
+    "extra_mask_rate": 0.05
+  },
+  "linear": {
+    "n_true_de": 20,
+    "n_null": 100,
+    "calls": 20,
+    "true_positives": 20,
+    "false_positives": 0,
+    "recall": 1.0,
+    "fpr_null": 0.0,
+    "direction_accuracy": 1.0,
+    "fdp": 0.0
+  },
+  "ratio": {
+    "n_true": 5,
+    "n_null": 5,
+    "calls": 6,
+    "true_positives": 5,
+    "false_positives": 1,
+    "recall": 1.0,
+    "fpr_null": 0.2,
+    "direction_accuracy": 1.0
+  },
+  "plsda": {
+    "mixed": {
+      "reference": "A",
+      "target": "B",
+      "n_samples": 24,
+      "n_folds": 5,
+      "n_repeats": 3,
+      "max_components": 3,
+      "top_k": null,
+      "balanced_accuracy_mean": 1.0,
+      "balanced_accuracy_sd": 0.0,
+      "sensitivity_target_mean": 1.0,
+      "specificity_reference_mean": 1.0,
+      "cv_q2": 0.890253,
+      "in_sample_balanced_accuracy": 1.0,
+      "n_components_chosen": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "leakage_guard": "scaler / top_k feature selection / inner-CV component choice all fitted on training folds only"
+    },
+    "null": {
+      "reference": "A",
+      "target": "B",
+      "n_samples": 24,
+      "n_folds": 5,
+      "n_repeats": 3,
+      "max_components": 3,
+      "top_k": null,
+      "balanced_accuracy_mean": 0.505556,
+      "balanced_accuracy_sd": 0.230309,
+      "sensitivity_target_mean": 0.544444,
+      "specificity_reference_mean": 0.466667,
+      "cv_q2": -0.695957,
+      "in_sample_balanced_accuracy": 0.833333,
+      "n_components_chosen": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        2,
+        1
+      ],
+      "leakage_guard": "scaler / top_k feature selection / inner-CV component choice all fitted on training folds only"
+    }
+  },
+  "qc": {
+    "n_qc_samples": 6,
+    "n_bio_samples": 24,
+    "qc_cv_median_pct": 22.3783,
+    "n_high_qc_cv_features": 20,
+    "injection_order_used": true,
+    "drift_samples": [
+      "QC0",
+      "QC1",
+      "QC2",
+      "QC3",
+      "QC4",
+      "QC5"
+    ],
+    "n_drift_features": 6
+  },
+  "pathway": {
+    "PW_DE_qvalue": 2.0365059099917005e-22,
+    "n_significant_pathways": 1
+  },
+  "reference": {
+    "lm_max_abs_p_diff": 4.984901380566953e-14,
+    "lm_max_abs_log2fc_diff": 4.997159578981614e-07,
+    "knn_rmse_ours": 0.3744,
+    "knn_rmse_r": 0.3105,
+    "pqn_max_rel_diff": 4.945608068121559e-07
+  },
+  "checks": {
+    "features_retained_all": {
+      "value": true,
+      "threshold": "all 120 retained (>50% missing filter)",
+      "passed": true
+    },
+    "imputation_rmse_vs_r": {
+      "value": {
+        "ours": 0.3744,
+        "r_impute_knn": 0.3105,
+        "ratio": 1.2058,
+        "n_masked": 174
+      },
+      "threshold": "ours <= 1.25 x R",
+      "passed": true
+    },
+    "qc_cv_median_in_range": {
+      "value": 22.3783,
+      "threshold": "[10, 35]",
+      "passed": true
+    },
+    "linear_recall": {
+      "value": 1.0,
+      "threshold": ">= 0.70",
+      "passed": true
+    },
+    "linear_fpr_null": {
+      "value": 0.0,
+      "threshold": "<= 0.10",
+      "passed": true
+    },
+    "linear_direction_accuracy": {
+      "value": 1.0,
+      "threshold": ">= 0.90",
+      "passed": true
+    },
+    "linear_fdp": {
+      "value": 0.0,
+      "threshold": "<= 0.20 (calls>=5)",
+      "passed": true
+    },
+    "ratio_recall": {
+      "value": 1.0,
+      "threshold": ">= 0.70",
+      "passed": true
+    },
+    "ratio_fpr_null": {
+      "value": 0.2,
+      "threshold": "<= 0.20",
+      "passed": true
+    },
+    "plsda_mixed_cv_ba": {
+      "value": 1.0,
+      "threshold": ">= 0.80",
+      "passed": true
+    },
+    "plsda_null_cv_ba": {
+      "value": 0.505556,
+      "threshold": "<= 0.65 (leakage guard)",
+      "passed": true
+    },
+    "reference_lm_p": {
+      "value": 4.984901380566953e-14,
+      "threshold": "max abs diff <= 1e-6",
+      "passed": true
+    },
+    "reference_lm_lfc": {
+      "value": 4.997159578981614e-07,
+      "threshold": "max abs diff <= 1e-6",
+      "passed": true
+    },
+    "reference_pqn_factor": {
+      "value": 4.945608068121559e-07,
+      "threshold": "max rel diff <= 1e-6",
+      "passed": true
+    }
+  },
+  "failures": [],
+  "status": "PASS"
+}

@@ -1,0 +1,196 @@
+{
+  "schema": "omicsflow.amplicon_benchmark/1",
+  "generated": "2026-12-16 03:08:21",
+  "seconds": 7.95,
+  "seeds": {
+    "mixed": 20261218,
+    "null": 20261219
+  },
+  "design": {
+    "n_taxa": 60,
+    "n_per_group": 8,
+    "n_de_each": 10,
+    "lfc_strong": 1.5,
+    "dispersion": 0.05,
+    "depth_median": 5000.0,
+    "alpha": 0.05,
+    "alpha_da": 0.1,
+    "permutations": 999,
+    "perm_seed": 123
+  },
+  "thresholds": {
+    "permanova_p": {
+      "op": "<",
+      "threshold": 0.05
+    },
+    "permanova_r2": {
+      "op": ">=",
+      "threshold": 0.1
+    },
+    "abundance_spearman_mean": {
+      "op": ">=",
+      "threshold": 0.9
+    },
+    "abundance_log2_abs_median": {
+      "op": "<=",
+      "threshold": 0.5
+    },
+    "recall_strong": {
+      "op": ">=",
+      "threshold": 0.6
+    },
+    "fpr_null": {
+      "op": "<=",
+      "threshold": 0.05
+    },
+    "direction_accuracy": {
+      "op": ">=",
+      "threshold": 0.9
+    },
+    "fdp_consensus": {
+      "op": "<=",
+      "threshold": 0.2
+    },
+    "null_fpr": {
+      "op": "<=",
+      "threshold": 0.05
+    },
+    "null_consensus_calls": {
+      "op": "<=",
+      "threshold": 2
+    }
+  },
+  "abundance_reconstruction": {
+    "spearman_per_sample": [
+      0.9785,
+      0.9744,
+      0.9833,
+      0.9734,
+      0.9698,
+      0.968,
+      0.958,
+      0.9747,
+      0.9596,
+      0.9767,
+      0.9727,
+      0.9824,
+      0.974,
+      0.962,
+      0.97,
+      0.9583
+    ],
+    "spearman_mean": 0.971,
+    "log2_abs_dev_median": 0.2364,
+    "n_taxa_true_ge_0_005": 536
+  },
+  "mixed": {
+    "permanova_bray_curtis": {
+      "pseudo_f": 11.797,
+      "r2": 0.4573,
+      "p_value": 0.001,
+      "significant": true
+    },
+    "n_true_de": 20,
+    "n_null": 40,
+    "consensus_calls": 22,
+    "true_positives": 20,
+    "false_positives": 2,
+    "recall_strong": 1.0,
+    "fpr_null": 0.05,
+    "direction_accuracy": 1.0,
+    "fdp_consensus": 0.0909,
+    "da_method_status": {
+      "ancombc": "ok",
+      "maaslin2": "ok",
+      "linda": "ok",
+      "aldex2": "ok"
+    }
+  },
+  "null": {
+    "permanova_bray_curtis": {
+      "pseudo_f": 4.8286,
+      "r2": 0.2564,
+      "p_value": 0.013,
+      "significant": true
+    },
+    "n_true_de": 0,
+    "n_null": 60,
+    "consensus_calls": 0,
+    "true_positives": 0,
+    "false_positives": 0,
+    "recall_strong": null,
+    "fpr_null": 0.0,
+    "direction_accuracy": null,
+    "fdp_consensus": null,
+    "da_method_status": {
+      "ancombc": "ok",
+      "maaslin2": "ok",
+      "linda": "ok",
+      "aldex2": "ok"
+    }
+  },
+  "checks": {
+    "permanova_p": {
+      "value": 0.001,
+      "op": "<",
+      "threshold": 0.05,
+      "passed": true
+    },
+    "permanova_r2": {
+      "value": 0.4573,
+      "op": ">=",
+      "threshold": 0.1,
+      "passed": true
+    },
+    "abundance_spearman_mean": {
+      "value": 0.971,
+      "op": ">=",
+      "threshold": 0.9,
+      "passed": true
+    },
+    "abundance_log2_abs_median": {
+      "value": 0.2364,
+      "op": "<=",
+      "threshold": 0.5,
+      "passed": true
+    },
+    "recall_strong": {
+      "value": 1.0,
+      "op": ">=",
+      "threshold": 0.6,
+      "passed": true
+    },
+    "fpr_null": {
+      "value": 0.05,
+      "op": "<=",
+      "threshold": 0.05,
+      "passed": true
+    },
+    "direction_accuracy": {
+      "value": 1.0,
+      "op": ">=",
+      "threshold": 0.9,
+      "passed": true
+    },
+    "fdp_consensus": {
+      "value": 0.0909,
+      "op": "<=",
+      "threshold": 0.2,
+      "passed": true
+    },
+    "null_fpr": {
+      "value": 0.0,
+      "op": "<=",
+      "threshold": 0.05,
+      "passed": true
+    },
+    "null_consensus_calls": {
+      "value": 0,
+      "op": "<=",
+      "threshold": 2,
+      "passed": true
+    }
+  },
+  "failures": [],
+  "status": "PASS"
+}

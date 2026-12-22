@@ -1,17 +1,7 @@
 #!/usr/bin/env bash
-# Wrapper around the Nextflow pinned for this project. Everything Nextflow writes (framework,
-# plugins, pulled pipelines) stays inside the repository.
-#
-# Environment:
-#   OMICSFLOW_NXF_HOME   where Nextflow keeps its framework/plugins (default: <repo>/.nextflow)
-#   NXF_JAVA_HOME        Java home to use; if unset, the `java` on PATH is used
-#   DOCKER_HOST          colima socket; defaults to the profile named by OMICSFLOW_COLIMA_PROFILE
-set -eu
-
+# This launcher uses the verified external control environment.
+set -euo pipefail
 WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-export NXF_HOME="${OMICSFLOW_NXF_HOME:-$WS/.nextflow}"
-export NXF_VER=26.04.9
-export NXF_ANSI_LOG=false
-export NXF_DISABLE_CHECK_LATEST=true
-export DOCKER_HOST="${DOCKER_HOST:-unix://$HOME/.colima/${OMICSFLOW_COLIMA_PROFILE:-omicsflow}/docker.sock}"
-exec "$WS/.tools/nextflow/nextflow" "$@"
+exec python3 -B "$WS/scripts/omics_volume.py" bash -ec '
+    exec "$OMICSFLOW_CONTROL/bin/nextflow" "$@"
+' nextflow "$@"

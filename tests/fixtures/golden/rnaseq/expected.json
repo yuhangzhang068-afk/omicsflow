@@ -1,0 +1,26 @@
+{
+  "alpha": 0.1,
+  "n_genes": 40,
+  "n_samples": 6,
+  "n_significant": 7,
+  "schema": "omicsflow.golden.rnaseq/1",
+  "significant_gene_ids": [
+    "G000",
+    "G001",
+    "G002",
+    "G003",
+    "G004",
+    "G008",
+    "G023"
+  ],
+  "significant_log2fc": {
+    "G000": 2.1344,
+    "G001": 1.8287,
+    "G002": 1.9148,
+    "G003": 2.2578,
+    "G004": 1.2924,
+    "G008": -0.8759,
+    "G023": -0.9519
+  },
+  "top_padj": 0.0
+}

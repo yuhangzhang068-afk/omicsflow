@@ -1,0 +1,12 @@
+# borrow smoke: anndata
+date: 2026-12-18
+env: sc
+cmd: .venv-sc/bin/python -c import anndata as ad, numpy as np
+adata=ad.AnnData(np.ones((4,3))); adata.write_h5ad('.cache/borrow/smoke_out/smoke.h5ad'); b=ad.read_h5ad('.cache/borrow/smoke_out/smoke.h5ad'); print('anndata', ad.__version__, b.shape)
+exit_code: 0
+elapsed_s: 1.06
+--- output ---
+anndata 0.13.5 (4, 3)
+
+[stderr]
+<string>:2: FutureWarning: `__version__` is deprecated, use `importlib.metadata.version('anndata')` instead.

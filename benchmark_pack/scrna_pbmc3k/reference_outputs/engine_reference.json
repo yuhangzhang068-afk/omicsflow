@@ -1,0 +1,140 @@
+{
+  "status": "executed",
+  "engine_python": "scanpy/anndata (this package)",
+  "engine_r": "R scran/scater + igraph cluster_leiden",
+  "r_summary": {
+    "n_cells": 2564,
+    "n_genes": 2000,
+    "n_hvg": 2000,
+    "n_pcs": 30,
+    "k": 15,
+    "resolution": 1,
+    "n_clusters": 9,
+    "doublet_check_ran": true,
+    "doublet_check_n_doublets": 82,
+    "engine": "R scran/scater + igraph cluster_leiden"
+  },
+  "thresholds": {
+    "hvg_overlap": 0.8,
+    "cluster_ari": 0.7,
+    "marker_jaccard_median": 0.5
+  },
+  "metrics": [
+    {
+      "metric": "hvg_top2000_overlap",
+      "python": "scanpy seurat_v3",
+      "r": "scran modelGeneVar",
+      "value": 1.0,
+      "overlap_n": 2000,
+      "n_compared": 2000,
+      "threshold": 0.8,
+      "status": "pass"
+    },
+    {
+      "metric": "cluster_ari",
+      "python": "scanpy Leiden (leidenalg, res=1.0)",
+      "r": "scran SNN + igraph cluster_leiden",
+      "value": 0.75812,
+      "n_cells": 2564,
+      "threshold": 0.7,
+      "status": "pass"
+    },
+    {
+      "metric": "marker_jaccard_top20_median",
+      "python": "Wilcoxon per Python cluster",
+      "r": "scran::findMarkers Wilcoxon",
+      "value": 0.21659,
+      "n_clusters": 8,
+      "threshold": 0.5,
+      "status": "deviation"
+    },
+    {
+      "metric": "doublet_method_concordance",
+      "python": "scrublet",
+      "r": "scDblFinder",
+      "value": 0.215686,
+      "n_python_doublets": 42,
+      "n_r_doublets": 82,
+      "n_overlap": 22,
+      "threshold": null,
+      "status": "descriptive"
+    },
+    {
+      "metric": "singler_cluster_majority_weighted_accuracy",
+      "python": "marker panel (cluster level)",
+      "r": "SingleR + celldex MonacoImmuneData (label.fine, cluster-majority)",
+      "value": 0.933777,
+      "n_cells": 2552,
+      "n_clusters": 8,
+      "threshold": 0.85,
+      "status": "pass"
+    },
+    {
+      "metric": "singler_cell_level_weighted_accuracy_diagnostic",
+      "python": "marker panel (cluster level)",
+      "r": "SingleR + celldex MonacoImmuneData (label.fine)",
+      "value": 0.561883,
+      "n_labelled_cells": 2230,
+      "threshold": null,
+      "status": "descriptive"
+    }
+  ],
+  "marker_jaccard_per_cluster": [
+    {
+      "r_cluster": "1",
+      "python_cluster": "1",
+      "n_cells_in_python_cluster": 482,
+      "jaccard_top20": 0.111111
+    },
+    {
+      "r_cluster": "2",
+      "python_cluster": "3",
+      "n_cells_in_python_cluster": 324,
+      "jaccard_top20": 0.481481
+    },
+    {
+      "r_cluster": "3",
+      "python_cluster": "5",
+      "n_cells_in_python_cluster": 160,
+      "jaccard_top20": 0.142857
+    },
+    {
+      "r_cluster": "4",
+      "python_cluster": "6",
+      "n_cells_in_python_cluster": 151,
+      "jaccard_top20": 0.290323
+    },
+    {
+      "r_cluster": "5",
+      "python_cluster": "8",
+      "n_cells_in_python_cluster": 12,
+      "jaccard_top20": 0.025641
+    },
+    {
+      "r_cluster": "6",
+      "python_cluster": "0",
+      "n_cells_in_python_cluster": 459,
+      "jaccard_top20": 0.025641
+    },
+    {
+      "r_cluster": "7",
+      "python_cluster": "4",
+      "n_cells_in_python_cluster": 251,
+      "jaccard_top20": 0.290323
+    },
+    {
+      "r_cluster": "8",
+      "python_cluster": "2",
+      "n_cells_in_python_cluster": 438,
+      "jaccard_top20": 0.538462
+    },
+    {
+      "r_cluster": "9",
+      "python_cluster": "7",
+      "n_cells_in_python_cluster": 29,
+      "jaccard_top20": 0.0
+    }
+  ],
+  "notes_zh": "R 参考实现为独立进程（scran/scater/igraph/scDblFinder，GPL 系包仅交付时调用，不拷代码）；同一批 QC 后细胞与过滤基因，HVG 口径为 scanpy seurat_v3 vs scran modelGeneVar，聚类口径为 scanpy Leiden vs scran rank-SNN(k=15)+igraph cluster_leiden(res=1.0)，marker Jaccard 按 R 簇与细胞重叠最大的 Python 簇配对后取 top-20 Wilcoxon 基因。",
+  "command": "scripts/scrna/reference_compare.py"
+}

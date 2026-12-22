@@ -1,0 +1,116 @@
+{
+  "CellChat": {
+    "url": ["https://raw.githubusercontent.com/jinworks/CellChat/75253cd0c9e68410e6e721a6d3a0419a1d7e358f/DESCRIPTION"],
+    "sha256": ["f62caad458d90a7ca6d4a866d405561b3d7e62eb5e2bae71e673cd6f7c7adfe5"],
+    "registry": ["ggalluvial", "ggnetwork", "NMF", "sna"],
+    "other": []
+  },
+  "DoubletFinder": {
+    "url": ["https://raw.githubusercontent.com/chris-mcginnis-ucsf/DoubletFinder/1b244d8f0d54b4b1cb4365639931bbb16f01e1cd/DESCRIPTION"],
+    "sha256": ["be3a694e2c28edfcf7a68845531580636d8016ee553800e11d607d9aab60faea"],
+    "registry": ["fields", "ROCR"],
+    "other": []
+  },
+  "MCPcounter": {
+    "url": ["https://raw.githubusercontent.com/ebecht/MCPcounter/b6eac73e91c246fcff0bb1a5c68a816cd588fc48/Source/DESCRIPTION"],
+    "sha256": ["620114c5347a651f5ef601fc1ac4b4e60535ed625a9cd4e00f5f935fdc8c4250"],
+    "registry": [],
+    "other": []
+  },
+  "MuSiC": {
+    "url": ["https://raw.githubusercontent.com/xuranw/MuSiC/f21fe67f5670d5e9fca0ad7550abaae3423eb59c/DESCRIPTION"],
+    "sha256": ["50a00d77af939eb4a4656502a21e33e1fcc658b1096933014b64cfb884138675"],
+    "registry": ["nnls", "ggplot2", "TOAST", "Biobase", "SingleCellExperiment", "Matrix", "MCMCpack"],
+    "other": []
+  },
+  "MetaboAnalystR": {
+    "url": ["https://raw.githubusercontent.com/xia-lab/MetaboAnalystR/bf662b5e29a62d1e9af68ee24c2f9f46d78bc693/DESCRIPTION"],
+    "sha256": ["16c116fc5042f3ffc0826fc572921ded84b5e619ab1c6d762eaf13aeb6a275d4"],
+    "registry": ["Cairo", "caret", "crmn", "Rserve", "siggenes"],
+    "other": []
+  },
+  "MicrobiomeAnalystR": {
+    "url": ["https://raw.githubusercontent.com/xia-lab/MicrobiomeAnalystR/d6d4326ce51389fb2ec476752775e3a0dc247afb/DESCRIPTION"],
+    "sha256": ["76a99f6edac3b1bb82f920d0df7f672e2abbcc5f0df59ad9c9ed34be27ff2a7d"],
+    "registry": ["Cairo", "ggfortify", "metacoder", "ppcor", "qs2", "reshape", "RJSONIO", "splitstackshape", "taxa", "tidyverse"],
+    "other": []
+  },
+  "RuSirius": {
+    "url": ["https://raw.githubusercontent.com/rformassspectrometry/RuSirius/92190aaa302ccbe779da781809ecba8c5e489d78/DESCRIPTION"],
+    "sha256": ["919127bea572dedefb32c3a64018ffaab49916a0e967c7f3b6ca246e1c815ae1"],
+    "registry": [],
+    "other": ["RSirius"]
+  },
+  "SCENIC": {
+    "url": ["https://raw.githubusercontent.com/aertslab/SCENIC/7a74341745cecd3505310c6c5755cad456756cf9/DESCRIPTION"],
+    "sha256": ["d5f693ac135df88fdfd1054af1c2ab9914e727c7fb056f06e81b85be1c60086c"],
+    "registry": ["GENIE3", "NMF"],
+    "other": ["RcisTarget"]
+  },
+  "SPARK": {
+    "url": ["https://raw.githubusercontent.com/xzhoulab/SPARK/a8b4bf27b804604dfda53da42992f100b8e4e727/DESCRIPTION"],
+    "sha256": ["1e486128891f83adb1e162f23d0a4e28fafb003fe051e51306b46b177b9c528b"],
+    "registry": ["matlab", "pracma"],
+    "other": []
+  },
+  "SPATA2": {
+    "url": ["https://raw.githubusercontent.com/theMILOlab/SPATA2/17c632fc4d6f28240fd29b42c84642784a227a8d/DESCRIPTION"],
+    "sha256": ["9a2d82efc726d2f9a89c14f34f6d348c46bd8657f67bf431f36dd69536f8d091"],
+    "registry": ["concaveman", "dbscan", "ggalluvial", "hdf5r", "keys", "pracma", "shinybusy", "shinydashboard", "shinyhelper", "umap"],
+    "other": ["ggalt"]
+  },
+  "hdWGCNA": {
+    "url": ["https://raw.githubusercontent.com/smorabit/hdWGCNA/099a331b2d93e39b349f381905d422bfd11f97b2/DESCRIPTION"],
+    "sha256": ["6ce46d277f85b7dd720e55eeadebc343080662a82d98d39149d4e04dd4126016"],
+    "registry": ["enrichR", "GeneOverlap", "tester"],
+    "other": []
+  },
+  "immunedeconv": {
+    "url": ["https://raw.githubusercontent.com/omnideconv/immunedeconv/b3fce49bb27b5ae14127e98d94ec95b75b57f94b/DESCRIPTION"],
+    "sha256": ["144415ab9aec7857c5a5adabc974e1878d43faaddcc72f1a21a6fce241a96ece"],
+    "registry": ["ComICS", "data.tree", "limSolve", "quantiseqr", "testit"],
+    "other": ["ConsensusTME", "EPIC", "MCPcounter", "mMCPcounter", "xCell"]
+  },
+  "liana": {
+    "url": ["https://raw.githubusercontent.com/saezlab/liana/6cab46c54234f861ea176c3de77c4b8aa45ecb3d/DESCRIPTION"],
+    "sha256": ["830b64c3edde1f9b0a099bd2d202af037f807a89b1d4a7244035999ee27b3ad9"],
+    "registry": ["basilisk.utils", "OmnipathR"],
+    "other": []
+  },
+  "monocle3": {
+    "url": ["https://raw.githubusercontent.com/cole-trapnell-lab/monocle3/536f1033d6de7c957f26a1f403f81efbd825e0db/DESCRIPTION"],
+    "sha256": ["f7c6238413dda51373a06b9b4a1551a73f8d25666ae23fb3d83b88c92582be1e"],
+    "registry": ["batchelor", "ggdist", "ggrastr", "pbmcapply", "rsample", "spdep", "speedglm"],
+    "other": ["BPCells"]
+  },
+  "nichenetr": {
+    "url": ["https://raw.githubusercontent.com/saeyslab/nichenetr/66f90d5eeafef280b2b2f339b3fd70ffec1781dd/DESCRIPTION"],
+    "sha256": ["3ab4724d58d2e83eed21a0c01f77f5a6fef23388949d98f861cc9a87c4de59a4"],
+    "registry": ["caret", "DiagrammeR", "DiceKriging", "emoa", "mlrMBO", "parallelMap", "ROCR", "shadowtext", "tidyverse"],
+    "other": []
+  },
+  "qiime2R": {
+    "url": ["https://raw.githubusercontent.com/jbisanz/qiime2R/fb7a907fcf7db00762acfaec4c041b652906beaa/DESCRIPTION"],
+    "sha256": ["763d2044bbeca269316249328a1e96e7e8bfb4b385dbd397726727388dd59fc7"],
+    "registry": [],
+    "other": []
+  },
+  "scMetabolism": {
+    "url": ["https://raw.githubusercontent.com/wu-yc/scMetabolism/59d6d2b35482013a0ad8bc4db9d588aa8bb37b75/DESCRIPTION"],
+    "sha256": ["50f1117ba033f631b637dd1f764189dc39d2afad3bb1341da4e1f6b9be08034f"],
+    "registry": ["wesanderson"],
+    "other": ["VISION"]
+  },
+  "shinyngs": {
+    "url": ["https://raw.githubusercontent.com/pinin4fjords/shinyngs/aca79b00bf831263a966621fe223a2a939b2fd9b/DESCRIPTION"],
+    "sha256": ["9b6eeb2acd64de21e6fb0d8cfc5328d73a64eb3c5f972ce52816743507d174bf"],
+    "registry": ["shinycssloaders", "shinyjs"],
+    "other": []
+  },
+  "xCell": {
+    "url": ["https://raw.githubusercontent.com/dviraran/xCell/20e2919eefd37e15af35f29f4944e30697098a28/DESCRIPTION"],
+    "sha256": ["622dc089248d32df8238f3bbc64f727f60a782461d7ebde2826c8aa874c1d625"],
+    "registry": ["pracma"],
+    "other": []
+  }
+}

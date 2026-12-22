@@ -1,0 +1,749 @@
+{
+  "schema": "omicsflow.gate.registry/1",
+  "written": "2026-12-16",
+  "policy": {
+    "pre_registration": "本注册表在首次运行 omicsflow gate 之前提交；通过标准不得在运行后为了让结果通过而修改。",
+    "truthfulness": "每一数据集必须记录成功/失败；收到部分核验时如实报告 PARTIAL/NEEDS_REVIEW，不伪装为全部 VERIFIED；不得把失败包装为通过。",
+    "data_policy": "仅使用公开或合成数据。不读取任何客户或课题组真实数据。",
+    "no_absolute_paths": "注册表使用仓库相对路径或环境变量（CROSSCHECK_DIR），不写入本机绝对路径。"
+  },
+  "deferred": [
+    {
+      "name": "airway (Bioconductor / GEO GSE52778)",
+      "source": "Bioconductor airway 包约 10 MB；GEO GSE52778 公开文件仅 FPKM/Cuffdiff，无原始 counts",
+      "size": "~10 MB (package); GEO FPKM 文件待确认",
+      "reason": "需要先经用户批准下载原始 counts/包；本轮不下载、不计入通过率，按规则标为待批准下载",
+      "status": "pending_approval"
+    },
+    {
+      "name": "公开代谢组 MetaboLights 条目（未选定）",
+      "source": "MetaboLights 公开研究条目（需选定具体 MTBLS 编号）",
+      "size": "待定",
+      "reason": "尚未选定具体条目且需用户批准下载；本轮不下载，不计入通过率，按规则标为待批准下载",
+      "status": "pending_approval"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "rnaseq_o19",
+      "kind": "rnaseq",
+      "modality": "rna_seq",
+      "title": "RNA-seq counts：nf-core 公开测试数据（O19 规模实测同源）",
+      "source": "nf-core/test-datasets differentialabundance rnaseq counts 公开测试数据（本地已登记缓存 .cache/o19）",
+      "license": "nf-core/test-datasets 仓库为 MIT；底层次级公开实验数据未单独核实，仅用于非商业公开流程验收",
+      "size_bytes": 4724309,
+      "notes": "输入文件位于 .cache/o19/data 与 .cache/o19/inputs（已登记本地公开缓存，不入库）；不读取任何课题真实数据。",
+      "reference": {
+        "name": "R DESeq2 1.52.0 + edgeR 4.10.7",
+        "script": "scripts/consistency/run_engine.R",
+        "description": "独立 R 引擎对相同 counts 与样本表分别运行 DESeq2(Wald, 校正性别) 与 edgeR(QLF)；与 OmicsFlow 内嵌 PyDESeq2 0.7.0 比较。edgeR 在低功效时显著基因可能为 0，此时 Jaccard 按预登记记为 not_evaluable_low_power 并写明根因，不以低功效惩罚流程。"
+      },
+      "input": {
+        "counts": ".cache/o19/data/rnaseq_featurecounts_merged_gene_counts.tsv",
+        "samplesheet": ".cache/o19/inputs/samplesheet.csv",
+        "counts_sha256": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4",
+        "sample_sha256": "6640d4e9e95ef80a4a9aa2db245bd2d116efac639392e9119880f09d2ffda679",
+        "min_genes": 20000,
+        "min_samples": 12,
+        "group_column": "treatment",
+        "reference": "Control",
+        "target": "Treated",
+        "levels": [
+          "Control",
+          "Treated"
+        ],
+        "contrast_id": "treatment_Control_Treated",
+        "alpha": 0.1,
+        "alpha_da": 0.1,
+        "gene_set": "hallmark"
+      },
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reference": {
+          "deseq2": {
+            "lfc_spearman_min": 0.98,
+            "jaccard_min": 0.85
+          },
+          "edger": {
+            "lfc_spearman_min": 0.98,
+            "direction_min": 0.95,
+            "jaccard_min": 0.85,
+            "low_power_min_sig": 5,
+            "low_power_jaccard": "not_evaluable_low_power"
+          }
+        },
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 0.0
+        },
+        "budget_seconds": 240,
+        "budget_peak_rss_bytes": 4294967296,
+        "timeout_seconds": 900
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-16",
+        "policy": "新增交付当量登记；不修改既有预登记阈值，仅如实列出实际图数与缺类型。",
+        "min_figures": 15,
+        "required_types": [
+          "volcano",
+          "ma",
+          "pca",
+          "sample_distance",
+          "heatmap",
+          "sample_correlation",
+          "expression_distribution",
+          "all_significant_heatmap",
+          "gsea_bubble",
+          "gsea_curve"
+        ]
+      }
+    },
+    {
+      "id": "amplicon_dietswap",
+      "kind": "amplicon",
+      "modality": "16s_amplicon",
+      "title": "16S 扩增子：microbiome::dietswap（O'Keefe 2015）",
+      "source": "microbiome R 包 1.34.0 data(dietswap)；O'Keefe et al. 2015 Nat Commun doi:10.1038/ncomms7342；Dryad doi:10.5061/dryad.1mn1n",
+      "license": "microbiome 包 BSD-2-Clause；数据来源公开 Dryad/Nat Commun（再分发条款需另行核实，本仓库只存导出脚本不存数据）",
+      "size_bytes": 84673,
+      "size_note": "运行时从已安装 R 包导出 table.tsv (~79.9 KB) 与 observations.tsv (~4.8 KB)，仓库内 0 字节数据。",
+      "notes": "导出脚本 scripts/gate/export_r_datasets.R；比较 nationality AAM vs AFR（主 PERMANOVA 目标），保留无阴性对照警示 W_NO_NEGATIVE_CONTROL。",
+      "reference": {
+        "name": "R vegan 2.7-6 adonis2",
+        "script": "scripts/amplicon/vegan_reference.R",
+        "description": "同一 Bray-Curtis/Jaccard/Aitchison 距离矩阵上独立运行 vegan::adonis2(permutations=999, seed=123)，比较 pseudo-F 与 R²（保留 3 位小数一致）及 p 值绝对差 ≤ 0.10；四个 R 差异方法（ANCOMBC2、MaAsLin2、LinDA、ALDEx2）全部完成并生成共识表。"
+      },
+      "input": {
+        "r_dataset": "dietswap",
+        "export_script": "scripts/gate/export_r_datasets.R",
+        "group_column": "group",
+        "reference": "AFR",
+        "target": "AAM",
+        "min_features": 50,
+        "permutations": 999,
+        "seed": 123,
+        "alpha": 0.05,
+        "alpha_da": 0.05,
+        "timeout": 1800,
+        "vegan_script": "scripts/amplicon/vegan_reference.R"
+      },
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reference": {
+          "vegan": {
+            "metrics": [
+              "bray_curtis",
+              "jaccard",
+              "aitchison"
+            ],
+            "f_r2_round_decimals": 3,
+            "permanova_p_abs_tol": 0.1
+          },
+          "methods": [
+            "ancombc",
+            "maaslin2",
+            "linda",
+            "aldex2"
+          ],
+          "warning_when_no_negative_control": "W_NO_NEGATIVE_CONTROL"
+        },
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 0.0
+        },
+        "budget_seconds": 120,
+        "budget_peak_rss_bytes": 2147483648,
+        "timeout_seconds": 900
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-16",
+        "policy": "新增交付当量登记；不修改既有预登记阈值，仅如实列出实际图数与缺类型。",
+        "min_figures": 12,
+        "required_types": [
+          "stacked_phylum",
+          "stacked_genus",
+          "genus_heatmap",
+          "alpha_observed",
+          "alpha_shannon",
+          "alpha_simpson",
+          "pcoa_bray_curtis",
+          "pcoa_jaccard",
+          "pcoa_aitchison",
+          "da_consensus"
+        ]
+      }
+    },
+    {
+      "id": "metabolomics_nutrimouse",
+      "kind": "metabolomics",
+      "modality": "metabolomics",
+      "title": "代谢组：mixOmics::nutrimouse（Martin 2007）",
+      "source": "mixOmics R 包 6.36.0 data(nutrimouse)；Martin et al. 2007 Hepatology",
+      "license": "mixOmics 包 GPL-2.0-or-later；数据集原始条款未单独声明（本仓库只存导出脚本不存数据）",
+      "size_bytes": 4788,
+      "size_note": "运行时从已安装 R 包导出 table.tsv (~4.2 KB) 与 observations.tsv (~0.6 KB)，仓库内 0 字节数据。",
+      "notes": "分组 wt vs ppar（genotype）；无 QC 样本与进样顺序，保留 W_NO_QC_SAMPLES / W_NO_INJECTION_ORDER 警示。",
+      "reference": {
+        "name": "R base lm + BH",
+        "script": "scripts/gate/reference_metabolomics.R",
+        "description": "在相同处理后矩阵上独立用 R lm 对每个特征做线性模型、BH 校正与显著性判断，与 OmicsFlow 线性模型家族比较 log2FC/p/q 与显著集合；PLS-DA 报告平衡准确率与 Q²。"
+      },
+      "input": {
+        "r_dataset": "nutrimouse",
+        "export_script": "scripts/gate/export_r_datasets.R",
+        "group_column": "group",
+        "reference": "wt",
+        "target": "ppar",
+        "cv_folds": 5,
+        "cv_repeats": 1,
+        "seed": 123,
+        "alpha": 0.05,
+        "reference_script": "scripts/gate/reference_metabolomics.R"
+      },
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reference": {
+          "lm": {
+            "log2fc_abs_tol": 1e-06,
+            "pvalue_abs_tol": 1e-06,
+            "qvalue_abs_tol": 1e-06,
+            "significant_jaccard_min": 1.0
+          },
+          "plsda_balanced_accuracy_min": 0.7
+        },
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 0.0
+        },
+        "budget_seconds": 60,
+        "budget_peak_rss_bytes": 1073741824,
+        "timeout_seconds": 600
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-16",
+        "policy": "新增交付当量登记；不修改既有预登记阈值，仅如实列出实际图数与缺类型。",
+        "min_figures": 10,
+        "required_types": [
+          "pca",
+          "volcano",
+          "qc_cv",
+          "plsda_scores",
+          "vip",
+          "heatmap"
+        ]
+      }
+    },
+    {
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reference": {},
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 0.0
+        },
+        "budget_seconds": 120,
+        "budget_peak_rss_bytes": 4294967296,
+        "timeout_seconds": 900,
+        "spatial": {
+          "ari_min": 0.35,
+          "reference_ari_min": 0.3,
+          "reference_svg_overlap_min": 0.5,
+          "nhood_nonempty": true
+        }
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-17",
+        "policy": "新增空间转录组交付当量登记；预登记标准不放宽，仅如实列出实际图数与缺类型。",
+        "min_figures": 15,
+        "required_types": [
+          "01_qc_distributions",
+          "07_spatial_domains",
+          "12_svg_moran_bar",
+          "13_svg_spatial_maps",
+          "14_nhood_enrichment",
+          "15_co_occurrence"
+        ]
+      },
+      "id": "sp_dlpfc",
+      "kind": "spatial",
+      "modality": "spatial_transcriptomics",
+      "title": "Human DLPFC Visium 151673 (Maynard 2021, spatialLIBD) with manual layer truth",
+      "input": ".cache/datasets/spatial/dlpfc/151673",
+      "annotations": ".cache/datasets/spatial/dlpfc/151673/annotations.tsv",
+      "n_clusters": 7,
+      "seed": 123,
+      "dataset_name": "Human DLPFC Visium 151673 (Maynard 2021, spatialLIBD)",
+      "dataset_source": "Zenodo 10698880 DLPFC12.zip (SpatialLIBD mirror); slice 151673",
+      "dataset_license": "CC-BY-4.0",
+      "dataset_id": "sp_dlpfc",
+      "reference_file": "benchmark_pack/spatial_dlpfc/reference_outputs/reference_metrics.json",
+      "reference_domains": "benchmark_pack/spatial_dlpfc/reference_outputs/bayesspace_domains.tsv",
+      "reference_svg": "benchmark_pack/spatial_dlpfc/reference_outputs/svg_moran_r.tsv",
+      "size_bytes": 19854560,
+      "source": "Maynard et al. 2021 Nat Neurosci; SpatialLIBD; Zenodo record 10698880 (DLPFC12.zip), slice 151673 only",
+      "license": "CC-BY-4.0 (Zenodo 10698880 DLPFC12.zip; SpatialLIBD data)",
+      "notes": "Visium human DLPFC slice 151673 with manual 6-layer + WM annotations (3,211 labeled spots of 3,239 QC-passing). Manual layer truth is used only for evaluation, never as clustering input.",
+      "reference": {
+        "name": "R BayesSpace 1.22.0 + independent row-standardised 6-NN Moran's I",
+        "script": "scripts/spatial/reference_bayesspace.R",
+        "outputs": "benchmark_pack/spatial_dlpfc/reference_outputs/",
+        "description": "BayesSpace spatialCluster (q=7, d=15, init=mclust, model=t, gamma=2, nrep=5000, burn.in=500, thin=100, seed=123; reduced MCMC recorded). Independent Moran's I on the same QC-filtered log1p 2,000-HVG matrix. Reference runtime 137.73 s recorded separately."
+      }
+    },
+    {
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reference": {},
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 0.0
+        },
+        "budget_seconds": 120,
+        "budget_peak_rss_bytes": 4294967296,
+        "timeout_seconds": 900,
+        "spatial": {
+          "canonical_markers": [
+            "Prox1",
+            "Satb2",
+            "Mbp",
+            "Plp1"
+          ],
+          "canonical_direction": true,
+          "hne_overlay": true,
+          "nhood_nonempty": true
+        }
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-17",
+        "policy": "新增空间转录组交付当量登记；预登记标准不放宽，仅如实列出实际图数与缺类型。",
+        "min_figures": 15,
+        "required_types": [
+          "01_qc_distributions",
+          "07_spatial_domains",
+          "12_svg_moran_bar",
+          "13_svg_spatial_maps",
+          "14_nhood_enrichment",
+          "15_co_occurrence",
+          "20_hne_overlay"
+        ]
+      },
+      "id": "sp_mouse_brain",
+      "kind": "spatial",
+      "modality": "spatial_transcriptomics",
+      "title": "10x Visium mouse brain H&E (adult mouse brain, squidpy example)",
+      "input": ".cache/datasets/spatial/squidpy/anndata/visium_hne_adata.h5ad",
+      "n_clusters": 15,
+      "seed": 123,
+      "cluster_key": "cluster",
+      "marker_genes": "Prox1,Satb2,Mbp,Plp1,Pcp4,Snap25",
+      "dataset_name": "10x Visium mouse brain H&E (V1_Adult_Mouse_Brain, squidpy example)",
+      "dataset_source": "10x Genomics / squidpy datasets.visium_hne_adata",
+      "dataset_license": "10x Genomics public dataset (CC-BY-4.0)",
+      "dataset_id": "sp_mouse_brain",
+      "size_bytes": 329316778,
+      "source": "10x Genomics public Visium H&E adult mouse brain (V1_Adult_Mouse_Brain); squidpy.datasets.visium_hne_adata",
+      "license": "10x Genomics public dataset (CC-BY-4.0)",
+      "notes": "Visium mouse brain H&E with 15 anatomical cluster labels used only for qualitative/quantitative canonical-marker checks; no strict ARI threshold.",
+      "reference": {
+        "name": "Canonical anatomical markers Prox1/Satb2/Mbp/Plp1 + in-pipeline Moran's I",
+        "script": "omicsflow/spatial/pipeline.py",
+        "description": "Moran's I (squidpy, BH FDR) and region-mean direction using the 15 anatomical cluster labels; H&E overlay required."
+      }
+    },
+    {
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reference": {},
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 0.0
+        },
+        "budget_seconds": 120,
+        "budget_peak_rss_bytes": 4294967296,
+        "timeout_seconds": 900,
+        "spatial": {
+          "ari_min": 0.8,
+          "svg_recall_min": 0.7,
+          "min_truth_svgs": 20,
+          "nhood_nonempty": true
+        }
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-17",
+        "policy": "新增空间转录组交付当量登记；预登记标准不放宽，仅如实列出实际图数与缺类型。",
+        "min_figures": 15,
+        "required_types": [
+          "01_qc_distributions",
+          "07_spatial_domains",
+          "12_svg_moran_bar",
+          "13_svg_spatial_maps",
+          "14_nhood_enrichment",
+          "15_co_occurrence"
+        ]
+      },
+      "id": "sp_simulated",
+      "kind": "spatial",
+      "modality": "spatial_transcriptomics",
+      "title": "sp_simulated: synthetic spatial transcriptomics with known domains and SVGs",
+      "input": ".cache/datasets/spatial/simulated/sp_simulated.h5ad",
+      "n_clusters": 5,
+      "seed": 123,
+      "truth_svg": "datasets/spatial/simulated_svg_truth.tsv",
+      "dataset_name": "sp_simulated synthetic spatial data (5 domains, known SVG logFC)",
+      "dataset_source": "scripts/spatial/simulate_spatial.py seed=20261217",
+      "dataset_license": "Project MIT (generated)",
+      "dataset_id": "sp_simulated",
+      "size_bytes": 20202020,
+      "source": "scripts/spatial/simulate_spatial.py seed=20261217; .cache/datasets/spatial/simulated/sp_simulated.h5ad; truth table datasets/spatial/simulated_svg_truth.tsv",
+      "license": "Project MIT (synthetic data generated in-repo)",
+      "notes": "Synthetic spatial data with 5 known domains and 104 truth SVGs (layer markers + gradients); truth table stored in repo.",
+      "reference": {
+        "name": "Known simulation truth (domains + SVG truth table)",
+        "script": "scripts/spatial/simulate_spatial.py",
+        "description": "Spatial-domain ARI and SVG recall/precision at BH FDR 5% against datasets/spatial/simulated_svg_truth.tsv."
+      }
+    },
+    {
+      "id": "sc_pbmc3k",
+      "kind": "scrna",
+      "dataset_id": "sc_pbmc3k",
+      "title": "单细胞：10x Genomics PBMC 3k（真实数据，经典标志基因真值）",
+      "dataset_name": "10x Genomics PBMC 3k (filtered_gene_bc_matrices, hg19)",
+      "dataset_source": "10x Genomics PBMC 3k filtered matrix tar.gz（scanpy PBMC3k 教程同源公开数据）",
+      "dataset_license": "CC-BY-4.0 (10x Genomics public dataset)",
+      "source": "10x Genomics public PBMC 3k: https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+      "license": "CC-BY-4.0 (10x Genomics public dataset)",
+      "size_bytes": 36664407,
+      "input": {
+        "dir": ".cache/scrna/pbmc3k/filtered_gene_bc_matrices/hg19",
+        "matrix_sha256": "7d92358b9d29128a225c50f2a662d6ccca9c71bc665e0af82692ed1361eb94e4",
+        "seed": 123,
+        "organism": "human"
+      },
+      "notes": "无分组/重复设计：仅做 QC、聚类、注释、marker、比例描述与探索性轨迹；不做组间 DE。MAD 阈值使用正态一致尺度（1.4826×median|x−median|）。",
+      "reference": {
+        "name": "R scran/scater + igraph cluster_leiden; SingleR + celldex::MonacoImmuneData",
+        "script": "scripts/scrna/reference_compare.py",
+        "description": "同一 QC 后矩阵：scanpy seurat_v3 vs scran modelGeneVar（HVG top-2000）；Leiden(res=1.0) vs scran SNN+igraph cluster_leiden；Wilcoxon top-20 marker Jaccard；scrublet vs scDblFinder；SingleR Monaco label.fine 簇级多数一致度。"
+      },
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "min_claims": 24,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 1e-08
+        },
+        "reference": {
+          "hvg_overlap_min": 0.8,
+          "cluster_ari_min": 0.7,
+          "marker_jaccard_median_min": 0.5,
+          "note": "Python scanpy vs R SingleCellExperiment+scran (scripts/scrna/reference_scran.R); deviation reported truthfully, threshold not lowered"
+        },
+        "budget_seconds": 120,
+        "budget_peak_rss_bytes": 4294967296,
+        "timeout_seconds": 900,
+        "known_truth": {
+          "n_cells_raw_min": 2638,
+          "n_cells_raw_max": 2700,
+          "core_markers": [
+            "CD3E",
+            "CD8A",
+            "NKG7",
+            "MS4A1",
+            "CD14",
+            "FCGR3A",
+            "PPBP",
+            "FCER1A"
+          ],
+          "core_lineages": [
+            "T",
+            "B",
+            "NK",
+            "Mono",
+            "DC",
+            "Platelet"
+          ],
+          "annotation_weighted_accuracy_min": 0.85,
+          "annotation_accuracy_definition": "SingleR Monaco label.fine 簇级多数一致度，按簇内细胞数加权；逐细胞一致度仅作诊断指标"
+        },
+        "figures_min": 20,
+        "required_types": [
+          "qc",
+          "hvg",
+          "pca",
+          "clustering",
+          "markers",
+          "annotation",
+          "composition",
+          "trajectory"
+        ]
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-17",
+        "policy": "新增单细胞转录组交付当量登记；预登记标准不放宽，仅如实列出实际图数与缺类型。",
+        "min_figures": 20,
+        "required_types": [
+          "qc",
+          "hvg",
+          "pca",
+          "clustering",
+          "markers",
+          "annotation",
+          "composition",
+          "trajectory"
+        ]
+      },
+      "modality": "scrna",
+      "reference_outputs": "benchmark_pack/scrna_pbmc3k/reference_outputs"
+    },
+    {
+      "id": "sc_pbmc_multi",
+      "kind": "scrna",
+      "dataset_id": "sc_pbmc_multi",
+      "title": "单细胞：Kang 2018 IFN-β 刺激 PBMC（GSE96583，多样本多条件）",
+      "dataset_name": "Kang et al. 2018 IFN-beta stimulated PBMC (GSE96583 batch 2)",
+      "dataset_source": "NCBI GEO GSE96583 batch 2 (GSE96583_RAW.tar + genes/tsne metadata); built into h5ad by scripts/scrna/prepare_kang2018.py",
+      "dataset_license": "Public GEO dataset (NCBI GEO terms of use; no explicit redistribution license; local validation only)",
+      "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583",
+      "license": "Public GEO dataset (NCBI GEO terms of use; no explicit redistribution license; local validation only)",
+      "size_bytes": 200459505,
+      "input": {
+        "h5ad": ".cache/scrna/kang2018/kang2018_pbmc.h5ad",
+        "h5ad_sha256": "070990f10c2f58a5c0e6d3a04bac252bd63573afb1e997d50cb21801b150954b",
+        "group_column": "group",
+        "sample_column": "sample",
+        "batch_column": "batch",
+        "reference": "ctrl",
+        "target": "stim",
+        "seed": 123,
+        "organism": "human"
+      },
+      "notes": "16 个 sample ID（ctrl/stim × 8 donors），29065 细胞输入；Harmony 整合；组间 DE 仅用 pseudobulk（样本×细胞类型，~batch+group，DESeq2/PyDESeq2），严禁单细胞 Wilcoxon 宣称显著；每组 4 重复 <5 时给 W_LOW_REPLICATES。",
+      "reference": {
+        "name": "pseudobulk DE via PyDESeq2 (R DESeq2 fallback script scripts/scrna/pseudobulk_deseq2.R); Harmony integration",
+        "script": "scripts/scrna/pseudobulk_deseq2.R",
+        "description": "R 独立脚本用于 pseudobulk DESeq2 对照/回退；跨引擎聚类/标记对照在 PBMC3k 上执行（kang 29k 细胞未重复 R 全流程）。"
+      },
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "min_claims": 24,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 1e-08
+        },
+        "reference": {
+          "hvg_overlap_min": 0.8,
+          "cluster_ari_min": 0.7,
+          "marker_jaccard_median_min": 0.5,
+          "note": "Python scanpy vs R SingleCellExperiment+scran (scripts/scrna/reference_scran.R); deviation reported truthfully, threshold not lowered"
+        },
+        "budget_seconds": 600,
+        "budget_peak_rss_bytes": 12884901888,
+        "timeout_seconds": 1800,
+        "multi_sample": {
+          "min_conditions": 2,
+          "min_samples_per_condition": 3,
+          "min_groups": 2,
+          "min_samples_per_group": 3,
+          "integration": "harmony",
+          "mixing_after_min": 0.65,
+          "mixing_improvement_min": 0.1,
+          "de": "pseudobulk only (sample x cell type), PyDESeq2 ~batch+group",
+          "composition": "beta-binomial / model-based when each group has >=3 samples"
+        },
+        "figures_min": 20,
+        "required_types": [
+          "qc",
+          "hvg",
+          "pca",
+          "integration",
+          "clustering",
+          "markers",
+          "annotation",
+          "composition",
+          "de",
+          "enrichment"
+        ]
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-17",
+        "policy": "新增单细胞转录组交付当量登记；预登记标准不放宽，仅如实列出实际图数与缺类型。",
+        "min_figures": 20,
+        "required_types": [
+          "qc",
+          "hvg",
+          "pca",
+          "integration",
+          "clustering",
+          "markers",
+          "annotation",
+          "composition",
+          "de"
+        ]
+      },
+      "modality": "scrna"
+    },
+    {
+      "id": "sc_simulated",
+      "kind": "scrna",
+      "dataset_id": "sc_simulated",
+      "title": "单细胞：splatter 模拟数据（已知 4 细胞群、80 个真值 DE 基因、4 批次）",
+      "dataset_name": "splatter simulation (4 cell types x 2 conditions x 4 batches, seed 123)",
+      "dataset_source": "scripts/scrna/simulate_splatter.R (splatter 1.36.0, R 4.6.1, seed 123)",
+      "dataset_license": "Generated in-project data (MIT); splatter GPL-3 invoked as external process only",
+      "source": "scripts/scrna/simulate_splatter.R",
+      "license": "Generated in-project data (MIT); splatter GPL-3 invoked as external process only",
+      "size_bytes": 68103520,
+      "input": {
+        "dir": ".cache/scrna/simulated/input",
+        "matrix_sha256": "70991c06265690e33f74a161c2100b65f3598c98124797a24c5195a8576564b5",
+        "observations": ".cache/scrna/simulated/observations.tsv",
+        "truth_cells": ".cache/scrna/simulated/truth_cells.tsv",
+        "truth_de": ".cache/scrna/simulated/truth_de.tsv",
+        "group_column": "group",
+        "sample_column": "sample",
+        "batch_column": "batch",
+        "reference": "ctrl",
+        "target": "trt",
+        "seed": 123,
+        "organism": "human"
+      },
+      "notes": "每细胞类型每条件 480 细胞，4 重复批次；无基因集重叠，富集不执行（报告写明）；无 marker 面板可注释，DE 以 cluster_i 代理并给 W_DE_CLUSTER_PROXY。",
+      "reference": {
+        "name": "known truth (truth_cells.tsv / truth_de.tsv) + scripts/scrna/evaluate_simulated_truth.py",
+        "script": "scripts/scrna/evaluate_simulated_truth.py",
+        "description": "ARI vs truth_cells；伪批量 DE（padj<0.05 且方向一致）vs truth_de 的召回率与精确率；批次混合度整合前后。"
+      },
+      "criteria": {
+        "delivery_complete": true,
+        "report_bilingual": true,
+        "report_auto_methods_versions": true,
+        "crosscheck": {
+          "refuted_max": 0,
+          "min_claims": 24,
+          "structured_fields_required": true,
+          "report_partial_truthfully": true
+        },
+        "reproducibility": {
+          "params_equal": true,
+          "output_hashes_equal": true,
+          "float_tolerance": 1e-08
+        },
+        "reference": {
+          "hvg_overlap_min": 0.8,
+          "cluster_ari_min": 0.7,
+          "marker_jaccard_median_min": 0.5,
+          "note": "Python scanpy vs R SingleCellExperiment+scran (scripts/scrna/reference_scran.R); deviation reported truthfully, threshold not lowered"
+        },
+        "budget_seconds": 120,
+        "budget_peak_rss_bytes": 4294967296,
+        "timeout_seconds": 900,
+        "known_truth": {
+          "clustering_ari_min": 0.85,
+          "de_recall_min": 0.8,
+          "de_precision_min": 0.8,
+          "de_significance": "padj < 0.05 and direction matches truth",
+          "n_truth_de": 80
+        },
+        "integration": {
+          "mixing_after_min": 0.65,
+          "not_lower_than_before": true
+        },
+        "figures_min": 20,
+        "required_types": [
+          "qc",
+          "hvg",
+          "pca",
+          "integration",
+          "clustering",
+          "markers",
+          "annotation",
+          "composition",
+          "de"
+        ]
+      },
+      "delivery_equivalent": {
+        "registered": "2026-12-17",
+        "policy": "新增单细胞转录组交付当量登记；预登记标准不放宽，仅如实列出实际图数与缺类型。",
+        "min_figures": 20,
+        "required_types": [
+          "qc",
+          "hvg",
+          "pca",
+          "integration",
+          "clustering",
+          "markers",
+          "annotation",
+          "composition",
+          "de"
+        ]
+      },
+      "modality": "scrna"
+    }
+  ],
+  "data_policy": "仅使用公开或合成数据。不读取任何客户或课题组真实数据。"
+}

@@ -1,0 +1,15 @@
+name: omicsflow-core
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- python=3.12
+- pip
+- r-base=4.6
+- r-renv
+- r-biocmanager
+- perl
+- git
+- make
+- jq

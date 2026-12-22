@@ -1,7 +1,39 @@
-# 测试数据登记
+# 公开输入核验与演练登记
 
-用途：`nf-core/rnaseq` 3.28.0 官方 `test` profile 的全部输入。
-本项目**只使用这套公开测试数据**，不使用任何真实实验数据。
+## P1 公开输入
+
+[机器清单](../datasets/public_inputs.json) 记录 5 组、29 个文件的来源、预期字节数和 SHA-256，共 449,532,606 字节。在线核验下载完整文件并核对本地副本，未命中时才新增缓存，已有内容不符则报错。耗时指文件核验，不包括分析。原始数据许可与代码许可分开核对。演练须另有订单、真实交付树、参考对照与陌生执行者记录，目前这五组均未计入 O10。
+
+| 输入 | 形态 | 用途及限制 |
+|---|---|---|
+| rnaseq_o19 | 计数矩阵和样本表 | 下游候选，底层实验的许可尚未核实 |
+| rnaseq_gse110004 | nf-core 测试 FASTQ、参考、注释和配置 | 上游集成测试，须另核裁剪范围、物种和可用分析族 |
+| sc_pbmc3k | 已过滤的 10x 矩阵 | 下游质控对照，无法证明比对流程 |
+| sc_pbmc_multi | GEO GSE96583 矩阵归档和第二批标注 | 多样本下游候选，细胞类型真值仅供评估 |
+| sp_mouse_brain | 已处理的 H5AD | 空间下游对照，原始 Space Ranger 目录与图像另验 |
+
+2026-12-20 [在线和离线回执](evidence/public-inputs.json) 覆盖 29/29 个文件。校验耗时含网络下载和已有文件的本地读取。
+
+| 输入 | 文件数 | 字节 | 在线核验秒数 |
+|---|---:|---:|---:|
+| rnaseq_o19 | 2 | 4,727,662 | 5.63 |
+| rnaseq_gse110004 | 22 | 30,636,939 | 77.08 |
+| sc_pbmc3k | 1 | 7,621,991 | 5.22 |
+| sc_pbmc_multi | 3 | 77,229,236 | 21.12 |
+| sp_mouse_brain | 1 | 329,316,778 | 55.86 |
+
+从仓库根目录运行。镜像须挂载，缓存只在外置卷。
+
+```sh
+bash scripts/env_task.sh public-inputs 2 1 0.5 0.5 python3 -B scripts/public_inputs.py --online
+python3 -B scripts/omics_volume.py python3 -B scripts/public_inputs.py
+```
+
+在线与离线记录分别在 `.cache/public-online.json`、`.cache/public-local.json`。下文是旧版单项测试记录。
+
+### 历史测试输入
+
+`nf-core/rnaseq` 3.28.0 官方 `test` profile 的全部输入。
 
 ## 1. 来源与许可证
 

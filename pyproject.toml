@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omicsflow"
-version = "0.1.0"
+dynamic = ["version"]
 description = "One command from bulk RNA-seq to a deliverable result package"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -25,14 +25,40 @@ dependencies = [
   "seaborn==0.13.2",
   "formulaic==1.2.2",
   "pyyaml==6.0.4",
+  "pydantic==2.14.4",
+]
+
+[project.optional-dependencies]
+sc = [
+  "scanpy==1.12.6", "anndata==0.13.5", "scrublet==0.2.3", "harmonypy==2.1.0",
+  "leidenalg==0.12.0", "igraph==1.0.0", "scikit-learn==1.10.0", "pillow==11.3.0",
+]
+spatial = [
+  "scanpy==1.12.6", "anndata==0.13.5", "squidpy==1.8.4", "scikit-learn==1.10.0",
+  "pillow==11.3.0", "remotezip==0.12.6",
+]
+web = [
+  "fastapi==0.168.1", "uvicorn==0.57.0", "python-multipart==0.0.34", "plotly==7.2.0",
 ]
 
 [project.scripts]
 omicsflow = "omicsflow.cli:main"
 
 [tool.setuptools]
-packages = ["omicsflow", "omicsflow.datasets"]
+packages = ["omicsflow", "omicsflow.datasets", "omicsflow.scrna", "omicsflow.spatial", "omicsflow.web"]
+
+[tool.setuptools.dynamic]
+version = { attr = "omicsflow.__version__" }
 
 [tool.setuptools.package-data]
 "omicsflow" = ["templates/*.j2"]
+"omicsflow.web" = ["compat.json"]
 "omicsflow.datasets" = ["*.json", "*.tsv", "*.csv", "*.yaml", "*.gmt", "*.txt"]
+
+[tool.setuptools.data-files]
+"share/omicsflow/readme_templates/amplicon" = ["docs/readme_templates/amplicon/*.md"]
+"share/omicsflow/readme_templates/metabolomics" = ["docs/readme_templates/metabolomics/*.md"]
+"share/omicsflow/readme_templates/multi_omics" = ["docs/readme_templates/multi_omics/*.md"]
+"share/omicsflow/readme_templates/rnaseq" = ["docs/readme_templates/rnaseq/*.md"]
+"share/omicsflow/readme_templates/scrna" = ["docs/readme_templates/scrna/*.md"]
+"share/omicsflow/readme_templates/spatial" = ["docs/readme_templates/spatial/*.md"]

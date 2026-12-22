@@ -1,0 +1,234 @@
+{
+  "schema": "omicsflow-metabolomics-1",
+  "params": {
+    "group_column": "group",
+    "reference": "wt",
+    "target": "ppar",
+    "covariates": [],
+    "max_missing": 0.5,
+    "impute": "knn",
+    "normalize": "pqn",
+    "transform": "log2",
+    "drift_correct": false,
+    "top_k": null,
+    "cv_folds": 5,
+    "cv_repeats": 1,
+    "seed": 123,
+    "alpha": 0.05
+  },
+  "input": {
+    "n_samples": 40,
+    "n_bio_samples": 40,
+    "n_qc_samples": 0,
+    "n_features_raw": 21,
+    "n_features_filtered": 19,
+    "dropped_features": [
+      "C20.3n.9",
+      "C20.3n.3"
+    ]
+  },
+  "preprocessing": {
+    "impute": {
+      "method": "knn",
+      "k": 5,
+      "n_missing_cells": 97,
+      "n_imputed_cells": 97,
+      "n_features_with_missing": 8,
+      "imputed_per_feature": {
+        "C20.1n.9": 5,
+        "C18.3n.6": 14,
+        "C20.2n.6": 14,
+        "C22.4n.6": 20,
+        "C22.5n.6": 15,
+        "C18.3n.3": 11,
+        "C20.5n.3": 9,
+        "C22.5n.3": 9
+      }
+    },
+    "normalization": {
+      "normalize": "pqn",
+      "transform": "log2",
+      "pqn_factors": {
+        "M1": 0.939394,
+        "M2": 1.007736,
+        "M3": 0.994353,
+        "M4": 1.077606,
+        "M5": 0.9375,
+        "M6": 1.226325,
+        "M7": 0.937931,
+        "M8": 0.990909,
+        "M9": 1.06362,
+        "M10": 0.866154,
+        "M11": 1.055154,
+        "M12": 0.990654,
+        "M13": 1.009721,
+        "M14": 0.874891,
+        "M15": 1.047156,
+        "M16": 0.96875,
+        "M17": 1.03876,
+        "M18": 1.139303,
+        "M19": 1.131034,
+        "M20": 0.930233,
+        "M21": 0.515092,
+        "M22": 0.9375,
+        "M23": 0.926829,
+        "M24": 1.090356,
+        "M25": 1.023256,
+        "M26": 0.866568,
+        "M27": 1.030185,
+        "M28": 0.926154,
+        "M29": 0.976977,
+        "M30": 0.93093,
+        "M31": 0.641146,
+        "M32": 0.436788,
+        "M33": 1.109091,
+        "M34": 1.100775,
+        "M35": 0.98812,
+        "M36": 0.493261,
+        "M37": 1.03125,
+        "M38": 1.050867,
+        "M39": 1.03876,
+        "M40": 1.017886
+      },
+      "drift_corrected": false
+    }
+  },
+  "qc": {
+    "n_qc_samples": 0,
+    "n_bio_samples": 40,
+    "qc_cv_median_pct": null,
+    "n_high_qc_cv_features": 0,
+    "injection_order_used": false,
+    "drift_samples": [],
+    "n_drift_features": 0
+  },
+  "linear": {
+    "family": "linear",
+    "n_features": 19,
+    "n_samples": 40,
+    "samples": [
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "M12",
+      "M13",
+      "M14",
+      "M15",
+      "M16",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M21",
+      "M22",
+      "M23",
+      "M24",
+      "M25",
+      "M26",
+      "M27",
+      "M28",
+      "M29",
+      "M30",
+      "M31",
+      "M32",
+      "M33",
+      "M34",
+      "M35",
+      "M36",
+      "M37",
+      "M38",
+      "M39",
+      "M40"
+    ],
+    "design_columns": [
+      "Intercept",
+      "group"
+    ],
+    "df_residual": 38,
+    "alpha": 0.05,
+    "n_significant": 11,
+    "n_up": 5,
+    "n_down": 6
+  },
+  "ratio": {
+    "family": "ratio",
+    "status": "skipped",
+    "message": "未提供 --ratios；比值家族未运行"
+  },
+  "plsda": {
+    "reference": "wt",
+    "target": "ppar",
+    "n_samples": 40,
+    "n_folds": 5,
+    "n_repeats": 1,
+    "max_components": 3,
+    "top_k": null,
+    "balanced_accuracy_mean": 0.95,
+    "balanced_accuracy_sd": 0.068465,
+    "sensitivity_target_mean": 0.9,
+    "specificity_reference_mean": 1.0,
+    "cv_q2": 0.797067,
+    "in_sample_balanced_accuracy": 0.975,
+    "n_components_chosen": [
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "leakage_guard": "scaler / top_k feature selection / inner-CV component choice all fitted on training folds only"
+  },
+  "pathways": {
+    "status": "skipped",
+    "message": "未提供 --pathways；通路富集未运行"
+  },
+  "figures": {
+    "pca": {
+      "figure": "figures/pca.png",
+      "data": "figures/data/pca_scores.tsv",
+      "variance_explained": [
+        38.79,
+        24.4
+      ]
+    },
+    "volcano": {
+      "figure": "figures/volcano.png",
+      "data": "figures/data/volcano_data.tsv"
+    },
+    "qc_cv": {
+      "figure": "figures/qc_cv.png",
+      "data": "figures/data/qc_cv_top.tsv"
+    }
+  },
+  "warnings": [
+    {
+      "code": "W_NO_QC_SAMPLES",
+      "severity": "warning",
+      "message": "没有或不足 2 个 QC 样本：无法计算 QC 样本 CV 与进样漂移，数据稳定性未评估。"
+    },
+    {
+      "code": "W_NO_INJECTION_ORDER",
+      "severity": "warning",
+      "message": "缺少 injection_order 或样本不足 3 个：未评估进样顺序漂移。"
+    },
+    {
+      "code": "W_NO_RATIOS",
+      "severity": "info",
+      "message": "未提供 --ratios：比值家族未运行。"
+    },
+    {
+      "code": "W_NO_PATHWAYS",
+      "severity": "info",
+      "message": "未提供 --pathways：通路富集未运行。"
+    }
+  ],
+  "rules": "docs/METABOLOMICS_RULES.md"
+}

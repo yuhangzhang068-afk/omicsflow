@@ -1,0 +1,82 @@
+# Page index order. Match an identifying heading fragment and an optional historical figure ID.
+- name: 10X 单细胞
+  url: https://cn.novogene.com/novo/10xdxbzlz_jgzs_210.html
+  modality: scrna
+  dataset: sc_pbmc3k
+  rows:
+    - [UMAP, [SC07, SC33], umap_by_cluster]
+    - [tSNE, [SC08], tsne_by_cluster]
+    - [Violin, [SC15], markers_violin_top]
+    - [tSNE/UMAP, [SC14, SC16], null]
+    - [细胞群, [SC11, SC41], umap_by_celltype]
+    - [拟时, [SC21, SC46, SC47], pseudotime_umap]
+    - [通讯, [SC22], ccc_network_graph]
+    - [PySCENIC, [SC24, SC52, SC54], null]
+    - [受配体, [SC23], ccc_top_pairs_dotplot]
+- name: Visium FFPE
+  url: https://cn.novogene.com/novo/10xvisiumffpe_jgzs_380.html
+  modality: spatial
+  dataset: sp_mouse_brain
+  rows:
+    - [聚类, [SP04, SP06, SP33], domain_spatial_map_a]
+    - [高变, [SP03, SP30], norm_hvg_rank_curve]
+    - [差异表达, [SP07], marker_domain_heatmap]
+    - [空间位置, [SP08, SP49], marker_top_spatial_grid]
+    - [富集, [SP09, SP41, SP42], null]
+    - [spot, [SP10], spot_annotation_map]
+    - [轨迹, [SP11], trajectory_spatial_map]
+    - [受配体, [SP12, SP43], lr_dotplot_domains]
+    - [拷贝数, [SP13], cnv_window_heatmap]
+    - [肿瘤特征, [SP14], tumor_signature_spatial_grid]
+- name: 非靶向代谢组
+  url: https://cn.novogene.com/novo/fbxdx_jgzs_271.html
+  modality: metabolomics
+  dataset: metabolomics_nutrimouse
+  rows:
+    - &pie [饼状图, [ME06], null]
+    - &pca [PCA, [ME04], pca_scores_2d]
+    - &pls [PLS-DA, [ME07], plsda_scores_2d]
+    - &vol [火山, [ME10], volcano_q_vip]
+    - &stick [火柴杆, [ME11], null]
+    - &box [箱线, [ME12], boxplot_top12]
+    - &violin [小提琴, [ME13], violin_top10]
+    - &km [K-Means, [ME15], kmeans_centers_k3]
+    - &corr [相关性分析, [ME16], correlation_pearson_heatmap]
+    - &chord [和弦, [ME17], correlation_chord]
+    - &z [Z-score, [ME18], null]
+    - [层次聚类, [ME19], heatmap_all]
+    - [通路富集, [ME20], null]
+    - &net [调控网络, [ME22], null]
+    - &gsea [GSEA, [ME23], null]
+    - &roc [ROC, [ME24], roc_curves]
+    - [阶段特异性, [ME25], stage_specific_heatmap]
+    - [WGCNA, [ME26], null]
+    - [转录, [ME27], null]
+    - [CCA, [ME28], null]
+    - [微生物, [ME29], null]
+    - [互作网络, [ME30], null]
+    - [pathway, [ME31], null]
+- name: 类靶向代谢组
+  url: https://www.novogene.cn/novo/lbxdx_jgzs_274.html
+  modality: metabolomics
+  dataset: metabolomics_nutrimouse
+  rows:
+    - *pie
+    - [HMDB, [ME40], null]
+    - *pca
+    - *pls
+    - *vol
+    - *stick
+    - [Venn, [ME32], null]
+    - *box
+    - *violin
+    - [总差异, [ME33], heatmap_significant]
+    - [聚类热图分析, [ME19], heatmap_all]
+    - *km
+    - *corr
+    - *chord
+    - *z
+    - [KEGG气泡, [ME20], null]
+    - *net
+    - *gsea
+    - *roc

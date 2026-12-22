@@ -1,0 +1,8 @@
+# borrow smoke: string
+date: 2026-12-19
+env: python
+cmd: .venv/bin/python -c "import gzip, hashlib, pathlib; p=pathlib.Path('.cache/genesets/string_mouse_v12.0_ppi.tsv.gz'); b=p.read_bytes(); lines=gzip.decompress(b).decode('utf-8').splitlines(); print('STRING v12.0 mouse cache sha256', hashlib.sha256(b).hexdigest()[:16], 'bytes', len(b), 'edges', len(lines)-1, 'header', lines[0], 'first', lines[1])"
+exit_code: 0
+elapsed_s: 0.04
+--- output ---
+STRING v12.0 mouse cache sha256 783ba2bcbc944102 bytes 980158 edges 201860 header gene_a	gene_b	score first 0610009B22Rik	Map11	765

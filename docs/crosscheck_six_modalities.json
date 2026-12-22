@@ -1,0 +1,108 @@
+{
+  "schema": "omicsflow.crosscheck_six/1",
+  "date": "2026-12-18",
+  "crosscheck_root_commit": "93fec03",
+  "all_pass": true,
+  "items": [
+    {
+      "dataset": "amplicon_dietswap",
+      "modality": "16s_amplicon",
+      "pack": "demo_ready/amplicon_dietswap/delivery/0.SupFile/crosscheck_pack",
+      "status": "pass",
+      "seconds": 0.62,
+      "summary": {
+        "total": 34,
+        "verified": 34,
+        "refuted": 0,
+        "unverifiable": 0,
+        "invalid": 0,
+        "invalidated": 0,
+        "observed": 0,
+        "partial": 0,
+        "needs_review": 0
+      },
+      "exit_code": 0,
+      "stdout_tail": "ERIFIED\n✓ C026 text_number VERIFIED\n✓ C027 csv_cell VERIFIED\n✓ C028 text_number VERIFIED\n✓ C029 csv_cell VERIFIED\n✓ C030 text_number VERIFIED\n✓ C031 csv_cell VERIFIED\n✓ C032 text_number VERIFIED\n✓ C033 file_hash VERIFIED\n✓ C034 file_hash VERIFIED\n34/34 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID\n"
+    },
+    {
+      "dataset": "metabolomics_nutrimouse",
+      "modality": "metabolomics",
+      "pack": "demo_ready/metabolomics_nutrimouse/delivery/0.SupFile/crosscheck_pack",
+      "status": "pass",
+      "seconds": 0.68,
+      "summary": {
+        "total": 43,
+        "verified": 43,
+        "refuted": 0,
+        "unverifiable": 0,
+        "invalid": 0,
+        "invalidated": 0,
+        "observed": 0,
+        "partial": 0,
+        "needs_review": 0
+      },
+      "exit_code": 0,
+      "stdout_tail": " VERIFIED\n✓ C035 csv_cell VERIFIED\n✓ C036 text_number VERIFIED\n✓ C037 csv_cell VERIFIED\n✓ C038 text_number VERIFIED\n✓ C039 csv_cell VERIFIED\n✓ C040 text_number VERIFIED\n✓ C041 file_hash VERIFIED\n✓ C042 file_hash VERIFIED\n✓ C043 file_hash VERIFIED\n43/43 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID\n"
+    },
+    {
+      "dataset": "rnaseq_o19",
+      "modality": "bulk_rnaseq",
+      "pack": "demo_ready/rnaseq_o19/delivery/0.SupFile/crosscheck_pack",
+      "status": "pass",
+      "seconds": 4.65,
+      "summary": {
+        "total": 24,
+        "verified": 24,
+        "refuted": 0,
+        "unverifiable": 0,
+        "invalid": 0,
+        "invalidated": 0,
+        "observed": 0,
+        "partial": 0,
+        "needs_review": 0
+      },
+      "exit_code": 0,
+      "stdout_tail": "RIFIED\n✓ C016 text_number VERIFIED\n✓ C017 csv_cell VERIFIED\n✓ C018 text_number VERIFIED\n✓ C019 csv_cell VERIFIED\n✓ C020 text_number VERIFIED\n✓ C021 csv_cell VERIFIED\n✓ C022 text_number VERIFIED\n✓ C023 csv_cell VERIFIED\n✓ C024 text_number VERIFIED\n24/24 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID\n"
+    },
+    {
+      "dataset": "scrna_pbmc3k",
+      "modality": "scrna",
+      "pack": "demo_ready/scrna_pbmc3k/delivery/98.SupFile/crosscheck_pack",
+      "status": "pass",
+      "seconds": 0.2,
+      "summary": {
+        "total": 99,
+        "verified": 99,
+        "refuted": 0,
+        "unverifiable": 0,
+        "invalid": 0,
+        "invalidated": 0,
+        "observed": 0,
+        "partial": 0,
+        "needs_review": 0
+      },
+      "exit_code": 0,
+      "stdout_tail": "r VERIFIED\n✓ C091 csv_cell VERIFIED\n✓ C092 text_number VERIFIED\n✓ C093 csv_cell VERIFIED\n✓ C094 text_number VERIFIED\n✓ C095 file_hash VERIFIED\n✓ C096 file_hash VERIFIED\n✓ C097 file_hash VERIFIED\n✓ C098 file_hash VERIFIED\n✓ C099 file_hash VERIFIED\n99/99 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID\n"
+    },
+    {
+      "dataset": "spatial_dlpfc",
+      "modality": "spatial",
+      "pack": "demo_ready/spatial_dlpfc/delivery/98.SupFile/crosscheck_pack",
+      "status": "pass",
+      "seconds": 0.17,
+      "summary": {
+        "total": 32,
+        "verified": 32,
+        "refuted": 0,
+        "unverifiable": 0,
+        "invalid": 0,
+        "invalidated": 0,
+        "observed": 0,
+        "partial": 0,
+        "needs_review": 0
+      },
+      "exit_code": 0,
+      "stdout_tail": "RIFIED\n✓ C024 text_number VERIFIED\n✓ C025 csv_cell VERIFIED\n✓ C026 text_number VERIFIED\n✓ C027 csv_cell VERIFIED\n✓ C028 text_number VERIFIED\n✓ C029 csv_cell VERIFIED\n✓ C030 text_number VERIFIED\n✓ C031 csv_cell VERIFIED\n✓ C032 text_number VERIFIED\n32/32 VERIFIED, 0 REFUTED, 0 UNVERIFIABLE, 0 INVALID\n"
+    }
+  ]
+}

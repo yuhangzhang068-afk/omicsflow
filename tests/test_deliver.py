@@ -89,17 +89,56 @@ class DeliverEngineOutputTest(unittest.TestCase):
             self.assertIn("alpha = 0.1", readme)
             self.assertIn("标准列", readme)
 
-    def test_tree_is_one_static_file(self):
+    def test_tree_is_one_offline_browser(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             package = tmp_path / "package"
             deliver(package, differential=_fake_engine_dir(tmp_path))
             tree = (package / "result_tree.html").read_text(encoding="utf-8")
-            self.assertIn("<details", tree)
-            self.assertNotIn("<script", tree)
+            readme = (package / "00.ReadMe.html").read_text(encoding="utf-8")
+            # static, self-contained: no external script/link/CDN/URL
+            self.assertNotIn("<script src", tree)
+            self.assertNotIn("<link ", tree)
             self.assertNotIn("http://", tree)
             self.assertNotIn("https://", tree)
-            self.assertIn('href="4.Differential/differential/c1.tsv"', tree)
+            # inventory snapshots the real files on disk
+            self.assertIn("4.Differential/differential/c1.tsv", tree)
+            self.assertIn("4.Differential/plots/pca.png", tree)
+            # both entry points carry the same offline browser
+            self.assertEqual(tree, readme)
+            # inline inventory JSON present
+            self.assertIn('id="inventory"', tree)
+
+    def test_browser_excludes_itself_and_lists_real_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            package = tmp_path / "package"
+            deliver(package, differential=_fake_engine_dir(tmp_path))
+            tree = (package / "result_tree.html").read_text(encoding="utf-8")
+            for self_file in ("00.ReadMe.html", "result_tree.html", "MD5.txt", "delivery.json"):
+                self.assertNotIn(f'"{self_file}"', tree)
+            self.assertIn("c1.tsv", tree)
+
+    def test_browser_embeds_figures_and_resolves_png_alias(self):
+        import json as _json
+        import re as _re
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp) / "pkg"
+            (package / "figures").mkdir(parents=True)
+            (package / "figures" / "f1.png").write_bytes(b"\x89PNG\r\n")
+            figs = [{"id": "f1", "file_png": "figures/f1.png", "title_zh": "图一",
+                     "title_en": "Fig 1", "caption_zh": "c", "caption_en": "c",
+                     "how_to_read_zh": "h", "how_to_read_en": "h"}]
+            from omicsflow.deliver import render_delivery_browser
+            render_delivery_browser(package, title="t", figures=figs)
+            tree = (package / "result_tree.html").read_text(encoding="utf-8")
+            inv = _json.loads(_re.search(r'id="inventory"[^>]*>(.*?)</script>', tree, _re.S).group(1))
+            self.assertEqual(inv["figures"][0]["path"], "figures/f1.png")
+            self.assertEqual(inv["stats"]["figures"], 1)
+            self.assertIn("figures/f1.png", tree)
+            self.assertNotIn("http://", tree)
+            self.assertNotIn("https://", tree)
+            self.assertNotIn("<script src", tree)
 
     def test_inputs_land_in_supfile(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -1,0 +1,8 @@
+# borrow smoke: vite
+date: 2026-12-18
+env: web
+cmd: sh -c ./node_modules/.bin/vite --version
+exit_code: 0
+elapsed_s: 0.21
+--- output ---
+vite/5.4.21 darwin-arm64 node-v22.23.2

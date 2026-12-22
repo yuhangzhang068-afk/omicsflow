@@ -1,0 +1,15 @@
+# borrow smoke: agent-crosscheck
+date: 2026-12-18
+env: crosscheck
+cmd: sh -c PYTHONPATH=../agent-crosscheck python3 -m crosscheck --help | head -8
+exit_code: 0
+elapsed_s: 0.05
+--- output ---
+usage: crosscheck [-h] [--version] [--no-color] COMMAND ...
+
+Cross-check an AI-written analysis report against its own data.
+
+positional arguments:
+  COMMAND
+    verify              deterministic check of every claim against the pack
+                        (numbers, counts, hashes)

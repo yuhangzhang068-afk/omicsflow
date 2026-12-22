@@ -1,0 +1,8 @@
+sample	gene	transcript	chrom	pos	ref	alt	hgvs_p	variant_type	protein_position	protein_change	vaf	depth_tumor	depth_normal	expression
+sample	ATP1A1	NM_000701	1	116941338	T	C	D740D	synonymous	740		0.39	100	111	7.94979
+sample	DHX15	NM_001358	4	24556416	T	C	T338A	missense	338		0.32867132867132864	143	151	1.35204
+sample	UGT2B28	NM_053039	4	70156404	-	T	L395fs	frameshift	395		0.3488372093023256	43	41	0.0
+sample	COL12A1	NM_004370	6	75899298	T	-	I210fs	frameshift	210		0.3114754098360656	122	73	0.0
+sample	GAS1	NM_002048	9	89561162	C	T	R178H	missense	178		0.25	20	26	0.0
+sample	PDE6H	NM_006205	12	15132141	G	T	G55W	missense	55		0.12345679012345678	81	47	3.40839
+sample	SLCO1C1	NM_001145944	12	20876048	-	G	L231fs	frameshift	231		0.1134020618556701	97	57	8.6079

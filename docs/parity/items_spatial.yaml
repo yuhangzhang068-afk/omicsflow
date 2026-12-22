@@ -1,0 +1,73 @@
+schema: omicsflow.parity.items/2
+modality: spatial
+display_name: 空间转录组
+standard: P1_omicsflow v1.0 + P1附录 3.5
+reference_design:
+  groups: 3
+  samples_per_group: 6
+  samples: 18
+  pairwise_comparisons: 3
+  clusters: 12
+measured: null
+# 注册表字段：id / level / name / implementation / outputs / multiplicity / feature_levels / value_forms / base_files
+# outputs 取值：figure / table / doc；multiplicity 取值：global / per_group / per_sample / per_comparison / per_cluster
+# value_forms 取值：absolute / relative / normalized；feature_levels 取值：基因 / 细胞类型 / 空间域 / 通路等
+# 不确定的包名标注“待核实”
+# 设计下限，待逐项绑定真实产物和独立审定。
+items:
+  - {id: SP01, level: 01.RawData, name: 原始数据与组织图像概览, implementation: Space Ranger, outputs: [figure, table], multiplicity: global, feature_levels: [spot, gene], value_forms: [absolute], base_files: 5}
+  - {id: SP02, level: 02.QC, name: Spot 质控, implementation: Scanpy/Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP03, level: 03.Normalization, name: 标准化与 HVG, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP04, level: 04.Clustering_SpatialDomains, name: 单样本聚类, implementation: Seurat/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [spot, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP05, level: 04.Clustering_SpatialDomains, name: 空间域识别, implementation: BayesSpace/SpaGCN, outputs: [figure, table], multiplicity: global, feature_levels: [spot, spatial_domain], value_forms: [normalized], base_files: 5}
+  - {id: SP06, level: 04.Clustering_SpatialDomains, name: 多样本整合 Harmony, implementation: Harmony, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [normalized], base_files: 5}
+  - {id: SP07, level: 07.Markers_Overlay, name: 差异表达热图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP08, level: 07.Markers_Overlay, name: 差异基因空间位置分布, implementation: Squidpy, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP09, level: 07.Markers_Overlay, name: 差异基因富集（GO/Reactome/WikiPathways）, implementation: clusterProfiler, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, pathway], value_forms: [relative], base_files: 5}
+  - {id: SP10, level: 07.Markers_Overlay, name: Spot 定义 SingleR+clustermole, implementation: SingleR+clustermole, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [absolute], base_files: 5}
+  - {id: SP11, level: 11.Trajectory, name: 轨迹分析, implementation: Monocle3/PAGA, outputs: [figure, table], multiplicity: global, feature_levels: [spot, gene], value_forms: [normalized], base_files: 5}
+  - {id: SP12, level: 08.LigandReceptor, name: 受配体分析, implementation: CellPhoneDB/Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SP13, level: 10.CNV, name: 拷贝数分析, implementation: inferCNV/infercnvpy, outputs: [figure, table], multiplicity: global, feature_levels: [gene, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP14, level: 10.TumorSignature, name: 肿瘤特征 GSVA, implementation: GSVA+MSigDB, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP15, level: 09.Deconvolution, name: 空间去卷积, implementation: cell2location/Tangram, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type, spot], value_forms: [relative], base_files: 5}
+  - {id: SP16, level: 05.SpatiallyVariableGenes, name: 空间可变基因, implementation: SPARK-X/Squidpy Moran, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP17, level: 06.Neighborhood_CoOccurrence, name: 邻域富集与共定位, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type, cluster], value_forms: [relative], base_files: 5}
+  - {id: SP18, level: 06.Neighborhood_CoOccurrence, name: 空间受配体互作, implementation: Squidpy ligrec, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP19, level: 01.RawData, name: 组织形态与切片整合, implementation: Squidpy+OpenCV, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP20, level: 07.Markers_Overlay, name: Top 基因空间表达图, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [gene, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP21, level: 06.Neighborhood_CoOccurrence, name: 空间共表达网络, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP22, level: 04.Clustering_SpatialDomains, name: 组织区域与层次分析, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [spatial_domain], value_forms: [relative], base_files: 5}
+  - {id: SP23, level: 02.QC, name: 切片质量与组织覆盖, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP24, level: 05.SpatiallyVariableGenes, name: 空间自相关统计表, implementation: Squidpy Moran, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP25, level: 04.Clustering_SpatialDomains, name: 多切片对齐与整合评估, implementation: Harmony, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [normalized], base_files: 5}
+  - {id: SP26, level: 01.RawData, name: Space Ranger 质控指标统计, implementation: Space Ranger, outputs: [figure, table], multiplicity: per_sample, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP27, level: 02.QC, name: 每 spot 基因数与 UMI 分布, implementation: Scanpy/Squidpy, outputs: [figure, table], multiplicity: per_sample, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP28, level: 02.QC, name: SpotSweeper spot QC, implementation: SpotSweeper, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP29, level: 02.QC, name: 组织图像 QC, implementation: Squidpy+OpenCV, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [absolute], base_files: 5}
+  - {id: SP30, level: 03.Normalization, name: SCT 标准化, implementation: Seurat (SCTransform), outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP31, level: 04.Clustering_SpatialDomains, name: BANKSY 聚类, implementation: BANKSY, outputs: [figure, table], multiplicity: global, feature_levels: [spot, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP32, level: 04.Clustering_SpatialDomains, name: SpaGCN 聚类, implementation: SpaGCN, outputs: [figure, table], multiplicity: global, feature_levels: [spot, spatial_domain], value_forms: [normalized], base_files: 5}
+  - {id: SP33, level: 04.Clustering_SpatialDomains, name: 空间聚类可视化, implementation: Squidpy/ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [spot, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP34, level: 05.SpatiallyVariableGenes, name: SpatialDE 空间可变基因, implementation: SpatialDE, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP35, level: 05.SpatiallyVariableGenes, name: Moran's I 空间自相关图, implementation: Squidpy Moran, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP36, level: 07.Markers_Overlay, name: 聚类 marker 鉴定, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP37, level: 09.Deconvolution, name: 去卷积 cell2location, implementation: cell2location, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type, spot], value_forms: [relative], base_files: 5}
+  - {id: SP38, level: 09.Deconvolution, name: 去卷积 RCTD, implementation: RCTD (spacexr), outputs: [figure, table], multiplicity: global, feature_levels: [cell_type, spot], value_forms: [relative], base_files: 5}
+  - {id: SP39, level: 09.Deconvolution, name: 去卷积 Tangram, implementation: Tangram, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type, spot], value_forms: [relative], base_files: 5}
+  - {id: SP40, level: 07.Markers_Overlay, name: 空间差异表达, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP41, level: 07.Markers_Overlay, name: 差异基因 KEGG 富集, implementation: clusterProfiler, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: SP42, level: 07.Markers_Overlay, name: 差异基因 Reactome 富集, implementation: ReactomePA/clusterProfiler, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, reactome_pathway], value_forms: [relative], base_files: 5}
+  - {id: SP43, level: 08.LigandReceptor, name: 受配体 CellPhoneDB, implementation: CellPhoneDB, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP44, level: 08.LigandReceptor, name: 受配体 COMMOT, implementation: COMMOT, outputs: [figure, table], multiplicity: global, feature_levels: [gene, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP45, level: 04.Clustering_SpatialDomains, name: 多切片整合 Scanorama, implementation: Scanorama, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [normalized], base_files: 5}
+  - {id: SP46, level: 04.Clustering_SpatialDomains, name: 多切片整合 UMAP, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [spot], value_forms: [normalized], base_files: 5}
+  - {id: SP47, level: 04.Clustering_SpatialDomains, name: 空间区域比例统计, implementation: Squidpy/ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [spatial_domain], value_forms: [relative], base_files: 5}
+  - {id: SP48, level: 04.Clustering_SpatialDomains, name: 空间聚类分辨率扫描, implementation: Seurat/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [cluster], value_forms: [normalized], base_files: 5}
+  - {id: SP49, level: 07.Markers_Overlay, name: 图像表达叠加图, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [gene, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP50, level: 06.Neighborhood_CoOccurrence, name: 空间距离表达衰减, implementation: Squidpy, outputs: [figure, table], multiplicity: global, feature_levels: [gene, spot], value_forms: [normalized], base_files: 5}
+  - {id: SP51, level: 06.Neighborhood_CoOccurrence, name: 微环境互作评分, implementation: Squidpy/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [spot, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SP52, level: 09.Deconvolution, name: 空间分析结果导出表, implementation: Squidpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [spot, gene], value_forms: [normalized], base_files: 5}
+  - {id: SP53, level: 03.Normalization, name: 空间数据标准化统计表, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [absolute, normalized], base_files: 5}
+  - {id: SP54, level: 12.Report, name: 空间转录组分析报告, implementation: Squidpy/rmarkdown, outputs: [doc, figure, table], multiplicity: global, feature_levels: [spot, gene], value_forms: [normalized], base_files: 6}
+  - {id: SP55, level: 05.SpatiallyVariableGenes, name: 空间自相关图, implementation: Squidpy Moran, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SP56, level: 04.Clustering_SpatialDomains, name: 空间差异区域分析, implementation: Squidpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [spatial_domain], value_forms: [normalized], base_files: 5}

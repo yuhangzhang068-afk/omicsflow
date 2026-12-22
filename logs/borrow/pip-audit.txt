@@ -1,0 +1,8 @@
+# borrow smoke: pip-audit
+date: 2026-12-18
+env: root
+cmd: sh -c uvx --from pip-audit pip-audit --version
+exit_code: 0
+elapsed_s: 0.49
+--- output ---
+pip-audit 2.10.1

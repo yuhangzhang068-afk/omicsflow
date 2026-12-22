@@ -20,6 +20,7 @@ report, not a copy of it.
 """
 
 from __future__ import annotations
+from .errors import OmicsFlowError, Severity
 
 import csv
 import hashlib
@@ -38,8 +39,12 @@ DIFFERENTIAL_CSV = "data/differential.csv"
 HEADER_LINES = 3  # title, blank line, one-line provenance note
 
 
-class ClaimsPackError(RuntimeError):
+class ClaimsPackError(OmicsFlowError, RuntimeError):
     """Raised when the package does not contain what a claims pack needs."""
+
+    code = "E_CLAIMS_PACK"
+    severity = Severity.NEEDS_HUMAN
+    hint = "检查交付包里的差异表/富集表是否完整"
 
 
 def _write_csv(path: Path, header: list[str], rows: list[list[str]]) -> None:
@@ -84,21 +89,36 @@ class _Book:
         return len(self.lines)
 
     def claim(self, kind: str, ctype: str, text: str, line: int, params: dict,
-              direction: str | None = None) -> str:
+              direction: str | None = None, *, unit: str = "", comparison: dict | None = None,
+              statistic: str = "value", design: str = "observational",
+              display: dict | None = None) -> str:
         cid = f"C{len(self.claims) + 1:03d}"
         item = {"id": cid, "kind": kind, "type": ctype, "text": text,
-                "locator": f"report.md#L{line}", "params": params}
-        if direction is not None:
-            item["asserts_direction"] = direction
+                "locator": f"report.md#L{line}", "params": params,
+                "comparison": comparison, "unit": unit, "asserts_direction": direction,
+                "statistic": statistic, "design": design}
+        if display is not None:
+            item["display"] = display
         self.claims.append(item)
         return cid
 
-    def sentence(self, sentence: str, data: dict, quote: str, value) -> None:
-        """One sentence, two claims: one against the data, one against the text."""
+    def sentence(self, sentence: str, data: dict, quote: str, value, *,
+                 unit: str = "", comparison: dict | None = None,
+                 statistic: str = "value", text_statistic: str | None = None,
+                 design: str = "observational", display: dict | None = None) -> None:
+        """One sentence, two claims: one against the data, one against the text.
+
+        ``text_statistic`` lets a ``csv_shape`` data claim pair with a ``count`` text claim,
+        because crosscheck requires the statistic dimension to be compatible with the primitive.
+        """
         line = self.line(sentence)
-        self.claim(data["kind"], data["type"], data["text"], line, data["params"], data.get("direction"))
+        self.claim(data["kind"], data["type"], data["text"], line, data["params"],
+                   data.get("direction"), unit=unit, comparison=comparison,
+                   statistic=statistic, design=design, display=display)
         self.claim("text_number", "numeric", sentence, line,
-                   {"file": "report.md", "quote": quote, "value": value, "tol": 0})
+                   {"file": "report.md", "quote": quote, "value": value, "tol": 0},
+                   direction=data.get("direction"), unit=unit, comparison=comparison,
+                   statistic=text_statistic or statistic, design=design, display=display)
 
 
 def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
@@ -143,14 +163,15 @@ def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
         f"覆盖对比 {contrast['id']}（{contrast['target']} vs {contrast['reference']}）。")
     for relative in (SAMPLES_CSV, DIFFERENTIAL_CSV):
         book.claim("file_hash", "hash", f"{relative} 的 sha256 与清单一致", intro,
-                   {"file": relative, "sha256": _sha256(pack / relative)})
+                   {"file": relative, "sha256": _sha256(pack / relative)},
+                   unit="", comparison=None, statistic="hash", design="observational")
 
     n_samples = int(context["n_samples"])
     book.sentence(
         f"共 {n_samples} 个样本。",
         {"kind": "sample_n", "type": "count", "text": f"样本表共 {n_samples} 行",
          "params": {"file": SAMPLES_CSV, "expected": n_samples}},
-        f"共 {n_samples} 个样本", n_samples)
+        f"共 {n_samples} 个样本", n_samples, unit="个", statistic="count")
 
     for level in design["levels"]:
         count = sum(1 for _, group in samples if group == str(level))
@@ -158,14 +179,15 @@ def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
             f"{level} 组 {count} 个样本。",
             {"kind": "sample_n", "type": "count", "text": f"{level} 组样本数为 {count}",
              "params": {"file": SAMPLES_CSV, "where": {"group": str(level)}, "expected": count}},
-            f"{level} 组 {count} 个样本", count)
+            f"{level} 组 {count} 个样本", count, unit="个", statistic="count")
 
     book.sentence(
         f"样本表共 {len(samples)} 行、{len(samples_header)} 列。",
         {"kind": "csv_shape", "type": "count",
          "text": f"样本表为 {len(samples)} 行 {len(samples_header)} 列",
          "params": {"file": SAMPLES_CSV, "rows": len(samples), "cols": len(samples_header)}},
-        f"样本表共 {len(samples)} 行", len(samples))
+        f"样本表共 {len(samples)} 行", len(samples), unit="", statistic="shape",
+        text_statistic="count")
 
     n_rows = int(contrast["n_rows"])
     book.sentence(
@@ -173,14 +195,15 @@ def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
         {"kind": "csv_shape", "type": "count",
          "text": f"差异结果表为 {n_rows} 行 {len(diff_header)} 列",
          "params": {"file": DIFFERENTIAL_CSV, "rows": n_rows, "cols": len(diff_header)}},
-        f"差异结果表共 {n_rows} 行", n_rows)
+        f"差异结果表共 {n_rows} 行", n_rows, unit="", statistic="shape",
+        text_statistic="count")
 
     n_significant = int(contrast["n_significant"])
     book.sentence(
         f"显著基因 {n_significant} 个（padj < {alpha}）。",
         {"kind": "sample_n", "type": "count", "text": f"显著基因数为 {n_significant}",
          "params": {"file": DIFFERENTIAL_CSV, "where": {"significant": "yes"}, "expected": n_significant}},
-        f"显著基因 {n_significant} 个", n_significant)
+        f"显著基因 {n_significant} 个", n_significant, unit="个", statistic="count")
 
     for gene in contrast["top_genes"][:TOP_N]:
         gene_id, name = str(gene["gene_id"]), str(gene["gene_name"])
@@ -193,6 +216,7 @@ def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
         except ValueError:
             continue  # nothing numeric to claim
         direction = "up" if expected > 0 else "down" if expected < 0 else None
+        decimals = len(shown.split(".", 1)[1]) if "." in shown else 0
         book.sentence(
             f"基因 {name}（{gene_id}）的 log2FoldChange 为 {shown}。",
             {"kind": "csv_cell", "type": "numeric",
@@ -200,7 +224,11 @@ def build_pack(package: str | Path, out_dir: str | Path | None = None) -> dict:
              "params": {"file": DIFFERENTIAL_CSV, "where": {"gene_id": gene_id},
                         "column": "log2FoldChange", "expected": expected, "tol": 0},
              "direction": direction},
-            f"log2FoldChange 为 {shown}", value)
+            f"log2FoldChange 为 {shown}", value, unit="",
+            comparison={"column": "group", "numerator": str(contrast["target"]),
+                        "reference": str(contrast["reference"])},
+            statistic="log2_fold_change", design="observational",
+            display={"as": "proportion", "decimals": decimals})
 
     (pack / "report.md").write_text("\n".join(book.lines) + "\n", encoding="utf-8")
     (pack / "claims.json").write_text(

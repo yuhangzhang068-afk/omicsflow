@@ -1,0 +1,8 @@
+# borrow smoke: Maaslin2
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(Maaslin2)); cat("Maaslin2", as.character(packageVersion("Maaslin2")), "\n")
+exit_code: 0
+elapsed_s: 0.49
+--- output ---
+Maaslin2 1.26.0

@@ -1,0 +1,8 @@
+# borrow smoke: pydeseq2
+date: 2026-12-18
+env: base
+cmd: .venv/bin/python -c import pydeseq2; from pydeseq2.dds import DeseqDataSet; from pydeseq2.ds import DeseqStats; print('pydeseq2', pydeseq2.__version__, DeseqDataSet.__name__, DeseqStats.__name__)
+exit_code: 0
+elapsed_s: 2.18
+--- output ---
+pydeseq2 0.7.0 DeseqDataSet DeseqStats

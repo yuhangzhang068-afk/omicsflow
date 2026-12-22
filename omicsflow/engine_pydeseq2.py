@@ -8,6 +8,9 @@ engine produced it.
 
 from __future__ import annotations
 
+import csv
+from .errors import OmicsFlowError, Severity
+
 import json
 import platform
 import time
@@ -19,23 +22,56 @@ import yaml
 
 from . import __version__
 from .inputs import design_formula
-from .plots import ma_plot, pca_plot, sample_distance_plot, top_genes_heatmap, volcano_plot
+from .plots import LFC_THRESHOLD, ma_plot, pca_plot, sample_distance_plot, top_genes_heatmap, volcano_plot
 
 STANDARD_COLUMNS = ["gene_id", "gene_name", "baseMean", "log2FoldChange", "lfcSE", "stat", "pvalue", "padj"]
 
 
-class EngineError(RuntimeError):
+class EngineError(OmicsFlowError, RuntimeError):
     """Raised when the inputs cannot be handed to PyDESeq2 as they are."""
+
+    code = "E_ENGINE"
+    severity = Severity.NEEDS_HUMAN
+    hint = "检查计数矩阵 / 样本表 / 对比定义；omicsflow validate 能提前发现大多数问题"
 
 
 # ----------------------------------------------------------------------
 # loading
 # ----------------------------------------------------------------------
+def _reject_duplicate_columns(path: str | Path, sep: str = "\t") -> None:
+    try:
+        with open(path, encoding="utf-8", newline="") as handle:
+            header = next(csv.reader(handle, delimiter=sep), [])
+    except (UnicodeDecodeError, OSError) as exc:
+        raise EngineError(f"{Path(path).name} 读取失败：{exc}") from exc
+    seen: set[str] = set()
+    duplicated: list[str] = []
+    for name in header:
+        if name in seen and name not in duplicated:
+            duplicated.append(name)
+        seen.add(name)
+    if duplicated:
+        raise EngineError(f"{Path(path).name} 列名重复：{', '.join(duplicated)}（pandas 会静默改名，必须拒绝）")
+
+
+def _read_tsv(path: str | Path, label: str) -> pd.DataFrame:
+    path = Path(path)
+    try:
+        return pd.read_csv(path, sep="\t")
+    except FileNotFoundError as exc:
+        raise EngineError(f"{label} 不存在：{path}", code="E_FILE_MISSING") from exc
+    except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeDecodeError, ValueError, OSError) as exc:
+        raise EngineError(f"{label} 读取失败（空文件/格式损坏/编码错误）：{exc}") from exc
+
+
 def load_counts(path: str | Path) -> tuple[pd.DataFrame, pd.Series]:
     """Read a gene x sample count matrix. Returns ``(counts, gene_names)``."""
-    frame = pd.read_csv(path, sep="\t")
+    frame = _read_tsv(path, "计数矩阵")
+    _reject_duplicate_columns(path)
     if frame.shape[1] < 3:
         raise EngineError(f"{Path(path).name} 至少需要基因 ID 列、基因名列和 1 个样本列")
+    if frame.shape[0] == 0:
+        raise EngineError(f"{Path(path).name} 没有基因行")
     id_column = "gene_id" if "gene_id" in frame.columns else frame.columns[0]
     name_column = "gene_name" if "gene_name" in frame.columns else None
     frame = frame.set_index(id_column)
@@ -49,15 +85,32 @@ def load_counts(path: str | Path) -> tuple[pd.DataFrame, pd.Series]:
     else:
         names = pd.Series(frame.index, index=frame.index, name="gene_name")
         counts = frame
-    counts = counts.apply(pd.to_numeric, errors="raise")
+    if counts.shape[1] == 0:
+        raise EngineError(f"{Path(path).name} 没有样本列")
+    try:
+        counts = counts.apply(pd.to_numeric, errors="raise")
+    except (ValueError, TypeError) as exc:
+        raise EngineError(f"{Path(path).name} 含非数值计数：{exc}") from exc
+    values = counts.to_numpy(dtype=float)
+    if not np.isfinite(values).all():
+        raise EngineError(f"{Path(path).name} 含 NaN 或无穷值")
+    if (values < 0).any():
+        raise EngineError(f"{Path(path).name} 含负计数")
     return counts, names
 
 
 def load_observations(path: str | Path) -> pd.DataFrame:
     """Read ``observations.tsv`` and index it by sample ID (first column named ``sample``)."""
-    frame = pd.read_csv(path, sep="\t")
+    frame = _read_tsv(path, "样本表")
+    _reject_duplicate_columns(path)
+    if frame.shape[1] < 1:
+        raise EngineError("observations.tsv 至少需要一列")
+    if frame.shape[0] == 0:
+        raise EngineError("observations.tsv 没有样本行")
     id_column = "sample" if "sample" in frame.columns else frame.columns[0]
     frame = frame.set_index(id_column)
+    if frame.index.isna().any():
+        raise EngineError("observations.tsv 含空样本 ID")
     frame.index = frame.index.astype(str)
     if frame.index.duplicated().any():
         raise EngineError("observations.tsv 里样本 ID 重复（应已在输入层去重）")
@@ -66,21 +119,43 @@ def load_observations(path: str | Path) -> pd.DataFrame:
 
 def load_contrasts(path: str | Path) -> list[dict]:
     """Read a contrasts file in the nf-core/differentialabundance shape."""
-    data = yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+    path = Path(path)
+    try:
+        text = path.read_text(encoding="utf-8")
+    except FileNotFoundError as exc:
+        raise EngineError(f"对比文件不存在：{path}", code="E_FILE_MISSING") from exc
+    except (UnicodeDecodeError, OSError) as exc:
+        raise EngineError(f"对比文件读取失败：{exc}") from exc
+    try:
+        data = yaml.safe_load(text) or {}
+    except yaml.YAMLError as exc:
+        raise EngineError(f"对比文件不是合法 YAML：{exc}") from exc
     contrasts = data.get("contrasts") if isinstance(data, dict) else data
     if not contrasts:
-        raise EngineError(f"{Path(path).name} 里没有 contrasts")
+        raise EngineError(f"{path.name} 里没有 contrasts")
+    if not isinstance(contrasts, list):
+        raise EngineError(f"{path.name} 里 contrasts 必须是列表")
     parsed = []
     for entry in contrasts:
+        if not isinstance(entry, dict):
+            raise EngineError(f"对比条目必须是对象，收到：{type(entry).__name__}")
         comparison = entry.get("comparison")
-        if not (isinstance(comparison, list) and len(comparison) == 3):
+        if not (isinstance(comparison, list) and len(comparison) == 3
+                and all(isinstance(x, (str, int, float)) and not isinstance(x, bool) for x in comparison)):
             raise EngineError(f"对比 {entry.get('id')} 的 comparison 必须是 [variable, reference, target]")
+        blocking = entry.get("blocking_factors", [])
+        if blocking is None:
+            blocking = []
+        if isinstance(blocking, str):
+            blocking = [blocking]
+        if not isinstance(blocking, list):
+            raise EngineError(f"对比 {entry.get('id')} 的 blocking_factors 必须是列表")
         parsed.append({
             "id": str(entry.get("id") or f"{comparison[0]}_{comparison[1]}_{comparison[2]}"),
             "variable": str(comparison[0]),
             "reference": str(comparison[1]),
             "target": str(comparison[2]),
-            "blocking_factors": [str(b) for b in entry.get("blocking_factors", [])],
+            "blocking_factors": [str(b) for b in blocking],
         })
     return parsed
 
@@ -103,8 +178,13 @@ def _standardise(results: pd.DataFrame, names: pd.Series) -> pd.DataFrame:
 
 def run_differential(counts_path: str | Path, observations_path: str | Path, contrasts_path: str | Path,
                      outdir: str | Path, alpha: float = 0.1, n_cpus: int = 4,
-                     quiet: bool = True, round_counts: bool = True) -> dict:
-    """Run PyDESeq2 for every contrast and write the standard outputs into ``outdir``."""
+                     quiet: bool = True, round_counts: bool = True,
+                     reproducible: bool = False) -> dict:
+    """Run PyDESeq2 for every contrast and write the standard outputs into ``outdir``.
+
+    ``reproducible=True`` (used by ``omicsflow project run``) writes ``0.0`` for every timing
+    field so that two runs with the same inputs produce byte-identical ``engine.json``.
+    """
     from pydeseq2.dds import DeseqDataSet
     from pydeseq2.ds import DeseqStats
     import pydeseq2
@@ -142,7 +222,7 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
     for column in metadata.columns:
         metadata[column] = metadata[column].astype(str)
     sample_counts = counts.T  # samples x genes
-    timings["load"] = round(time.time() - started, 2)
+    timings["load"] = 0.0 if reproducible else round(time.time() - started, 2)
 
     # ---- fit one model per distinct design --------------------------
     fitted: dict[str, object] = {}
@@ -163,7 +243,7 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
                            refit_cooks=True, n_cpus=n_cpus, quiet=quiet)
         dds.deseq2()
         fitted[formula] = dds
-    timings["fit"] = round(time.time() - fit_started, 2)
+    timings["fit"] = 0.0 if reproducible else round(time.time() - fit_started, 2)
 
     # ---- statistics, standard tables, per-contrast figures ----------
     stats_started = time.time()
@@ -196,10 +276,12 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
         table.to_csv(path, sep="\t", index=False)
 
         significant = table["padj"].fillna(1.0) < alpha
+        fc_pass = table["log2FoldChange"].fillna(0.0).abs() >= LFC_THRESHOLD
         title = f"{contrast['target']} vs {contrast['reference']}"
         volcano = volcano_plot(table, outdir / "plots" / f"{contrast['id']}_volcano.png",
-                               alpha=alpha, title=title)
-        ma = ma_plot(table, outdir / "plots" / f"{contrast['id']}_ma.png", alpha=alpha, title=title)
+                               alpha=alpha, lfc_threshold=LFC_THRESHOLD, title=title)
+        ma = ma_plot(table, outdir / "plots" / f"{contrast['id']}_ma.png", alpha=alpha,
+                     lfc_threshold=LFC_THRESHOLD, title=title)
         heatmap = top_genes_heatmap(
             vst.T, table, groups, outdir / "plots" / f"{contrast['id']}_top_genes_heatmap.png",
             level_order=[contrast["reference"], contrast["target"]], title=title)
@@ -209,15 +291,18 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
             "n_significant": int(significant.sum()),
             "n_up": int((significant & (table["log2FoldChange"] > 0)).sum()),
             "n_down": int((significant & (table["log2FoldChange"] < 0)).sum()),
+            "n_both_thresholds": int((significant & fc_pass).sum()),
+            "n_up_both": int((significant & fc_pass & (table["log2FoldChange"] > 0)).sum()),
+            "n_down_both": int((significant & fc_pass & (table["log2FoldChange"] < 0)).sum()),
             "n_tested": int(table["padj"].notna().sum()),
             "table": f"differential/{contrast['id']}.tsv",
             "volcano": volcano.replace(str(outdir) + "/", ""),
             "ma": ma.replace(str(outdir) + "/", ""),
             "heatmap": heatmap.replace(str(outdir) + "/", "") if heatmap else None,
-            "seconds": round(time.time() - contrast_started, 2),
+            "seconds": 0.0 if reproducible else round(time.time() - contrast_started, 2),
         })
-    timings["stats_and_plots"] = round(time.time() - stats_started, 2)
-    timings["total"] = round(time.time() - started, 2)
+    timings["stats_and_plots"] = 0.0 if reproducible else round(time.time() - stats_started, 2)
+    timings["total"] = 0.0 if reproducible else round(time.time() - started, 2)
 
     info = {
         "engine": "pydeseq2",
@@ -225,6 +310,7 @@ def run_differential(counts_path: str | Path, observations_path: str | Path, con
         "omicsflow_version": __version__,
         "python": platform.python_version(),
         "alpha": alpha,
+        "lfc_threshold": LFC_THRESHOLD,
         "counts_rounded": non_integer > 0,
         "non_integer_cells": non_integer,
         "n_genes": int(counts.shape[0]),

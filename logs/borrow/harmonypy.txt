@@ -1,0 +1,10 @@
+# borrow smoke: harmonypy
+date: 2026-12-18
+env: sc
+cmd: .venv-sc/bin/python -c import numpy as np, pandas as pd, harmonypy as hm
+X=np.random.default_rng(0).normal(size=(40,5)); meta=pd.DataFrame({'batch':['a']*20+['b']*20})
+res=hm.run_harmony(X, meta, 'batch', verbose=False); print('harmony Z', res.Z_corr.shape)
+exit_code: 0
+elapsed_s: 0.34
+--- output ---
+harmony Z (40, 5)

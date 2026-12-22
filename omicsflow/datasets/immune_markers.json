@@ -1,0 +1,121 @@
+{
+  "schema": "omicsflow.immunecell_markers/1",
+  "name": "OmicsFlow immune cell marker panels",
+  "version": "1.0.0",
+  "description": "Curated canonical immune-lineage marker panels for relative marker-based immune scoring (ssGSEA) of human and mouse bulk RNA-seq. Symbols are matched case-insensitively (human UPPER-CASE vs mouse Title-case) and a small ortholog alias table handles common human/mouse symbol differences.",
+  "license": "Factual, manually curated gene-symbol lists authored for OmicsFlow from the cited peer-reviewed literature. The lists contain gene symbols only; no third-party restricted signature matrix or data file is copied. Redistributable with attribution to the cited sources.",
+  "cibersort": {
+    "enabled": false,
+    "included": false,
+    "note": "CIBERSORT is disabled by default and is not implemented. The restricted CIBERSORT LM22 signature matrix is intentionally NOT included in this repository; marker-based scores are relative enrichment scores, not absolute cell fractions."
+  },
+  "ortholog_aliases": {
+    "CD8B": ["CD8B1"],
+    "FCGR3A": ["FCGR3"],
+    "LYZ": ["LYZ2", "LYZ1"]
+  },
+  "panels": [
+    {
+      "id": "CD8_T_cells",
+      "label": "CD8+ T cells",
+      "markers": ["CD8A", "CD8B", "CD3D", "CD3E", "CD3G"],
+      "source": "Canonical cytotoxic T-cell lineage markers; Bindea et al. 2013 Immunity 39:1-10; Newman et al. 2015 Nat Methods 12:453-457 (marker-based deconvolution concept).",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "CD4_T_cells",
+      "label": "CD4+ T cells",
+      "markers": ["CD4", "CD3D", "CD3E", "IL7R", "CD40LG", "ICOS"],
+      "source": "Canonical helper T-cell markers; Bindea et al. 2013 Immunity 39:1-10; Zhu et al. 2010 Annu Rev Immunol 28:445-489.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Tregs",
+      "label": "Regulatory T cells",
+      "markers": ["FOXP3", "IL2RA", "CTLA4", "IKZF2", "TIGIT", "TNFRSF4"],
+      "source": "Treg markers; Sakaguchi et al. 2008 Cell 133:775-787; Wing et al. 2019 Immunity 50:287-301.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "NK_cells",
+      "label": "NK cells",
+      "markers": ["KLRD1", "KLRF1", "NCAM1", "NCR1", "GZMB", "PRF1", "NKG7"],
+      "source": "NK-cell cytotoxic lineage markers; Vivier et al. 2011 Science 331:44-49; Bindea et al. 2013 Immunity 39:1-10.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "B_cells",
+      "label": "B cells",
+      "markers": ["CD19", "MS4A1", "CD79A", "CD79B", "PAX5", "BANK1"],
+      "source": "Pan-B-cell lineage markers; LeBien & Tedder 2008 Blood 112:1570-1580; Bindea et al. 2013 Immunity 39:1-10.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Plasma_cells",
+      "label": "Plasma cells",
+      "markers": ["MZB1", "JCHAIN", "SDC1", "TNFRSF17", "DERL3", "XBP1"],
+      "source": "Plasma-cell differentiation and secretory markers; Shapiro-Shelef & Calame 2005 Nat Rev Immunol 5:230-242; Tellier et al. 2014 Nat Immunol 15:777-785.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Monocytes",
+      "label": "Monocytes",
+      "markers": ["CD14", "LYZ", "S100A8", "S100A9", "CSF1R", "FCGR3A"],
+      "source": "Classical/non-classical monocyte markers; Ziegler-Heitbrock et al. 2010 Blood 116:e74-e80; Auffray et al. 2009 Annu Rev Immunol 27:669-692.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Macrophages",
+      "label": "Macrophages",
+      "markers": ["CD68", "CD163", "MRC1", "MSR1", "C1QA", "C1QB"],
+      "source": "Macrophage lineage and polarization markers; Gordon & Taylor 2005 Nat Rev Immunol 5:953-964; Bindea et al. 2013 Immunity 39:1-10.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Dendritic_cells",
+      "label": "Dendritic cells",
+      "markers": ["ITGAX", "CD1C", "CLEC9A", "LILRA4", "IRF8", "CD83"],
+      "source": "Conventional and plasmacytoid dendritic-cell markers; Shortman & Naik 2007 Nat Rev Immunol 7:19-30; Villani et al. 2017 Science 356:eaah4573.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Neutrophils",
+      "label": "Neutrophils",
+      "markers": ["FCGR3B", "S100A8", "S100A9", "CSF3R", "CXCR2", "CEACAM8"],
+      "source": "Neutrophil granule and receptor markers; Borregaard et al. 2013 Immunity 39:828-831; Ley et al. 2007 Nat Rev Immunol 7:678-689.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Mast_cells",
+      "label": "Mast cells",
+      "markers": ["TPSAB1", "TPSB2", "CPA3", "MS4A2", "KIT", "HDC"],
+      "source": "Mast-cell protease and receptor markers; Metcalfe et al. 1997 Physiol Rev 77:1033-1079; Dwyer et al. 2016 J Proteomics 143:115-123.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    },
+    {
+      "id": "Eosinophils",
+      "label": "Eosinophils",
+      "markers": ["SIGLEC8", "PRG2", "CCR3", "EPX", "IL5RA", "CLC"],
+      "source": "Eosinophil granule and receptor markers; Rothenberg & Hogan 2006 Annu Rev Immunol 24:147-174; Rosenberg et al. 2013 Annu Rev Immunol 31:635-665.",
+      "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+    }
+  ],
+  "checkpoints": {
+    "label": "Immune checkpoint genes",
+    "markers": ["PDCD1", "CD274", "PDCD1LG2", "CTLA4", "LAG3", "HAVCR2", "TIGIT", "TOX", "BTLA", "CD80", "CD86", "IDO1"],
+    "aliases": {
+      "PDCD1": ["PD1", "CD279"],
+      "CD274": ["PDL1", "B7H1"],
+      "PDCD1LG2": ["PDL2", "B7DC"],
+      "CTLA4": ["CD152"],
+      "LAG3": ["CD223"],
+      "HAVCR2": ["TIM3", "TIMD3"],
+      "TIGIT": ["VSTM3"],
+      "BTLA": ["CD272"],
+      "CD80": ["B71"],
+      "CD86": ["B72"]
+    },
+    "source": "Immune checkpoint and exhaustion markers; Pardoll 2012 Nat Rev Cancer 12:252-264; Chen & Mellman 2013 Immunity 39:1-10; Topalian et al. 2015 Cancer Cell 27:450-461.",
+    "license": "Literature-curated factual gene-symbol list (OmicsFlow); source articles cited for provenance; no restricted matrix copied."
+  }
+}

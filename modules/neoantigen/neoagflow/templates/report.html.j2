@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>NeoAgFlow 新抗原分析报告 · {{ summary.dataset_name }}</title>
+<style>
+  :root { --navy:#1F3A5F; --teal:#2A9D8F; --ink:#1F2937; --muted:#6B7280; --line:#DDE3EA; --paper:#FFFFFF; --wash:#F5F8FB; --gold:#B7791F; --red:#C53030; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#E9EEF3; color:var(--ink); font-family: "Songti SC","Noto Serif CJK SC","STSong",Georgia,serif; line-height:1.68; }
+  .page { max-width: 980px; margin: 26px auto; background: var(--paper); padding: 42px 56px 48px; box-shadow: 0 6px 24px rgba(31,58,95,.10); }
+  header.cover { border-bottom: 3px double var(--navy); padding-bottom: 20px; margin-bottom: 22px; }
+  .journal { font-family: -apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif; font-size: 11px; letter-spacing: .14em; color: var(--teal); text-transform: uppercase; }
+  h1 { font-size: 29px; margin: 9px 0 4px; color: var(--navy); line-height: 1.25; }
+  .sub { font-family: -apple-system,"PingFang SC",Arial,sans-serif; color: var(--muted); font-size: 13px; }
+  .badges { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; font-family:-apple-system,"PingFang SC",Arial,sans-serif; }
+  .badge { border:1px solid var(--line); border-radius: 4px; padding: 6px 10px; font-size:12px; background:var(--wash); }
+  .badge b { color: var(--navy); }
+  .badge.ok { border-color:#9FD6C8; background:#EFFAF6; }
+  h2 { font-size: 20px; color: var(--navy); border-left: 5px solid var(--teal); padding-left: 11px; margin: 30px 0 12px; font-weight: 700; }
+  h3 { font-family:-apple-system,"PingFang SC",Arial,sans-serif; font-size: 14px; color: var(--navy); margin: 18px 0 6px; }
+  p { margin: 7px 0; }
+  .lede { font-size: 15px; background: var(--wash); border: 1px solid var(--line); padding: 14px 18px; border-radius: 4px; }
+  .metrics { display:grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; font-family:-apple-system,"PingFang SC",Arial,sans-serif; }
+  .metric { border:1px solid var(--line); border-top:3px solid var(--teal); padding:10px 12px; background:#FFF; }
+  .metric .v { font-size: 22px; color:var(--navy); font-weight: 700; }
+  .metric .k { font-size: 11px; color:var(--muted); }
+  table { width:100%; border-collapse: collapse; margin: 10px 0 16px; font-family:-apple-system,"PingFang SC",Arial,sans-serif; font-size: 11.5px; }
+  th { background: var(--navy); color:#FFF; font-weight: 600; padding: 6px 7px; text-align:left; }
+  td { border-bottom: 1px solid var(--line); padding: 5px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFCFE; }
+  .mono { font-family: ui-monospace,Menlo,Consolas,monospace; }
+  .small { font-size: 11px; color: var(--muted); }
+  .columns { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .callout { border-left: 4px solid var(--gold); background:#FFFBEF; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+  .callout.risk { border-left-color: var(--red); background:#FFF5F5; }
+  .figure { margin: 20px 0 24px; page-break-inside: avoid; }
+  .figure img { width: 100%; border: 1px solid var(--line); }
+  .caption { font-family:-apple-system,"PingFang SC",Arial,sans-serif; font-size:12px; margin-top:6px; }
+  .caption b { color: var(--navy); }
+  .howto { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .fillbox { border: 1.5px dashed #9AA8B8; min-height: 58px; padding: 8px 12px; background:#FFF; margin: 8px 0 14px; border-radius: 3px; }
+  pre { white-space: pre-wrap; font-family: ui-monospace,Menlo,Consolas,monospace; font-size: 11.5px; background: #F6F8FA; padding: 10px 12px; border:1px solid var(--line); overflow-wrap:anywhere; }
+  code { font-family: ui-monospace,Menlo,Consolas,monospace; font-size: .93em; background:#F1F4F7; padding: 1px 4px; border-radius: 2px; }
+  ol, ul { margin: 6px 0 10px 22px; padding: 0; }
+  li { margin: 3px 0; }
+  footer { margin-top: 32px; border-top: 1px solid var(--line); padding-top: 12px; color: var(--muted); font-size: 11px; }
+  @media print { body { background:#FFF; } .page { box-shadow:none; margin:0; max-width:none; padding: 22mm 16mm; } h2 { page-break-after: avoid; } .figure { page-break-inside: avoid; } }
+  @page { size: A4; margin: 14mm; }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="cover">
+  <div class="journal">NeoAgFlow · Computational Neoantigen Discovery Report</div>
+  <h1>肿瘤新抗原候选分析与优先级报告</h1>
+  <div class="sub">数据集：<b>{{ summary.dataset_name }}</b> · 模式：Class I 肽-HLA 预测 · 生成时间（UTC）：{{ provenance.created_utc }}</div>
+  <div class="badges">
+    <span class="badge {{ 'ok' if qc.status == 'PASS' else '' }}">质控：<b>{{ qc.status }}</b></span>
+    <span class="badge">可评估变异：<b>{{ summary.n_variants_evaluable }}/{{ summary.n_variants_input }}</b></span>
+    <span class="badge">肽-HLA 对：<b>{{ summary.n_candidates }}</b></span>
+    <span class="badge">结合肽-HLA 对：<b>{{ funnel.binders_le_500nM_or_rank2 }}</b></span>
+    <span class="badge">强结合：<b>{{ funnel.strong_binders_le_50nM_or_rank05 }}</b></span>
+    <span class="badge">图件：<b>{{ n_figures }}</b></span>
+  </div>
+</header>
+
+<section id="summary">
+  <h2>结论摘要</h2>
+  <div class="lede">
+    本报告对 <b>{{ summary.n_variants_input }}</b> 个输入变异进行新抗原候选分析，其中 <b>{{ summary.n_variants_evaluable }}</b> 个变异可评估，
+    生成 <b>{{ summary.n_unique_peptides }}</b> 条唯一突变肽，并在 <b>{{ summary.n_hla_alleles }}</b> 个 HLA 等位基因上评估了
+    <b>{{ summary.n_candidates }}</b> 个肽-HLA 对。共 <b>{{ funnel.binders_le_500nM_or_rank2 }}</b> 个肽-HLA 对满足结合判定
+    （IC50 ≤ 500 nM 或 percentile ≤ 2），其中 <b>{{ funnel.strong_binders_le_50nM_or_rank05 }}</b> 个达到强结合阈值
+    （IC50 ≤ 50 nM 或 percentile ≤ 0.5）。
+    {% if summary.best_candidate %}综合评分最高的候选为 <b class="mono">{{ summary.best_candidate.peptide }}</b>（{{ summary.best_candidate.gene }}，{{ summary.best_candidate.hla }}，
+    IC50 {{ '%.1f'|format(summary.best_candidate.affinity_nM) }} nM，综合评分 {{ '%.3f'|format(summary.best_candidate.score) }}）。{% endif %}
+    以上均为计算预测优先级，不等同于免疫原性实验验证。
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="v">{{ summary.n_unique_peptides }}</div><div class="k">唯一突变肽</div></div>
+    <div class="metric"><div class="v">{{ summary.n_candidates }}</div><div class="k">肽-HLA 对</div></div>
+    <div class="metric"><div class="v">{{ funnel.binders_le_500nM_or_rank2 }}</div><div class="k">结合肽-HLA 对</div></div>
+    <div class="metric"><div class="v">{{ funnel.high_priority_score_ge_0_75 }}</div><div class="k">综合评分 ≥ 0.75</div></div>
+  </div>
+</section>
+
+<section id="process">
+  <h2>数据与分析流程</h2>
+  <div class="columns">
+    <div>
+      <h3>数据来源</h3>
+      <ul>
+        {% if summary.dataset_name %}<li>数据集：{{ summary.dataset_name }}</li>{% endif %}
+        {% if provenance.inputs and provenance.inputs[0].name %}<li>输入来源文件：{{ provenance.inputs | map(attribute='name') | join('、') }}</li>{% endif %}
+        <li>样本数：{{ summary.n_samples }}；输入变异数：{{ summary.n_variants_input }}；可评估变异数：{{ summary.n_variants_evaluable }}</li>
+        <li>HLA 等位基因数：{{ summary.n_hla_alleles }}</li>
+        {% if qc.samples %}<li>样本：{{ qc.samples | join('、') }}</li>{% endif %}
+      </ul>
+      <h3>输入文件</h3>
+      <ul>
+        {% for f in provenance.inputs %}
+        <li><code>{{ f.name }}</code>（{{ f.format }}，{{ f.size_bytes }} bytes，SHA256 {{ f.sha256[:12] }}…）</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3>分析流程</h3>
+      <ol>
+        <li>数据导入与格式检查 — NeoAgFlow {{ provenance.software.neoagflow }} — <code>run_manifest.json / qc.json</code></li>
+        <li>变异→突变肽与野生型配对 — 内置确定性引擎 — <code>neoantigen_candidates.tsv</code></li>
+        <li>HLA 配对 — 样本 HLA 列表 — <code>qc.json</code></li>
+        <li>结合/递呈预测 — MHCflurry {{ provenance.software.mhcflurry }}（{{ provenance.software.mhcflurry_model }}） — <code>predictions.tsv</code></li>
+        <li>综合排序 — 透明加权评分 — <code>top_candidates.tsv</code></li>
+        <li>图件与报告 — matplotlib / Jinja2 — <code>figures/</code>、<code>report.html</code></li>
+      </ol>
+      <h3>已验证项</h3>
+      <ul>
+        <li>运行参数：肽长 {{ provenance.parameters.lengths | join(', ') }}；预测器 {{ provenance.parameters.predictor }}</li>
+        <li>输入文件 SHA256 已记录（见 run_manifest.json）</li>
+        {% if qc.status == 'PASS' %}<li>QC 自动检查通过；跳过变异 {{ summary.n_variants_input - summary.n_variants_evaluable }} 个，原因见 qc.json</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>结果</h2>
+  <h3>候选漏斗</h3>
+  <table>
+    <thead><tr><th>阶段</th><th>数量</th><th>说明</th></tr></thead>
+    <tbody>
+      {% for label, key, note in [
+        ('输入变异','input_variants','原始变异记录'),
+        ('可评估变异','evaluable_variants','具备转录本/蛋白序列并生成候选肽'),
+        ('唯一突变肽','unique_mutant_peptides','去重后的突变肽'),
+        ('肽-HLA 对','peptide_hla_pairs','突变肽 × 样本 HLA'),
+        ('结合肽-HLA 对','binders_le_500nM_or_rank2','IC50 ≤ 500 nM 或 percentile ≤ 2'),
+        ('强结合','strong_binders_le_50nM_or_rank05','IC50 ≤ 50 nM 或 percentile ≤ 0.5'),
+        ('递呈阳性','presentation_positive','presentation percentile ≤ 2（若可用）'),
+        ('高优先级','high_priority_score_ge_0_75','综合评分 ≥ 0.75')
+      ] %}
+      <tr><td>{{ label }}</td><td class="mono">{{ funnel[key] if funnel[key] is defined else '—' }}</td><td class="small">{{ note }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h3>综合评分前 15 候选</h3>
+  <table>
+    <thead><tr><th>#</th><th>基因</th><th>突变肽</th><th>HLA</th><th>长度</th><th>VAF</th><th>表达(TPM)</th><th>IC50(nM)</th><th>亲和力百分位</th><th>递呈百分位</th><th>结合等级</th><th>评分</th></tr></thead>
+    <tbody>
+    {% for r in top_rows %}
+      <tr>
+        <td>{{ r.rank }}</td><td>{{ r.gene }}</td><td class="mono"><b>{{ r.peptide }}</b></td><td class="mono">{{ r.hla }}</td>
+        <td>{{ r.length }}</td><td>{{ r.vaf }}</td><td>{{ r.expression_tpm }}</td><td class="mono">{{ r.affinity_nM }}</td>
+        <td class="mono">{{ r.affinity_percentile }}</td><td class="mono">{{ r.presentation_percentile }}</td>
+        <td>{{ r.binding_class }}</td><td class="mono"><b>{{ r.score }}</b></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="12">无候选记录</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="small">评分权重：亲和力 0.40、递呈 0.20、突变选择性（相对野生型）0.15、表达 0.10、VAF 0.05、序列可制造性 0.10。表达缺失时表达分项取中性 0.5，详见 run_manifest.json 与 methods。</p>
+
+  {% for fig in figures %}
+  <div class="figure">
+    <img src="{{ fig.data_uri }}" alt="{{ fig.title }}">
+    <div class="caption"><b>图 {{ loop.index }} {{ fig.title }}.</b> {{ fig.caption_zh }}
+      <span class="small">（n = {{ fig.n }}；类型：{{ fig.test }}；文件：{{ fig.file_png }} / {{ fig.file_pdf }}）</span>
+      <div class="howto">如何阅读：{{ fig.how_to_read_zh }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="methods">
+  <h2>方法学与判定标准</h2>
+  <ul>
+    <li><b>突变肽生成：</b>错义变异按蛋白位置替换氨基酸；框内插入/缺失按注释的蛋白位置与替换重建突变蛋白；移码变异使用提供的移码蛋白序列并截取断点附近新序列。仅保留包含突变且不同于野生型蛋白背景的肽段。</li>
+    <li><b>HLA 结合预测：</b>使用开源 MHCflurry（{{ provenance.software.mhcflurry }}，模型 {{ provenance.software.mhcflurry_model }}）对每条突变肽与样本 HLA 等位基因预测 IC50、亲和力百分位与递呈相关分数。不同预测模型（如 NetMHCpan）输出不可逐值比较。</li>
+    <li><b>判定阈值：</b>强结合 = IC50 ≤ 50 nM 或 affinity percentile ≤ 0.5%；结合 = IC50 ≤ 500 nM 或 affinity percentile ≤ 2%；递呈阳性 = presentation percentile ≤ 2%。</li>
+    <li><b>综合排序：</b>加权评分仅用于透明排序，不宣称预测实验免疫原性；所有分项和权重均写入候选表与 run_manifest.json。</li>
+    <li><b>可复现性：</b>随机过程固定；输出由输入文件 SHA256、软件版本与参数共同确定。</li>
+  </ul>
+</section>
+
+<section id="qc">
+  <h2>质控与局限</h2>
+  {% if qc.warnings %}
+  <div class="callout risk"><b>质控提示：</b><ul>{% for w in qc.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>
+  {% else %}
+  <div class="callout">未触发质控警告。</div>
+  {% endif %}
+  {% if qc.skipped_variants %}
+  <h3>未纳入分析的变异</h3>
+  <table><thead><tr><th>输入行</th><th>基因</th><th>原因</th></tr></thead>
+  <tbody>{% for s in qc.skipped_variants %}<tr><td>{{ s.row }}</td><td>{{ s.gene }}</td><td>{{ s.reason }}</td></tr>{% endfor %}</tbody></table>
+  {% endif %}
+  <div class="callout">
+    <b>已知限制：</b>
+    <ol>
+      <li>本报告为计算预测，不构成免疫原性、安全性或临床有效性证据；需经多肽结合实验、四聚体/T 细胞杀伤或动物模型验证。</li>
+      <li>MHCflurry 与其他参考预测器（NetMHCpan 等）算法不同，IC50/百分位数值不可直接逐值对比。</li>
+      <li>未评估蛋白酶体加工、TAP 转运、肿瘤异质性、HLA 杂合性缺失或自身免疫交叉反应；仅使用输入的 HLA 列表，不包含从测序 reads 进行 HLA 分型的步骤。</li>
+      <li>野生型对照或表达量缺失时，相应评分分项采用中性或缺省处理，已在表格与 qc.json 中标明。</li>
+    </ol>
+  </div>
+</section>
+
+<section id="client">
+  <h2>客户填写区</h2>
+  <p class="small">以下内容由分析方/客户结合实验背景填写，模板不自动编造。</p>
+  <div class="fillbox"><b>样本与临床背景：</b></div>
+  <div class="fillbox"><b>候选优先级与生物学解读：</b></div>
+  <div class="fillbox"><b>后续验证计划：</b></div>
+</section>
+
+<section id="deliverables">
+  <h2>交付清单</h2>
+  <ul>
+    <li><code>report.html</code>：本报告（图片已内嵌，可单独发送）</li>
+    <li><code>neoantigen_candidates.tsv</code>：全部肽-HLA 候选与分项评分</li>
+    <li><code>top_candidates.tsv</code>：综合评分前 30 候选</li>
+    <li><code>predictions.tsv</code>：MHCflurry 原始预测表</li>
+    <li><code>summary.json</code>、<code>funnel.json</code>、<code>qc.json</code>、<code>run_manifest.json</code>：汇总、漏斗、质控与可复现记录</li>
+    <li><code>figures/*.png</code>（300 dpi）、<code>figures/*.pdf</code>、<code>figures/figures_manifest.json</code>：图件与中文图注</li>
+  </ul>
+</section>
+
+<footer>
+  NeoAgFlow {{ provenance.software.neoagflow }} · Python {{ provenance.software.python }} · MHCflurry {{ provenance.software.mhcflurry }}（{{ provenance.software.mhcflurry_model }}）· 生成于 {{ provenance.created_utc }}
+</footer>
+</div>
+</body>
+</html>

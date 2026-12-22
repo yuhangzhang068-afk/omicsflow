@@ -1,0 +1,4 @@
+distance	permanova_pseudo_f	permanova_r2	permanova_p	permanova_significant	permdisp_pseudo_f	permdisp_p	permdisp_significant
+bray_curtis	47.0153	0.1761	0.001	True	14.9553	0.001	True
+jaccard	33.6984	0.1328	0.001	True	0.195	0.674	False
+aitchison	45.9745	0.1729	0.001	True	5.5995	0.018	True

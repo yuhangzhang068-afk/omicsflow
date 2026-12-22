@@ -1,0 +1,8 @@
+# borrow smoke: phyloseq
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(phyloseq)); cat("phyloseq", as.character(packageVersion("phyloseq")), "\n")
+exit_code: 0
+elapsed_s: 4.65
+--- output ---
+phyloseq 1.56.0

@@ -1,0 +1,12 @@
+# borrow smoke: fastapi
+date: 2026-12-18
+env: sc
+cmd: .venv-sc/bin/python -c from fastapi import FastAPI
+app=FastAPI(title='smoke')
+@app.get('/ping')
+def ping(): return {'ok': True}
+print(app.title, [r.path for r in app.routes])
+exit_code: 0
+elapsed_s: 0.31
+--- output ---
+smoke ['/openapi.json', '/docs', '/docs/oauth2-redirect', '/redoc', '/ping']

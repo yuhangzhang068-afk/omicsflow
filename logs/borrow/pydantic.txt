@@ -1,0 +1,10 @@
+# borrow smoke: pydantic
+date: 2026-12-18
+env: base
+cmd: .venv/bin/python -c from pydantic import BaseModel
+class M(BaseModel): x:int
+print(M(x='2').model_dump())
+exit_code: 0
+elapsed_s: 0.12
+--- output ---
+{'x': 2}

@@ -1,0 +1,329 @@
+{
+  "updated": "2026-12-18",
+  "source": "docs/DELIVERY_LAYOUT.md",
+  "counts": {
+    "yes": 32,
+    "partial": 4,
+    "no": 17
+  },
+  "items": [
+    {
+      "modality": "scrna",
+      "module": "01.RawData 输入清单与哈希",
+      "status": "yes",
+      "note": "输入与校验"
+    },
+    {
+      "modality": "scrna",
+      "module": "02.QC",
+      "status": "yes",
+      "note": "MAD 自适应阈值、线粒体/核糖体、双细胞"
+    },
+    {
+      "modality": "scrna",
+      "module": "03.Normalization_HVG",
+      "status": "yes",
+      "note": "log-norm + HVG"
+    },
+    {
+      "modality": "scrna",
+      "module": "04.Integration",
+      "status": "yes",
+      "note": "Harmony 整合，有多样本时启用并报告混合度"
+    },
+    {
+      "modality": "scrna",
+      "module": "05.DimReduction_Clustering",
+      "status": "yes",
+      "note": "PCA/UMAP/t-SNE、Leiden 分辨率扫描"
+    },
+    {
+      "modality": "scrna",
+      "module": "06.MarkerGenes",
+      "status": "yes",
+      "note": "Wilcoxon marker、热图/点图/小提琴"
+    },
+    {
+      "modality": "scrna",
+      "module": "07.CellAnnotation",
+      "status": "yes",
+      "note": "标志基因打分 + SingleR，含置信度与未注释"
+    },
+    {
+      "modality": "scrna",
+      "module": "08.DifferentialExpression",
+      "status": "yes",
+      "note": "仅伪批量（pseudobulk）DESeq2"
+    },
+    {
+      "modality": "scrna",
+      "module": "09.Composition",
+      "status": "yes",
+      "note": "比例描述/检验，样本不足仅描述"
+    },
+    {
+      "modality": "scrna",
+      "module": "10.Enrichment",
+      "status": "yes",
+      "note": "GSEA/GO（本机已有基因集）"
+    },
+    {
+      "modality": "scrna",
+      "module": "11.Trajectory",
+      "status": "yes",
+      "note": "PAGA/拟时序（数据适合时，探索性）"
+    },
+    {
+      "modality": "scrna",
+      "module": "12.CellCellCommunication",
+      "status": "yes",
+      "note": "探索性，图注标明"
+    },
+    {
+      "modality": "spatial",
+      "module": "01.RawData/02.QC",
+      "status": "yes",
+      "note": "Visium spot 质控、组织内/外 spot、QC 图"
+    },
+    {
+      "modality": "spatial",
+      "module": "03.Normalization",
+      "status": "yes",
+      "note": "标准化与 HVG"
+    },
+    {
+      "modality": "spatial",
+      "module": "04.Clustering_SpatialDomains",
+      "status": "yes",
+      "note": "表达聚类 + 空间平滑域聚类；DLPFC ARI 0.3547 对人工层标注，vs R BayesSpace ARI 0.3262"
+    },
+    {
+      "modality": "spatial",
+      "module": "05.SpatiallyVariableGenes",
+      "status": "yes",
+      "note": "Moran's I（FDR）；DLPFC top100 与 R 重叠 0.77"
+    },
+    {
+      "modality": "spatial",
+      "module": "06.Neighborhood_CoOccurrence",
+      "status": "yes",
+      "note": "squidpy 邻域富集与共现"
+    },
+    {
+      "modality": "spatial",
+      "module": "07.Markers_Overlay",
+      "status": "yes",
+      "note": "标志基因空间叠加 + H&E 底图"
+    },
+    {
+      "modality": "spatial",
+      "module": "08.LigandReceptor",
+      "status": "partial",
+      "note": "探索性；gate 确定性模式下网络无关为 not_run，独立运行尝试 OmniPath"
+    },
+    {
+      "modality": "spatial",
+      "module": "09.Deconvolution",
+      "status": "partial",
+      "note": "仅当提供单细胞参考时执行；无参考不做并写明"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "物种组成图（按组/逐样本）",
+      "status": "yes",
+      "note": "A1/A2 + Python 组成图"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "物种丰度聚类热图",
+      "status": "yes",
+      "note": "A3 + genus_heatmap"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "Alpha 多样性",
+      "status": "yes",
+      "note": "Observed/Shannon/Simpson，A5 + Python 图"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "稀释曲线",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "Beta 多样性 PCoA",
+      "status": "yes",
+      "note": "Bray-Curtis/Jaccard/Aitchison，带 PERMANOVA 标注"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "NMDS",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "UPGMA 聚类树",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "距离矩阵热图",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "PERMANOVA / PERMDISP",
+      "status": "yes",
+      "note": "自写实现与 vegan 独立对照"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "ANOSIM / MRPP",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "差异丰度（多方法共识）",
+      "status": "yes",
+      "note": "ANCOM-BC/MaAsLin2/LINDA/ALDEx2 四法共识；ALDEx2 方向已修正"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "LEfSe",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "随机森林（防泄漏 CV）",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "韦恩图",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "进化树 / 层次聚类树",
+      "status": "no",
+      "note": "仅热图行聚类树，独立树图未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "相关性分析",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "功能预测 PICRUSt2",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "16S amplicon",
+      "module": "诺禾式统一编号目录 / 00.ReadMe.html / MD5.txt",
+      "status": "no",
+      "note": "旧 16S 仍为 0.SupFile/1.QC/2.Mapping/3.Quant/4.Differential/5.Enrichment/6.Report 旧骨架"
+    },
+    {
+      "modality": "RNA-seq",
+      "module": "QC（样本级）",
+      "status": "yes",
+      "note": "18 图含 QC 与报告"
+    },
+    {
+      "modality": "RNA-seq",
+      "module": "表达概况（PCA/样本相关/分布）",
+      "status": "yes",
+      "note": "pca/sample_distance/sample_correlation/expression_distribution"
+    },
+    {
+      "modality": "RNA-seq",
+      "module": "差异表达（DESeq2）",
+      "status": "yes",
+      "note": "PyDESeq2，火山/MA/top 热图"
+    },
+    {
+      "modality": "RNA-seq",
+      "module": "富集（GSEA/GO 点图）",
+      "status": "partial",
+      "note": "GSEA bubble/曲线有；独立 GO 点图未单独出图"
+    },
+    {
+      "modality": "RNA-seq",
+      "module": "可选 Network",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "RNA-seq",
+      "module": "诺禾式统一编号目录 / 00.ReadMe.html / MD5.txt",
+      "status": "no",
+      "note": "旧 RNA-seq 仍为 0.SupFile…6.Report 旧骨架"
+    },
+    {
+      "modality": "代谢组",
+      "module": "QC 样本 CV",
+      "status": "yes",
+      "note": "qc_cv 图与表"
+    },
+    {
+      "modality": "代谢组",
+      "module": "PCA",
+      "status": "yes",
+      "note": "scores 图"
+    },
+    {
+      "modality": "代谢组",
+      "module": "PLS-DA",
+      "status": "yes",
+      "note": "scores 图；防泄漏 CV"
+    },
+    {
+      "modality": "代谢组",
+      "module": "OPLS-DA",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "代谢组",
+      "module": "置换检验",
+      "status": "yes",
+      "note": "M3_plsda_permutation"
+    },
+    {
+      "modality": "代谢组",
+      "module": "差异（火山/VIP/箱线）",
+      "status": "yes",
+      "note": "M4/M5/M7"
+    },
+    {
+      "modality": "代谢组",
+      "module": "通路分析",
+      "status": "partial",
+      "note": "--pathways 可选实现；独立通路图未纳入 manifest"
+    },
+    {
+      "modality": "代谢组",
+      "module": "相关性分析",
+      "status": "no",
+      "note": "路线图，未实现"
+    },
+    {
+      "modality": "代谢组",
+      "module": "诺禾式统一编号目录 / 00.ReadMe.html / MD5.txt",
+      "status": "no",
+      "note": "旧代谢组仍为旧骨架"
+    }
+  ]
+}

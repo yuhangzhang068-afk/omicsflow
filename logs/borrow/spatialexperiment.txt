@@ -1,0 +1,8 @@
+# borrow smoke: SpatialExperiment
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(SpatialExperiment)); cat("SpatialExperiment", as.character(packageVersion("SpatialExperiment")), "\n")
+exit_code: 0
+elapsed_s: 3.53
+--- output ---
+SpatialExperiment 1.22.0

@@ -1,0 +1,39 @@
+{
+  "linear_log2fc": {
+    "M00": 1.0497,
+    "M01": 0.9482,
+    "M02": 1.0673,
+    "M03": -0.9801,
+    "M04": -0.9369,
+    "M05": -1.1243,
+    "M06": -0.1798,
+    "M07": -0.0446,
+    "M08": 0.0052,
+    "M09": -0.0046,
+    "M10": -0.0014,
+    "M11": -0.0572,
+    "M12": -0.1005,
+    "M13": -0.056,
+    "M14": 0.1767
+  },
+  "linear_significant_ids": [
+    "M00",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05"
+  ],
+  "n_features_filtered": 15,
+  "pathway_significant": {
+    "PW1": true
+  },
+  "plsda_balanced_accuracy_mean": 1.0,
+  "qc_cv_median_pct": 13.3719,
+  "ratio_significant_ids": [
+    "R1",
+    "R2",
+    "R3"
+  ],
+  "schema": "omicsflow.golden.metabolomics/1"
+}

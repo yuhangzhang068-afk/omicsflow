@@ -1,0 +1,52 @@
+schema: omicsflow.parity.items/2
+modality: rnaseq
+display_name: bulk RNA-seq
+standard: P1_omicsflow v1.0 + P1附录 3.1
+reference_design:
+  groups: 3
+  samples_per_group: 6
+  samples: 18
+  pairwise_comparisons: 3
+  clusters: 0
+measured:
+  files: 2123
+  distinct_figures: 786
+  distinct_tables: 243
+  source: "P1 O1：原核心下游 709/205/126 + 诺禾 1.QC、2.Mapping、6.AS、7.SNP 四层 1414/581/117 = 2123/786/243（Claude 重算冻结，执行窗口不得调低）"
+# 设计下限，待逐项绑定真实产物和独立审定。
+items:
+  - {id: RN01, level: 1.QC, name: 原始测序质控, implementation: fastp+FastQC, outputs: [figure, table], multiplicity: per_sample, feature_levels: [read], value_forms: [absolute], base_files: 5}
+  - {id: RN02, level: 1.QC, name: 接头与过滤统计, implementation: fastp, outputs: [figure, table], multiplicity: per_sample, feature_levels: [read], value_forms: [absolute], base_files: 5}
+  - {id: RN03, level: 1.QC, name: MultiQC 汇总, implementation: MultiQC, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [absolute], base_files: 5}
+  - {id: RN04, level: 1.QC, name: 测序统计表, implementation: FastQC+MultiQC, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [absolute], base_files: 5}
+  - {id: RN05, level: 2.Mapping, name: 比对率与区域分布, implementation: STAR+HISAT2+samtools, outputs: [figure, table], multiplicity: per_sample, feature_levels: [region], value_forms: [relative], base_files: 5}
+  - {id: RN06, level: 2.Mapping, name: 比对统计表, implementation: samtools flagstat, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [absolute], base_files: 5}
+  - {id: RN07, level: 2.Mapping, name: 基因组区域分布图, implementation: RSeQC+samtools, outputs: [figure, table], multiplicity: per_sample, feature_levels: [region], value_forms: [relative], base_files: 5}
+  - {id: RN08, level: 3.Quant, name: 基因计数矩阵, implementation: featureCounts+salmon, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [absolute], base_files: 5}
+  - {id: RN09, level: 3.Quant, name: 样本相关性, implementation: DESeq2/limma, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [normalized], base_files: 5}
+  - {id: RN10, level: 3.Quant, name: 表达分布, implementation: DESeq2/limma, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: RN11, level: 3.Quant, name: 共表达 Venn, implementation: limma, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [absolute], base_files: 5}
+  - {id: RN12, level: 4.Differential, name: 差异基因表与火山图, implementation: DESeq2/edgeR/limma-voom, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: RN13, level: 4.Differential, name: 差异基因热图与聚类, implementation: DESeq2/edgeR/limma-voom, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: RN14, level: 4.Differential, name: 差异基因 Venn/UpSet, implementation: limma, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene], value_forms: [absolute], base_files: 5}
+  - {id: RN15, level: 4.Differential, name: 差异基因注释, implementation: clusterProfiler+org.db, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [absolute], base_files: 5}
+  - {id: RN16, level: 5.Enrichment, name: GO ORA, implementation: clusterProfiler, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [GO], value_forms: [relative], base_files: 5}
+  - {id: RN17, level: 5.Enrichment, name: GO GSEA, implementation: fgsea/clusterProfiler, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [GO], value_forms: [normalized], base_files: 5}
+  - {id: RN18, level: 5.Enrichment, name: Reactome ORA, implementation: clusterProfiler+Reactome, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [Reactome], value_forms: [relative], base_files: 5}
+  - {id: RN19, level: 5.Enrichment, name: Reactome GSEA, implementation: fgsea, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [Reactome], value_forms: [normalized], base_files: 5}
+  - {id: RN20, level: 5.Enrichment, name: WikiPathways 逐通路产出（KEGG 开放替代）, implementation: clusterProfiler+WikiPathways, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [WikiPathways], value_forms: [normalized], base_files: 5}
+  - {id: RN21, level: 5.Enrichment, name: PPI 网络, implementation: STRINGdb, outputs: [figure, table], multiplicity: global, feature_levels: [protein], value_forms: [absolute], base_files: 5}
+  - {id: RN22, level: 9.Advanced, name: 通路活性 GSVA, implementation: GSVA, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set], value_forms: [normalized], base_files: 5}
+  - {id: RN23, level: 9.Advanced, name: 转录因子活性, implementation: decoupleR, outputs: [figure, table], multiplicity: global, feature_levels: [TF], value_forms: [normalized], base_files: 5}
+  - {id: RN24, level: 9.Advanced, name: 免疫浸润, implementation: ssGSEA/xCell/MCP-counter, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [normalized], base_files: 5}
+  - {id: RN25, level: 9.Advanced, name: 临床关联, implementation: limma/survival, outputs: [figure, table], multiplicity: global, feature_levels: [phenotype], value_forms: [normalized], base_files: 5}
+  - {id: RN26, level: 9.Advanced, name: 机器学习标志物, implementation: glmnet+randomForest, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: RN27, level: 6.AS, name: 差异可变剪切表与图, implementation: rMATS, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [event], value_forms: [relative], base_files: 5}
+  - {id: RN28, level: 6.AS, name: 剪接事件作图, implementation: rMATS+rmats2sashimiplot, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [event], value_forms: [relative], base_files: 5}
+  - {id: RN29, level: 7.SNP, name: 变异检测表, implementation: bcftools/GATK, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [variant], value_forms: [absolute], base_files: 5}
+  - {id: RN30, level: 7.SNP, name: 变异统计图, implementation: bcftools stats, outputs: [figure, table], multiplicity: global, feature_levels: [variant], value_forms: [absolute], base_files: 5}
+  - {id: RN31, level: 8.WGCNA, name: 软阈值选择, implementation: WGCNA (R), outputs: [figure, table], multiplicity: global, feature_levels: [power], value_forms: [normalized], base_files: 5}
+  - {id: RN32, level: 8.WGCNA, name: 模块划分, implementation: WGCNA (R), outputs: [figure, table], multiplicity: global, feature_levels: [module], value_forms: [normalized], base_files: 5}
+  - {id: RN33, level: 8.WGCNA, name: 模块特征与性状关联, implementation: WGCNA (R), outputs: [figure, table], multiplicity: global, feature_levels: [module], value_forms: [normalized], base_files: 5}
+  - {id: RN34, level: 8.WGCNA, name: 调控网络文件, implementation: WGCNA (R), outputs: [figure, table], multiplicity: global, feature_levels: [edge], value_forms: [normalized], base_files: 5}
+  - {id: RN35, level: 9.Advanced, name: 多组学整合, implementation: mixOmics/MOFA2, outputs: [figure, table], multiplicity: global, feature_levels: [factor], value_forms: [normalized], base_files: 5}

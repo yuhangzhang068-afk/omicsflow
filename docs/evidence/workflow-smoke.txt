@@ -1,0 +1,10 @@
+2026-12-19 macOS arm64
+conda env create -p .tools/scheduler -f environments/scheduler.yml --yes --quiet
+resource-guard omicsflow-scheduler rc=0 (58.6s)
+resource-guard run --label omicsflow-workflow-smoke --need-gb 2 -- bash scripts/workflow_smoke.sh
+      version 26.04.9 build 14305
+9.27.2
+2.10.0
+OmicsFlow
+Both workflow probes produced the expected message.
+[resource-guard] 'omicsflow-workflow-smoke' 结束（rc=0，耗时 8.0s）

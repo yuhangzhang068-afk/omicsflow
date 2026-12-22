@@ -1,0 +1,44 @@
+[R] subset: 2000 genes x 2564 cells
+[R] clusters: 9
+[R] done
+
+Warning messages:
+1: In .library_size_factors(assay(x, assay.type), ...) :
+  'librarySizeFactors' is deprecated.
+Use 'scrapper::centerSizeFactors' instead.
+See help("Deprecated")
+2: In .local(x, ...) : 'normalizeCounts' is deprecated.
+Use 'scrapper::normalizeCounts' instead.
+See help("Deprecated")
+Warning messages:
+1: In fitTrendVar(fm, fv, ...) : 'fitTrendVar' is deprecated.
+Use 'scrapper::fitVarianceTrend' instead.
+See help("Deprecated")
+2: In combineBlocks(collected, method = method, equiweight = equiweight,  :
+  'combineBlocks' is deprecated.
+See help("Deprecated")
+Warning message:
+In .buildSNNGraph(reducedDim(x, use.dimred), d = NA, transposed = TRUE,  :
+  'buildSNNGraph' is deprecated.
+Use 'bluster::makeSNNGraph' instead.
+See help("Deprecated")
+Warning messages:
+1: In .findMarkers(assay(x, i = assay.type), ...) :
+  'findMarkers' is deprecated.
+Use 'scrapper::scoreMarkers.se' instead.
+See help("Deprecated")
+2: In .local(x, ...) : 'pairwiseWilcox' is deprecated.
+See help("Deprecated")
+3: In combineMarkers(fit$statistics, fit$pairs, pval.type = pval.type,  :
+  'combineMarkers' is deprecated.
+Use 'scrapper::summarizeEffects' instead.
+See help("Deprecated")
+Creating ~2085 artificial doublets...
+Dimensional reduction
+Evaluating kNN...
+Training model...
+iter=0, 192 cells excluded from training.
+iter=1, 161 cells excluded from training.
+iter=2, 148 cells excluded from training.
+Threshold found:0.382
+82 (3.1%) doublets called

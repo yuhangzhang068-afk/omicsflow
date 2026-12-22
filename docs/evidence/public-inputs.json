@@ -1,0 +1,528 @@
+{
+  "online": [
+    {
+      "dataset": "rnaseq_o19",
+      "path": "o19/data/rnaseq_featurecounts_merged_gene_counts.tsv",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_merged_gene_counts.tsv",
+      "elapsed_seconds": 3.992,
+      "sha256": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4",
+      "bytes": 4724309
+    },
+    {
+      "dataset": "rnaseq_o19",
+      "path": "o19/sample_preparations.tsv",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/96f0de878b5a5758e0ab5d0a461a6a00c5bf24f3/testdata/rnaseq_featurecounts_sample_preparations.tsv",
+      "elapsed_seconds": 1.641,
+      "sha256": "4fb405c431492dc93223e550c91ca76871c3613b39eff4d2a37f8cbd9c263161",
+      "bytes": 3353
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/samplesheet/v3.10/samplesheet_test.csv",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/samplesheet/v3.10/samplesheet_test.csv",
+      "elapsed_seconds": 1.678,
+      "sha256": "beeb7811b14bfa973233616625a9648ba649736d97b2e84af51d619ac89691c4",
+      "bytes": 1335
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/genome.fasta",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/genome.fasta",
+      "elapsed_seconds": 2.371,
+      "sha256": "df70973809f672aa58a414fef3f01e0e465bf26f10159174a616b0dee2d458e1",
+      "bytes": 234058
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/genes_with_empty_tid.gtf.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/genes_with_empty_tid.gtf.gz",
+      "elapsed_seconds": 1.663,
+      "sha256": "913092a6524a7de2a95c3a1695d0dfc8143f047f4c9c9bc7b206719a7388242a",
+      "bytes": 10466
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/genes.gff.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/genes.gff.gz",
+      "elapsed_seconds": 1.656,
+      "sha256": "7e5598ea60f6f610733072407116a4a8307f5a56da112026a8ff10ad64d4c0e7",
+      "bytes": 8572
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/transcriptome.fasta",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/transcriptome.fasta",
+      "elapsed_seconds": 2.506,
+      "sha256": "4f6a6733546b01a96a71f13c63215d9b854dfb1873c2fa484ed69707d6443ac3",
+      "bytes": 155606
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/gfp.fa.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/gfp.fa.gz",
+      "elapsed_seconds": 1.704,
+      "sha256": "c140a0ab7639733fcbac9f1fa8cc661a2a93bad626be4a991b77d4964dccd5b2",
+      "bytes": 306
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/bbsplit_fasta_list.txt",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/bbsplit_fasta_list.txt",
+      "elapsed_seconds": 1.568,
+      "sha256": "d3caeb98ef01253d8f45212fd44f74eeed017583a38b71906e13338191270a76",
+      "bytes": 235
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/hisat2.tar.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/hisat2.tar.gz",
+      "elapsed_seconds": 2.932,
+      "sha256": "cd04f85f3b27cc553c32921a0b7be446105f2bc190cb7b0b4ab4ca5845c2c74f",
+      "bytes": 702499
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/salmon_2.11.0.tar.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/reference/salmon_2.11.0.tar.gz",
+      "elapsed_seconds": 4.029,
+      "sha256": "762002a3c73f3441b10978cc02c89b4aebf3fed0487664b6746b3354418b6a87",
+      "bytes": 4880718
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357070_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357070_1.fastq.gz",
+      "elapsed_seconds": 4.266,
+      "sha256": "3f50541fa9cf2bedc87e7b682ada0fccfdfcd6d27b9bb81f17be230ff140ebe7",
+      "bytes": 2239317
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357070_2.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357070_2.fastq.gz",
+      "elapsed_seconds": 5.728,
+      "sha256": "8590e1e01e568fba256aa7dced40519604cbb111ee44ab106a3dcb869660aaf4",
+      "bytes": 2232117
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "elapsed_seconds": 4.405,
+      "sha256": "06951c97884df8975d5419a2f0d03d435b9da722564000536524b01926970c93",
+      "bytes": 2189243
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357071_2.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357071_2.fastq.gz",
+      "elapsed_seconds": 3.55,
+      "sha256": "00bbbf100ee90c5f681c3b4814637283732cd06e620171bd48718aa02de3a91d",
+      "bytes": 2183711
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "elapsed_seconds": 10.341,
+      "sha256": "6c92efe43dc8145951c4131cd30e3e169f9877f041fcf20c2577eeeb7ec2b6ed",
+      "bytes": 2148269
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "elapsed_seconds": 3.583,
+      "sha256": "4501eb0062d4005cc1a4c836a86c036c15d3c38d685138d02675c5ecef84c0a3",
+      "bytes": 2167239
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "elapsed_seconds": 4.319,
+      "sha256": "c564e722216fb74116b237cc88d76cd33cf198216fb01fd9febd735a4503d18f",
+      "bytes": 2253497
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "elapsed_seconds": 4.214,
+      "sha256": "4070413e6493a5c4bd01f9f123ccfa0ed1c449cf2f9618acf6c21b110bbd2c4e",
+      "bytes": 2289662
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357075_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357075_1.fastq.gz",
+      "elapsed_seconds": 4.68,
+      "sha256": "b527be22d1862fcda1d5a038e66bdb1afdca5de3236d3e042669c6f515a14a39",
+      "bytes": 2207238
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "elapsed_seconds": 3.431,
+      "sha256": "1ba6b60cd24c8abf1db57dec5a13b23eeb35beece6193af8ce6f9bac4fd4546f",
+      "bytes": 2268588
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/9dd6d014f560e182047992834a8d267214fbccd1/testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "elapsed_seconds": 3.035,
+      "sha256": "4a04e6de648091eb42d703f67489d87e929544af478ce5e28b0c790f79a82a5d",
+      "bytes": 2250281
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "elapsed_seconds": 2.764,
+      "sha256": "a7cb57aaf59e51ef85322395cf165d07abac73e758660c5a9b8a45929fdbf870",
+      "bytes": 30373
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/chr22_23800000-23980000.fa",
+      "status": "verified",
+      "source": "https://raw.githubusercontent.com/nf-core/test-datasets/626c8fab639062eade4b10747e919341cbf9b41a/reference/chr22_23800000-23980000.fa",
+      "elapsed_seconds": 2.654,
+      "sha256": "8ca246abb8eeec2e3cdea1d5f0c92d9a37877e10bc78fc6a4276ad6aabf28a62",
+      "bytes": 183609
+    },
+    {
+      "dataset": "sc_pbmc3k",
+      "path": "scrna/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+      "status": "verified",
+      "source": "https://cf.10xgenomics.com/samples/cell/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+      "elapsed_seconds": 5.218,
+      "sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+      "bytes": 7621991
+    },
+    {
+      "dataset": "sc_pbmc_multi",
+      "path": "scrna/kang2018/GSE96583_RAW.tar",
+      "status": "verified",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96583/suppl/GSE96583_RAW.tar",
+      "elapsed_seconds": 15.01,
+      "sha256": "e5d41a3248a813f99d68fd5c9eb9773de7f46a83680a67f4a02d683b8955fe80",
+      "bytes": 76195840
+    },
+    {
+      "dataset": "sc_pbmc_multi",
+      "path": "scrna/kang2018/GSE96583_batch2.genes.tsv.gz",
+      "status": "verified",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96583/suppl/GSE96583_batch2.genes.tsv.gz",
+      "elapsed_seconds": 3.343,
+      "sha256": "93aa4e9b530ef9d6411ca129b416324c5cc1cc5a01a1fa6ed4f4a845480ed3ca",
+      "bytes": 277054
+    },
+    {
+      "dataset": "sc_pbmc_multi",
+      "path": "scrna/kang2018/GSE96583_batch2.total.tsne.df.tsv.gz",
+      "status": "verified",
+      "source": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96583/suppl/GSE96583_batch2.total.tsne.df.tsv.gz",
+      "elapsed_seconds": 2.771,
+      "sha256": "1d57e72e92ca8695250e88cc0f1c3fa8c0be1175d974f8b427c58f1274dc6c09",
+      "bytes": 756342
+    },
+    {
+      "dataset": "sp_mouse_brain",
+      "path": "datasets/spatial/squidpy/anndata/visium_hne_adata.h5ad",
+      "status": "verified",
+      "source": "https://exampledata.scverse.org/squidpy/visium_hne_adata.h5ad",
+      "elapsed_seconds": 55.862,
+      "sha256": "3571e6b84dd32c73ece8ae0bebbd4758e77c6fdd321b2bbe0d4ffa8ed56e1cbe",
+      "bytes": 329316778
+    }
+  ],
+  "offline": [
+    {
+      "dataset": "rnaseq_o19",
+      "path": "o19/data/rnaseq_featurecounts_merged_gene_counts.tsv",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.129,
+      "sha256": "6447dfb1df95ab69c2214be7c38059cefdb8ba693f9808df866320624d3bf6b4",
+      "bytes": 4724309
+    },
+    {
+      "dataset": "rnaseq_o19",
+      "path": "o19/sample_preparations.tsv",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.003,
+      "sha256": "4fb405c431492dc93223e550c91ca76871c3613b39eff4d2a37f8cbd9c263161",
+      "bytes": 3353
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/samplesheet/v3.10/samplesheet_test.csv",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.002,
+      "sha256": "beeb7811b14bfa973233616625a9648ba649736d97b2e84af51d619ac89691c4",
+      "bytes": 1335
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/genome.fasta",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.007,
+      "sha256": "df70973809f672aa58a414fef3f01e0e465bf26f10159174a616b0dee2d458e1",
+      "bytes": 234058
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/genes_with_empty_tid.gtf.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.001,
+      "sha256": "913092a6524a7de2a95c3a1695d0dfc8143f047f4c9c9bc7b206719a7388242a",
+      "bytes": 10466
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/genes.gff.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.001,
+      "sha256": "7e5598ea60f6f610733072407116a4a8307f5a56da112026a8ff10ad64d4c0e7",
+      "bytes": 8572
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/transcriptome.fasta",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.005,
+      "sha256": "4f6a6733546b01a96a71f13c63215d9b854dfb1873c2fa484ed69707d6443ac3",
+      "bytes": 155606
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/gfp.fa.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.001,
+      "sha256": "c140a0ab7639733fcbac9f1fa8cc661a2a93bad626be4a991b77d4964dccd5b2",
+      "bytes": 306
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/bbsplit_fasta_list.txt",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.001,
+      "sha256": "d3caeb98ef01253d8f45212fd44f74eeed017583a38b71906e13338191270a76",
+      "bytes": 235
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/hisat2.tar.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.02,
+      "sha256": "cd04f85f3b27cc553c32921a0b7be446105f2bc190cb7b0b4ab4ca5845c2c74f",
+      "bytes": 702499
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/salmon_2.11.0.tar.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.126,
+      "sha256": "762002a3c73f3441b10978cc02c89b4aebf3fed0487664b6746b3354418b6a87",
+      "bytes": 4880718
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357070_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.058,
+      "sha256": "3f50541fa9cf2bedc87e7b682ada0fccfdfcd6d27b9bb81f17be230ff140ebe7",
+      "bytes": 2239317
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357070_2.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.061,
+      "sha256": "8590e1e01e568fba256aa7dced40519604cbb111ee44ab106a3dcb869660aaf4",
+      "bytes": 2232117
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357071_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.057,
+      "sha256": "06951c97884df8975d5419a2f0d03d435b9da722564000536524b01926970c93",
+      "bytes": 2189243
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357071_2.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.068,
+      "sha256": "00bbbf100ee90c5f681c3b4814637283732cd06e620171bd48718aa02de3a91d",
+      "bytes": 2183711
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357072_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.056,
+      "sha256": "6c92efe43dc8145951c4131cd30e3e169f9877f041fcf20c2577eeeb7ec2b6ed",
+      "bytes": 2148269
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357072_2.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.056,
+      "sha256": "4501eb0062d4005cc1a4c836a86c036c15d3c38d685138d02675c5ecef84c0a3",
+      "bytes": 2167239
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357073_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.156,
+      "sha256": "c564e722216fb74116b237cc88d76cd33cf198216fb01fd9febd735a4503d18f",
+      "bytes": 2253497
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357074_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.111,
+      "sha256": "4070413e6493a5c4bd01f9f123ccfa0ed1c449cf2f9618acf6c21b110bbd2c4e",
+      "bytes": 2289662
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357075_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.603,
+      "sha256": "b527be22d1862fcda1d5a038e66bdb1afdca5de3236d3e042669c6f515a14a39",
+      "bytes": 2207238
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357076_1.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.063,
+      "sha256": "1ba6b60cd24c8abf1db57dec5a13b23eeb35beece6193af8ce6f9bac4fd4546f",
+      "bytes": 2268588
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/testdata/GSE110004/SRR6357076_2.fastq.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.058,
+      "sha256": "4a04e6de648091eb42d703f67489d87e929544af478ce5e28b0c790f79a82a5d",
+      "bytes": 2250281
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/GCA_009858895.3_ASM985889v3_genomic.200409.fna",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.002,
+      "sha256": "a7cb57aaf59e51ef85322395cf165d07abac73e758660c5a9b8a45929fdbf870",
+      "bytes": 30373
+    },
+    {
+      "dataset": "rnaseq_gse110004",
+      "path": "public_raw/rnaseq/reference/chr22_23800000-23980000.fa",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.005,
+      "sha256": "8ca246abb8eeec2e3cdea1d5f0c92d9a37877e10bc78fc6a4276ad6aabf28a62",
+      "bytes": 183609
+    },
+    {
+      "dataset": "sc_pbmc3k",
+      "path": "scrna/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.202,
+      "sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+      "bytes": 7621991
+    },
+    {
+      "dataset": "sc_pbmc_multi",
+      "path": "scrna/kang2018/GSE96583_RAW.tar",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 2.355,
+      "sha256": "e5d41a3248a813f99d68fd5c9eb9773de7f46a83680a67f4a02d683b8955fe80",
+      "bytes": 76195840
+    },
+    {
+      "dataset": "sc_pbmc_multi",
+      "path": "scrna/kang2018/GSE96583_batch2.genes.tsv.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.01,
+      "sha256": "93aa4e9b530ef9d6411ca129b416324c5cc1cc5a01a1fa6ed4f4a845480ed3ca",
+      "bytes": 277054
+    },
+    {
+      "dataset": "sc_pbmc_multi",
+      "path": "scrna/kang2018/GSE96583_batch2.total.tsne.df.tsv.gz",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 0.021,
+      "sha256": "1d57e72e92ca8695250e88cc0f1c3fa8c0be1175d974f8b427c58f1274dc6c09",
+      "bytes": 756342
+    },
+    {
+      "dataset": "sp_mouse_brain",
+      "path": "datasets/spatial/squidpy/anndata/visium_hne_adata.h5ad",
+      "status": "cached",
+      "source": null,
+      "elapsed_seconds": 9.549,
+      "sha256": "3571e6b84dd32c73ece8ae0bebbd4758e77c6fdd321b2bbe0d4ffa8ed56e1cbe",
+      "bytes": 329316778
+    }
+  ]
+}

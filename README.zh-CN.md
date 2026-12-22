@@ -7,7 +7,17 @@
 uv venv --python 3.13 .venv                                  # 1. 建环境
 uv pip install --python .venv/bin/python -e .                # 2. 安装（版本钉在 pyproject.toml）
 .venv/bin/omicsflow demo --out deliverables/demo              # 3. 数据 → 设计 → 差异 → 富集 → 交付包 → 报告
+
+# 0.2.0 扩展命令（全部本地；仅一致性对照/扩增子差异丰度可选调用本机 R）
+omicsflow amplicon --table table.tsv --observations obs.tsv --out amplicon_out --skip-da
+omicsflow metabolomics --table quant.tsv --observations obs.tsv --out meta_out
+omicsflow report --package deliverables/demo --lang zh|en|both
+omicsflow templates --out deliverables/templates        # 接单/范围/清单/变更/销毁模板
+omicsflow quote --samples 24 --analyses rnaseq,enrichment          # 按可配置费率生成报价草案
+omicsflow offline-check --out .cache/offline_check      # 拦截 Python 网络调用并跑 demo + 静态审计
+omicsflow gate --registry datasets/gate_registry.json --out .cache/gate --report-dir .  # 公开数据集一键通关
 ```
+
 
 第三条命令每步打印一行，然后打印交付目录树，最后——如果
 [agent-crosscheck](https://github.com/yuhangzhang068-afk/agent-crosscheck) 恰好克隆在 `.cache/vendor/`
@@ -309,9 +319,10 @@ flowchart TB
   Workflow Run RO-Crate。Nextflow 26.04.9 能无告警解析该文件并解析出钉住的插件版本，但没有任何真实运行用过它——
   那需要 28 GB 的 rnaseq 镜像。联系人字段（agent、organization）故意留空，因为要填个人信息；
   请用不入库的本地覆盖文件提供。
+- **演示数据许可未核实**（见 `docs/LICENCE_AUDIT.md` §5）：只作评估/演示，不是商业再分发素材；正式分析使用客户自有且授权的数据。
 - **数值核对的范围很窄，是故意的**——见[自动核对](#自动核对用-crosscheck-核对报告自己的数字)：
   只核对报告数字与数据文件是否一致，不涉及方法与生物学；crosscheck 本身也只在这一个流程的输出上跑过。
-- **没有 CI**；早期笔记里的"20 分钟 / 单次 10 GB"没有任何测量支撑。
+- 早期笔记里的"20 分钟 / 单次 10 GB"没有任何测量支撑。CI（`.github/workflows/ci.yml`）在 push/PR 时跑提交门禁、黄金回归夹具、全部单测与 demo 数值核对；0.2.0 新增的商业级检查见 `docs/GOLDEN_TESTS.md`、`docs/FUZZ_TESTING.md`、`docs/PERFORMANCE_BUDGET.md`、`docs/LICENCE_AUDIT.md`、`docs/COMMERCIAL_BOUNDARY.md` 与 `docs/GATE.md` / `docs/CLIENT_DRILL.md`。
 - 新环境里第一次运行约 60 秒（编译与字体缓存），之后 demo 约 3 秒。
 
 ## 仓库结构
@@ -321,14 +332,25 @@ omicsflow/                     包本体：cli、inputs、engine、enrichment、
   datasets/demo/               4 个演示文件（56.8 KB）+ 带 sha256 的 demo_registry.json
   datasets/fetch_demo_data.py  按钉住的提交哈希下载演示文件
   templates/report.html.j2     单文件中文报告模板
-tests/                         95 个单测 + 夹具（含合成 rnaseq_day1 目录树）
+  templates/report_en.html.j2  单文件英文报告模板
+tests/                         单元、黄金回归、模糊测试 + 夹具（含合成 rnaseq_day1 目录树）
 scripts/precommit_check.py     提交门禁：无 /Users/ 路径、无邮箱、无令牌、无 >2 MB 文件
+scripts/make_golden.py         重新生成合成黄金夹具
 scripts/tamper_demo.sh         篡改演示：报告与数据对不上时 crosscheck 能抓到什么
 scripts/nf、scripts/summarise_run.py、workflows/   第 1 天的上游运行器与配置
 docs/ARCHITECTURE_DRAFT.md     架构草图与 §7 变更（PyDESeq2 默认、DA 可选）
 docs/BENCHMARK_DAY1.md         第 1 天实测数字，含没能测到的项
 docs/DATASETS.md               测试数据：来源、许可证、校验值
 docs/THIRD_PARTY.md            每个借用件的版本与许可证
+docs/LICENCE_AUDIT.md          商业使用/再分发许可矩阵
+docs/COMMERCIAL_BOUNDARY.md    归属、开源核心与收费服务边界、风险提示
+docs/DISCLAIMER.md             报告免责声明与已验证范围
+docs/STATISTICAL_REVIEW.md     独立统计审查材料（≤1 万字，仅合成设计）
+docs/PERFORMANCE_BUDGET.md     实测耗时、内存预算与未测项
+docs/GOLDEN_TESTS.md           各分析黄金回归夹具
+docs/FUZZ_TESTING.md           坏输入与变异模糊测试
+docs/OFFLINE_CHECK.md          断网拦截 demo 验证
+docs/templates/                合同/交付模板
 docs/ROADMAP.md                范围、后续线、本机跑不了的东西
 docs/research/                 借鉴调研
 ```

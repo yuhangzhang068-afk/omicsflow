@@ -1,0 +1,97 @@
+{
+  "RSirius": {
+    "package": "RSirius",
+    "repo": "sirius-ms/sirius-client-openAPI",
+    "commit": "846e9fb27164fe406fab464dc9e421fae29cd348",
+    "subdir": "client-api_r/generated",
+    "url": "https://raw.githubusercontent.com/sirius-ms/sirius-client-openAPI/846e9fb27164fe406fab464dc9e421fae29cd348/client-api_r/generated/DESCRIPTION",
+    "sha256": "5c24d927dd7154e2ec31dad60c64b7ffc3ea96c16ddd56d0b3782f1cef9e96ef",
+    "version": "6.5.4",
+    "license": "Unlicense",
+    "enabled": true
+  },
+  "RcisTarget": {
+    "package": "RcisTarget",
+    "repo": "aertslab/RcisTarget",
+    "commit": "cddbff8ccb685557d25b821953ba5e1750f3174a",
+    "subdir": "",
+    "url": "https://raw.githubusercontent.com/aertslab/RcisTarget/cddbff8ccb685557d25b821953ba5e1750f3174a/DESCRIPTION",
+    "sha256": "2782cbe35e3fbea46eb6062cbc6ccfa926a4f0ca333e0c21090cf689d3c29550",
+    "version": "1.23.1",
+    "license": "GPL-3",
+    "enabled": true
+  },
+  "ggalt": {
+    "package": "ggalt",
+    "repo": "hrbrmstr/ggalt",
+    "commit": "7b5e9f98d0afd8c47277e6e96ce152d63b8d3776",
+    "subdir": "",
+    "url": "https://raw.githubusercontent.com/hrbrmstr/ggalt/7b5e9f98d0afd8c47277e6e96ce152d63b8d3776/DESCRIPTION",
+    "sha256": "3071eaeb0d617187fb800f1e91b274f9bb8c43ddf78e9360b9aea03cc967f2e2",
+    "version": "0.8.0",
+    "license": "MIT + file LICENSE",
+    "license_url": "https://raw.githubusercontent.com/hrbrmstr/ggalt/7b5e9f98d0afd8c47277e6e96ce152d63b8d3776/LICENSE",
+    "license_sha256": "d96d8acae12f1c0045a01a6af30ac8ed1a8927e2176984697f7384b550f7f2bb",
+    "enabled": true
+  },
+  "ConsensusTME": {
+    "package": "ConsensusTME",
+    "repo": "cansysbio/ConsensusTME",
+    "commit": "6e14ba3d09e39d48b5b9a6b5fa9cd10296cce06a",
+    "subdir": "",
+    "url": "https://raw.githubusercontent.com/cansysbio/ConsensusTME/6e14ba3d09e39d48b5b9a6b5fa9cd10296cce06a/DESCRIPTION",
+    "sha256": "11051fd530e8dc45982187496fcd0c9ffd010104a61fcb711cc0d5885d7cac39",
+    "version": "0.0.1.9000",
+    "license": "GPL-3",
+    "enabled": true
+  },
+  "EPIC": {
+    "package": "EPIC",
+    "repo": "GfellerLab/EPIC",
+    "commit": "50a4f404f96c2842b2891b517b4e3bfaa6c64b8f",
+    "subdir": "",
+    "url": "https://raw.githubusercontent.com/GfellerLab/EPIC/50a4f404f96c2842b2891b517b4e3bfaa6c64b8f/DESCRIPTION",
+    "sha256": "4d1871284d64d6fb0b6da44090005caa0a0fc904053536008ab213e76b9ec435",
+    "version": "1.1.7",
+    "license": "file LICENSE",
+    "license_url": "https://raw.githubusercontent.com/GfellerLab/EPIC/50a4f404f96c2842b2891b517b4e3bfaa6c64b8f/LICENSE",
+    "license_sha256": "4cba81ceb651a5949af28554c67a91ea40c49cdbf7b61af4bcddb2d99516acfc",
+    "enabled": false,
+    "restriction": "Academic non-commercial research only. Do not install."
+  },
+  "mMCPcounter": {
+    "package": "mMCPcounter",
+    "repo": "grst/mMCPcounter",
+    "commit": "cec69714e0028a0b46f19b3192c48d26f8eaa177",
+    "subdir": "",
+    "url": "https://raw.githubusercontent.com/grst/mMCPcounter/cec69714e0028a0b46f19b3192c48d26f8eaa177/DESCRIPTION",
+    "sha256": "40b72dec662e612101453d06a36ca97b7fe2152d5ed6e6c5c6559630e1e1b1d9",
+    "version": "1.1.0",
+    "license": "GPL-3",
+    "enabled": true
+  },
+  "BPCells": {
+    "package": "BPCells",
+    "repo": "bnprks/BPCells",
+    "commit": "5f2a5d21a21f6e75cf3650dee8b65f6220f50a41",
+    "subdir": "r",
+    "url": "https://raw.githubusercontent.com/bnprks/BPCells/5f2a5d21a21f6e75cf3650dee8b65f6220f50a41/r/DESCRIPTION",
+    "sha256": "5ca04e77a10ef07826ff8e50b89e8a8d1081a3c9c9a61788e7cff0e0c4752095",
+    "version": "0.3.1",
+    "license": "Apache-2.0 or MIT",
+    "enabled": true
+  },
+  "VISION": {
+    "package": "VISION",
+    "repo": "YosefLab/VISION",
+    "commit": "0de1c08ec06100a6831684ba62ec4202772e7b90",
+    "subdir": "",
+    "url": "https://raw.githubusercontent.com/YosefLab/VISION/0de1c08ec06100a6831684ba62ec4202772e7b90/DESCRIPTION",
+    "sha256": "a68f71cace2dc209f1e52c6d80738b158633d7ba6df787bdb72fae7bba219193",
+    "version": "3.0.2",
+    "license": "MIT + file LICENSE",
+    "license_url": "https://raw.githubusercontent.com/YosefLab/VISION/0de1c08ec06100a6831684ba62ec4202772e7b90/LICENSE",
+    "license_sha256": "3b35b888c1dc21c7204177bdd20cb82aea32569fa674574714fc66de54b3c893",
+    "enabled": true
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "omicsflow.genesets/1",
+  "generated": "2026-12-16",
+  "licence_url": "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp",
+  "copyright": "Copyright (c) 2004-2025 Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California",
+  "collections": {
+    "hallmark": {
+      "name": "MSigDB Hallmark (H)",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; H 集合不含带附加限制的 KEGG / BioCarta / STKE 基因集)",
+      "note": "Hallmark 属于 H 集合；带附加限制的 KEGG / BioCarta / STKE 基因集都在 C2 / M2 集合。",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 Hallmark（mh.all.v2022.1.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "demo/mh.all.v2022.1.Mm.symbols.gmt",
+          "release": "2022.1.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2022.1.Mm/mh.all.v2022.1.Mm.symbols.gmt",
+          "sha256": "470d5ef2b8d06e7572a46fa6b9361b7b4225af3a1a969435c7baa289c15ee1d1",
+          "bytes": 47905,
+          "n_gene_sets": 50,
+          "bundled": true,
+          "fetchable": false,
+          "retrieved": "2026-12-13"
+        },
+        "human": {
+          "label": "MSigDB 人源 Hallmark（h.all.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "h.all.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/h.all.v2023.2.Hs.symbols.gmt",
+          "sha256": "8ff1f036f0988c99d42cf9e5ea24d355f10b8ece5e0d4f6edf26a0458f480780",
+          "bytes": 48690,
+          "n_gene_sets": 50,
+          "bundled": true,
+          "fetchable": false,
+          "retrieved": "2026-12-14"
+        }
+      }
+    },
+    "go:cc": {
+      "name": "MSigDB C5 GO Cellular Component (GO CC)",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; 基因集来自 Gene Ontology，CC BY 4.0)",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 GO Cellular Component（m5.go.cc.v2023.2.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "m5.go.cc.v2023.2.Mm.symbols.gmt",
+          "release": "2023.2.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Mm/m5.go.cc.v2023.2.Mm.symbols.gmt",
+          "sha256": "af73b4a9ebbcac95fa032b72b935cb50cc2e5e38f9b2eb2ad49894071736fdbc",
+          "bytes": 743564,
+          "n_gene_sets": 1031,
+          "bundled": true,
+          "fetchable": false,
+          "retrieved": "2026-12-16"
+        },
+        "human": {
+          "label": "MSigDB 人源 GO Cellular Component（c5.go.cc.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "c5.go.cc.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/c5.go.cc.v2023.2.Hs.symbols.gmt",
+          "sha256": "61c9e816bb8ca632a3856e2b584c9d90065fff03747761921f62b90c82b1bebb",
+          "bytes": 742378,
+          "n_gene_sets": 1015,
+          "bundled": true,
+          "fetchable": false,
+          "retrieved": "2026-12-16"
+        }
+      }
+    },
+    "go:mf": {
+      "name": "MSigDB C5 GO Molecular Function (GO MF)",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; 基因集来自 Gene Ontology，CC BY 4.0)",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 GO Molecular Function（m5.go.mf.v2023.2.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "m5.go.mf.v2023.2.Mm.symbols.gmt",
+          "release": "2023.2.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Mm/m5.go.mf.v2023.2.Mm.symbols.gmt",
+          "sha256": "5bb77c1a4dccd5d5e353f259123b0d7a4e10ace5de142d9424702e5dfcb47eeb",
+          "bytes": 928664,
+          "n_gene_sets": 1835,
+          "bundled": true,
+          "fetchable": false,
+          "retrieved": "2026-12-16"
+        },
+        "human": {
+          "label": "MSigDB 人源 GO Molecular Function（c5.go.mf.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "c5.go.mf.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/c5.go.mf.v2023.2.Hs.symbols.gmt",
+          "sha256": "bea07172fd4feb867418c0dee0cbf073d693b8ae51da40b73e561b0dc42ba94d",
+          "bytes": 927829,
+          "n_gene_sets": 1799,
+          "bundled": true,
+          "fetchable": false,
+          "retrieved": "2026-12-16"
+        }
+      }
+    },
+    "go:bp": {
+      "name": "MSigDB C5 GO Biological Process (GO BP)",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; 基因集来自 Gene Ontology，CC BY 4.0)",
+      "note": "文件 4.9–5.1 MB 超过入库单文件 2 MB 上限，不随仓库分发；用 `omicsflow genesets fetch go:bp --organism mouse|human` 下载到 .cache/genesets/ 并校验 sha256。",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 GO Biological Process（m5.go.bp.v2023.2.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "m5.go.bp.v2023.2.Mm.symbols.gmt",
+          "release": "2023.2.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Mm/m5.go.bp.v2023.2.Mm.symbols.gmt",
+          "sha256": "970318b0cd8a72a060cbb2894340fa296c90f77d8a7508d96873f912821a58d1",
+          "bytes": 5144907,
+          "n_gene_sets": 7796,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-16"
+        },
+        "human": {
+          "label": "MSigDB 人源 GO Biological Process（c5.go.bp.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "c5.go.bp.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/c5.go.bp.v2023.2.Hs.symbols.gmt",
+          "sha256": "b4b3b49a267c2239fad40d39a56f2146a57743992943915e80ebed34ec7ebaae",
+          "bytes": 4929531,
+          "n_gene_sets": 7647,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-16"
+        }
+      }
+    },
+    "kegg": {
+      "name": "KEGG PATHWAY",
+      "licence": "KEGG 数据受版权保护 (c) Kanehisa Laboratories；学术用途可从 KEGG 获取，商业用途需向 Pathway Solutions Inc. 取得许可，再分发受限（MSigDB C2 里的 KEGG 基因集同样带附加限制）",
+      "licence_url": "https://www.kegg.jp/kegg/legal.html",
+      "note": "受许可限制，不内置、不自动下载；如需使用，请把你/机构有权使用的 KEGG GMT 文件放在本地，用 `omicsflow enrichment --gmt <文件>` 或 project.yaml 的 enrichment.gmt 接入。",
+      "organisms": {}
+    }
+  }
+}

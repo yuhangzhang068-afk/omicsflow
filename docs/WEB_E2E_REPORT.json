@@ -1,0 +1,75 @@
+{
+  "base": "http://127.0.0.1:8791",
+  "started": "2026-12-17T16:21:12.073Z",
+  "checks": {
+    "local_only_badge": "数据全程留在本机 · 127.0.0.1 · 不上传云端",
+    "pbmc_upload_detect": "可以分析：检测到 10x mtx 三件套（单细胞） · 识别模态：SCRNA",
+    "pbmc_result_gallery": {
+      "n_figures": 21
+    },
+    "pbmc_badges": "数值核对 91/91 VERIFIED · REFUTED 0 参考实现：验收集另行对照（R 对照不在网页运行内） MD5.txt 校验：通过（98 文件） 图 21 张",
+    "lightbox_open": "注释置信度分布",
+    "zip_download_sha256": {
+      "bytes": 3439119,
+      "sha256": "28a43eec0b4569b259a90b615f53dbbe854b9d586ac3be8dec98d8c6e0fc552f",
+      "header": "28a43eec0b4569b259a90b615f53dbbe854b9d586ac3be8dec98d8c6e0fc552f",
+      "run_id": "23d23357"
+    },
+    "table_preview": {
+      "rows": 80,
+      "meta": "显示 80 行（截断）"
+    },
+    "plotly_interactive": {
+      "traces": 8
+    },
+    "plotly_standalone_html": {
+      "bytes": 4600047
+    },
+    "delivery_tree": {
+      "top_dirs": 17
+    },
+    "report_html": {
+      "url": "/api/runs/23d23357/file/99.Report/report.html",
+      "status": 200,
+      "bytes": 1416918
+    },
+    "rnaseq_builtin_e2e": {
+      "n_figures": 18,
+      "seconds": 17.1
+    },
+    "amplicon_builtin_e2e": {
+      "n_figures": 0,
+      "seconds": 2.9
+    },
+    "compat_page": {
+      "rows": 53,
+      "counts": "32 有 YES 4 部分 PARTIAL 17 无 NO"
+    },
+    "settings_page": "OmicsFlow | 0.2.0 | Python | 3.12.14（.venv-sc）"
+  },
+  "timings": {
+    "pbmc_run_seconds": 38.1,
+    "rnaseq_run_seconds": 17.1,
+    "amplicon_run_seconds": 2.9
+  },
+  "screenshots": [
+    "tests/e2e/screenshots/01_wizard_1440.png",
+    "tests/e2e/screenshots/02_wizard_detected_1440.png",
+    "tests/e2e/screenshots/03_run_progress_1440.png",
+    "tests/e2e/screenshots/04_result_gallery_1440.png",
+    "tests/e2e/screenshots/05_result_tables_1440.png",
+    "tests/e2e/screenshots/06_result_interactive_1440.png",
+    "tests/e2e/screenshots/result_1440.png",
+    "tests/e2e/screenshots/result_1024.png",
+    "tests/e2e/screenshots/result_390.png",
+    "tests/e2e/screenshots/run_rnaseq_1440.png",
+    "tests/e2e/screenshots/result_rnaseq_1440.png",
+    "tests/e2e/screenshots/run_amplicon_1440.png",
+    "tests/e2e/screenshots/result_amplicon_1440.png",
+    "tests/e2e/screenshots/07_compat_1440.png",
+    "tests/e2e/screenshots/08_settings_1440.png"
+  ],
+  "latest_run_id": "23d23357",
+  "ok": true,
+  "finished": "2026-12-17T16:22:20.032Z"
+}

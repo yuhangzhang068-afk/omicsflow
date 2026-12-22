@@ -12,6 +12,7 @@ version and commit).
 """
 
 from __future__ import annotations
+from .errors import OmicsFlowError, Severity
 
 import json
 import os
@@ -27,8 +28,12 @@ PACK_RELATIVE = "0.SupFile/crosscheck_pack"
 TIMEOUT = 300
 
 
-class CrosscheckError(RuntimeError):
+class CrosscheckError(OmicsFlowError, RuntimeError):
     """Raised when crosscheck is present but cannot be run."""
+
+    code = "E_CROSSCHECK"
+    severity = Severity.RECOVERABLE
+    hint = "确认 .cache/vendor/agent-crosscheck 或 CROSSCHECK_DIR 指向可运行的 crosscheck"
 
 
 def find_crosscheck(explicit: str | Path | None = None) -> Path | None:
@@ -83,8 +88,11 @@ def _run(root: Path, command: str, pack: Path, out: Path) -> dict:
             "stdout": result.stdout, "stderr": result.stderr, "report": str(out)}
 
 
-def run(pack: str | Path, root: str | Path) -> dict:
-    """Run ``verify`` and ``heuristic-baseline`` on ``pack`` and return what the report needs."""
+def run(pack: str | Path, root: str | Path, reproducible: bool = False) -> dict:
+    """Run ``verify`` and ``heuristic-baseline`` on ``pack`` and return what the report needs.
+
+    ``reproducible=True`` writes ``0.0`` for the ``seconds`` fields.
+    """
     pack, root = Path(pack).resolve(), Path(root).resolve()
     verify_out = pack / "verify_report.json"
     heuristic_out = pack / "heuristic_report.json"
@@ -101,14 +109,18 @@ def run(pack: str | Path, root: str | Path) -> dict:
         findings = len(json.loads(heuristic_out.read_text(encoding="utf-8")).get("findings", []))
     return {
         "tool": tool_version(root),
-        "verify": {"summary": summary, "exit_code": verify["exit_code"], "seconds": verify["seconds"]},
+        "verify": {"summary": summary, "exit_code": verify["exit_code"],
+                   "seconds": 0.0 if reproducible else verify["seconds"]},
         "heuristic": {"findings": findings, "exit_code": heuristic["exit_code"],
-                      "seconds": heuristic["seconds"]},
+                      "seconds": 0.0 if reproducible else heuristic["seconds"]},
     }
 
 
-def write_run_record(package: str | Path, record: dict) -> Path:
-    """Write ``0.SupFile/crosscheck_run.json``: did the step run, with what, and how it ended."""
+def write_run_record(package: str | Path, record: dict, recorded: str | None = None) -> Path:
+    """Write ``0.SupFile/crosscheck_run.json``: did the step run, with what, and how it ended.
+
+    ``recorded`` pins the timestamp (reproducible project runs pass the project's ``created``).
+    """
     path = Path(package) / "0.SupFile" / RUN_RECORD
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -120,7 +132,7 @@ def write_run_record(package: str | Path, record: dict) -> Path:
         "tool": record.get("tool"),
         "verify": record.get("verify"),
         "heuristic": record.get("heuristic"),
-        "recorded": time.strftime("%Y-%m-%d %H:%M:%S %z"),
+        "recorded": recorded or time.strftime("%Y-%m-%d %H:%M:%S %z"),
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return path

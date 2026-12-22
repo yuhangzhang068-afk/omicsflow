@@ -1,0 +1,44 @@
+modality,level,sublevel,di_level,novogene_files,novogene_distinct_figures,novogene_distinct_tables,our_module,our_status,our_files,our_distinct_figures,our_distinct_tables,source,notes
+rnaseq,Result,根目录 readme.txt / result_tree.html,Result,2,0,0,00.ReadMe.html + result_tree.html,有,2,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,说明与目录树 HTML；非分析层级，不计入核心下游地板
+rnaseq,0.SupFile,根目录 参考/注释/序列（gene/go/kegg/ko/ppi/all_compare + fa）,0.SupFile,11,0,6,0.SupFile（inputs/crosscheck/reference_consistency/software_versions）,有,36,5,9,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,含 6 个 xls 表、4 个 fa 序列、1 个 readme；我方 36 文件含核对包与 R 复算副本（5 个不同图 stem 为复算副本）
+rnaseq,0.SupFile,GOclassification,0.SupFile/GOclassification,3,2,0,rnaseq_enrichment_deep,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,已实现：对全部基因（差异表基因并集）与 GO CC/MF/BP 做计数图与全量计数表，写入 0.SupFile/GOclassification；结果见 deep_manifest。
+rnaseq,0.SupFile,KEGGclassification,0.SupFile/KEGGclassification,3,1,1,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,全基因 KEGG 分类图+表；KEGG 涉商业授权，默认关闭（可选插件），未内置
+rnaseq,1.QC,1.Error,1.QC/1.Error,132,44,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（原始测序错误率，每样本 png/svg/pdf 各 1），不做
+rnaseq,1.QC,2.GC,1.QC/2.GC,132,44,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（GC 含量分布），不做
+rnaseq,1.QC,3.Filter,1.QC/3.Filter,132,44,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（过滤统计），不做
+rnaseq,1.QC,4.Stat,1.QC/4.Stat,2,0,2,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（测序统计表），不做
+rnaseq,1.QC,说明文件,1.QC/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,1.QC_readme.txt；说明文件，不计入核心下游基线
+rnaseq,2.Mapping,1.Region,2.Mapping/1.Region,132,44,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（参考基因组区域分布），不做
+rnaseq,2.Mapping,2.Stat,2.Mapping/2.Stat,2,0,2,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（比对统计表），不做
+rnaseq,2.Mapping,说明文件,2.Mapping/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,2.Mapping_readme.txt；说明文件，不计入核心下游基线
+rnaseq,3.Quant,1.Count,3.Quant/1.Count,0,0,0,3.Quant/readme + 4.Differential/*_counts.tsv,部分,1,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,诺禾交付中该目录为空；我方计数/标准化矩阵放在 4.Differential（normalised/vst_counts.tsv），3.Quant 仅 readme 占位
+rnaseq,3.Quant,2.Correlation,3.Quant/2.Correlation,9,3,3,5.Enrichment/plots/sample_correlation_heatmap + sample_distance + pca,有,6,3,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,我方 3 张图各 png/pdf 共 6 文件；旧骨架布局使图实际位于 5.Enrichment/plots
+rnaseq,3.Quant,3.Distribution,3.Quant/3.Distribution,5,2,1,5.Enrichment/plots/expression_distribution,有,2,1,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,诺禾含 pdf/png/svg/xls 共 5 文件、2 个不同图 stem、1 表；我方 1 张分布图（png/pdf）
+rnaseq,3.Quant,4.coExpression_venn,3.Quant/4.coExpression_venn,16,2,12,rnaseq_qc_deep,部分,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,已提供 HVG 组间 Venn 计数与多对比差异基因 Venn/UpSet（跨对比在 5.Enrichment/deep）；共表达基因集 Venn 尚未独立实现（部分覆盖）。
+rnaseq,3.Quant,说明文件,3.Quant/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,3.Quant_readme.txt；说明文件，不计入核心下游基线
+rnaseq,4.Differential,1.deglist,4.Differential/1.deglist,17,5,12,4.Differential/differential + plots（差异表/火山/MA/热图）,有,15,5,3,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,4 个比较，每比较 deg_all/up/down 3 表 + 1 火山图，另 1 个汇总 diff_stat.pdf；我方 1 个比较 demo，含差异表、normalised/vst 计数、火山/MA/热图/pca/sample_distance
+rnaseq,4.Differential,2.venn,4.Differential/2.venn,12,2,6,rnaseq_qc_deep/rnaseq_enrichment_deep,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,多对比时自动输出差异基因 Venn/UpSet 与重叠表（合成多对比已验证）；单对比时无成对 Venn 属预期。
+rnaseq,4.Differential,3.cluster,4.Differential/3.cluster,15,5,5,rnaseq_qc_deep,有,4,2,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,差异基因 k-means 簇、层次聚类热图、簇摘要表与表达模式图已实现（4.Differential/deep）。
+rnaseq,4.Differential,4.Annotation,4.Differential/4.Annotation,11,0,11,rnaseq_enrichment_deep/rnaseq_qc_deep,部分,1,0,1,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,差异表含 gene_id/gene_name 与标准统计列，深度层含 GO/PPI 注释；疾病/临床注释维度尚未实现（部分覆盖）。
+rnaseq,4.Differential,说明文件,4.Differential/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,4.Differential_readme.txt；说明文件，不计入核心下游基线
+rnaseq,5.Enrichment,1.GO（ORA：ALL/UP/DOWN）,5.Enrichment/1.GO,266,100,22,rnaseq_enrichment_deep,有,2,1,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,GO CC/MF/BP 的 up/down ORA（超几何+BH）气泡图、条形图与表均已实现，位于 5.Enrichment/deep 与 tables/ora。
+rnaseq,5.Enrichment,1.GO/GSEA,5.Enrichment/1.GO/GSEA,56,20,0,rnaseq_enrichment_deep,有,12,6,1,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,GO CC/MF/BP 的 ORA/GSEA 均已实现：up/down ORA 气泡/条形与表；GSEA（fgseaSimple 快路径/gseapy 回退）含气泡/条形/脊线/核心热图与 leading-edge 表。
+rnaseq,5.Enrichment,2.KEGG（ORA：ALL/UP/DOWN，含逐通路图）,5.Enrichment/2.KEGG,4597,3018,24,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,4 个比较的 KEGG 富集与逐通路图；KEGG 商业授权，可选插件默认关闭，不计入核心下游地板
+rnaseq,5.Enrichment,2.KEGG/GSEA（含逐通路图）,5.Enrichment/2.KEGG/GSEA,2246,1124,369,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,KEGG GSEA 逐通路图；可选插件默认关闭，不计入核心下游地板
+rnaseq,5.Enrichment,3.Reactome（ORA：ALL/UP/DOWN）,5.Enrichment/3.Reactome,96,24,24,rnaseq_enrichment_deep,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,Reactome up/down ORA 气泡图/条形图与表已实现（离线本地 GMT）。
+rnaseq,5.Enrichment,3.Reactome/GSEA,5.Enrichment/3.Reactome/GSEA,68,20,8,rnaseq_enrichment_deep,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,Reactome GSEA（离线本地 GMT，fgseaSimple 快路径）含汇总图与逐通路图/leading-edge 表。
+rnaseq,5.Enrichment,4.PPI,5.Enrichment/4.PPI,12,0,12,rnaseq_enrichment_deep,部分,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,已实现 ALL/UP/DOWN 的 PPI 节点/边表：优先本地 STRING v12.0 小鼠缓存，缺失/无网络时回退共表达+通路共成员并在方法中标注。O19 实测单对比显著基因不足时输出 1 节点 0 边（真实空图/表，不冒充覆盖），故记部分；能力由真值测试覆盖。
+rnaseq,5.Enrichment,说明文件,5.Enrichment/说明文件,2,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,5.Enrichment_readme.txt 与 GSEAreadme.txt；说明文件，不计入核心下游基线
+rnaseq,6.AS,2.dasplot,6.AS/2.dasplot,750,400,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（可变剪切 DAS 图，需 BAM），不做
+rnaseq,6.AS,1.daslist,6.AS/1.daslist,20,0,20,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（DAS 列表），不做
+rnaseq,6.AS,说明文件,6.AS/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,6.AS_readme.txt；说明文件，不计入核心下游基线
+rnaseq,7.SNP,1.snpsite,7.SNP/1.snpsite,88,0,88,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（SNP 位点表，需 BAM），不做
+rnaseq,7.SNP,2.snpeff,7.SNP/2.snpeff,0,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（snpEff 注释，本交付该目录为空），不做
+rnaseq,7.SNP,3.stat,7.SNP/3.stat,20,5,5,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,上游（SNP 统计图/表），不做
+rnaseq,7.SNP,说明文件,7.SNP/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,7.SNP_readme.txt；说明文件，不计入核心下游基线
+rnaseq,8.WGCNA,1.软阈值选择,8.WGCNA/1.软阈值选择,3,1,0,rnaseq_wgcna,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,R WGCNA 软阈值选择图与 power 表已实现（8.WGCNA）。
+rnaseq,8.WGCNA,2.模块划分,8.WGCNA/2.模块划分,4,2,0,rnaseq_wgcna,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,R blockwiseModules 模块划分树、模块大小与基因分配表已实现（8.WGCNA）。
+rnaseq,8.WGCNA,3.模块特征及表达模式,8.WGCNA/3.模块特征及表达模式,57,16,3,rnaseq_wgcna,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,模块-性状相关、模块特征基因热图、每模块 eigengene/表达热图/散点与表已实现（8.WGCNA）。
+rnaseq,8.WGCNA,4.调控网络文件,8.WGCNA/4.调控网络文件,42,0,0,rnaseq_wgcna,有,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,hub 基因表与 hub 模块边表（每模块 edgelist）、module_deg_intersection 已实现（8.WGCNA）。
+rnaseq,8.WGCNA,说明文件,8.WGCNA/说明文件,1,0,0,—,无,0,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,8.WGCNA_readme.txt；说明文件，不计入核心下游基线
+rnaseq,Report,Report/src（HTML 报告与静态资源，含结果镜像）,Report,3030,1419,526,6.Report/report.html + 00.ReadMe.html + result_tree.html,有,3,0,0,本机诺禾标准转录组交付（本机只读计数，2026-12-19；已脱敏）,HTML 报告及 src 资源共 3030 文件（含与 Result 重复的图/表镜像，非独立分析层级，不计入核心下游地板）；我方 6.Report 3 文件 + 包根浏览器/清单 3 文件

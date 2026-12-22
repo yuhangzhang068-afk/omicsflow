@@ -1,0 +1,19 @@
+name: omicsflow-alignment
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- star
+- hisat2
+- salmon
+- kallisto
+- bwa
+- bowtie2
+- minimap2
+- subread
+- stringtie
+- samtools
+- bcftools
+- htslib
+- bedtools

@@ -45,7 +45,7 @@ class DemoTest(unittest.TestCase):
             self.assertEqual(record["ran"], "VERIFIED" in text)
             self.assertGreater(record["claims"], 0)
             report = (out / "6.Report" / "report.html").read_text(encoding="utf-8")
-            self.assertIn("请在此补充生物学解读", report)
+            self.assertIn("客户填写区", report)
             self.assertIn("data:image/png;base64,", report)
             self.assertIn('<section id="crosscheck">', report)
 

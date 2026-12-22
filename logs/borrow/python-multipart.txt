@@ -1,0 +1,8 @@
+# borrow smoke: python-multipart
+date: 2026-12-18
+env: sc
+cmd: .venv-sc/bin/python -c from python_multipart import __version__ as v; print('python-multipart', v)
+exit_code: 0
+elapsed_s: 0.04
+--- output ---
+python-multipart 0.0.34

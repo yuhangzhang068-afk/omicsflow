@@ -1,0 +1,1130 @@
+{
+  "r_exit": 1,
+  "tools": [
+    {
+      "name": "fastp",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "TrimGalore",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "FastQC",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "MultiQC",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "fq lint",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "STAR",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Salmon",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "HISAT2",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "featureCounts",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Rsubread",
+      "passed": true,
+      "summary": "loaded 2.26.0"
+    },
+    {
+      "name": "RSEM",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Kallisto",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "tximport",
+      "passed": true,
+      "summary": "loaded 1.40.0"
+    },
+    {
+      "name": "tximeta",
+      "passed": true,
+      "summary": "loaded 1.30.1"
+    },
+    {
+      "name": "SAMtools",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Picard MarkDuplicates",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "RSeQC",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Qualimap",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "dupRadar",
+      "passed": true,
+      "summary": "loaded 1.42.0"
+    },
+    {
+      "name": "Preseq",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Kraken2",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Bracken",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Sylph",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "RustQC",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "StringTie",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "BEDTools",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "bedGraphToBigWig",
+      "passed": false,
+      "summary": "probe exit -6"
+    },
+    {
+      "name": "DESeq2",
+      "passed": true,
+      "summary": "loaded 1.52.0"
+    },
+    {
+      "name": "edgeR",
+      "passed": true,
+      "summary": "loaded 4.10.7"
+    },
+    {
+      "name": "limma",
+      "passed": true,
+      "summary": "loaded 3.68.5"
+    },
+    {
+      "name": "dream",
+      "passed": true,
+      "summary": "loaded 1.42.0"
+    },
+    {
+      "name": "DSS",
+      "passed": true,
+      "summary": "loaded 2.60.0"
+    },
+    {
+      "name": "EBSeq",
+      "passed": true,
+      "summary": "loaded 2.10.0"
+    },
+    {
+      "name": "baySeq",
+      "passed": true,
+      "summary": "loaded 2.46.0"
+    },
+    {
+      "name": "vsn",
+      "passed": true,
+      "summary": "loaded 3.80.0"
+    },
+    {
+      "name": "sva",
+      "passed": true,
+      "summary": "loaded 3.60.0"
+    },
+    {
+      "name": "RUVSeq",
+      "passed": true,
+      "summary": "loaded 1.46.0"
+    },
+    {
+      "name": "IHW",
+      "passed": true,
+      "summary": "loaded 1.40.0"
+    },
+    {
+      "name": "clusterProfiler",
+      "passed": true,
+      "summary": "loaded 4.20.3"
+    },
+    {
+      "name": "enrichplot",
+      "passed": true,
+      "summary": "loaded 1.32.1"
+    },
+    {
+      "name": "DOSE",
+      "passed": true,
+      "summary": "loaded 4.6.0"
+    },
+    {
+      "name": "ReactomePA",
+      "passed": true,
+      "summary": "loaded 1.56.0"
+    },
+    {
+      "name": "pathview",
+      "passed": true,
+      "summary": "loaded 1.52.0"
+    },
+    {
+      "name": "fgsea",
+      "passed": true,
+      "summary": "loaded 1.38.0"
+    },
+    {
+      "name": "GSVA",
+      "passed": true,
+      "summary": "loaded 2.6.15"
+    },
+    {
+      "name": "gprofiler2",
+      "passed": true,
+      "summary": "loaded 0.2.4"
+    },
+    {
+      "name": "GSEA（Broad）",
+      "passed": false,
+      "summary": "executable missing"
+    },
+    {
+      "name": "decoupleR",
+      "passed": true,
+      "summary": "loaded 2.17.0"
+    },
+    {
+      "name": "rMATS",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "PrimerSeq",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "ASprofile",
+      "passed": false,
+      "summary": "license unresolved"
+    },
+    {
+      "name": "GATK",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "bcftools",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "SnpEff",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "VEP",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "WGCNA",
+      "passed": true,
+      "summary": "loaded 1.74"
+    },
+    {
+      "name": "hdWGCNA",
+      "passed": true,
+      "summary": "loaded 0.4.13"
+    },
+    {
+      "name": "Quarto",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "shinyngs",
+      "passed": true,
+      "summary": "loaded 3.3.1"
+    },
+    {
+      "name": "dorothea",
+      "passed": true,
+      "summary": "loaded 1.23.0"
+    },
+    {
+      "name": "xCell",
+      "passed": true,
+      "summary": "loaded 1.1.0"
+    },
+    {
+      "name": "MCPcounter",
+      "passed": true,
+      "summary": "loaded 1.2.0"
+    },
+    {
+      "name": "immunedeconv",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "glmnet",
+      "passed": true,
+      "summary": "loaded 5.2"
+    },
+    {
+      "name": "randomForest",
+      "passed": true,
+      "summary": "loaded 4.7.1.2"
+    },
+    {
+      "name": "pROC",
+      "passed": true,
+      "summary": "loaded 1.19.1"
+    },
+    {
+      "name": "cutadapt",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "dada2",
+      "passed": true,
+      "summary": "loaded 1.40.0"
+    },
+    {
+      "name": "VSEARCH",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "decontam",
+      "passed": true,
+      "summary": "loaded 1.32.0"
+    },
+    {
+      "name": "barrnap",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Porechop_ABI",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Savont",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "SINTAX",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "QIIME2",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "assignSH",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "HMMER",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "MAFFT",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "EPA-NG",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Gappa",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Sidle",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Emperor",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "ANCOM",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "ANCOMBC",
+      "passed": true,
+      "summary": "loaded 2.14.0"
+    },
+    {
+      "name": "vegan",
+      "passed": true,
+      "summary": "loaded 2.7.8"
+    },
+    {
+      "name": "phyloseq",
+      "passed": true,
+      "summary": "loaded 1.56.0"
+    },
+    {
+      "name": "TreeSummarizedExperiment",
+      "passed": true,
+      "summary": "loaded 2.20.0"
+    },
+    {
+      "name": "mia",
+      "passed": true,
+      "summary": "loaded 1.20.0"
+    },
+    {
+      "name": "miaViz",
+      "passed": true,
+      "summary": "loaded 1.20.0"
+    },
+    {
+      "name": "microbiome",
+      "passed": true,
+      "summary": "loaded 1.34.0"
+    },
+    {
+      "name": "microeco",
+      "passed": true,
+      "summary": "loaded 2.5.0"
+    },
+    {
+      "name": "ggClusterNet",
+      "passed": false,
+      "summary": "license unresolved"
+    },
+    {
+      "name": "picante",
+      "passed": true,
+      "summary": "loaded 1.8.4"
+    },
+    {
+      "name": "ape",
+      "passed": true,
+      "summary": "loaded 5.8.1"
+    },
+    {
+      "name": "ggtree",
+      "passed": true,
+      "summary": "loaded 4.2.1"
+    },
+    {
+      "name": "Maaslin2",
+      "passed": true,
+      "summary": "loaded 1.26.0"
+    },
+    {
+      "name": "LimROTS",
+      "passed": true,
+      "summary": "loaded 1.4.1"
+    },
+    {
+      "name": "ALDEx2",
+      "passed": true,
+      "summary": "loaded 1.44.0"
+    },
+    {
+      "name": "LinDA",
+      "passed": true,
+      "summary": "loaded 1.4"
+    },
+    {
+      "name": "benchdamic",
+      "passed": true,
+      "summary": "loaded 1.18.0"
+    },
+    {
+      "name": "lefser",
+      "passed": true,
+      "summary": "loaded 1.22.0"
+    },
+    {
+      "name": "OMA",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "RPCA",
+      "passed": true,
+      "summary": "loaded 1.20.0"
+    },
+    {
+      "name": "PICRUSt2",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "FAPROTAX",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Tax4Fun2",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "BugBase",
+      "passed": false,
+      "summary": "license unresolved"
+    },
+    {
+      "name": "MicroPITA",
+      "passed": false,
+      "summary": "license unresolved"
+    },
+    {
+      "name": "SparCC",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "SpiecEasi",
+      "passed": true,
+      "summary": "loaded 2.0.0"
+    },
+    {
+      "name": "xcms",
+      "passed": true,
+      "summary": "loaded 4.10.1"
+    },
+    {
+      "name": "MsExperiment",
+      "passed": true,
+      "summary": "loaded 1.14.0"
+    },
+    {
+      "name": "Spectra",
+      "passed": true,
+      "summary": "loaded 1.22.2"
+    },
+    {
+      "name": "MsFeatures",
+      "passed": true,
+      "summary": "loaded 1.20.0"
+    },
+    {
+      "name": "MetaboCoreUtils",
+      "passed": true,
+      "summary": "loaded 1.20.1"
+    },
+    {
+      "name": "notame",
+      "passed": true,
+      "summary": "loaded 1.2.0"
+    },
+    {
+      "name": "pyOpenMS",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "nf-core/metaboigniter",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "MetaboAnnotation",
+      "passed": true,
+      "summary": "loaded 1.16.0"
+    },
+    {
+      "name": "CompoundDb",
+      "passed": true,
+      "summary": "loaded 1.16.0"
+    },
+    {
+      "name": "AnnotationHub",
+      "passed": true,
+      "summary": "loaded 4.2.2"
+    },
+    {
+      "name": "MassBank",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "HMDB",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "KEGG",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "LIPID MAPS",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "SpectriPy",
+      "passed": false,
+      "summary": "error namespace probe failed for SpectriPy"
+    },
+    {
+      "name": "RuSirius",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "SIRIUS",
+      "passed": false,
+      "summary": "executable missing"
+    },
+    {
+      "name": "FingerID",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "MS2Query",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "ropls",
+      "passed": true,
+      "summary": "loaded 1.44.0"
+    },
+    {
+      "name": "mixOmics",
+      "passed": true,
+      "summary": "loaded 6.36.0"
+    },
+    {
+      "name": "MetaboAnalystR",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "Mfuzz",
+      "passed": false,
+      "summary": "error missing X11 backend"
+    },
+    {
+      "name": "circlize",
+      "passed": true,
+      "summary": "loaded 0.4.18"
+    },
+    {
+      "name": "ggVennDiagram",
+      "passed": true,
+      "summary": "loaded 1.5.7"
+    },
+    {
+      "name": "UpSetR",
+      "passed": true,
+      "summary": "loaded 1.4.1"
+    },
+    {
+      "name": "STARsolo",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "alevin-fry",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Simpleaf",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "qcatch",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "Kallisto-bustools",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Cell Ranger",
+      "passed": false,
+      "summary": "executable missing"
+    },
+    {
+      "name": "CellBender",
+      "passed": false,
+      "summary": "missing from native prefixes"
+    },
+    {
+      "name": "Seurat",
+      "passed": true,
+      "summary": "loaded 6.0.1"
+    },
+    {
+      "name": "scanpy",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "SCTransform",
+      "passed": true,
+      "summary": "loaded 0.4.3"
+    },
+    {
+      "name": "harmony",
+      "passed": true,
+      "summary": "loaded 2.0.5"
+    },
+    {
+      "name": "scVI",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "BBKNN",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "scANVI",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "SingleR",
+      "passed": true,
+      "summary": "loaded 2.14.2"
+    },
+    {
+      "name": "CellTypist",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "scType",
+      "passed": true,
+      "summary": "scripts loaded"
+    },
+    {
+      "name": "CellAssign",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "MAST",
+      "passed": true,
+      "summary": "loaded 1.38.0"
+    },
+    {
+      "name": "AggregateExpression",
+      "passed": true,
+      "summary": "loaded 6.0.1"
+    },
+    {
+      "name": "FindMarkers",
+      "passed": true,
+      "summary": "loaded 6.0.1"
+    },
+    {
+      "name": "FindConservedMarkers",
+      "passed": true,
+      "summary": "loaded 6.0.1"
+    },
+    {
+      "name": "CellPhoneDB",
+      "passed": true,
+      "summary": "imported"
+    },
+    {
+      "name": "pySCENIC",
+      "passed": true,
+      "summary": "imported"
+    },
+    {
+      "name": "infercnv",
+      "passed": true,
+      "summary": "loaded 1.28.0"
+    },
+    {
+      "name": "infercnvpy",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "scVelo",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "PAGA",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "monocle3",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "CellChat",
+      "passed": true,
+      "summary": "loaded 2.2.0.9001"
+    },
+    {
+      "name": "liana",
+      "passed": true,
+      "summary": "loaded 0.1.14"
+    },
+    {
+      "name": "nichenetr",
+      "passed": true,
+      "summary": "loaded 2.2.1.1"
+    },
+    {
+      "name": "scCODA",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "propeller",
+      "passed": true,
+      "summary": "loaded 1.12.0"
+    },
+    {
+      "name": "AUCell",
+      "passed": true,
+      "summary": "loaded 1.34.0"
+    },
+    {
+      "name": "UCell",
+      "passed": true,
+      "summary": "loaded 2.16.0"
+    },
+    {
+      "name": "scMetabolism",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "SoupX",
+      "passed": true,
+      "summary": "loaded 1.6.2"
+    },
+    {
+      "name": "scrublet",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "DoubletFinder",
+      "passed": true,
+      "summary": "loaded 2.0.6"
+    },
+    {
+      "name": "Space Ranger",
+      "passed": false,
+      "summary": "executable missing"
+    },
+    {
+      "name": "Cellpose",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "bin2cell",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "nf-core/spatialvi",
+      "passed": false,
+      "summary": "requires local data, workflow or terms evidence"
+    },
+    {
+      "name": "scrapper",
+      "passed": true,
+      "summary": "loaded 1.6.3"
+    },
+    {
+      "name": "SpotSweeper",
+      "passed": true,
+      "summary": "loaded 1.8.0"
+    },
+    {
+      "name": "ggspavis",
+      "passed": true,
+      "summary": "loaded 1.18.1"
+    },
+    {
+      "name": "scater",
+      "passed": true,
+      "summary": "loaded 1.40.2"
+    },
+    {
+      "name": "BayesSpace",
+      "passed": true,
+      "summary": "loaded 1.22.0"
+    },
+    {
+      "name": "Banksy",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "CellCharter",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "SpaGCN",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "STAGATE",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "Squidpy",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "SPARK-X",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "SPARK",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "SpatialDE",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "cell2location",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "RCTD",
+      "passed": true,
+      "summary": "loaded 1.4.0"
+    },
+    {
+      "name": "Tangram",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "Stereoscope",
+      "passed": false,
+      "summary": "probe exit 1"
+    },
+    {
+      "name": "clustermole",
+      "passed": true,
+      "summary": "loaded 1.2.0"
+    },
+    {
+      "name": "monocle2",
+      "passed": true,
+      "summary": "loaded 2.40.0"
+    },
+    {
+      "name": "msigdb",
+      "passed": true,
+      "summary": "loaded 1.20.0"
+    },
+    {
+      "name": "Scanorama",
+      "passed": false,
+      "summary": "missing verified Python profile"
+    },
+    {
+      "name": "SPATA2",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "MOFA2",
+      "passed": true,
+      "summary": "loaded 1.22.1"
+    },
+    {
+      "name": "OmicsPLS",
+      "passed": true,
+      "summary": "loaded 2.1.0"
+    },
+    {
+      "name": "iCluster",
+      "passed": true,
+      "summary": "loaded 1.48.0"
+    },
+    {
+      "name": "SNFtool",
+      "passed": true,
+      "summary": "loaded 2.3.1"
+    },
+    {
+      "name": "Cytoscape",
+      "passed": false,
+      "summary": "executable missing"
+    },
+    {
+      "name": "ComplexHeatmap",
+      "passed": true,
+      "summary": "loaded 2.28.0"
+    },
+    {
+      "name": "ggplot2",
+      "passed": true,
+      "summary": "loaded 4.0.5"
+    },
+    {
+      "name": "patchwork",
+      "passed": true,
+      "summary": "loaded 1.3.2"
+    },
+    {
+      "name": "ggsci",
+      "passed": true,
+      "summary": "loaded 5.2.0"
+    },
+    {
+      "name": "Nextflow",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "Snakemake",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "mamba",
+      "passed": true,
+      "summary": "CLI responded"
+    },
+    {
+      "name": "renv",
+      "passed": true,
+      "summary": "loaded 1.3.1"
+    },
+    {
+      "name": "BiocManager",
+      "passed": true,
+      "summary": "loaded 1.30.27"
+    },
+    {
+      "name": "ChIPseeker",
+      "passed": true,
+      "summary": "loaded 1.48.1"
+    },
+    {
+      "name": "MicrobiomeAnalystR",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "SCENIC",
+      "passed": false,
+      "summary": "missing or wrong revision"
+    },
+    {
+      "name": "digest",
+      "passed": true,
+      "summary": "loaded 0.6.39"
+    },
+    {
+      "name": "maftools",
+      "passed": true,
+      "summary": "loaded 2.28.0"
+    },
+    {
+      "name": "qiime2R",
+      "passed": true,
+      "summary": "loaded 0.99.6"
+    },
+    {
+      "name": "reactome.db",
+      "passed": true,
+      "summary": "loaded 1.96.0"
+    },
+    {
+      "name": "remotes",
+      "passed": true,
+      "summary": "loaded 2.5.0"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "omicsflow.known_truth/1",
+  "seeds": {
+    "mixed": 20261216,
+    "null": 20261217
+  },
+  "alpha_primary": 0.05,
+  "alpha_secondary": 0.1,
+  "pydeseq2_version": "0.7.0",
+  "thresholds": {
+    "recall_strong": {
+      "op": ">=",
+      "threshold": 0.9
+    },
+    "recall_moderate": {
+      "op": ">=",
+      "threshold": 0.6
+    },
+    "fpr_null": {
+      "op": "<=",
+      "threshold": 0.01
+    },
+    "fdp": {
+      "op": "<=",
+      "threshold": 0.08
+    },
+    "direction": {
+      "op": ">=",
+      "threshold": 0.95
+    },
+    "null_rejections": {
+      "op": "<=",
+      "threshold": 5
+    },
+    "null_p_lt_005": {
+      "op": "<=",
+      "threshold": 0.1
+    }
+  },
+  "mixed": {
+    "alpha_005": {
+      "n_true_de": 800,
+      "n_null": 7200,
+      "n_significant": 646,
+      "tp": 599,
+      "fp_null": 47,
+      "wrong_direction": 0,
+      "fn": 201,
+      "recall_strong": 1.0,
+      "recall_moderate": 0.8933,
+      "recall_weak": 0.4367,
+      "fpr_null": 0.0065,
+      "fdp": 0.0728,
+      "direction": 1.0
+    },
+    "alpha_010": {
+      "n_true_de": 800,
+      "n_null": 7200,
+      "n_significant": 703,
+      "tp": 629,
+      "fp_null": 74,
+      "wrong_direction": 0,
+      "fn": 171,
+      "recall_strong": 1.0,
+      "recall_moderate": 0.92,
+      "recall_weak": 0.51,
+      "fpr_null": 0.0103,
+      "fdp": 0.1053,
+      "direction": 1.0
+    }
+  },
+  "null": {
+    "null_rejections": 0,
+    "null_p_lt_005": 0.0508,
+    "null_min_padj": 0.2734926914622721
+  },
+  "checks": {
+    "checks": {
+      "recall_strong": {
+        "value": 1.0,
+        "threshold": 0.9,
+        "op": ">=",
+        "ok": true
+      },
+      "recall_moderate": {
+        "value": 0.8933,
+        "threshold": 0.6,
+        "op": ">=",
+        "ok": true
+      },
+      "fpr_null": {
+        "value": 0.0065,
+        "threshold": 0.01,
+        "op": "<=",
+        "ok": true
+      },
+      "fdp": {
+        "value": 0.0728,
+        "threshold": 0.08,
+        "op": "<=",
+        "ok": true
+      },
+      "direction": {
+        "value": 1.0,
+        "threshold": 0.95,
+        "op": ">=",
+        "ok": true
+      },
+      "null_rejections": {
+        "value": 0,
+        "threshold": 5,
+        "op": "<=",
+        "ok": true
+      },
+      "null_p_lt_005": {
+        "value": 0.0508,
+        "threshold": 0.1,
+        "op": "<=",
+        "ok": true
+      }
+    },
+    "failures": [],
+    "status": "PASS"
+  },
+  "failures": [],
+  "status": "PASS",
+  "seconds": 12.94
+}

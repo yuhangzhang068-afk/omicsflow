@@ -1,0 +1,81 @@
+schema: omicsflow.parity.items/2
+modality: scrna
+display_name: 单细胞转录组
+standard: P1_omicsflow v1.0 + P1附录 3.4
+reference_design:
+  groups: 3
+  samples_per_group: 1
+  samples: 3
+  pairwise_comparisons: 3
+  clusters: 12
+measured: null
+# 注册表字段：id / level / name / implementation / outputs / multiplicity / feature_levels / value_forms / base_files
+# outputs 取值：figure / table / doc；multiplicity 取值：global / per_group / per_sample / per_comparison / per_cluster
+# value_forms 取值：absolute / relative / normalized；feature_levels 取值：基因 / 细胞类型 / cluster / 通路等
+# 不确定的包名标注“待核实”
+# 设计下限，待逐项绑定真实产物和独立审定。
+items:
+  - {id: SC01, level: 02.QC, name: 每样本质控, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_sample, feature_levels: [cell, gene], value_forms: [absolute], base_files: 5}
+  - {id: SC02, level: 02.QC, name: 双细胞检测, implementation: scrublet, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [absolute], base_files: 5}
+  - {id: SC03, level: 02.QC, name: 环境 RNA 校正, implementation: SoupX/CellBender, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell], value_forms: [absolute, normalized], base_files: 5}
+  - {id: SC04, level: 03.Normalization_HVG, name: 标准化与高变基因, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SC05, level: 04.Integration, name: 批次整合 Harmony, implementation: Harmony, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC06, level: 04.Integration, name: 批次评估, implementation: scIB/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC07, level: 05.DimReduction_Clustering, name: PCA/UMAP 降维, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC08, level: 05.DimReduction_Clustering, name: tSNE 降维, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC09, level: 05.DimReduction_Clustering, name: 聚类分析, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC10, level: 05.DimReduction_Clustering, name: 分辨率扫描与 clustree, implementation: clustree/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC11, level: 07.CellAnnotation, name: 细胞群定义/注释, implementation: SingleR/CellTypist, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [absolute], base_files: 5}
+  - {id: SC12, level: 06.MarkerGenes, name: marker 点图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC13, level: 06.MarkerGenes, name: marker 热图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC14, level: 06.MarkerGenes, name: marker 空间展示 featureplot, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC15, level: 06.MarkerGenes, name: 差异基因小提琴图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC16, level: 06.MarkerGenes, name: 差异基因 UMAP/tSNE 展示, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC17, level: 08.DifferentialExpression, name: 伪批量差异分析, implementation: DESeq2/edgeR pseudobulk, outputs: [figure, table], multiplicity: per_group, feature_levels: [gene], value_forms: [absolute, normalized], base_files: 5}
+  - {id: SC18, level: 10.Enrichment, name: 各 cluster 富集分析, implementation: clusterProfiler/fgsea, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene_set, pathway], value_forms: [relative], base_files: 5}
+  - {id: SC19, level: 09.Composition, name: 细胞比例分析, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [relative], base_files: 5}
+  - {id: SC20, level: 09.Composition, name: 细胞比例统计检验, implementation: scCODA/propeller, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [relative], base_files: 5}
+  - {id: SC21, level: 11.Trajectory, name: 拟时轨迹分析, implementation: Monocle3/PAGA/scVelo, outputs: [figure, table], multiplicity: global, feature_levels: [cell, gene], value_forms: [normalized], base_files: 5}
+  - {id: SC22, level: 12.CellCellCommunication, name: 细胞通讯 CellPhoneDB, implementation: CellPhoneDB/LIANA, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SC23, level: 12.CellCellCommunication, name: 受配体互作表, implementation: CellPhoneDB/LIANA, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SC24, level: 10.Enrichment, name: pySCENIC 转录因子调控子, implementation: pySCENIC, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [regulon, gene], value_forms: [normalized], base_files: 5}
+  - {id: SC25, level: 10.Enrichment, name: inferCNV 拷贝数分析, implementation: infercnvpy/inferCNV, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC26, level: 10.Enrichment, name: 代谢活性评分, implementation: scMetabolism, outputs: [figure, table], multiplicity: global, feature_levels: [pathway, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC27, level: 10.Enrichment, name: AUCell/GSVA 活性评分, implementation: AUCell/GSVA, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC28, level: 08.DifferentialExpression, name: 多组比较 Venn, implementation: Scanpy/UpSetR, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [absolute], base_files: 5}
+  - {id: SC29, level: 06.MarkerGenes, name: marker 基因表, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC30, level: 03.Normalization_HVG, name: 细胞周期评分, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC31, level: 05.DimReduction_Clustering, name: UMAP 按样本着色, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC32, level: 05.DimReduction_Clustering, name: UMAP 按分组着色, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC33, level: 05.DimReduction_Clustering, name: UMAP 按 cluster 着色, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC34, level: 03.Normalization_HVG, name: HVG 散点图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SC35, level: 05.DimReduction_Clustering, name: PCA 碎石图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC36, level: 02.QC, name: DoubletFinder 双细胞检测, implementation: DoubletFinder, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [absolute], base_files: 5}
+  - {id: SC37, level: 04.Integration, name: scVI 整合, implementation: scVI-tools, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC38, level: 07.CellAnnotation, name: SingleR 细胞注释, implementation: SingleR, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [absolute], base_files: 5}
+  - {id: SC39, level: 07.CellAnnotation, name: CellTypist 细胞注释, implementation: CellTypist, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [absolute], base_files: 5}
+  - {id: SC40, level: 07.CellAnnotation, name: scType 细胞注释, implementation: scType, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [absolute], base_files: 5}
+  - {id: SC41, level: 07.CellAnnotation, name: 注释结果 UMAP 标注, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SC42, level: 10.Enrichment, name: 各 cluster GO 富集, implementation: clusterProfiler, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene_set, go_term], value_forms: [relative], base_files: 5}
+  - {id: SC43, level: 10.Enrichment, name: 各 cluster KEGG 富集, implementation: clusterProfiler, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene_set, kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: SC44, level: 09.Composition, name: 细胞比例差异 scCODA, implementation: scCODA, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [cell_type], value_forms: [relative], base_files: 5}
+  - {id: SC45, level: 09.Composition, name: 细胞比例差异 propeller, implementation: propeller (speckle), outputs: [figure, table], multiplicity: per_comparison, feature_levels: [cell_type], value_forms: [relative], base_files: 5}
+  - {id: SC46, level: 11.Trajectory, name: 拟时序 Monocle3, implementation: Monocle3, outputs: [figure, table], multiplicity: global, feature_levels: [cell, gene], value_forms: [normalized], base_files: 5}
+  - {id: SC47, level: 11.Trajectory, name: 拟时序 PAGA, implementation: PAGA (Scanpy), outputs: [figure, table], multiplicity: global, feature_levels: [cluster, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC48, level: 11.Trajectory, name: RNA velocity scVelo, implementation: scVelo, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC49, level: 12.CellCellCommunication, name: 细胞通讯 LIANA, implementation: LIANA, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SC50, level: 12.CellCellCommunication, name: 细胞通讯 CellChat, implementation: CellChat (R), outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SC51, level: 12.CellCellCommunication, name: 细胞通讯 NicheNet, implementation: NicheNet, outputs: [figure, table], multiplicity: global, feature_levels: [gene, cell_type], value_forms: [normalized], base_files: 5}
+  - {id: SC52, level: 10.Enrichment, name: AUCell 基因集打分, implementation: AUCell, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC53, level: 10.Enrichment, name: UCell 基因集打分, implementation: UCell, outputs: [figure, table], multiplicity: global, feature_levels: [gene_set, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC54, level: 10.Enrichment, name: pySCENIC RSS 打分, implementation: pySCENIC, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [regulon, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC55, level: 05.DimReduction_Clustering, name: 子聚类, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [cluster, cell], value_forms: [normalized], base_files: 5}
+  - {id: SC56, level: 06.MarkerGenes, name: 子聚类 marker 分析, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_cluster, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC57, level: 02.QC, name: 线粒体比例统计, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_sample, feature_levels: [cell], value_forms: [relative], base_files: 5}
+  - {id: SC58, level: 02.QC, name: 核糖体比例统计, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_sample, feature_levels: [cell], value_forms: [relative], base_files: 5}
+  - {id: SC59, level: 02.QC, name: 细胞数统计表, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell_type, sample], value_forms: [absolute], base_files: 5}
+  - {id: SC60, level: 08.DifferentialExpression, name: 差异基因表导出, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene], value_forms: [normalized], base_files: 5}
+  - {id: SC61, level: 04.Integration, name: 整合前后对比图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: global, feature_levels: [cell], value_forms: [normalized], base_files: 5}
+  - {id: SC62, level: 10.Enrichment, name: 单细胞分析报告, implementation: Scanpy/rmarkdown, outputs: [doc, figure, table], multiplicity: global, feature_levels: [cell, gene], value_forms: [normalized], base_files: 6}
+  - {id: SC63, level: 05.DimReduction_Clustering, name: 聚类分辨率评估图, implementation: clustree/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [cluster], value_forms: [normalized], base_files: 5}
+  - {id: SC64, level: 06.MarkerGenes, name: 组间 marker 比较热图, implementation: Scanpy/Seurat, outputs: [figure, table], multiplicity: per_group, feature_levels: [gene, cluster], value_forms: [normalized], base_files: 5}

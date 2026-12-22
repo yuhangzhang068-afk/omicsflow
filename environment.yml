@@ -1,0 +1,15 @@
+# P1 control environment. Analysis tools live in environments/analysis.yml
+# and the nf-core process environments. O12 requires all of these.
+name: omicsflow
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.12
+  - pip
+  - pyyaml
+  - mamba=2.10.0
+  - snakemake=9.27.2
+  - nextflow=26.10.8
+  - openjdk=21

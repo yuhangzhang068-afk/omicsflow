@@ -1,0 +1,121 @@
+[
+  {
+    "name": "AUCell",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/AUCell_1.34.0.tgz",
+    "bytes": 2951365,
+    "unpacked": 4386884,
+    "sha256": "2ee15bbbfc2c956e308ac78ccfe8b7f848802e4d24784410338cfcd8e80a3efe"
+  },
+  {
+    "name": "MAST",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/MAST_1.38.0.tgz",
+    "bytes": 8257384,
+    "unpacked": 11370716,
+    "sha256": "c2c32209679a22925da496b34659224138669a065c639ee97870adba4271ddd7"
+  },
+  {
+    "name": "UCell",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/UCell_2.16.0.tgz",
+    "bytes": 2526403,
+    "unpacked": 5516310,
+    "sha256": "47f70b67177a2f84d985be157845cacea64b2614eb9760a0f4aa1fc6c675d3bf"
+  },
+  {
+    "name": "baySeq",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/baySeq_2.46.0.tgz",
+    "bytes": 1679234,
+    "unpacked": 1847529,
+    "sha256": "2af3cacf346339a9ef8dd8861fdf7152a34e4bdbdf05ce70a5f0e03cca714ba0"
+  },
+  {
+    "name": "clustermole",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/clustermole_1.2.0.tgz",
+    "bytes": 2394517,
+    "unpacked": 2398549,
+    "sha256": "9a371032b7943dc06fad4c5a3a9cb4b91f22d4376537f36040a6f8899dc294d1"
+  },
+  {
+    "name": "ggplot2",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/ggplot2_4.0.5.tgz",
+    "bytes": 8381026,
+    "unpacked": 13041645,
+    "sha256": "617159da47a5456f5dc45129ad2647ea380a9dab0ac0795abe82aa4fa4323aa8"
+  },
+  {
+    "name": "gprofiler2",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/gprofiler2_0.2.4.tgz",
+    "bytes": 1556344,
+    "unpacked": 4579069,
+    "sha256": "73a5ec7e1d40f697817f0159dce1fcf66ac9c8189fd7c3854193a14ee41f6636"
+  },
+  {
+    "name": "microeco",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/microeco_2.5.0.tgz",
+    "bytes": 4815003,
+    "unpacked": 4899466,
+    "sha256": "c0a8628302ae32ebbb127b4d37603b048360236d393c40a16835333da6fa28b5"
+  },
+  {
+    "name": "picante",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/picante_1.8.4.tgz",
+    "bytes": 478270,
+    "unpacked": 610122,
+    "sha256": "38983028852745fd7480955c627132116bab6549e9215d8fa4d3739c9c4966bb"
+  },
+  {
+    "name": "sctransform",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/sctransform_0.4.3.tgz",
+    "bytes": 1263320,
+    "unpacked": 3528656,
+    "sha256": "361cb079cc097f5aa320996ecd439054cd6fc22e79a08dbc0857090b3355e2bc"
+  },
+  {
+    "name": "spacexr",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/spacexr_1.4.0.tgz",
+    "bytes": 1026503,
+    "unpacked": 1586874,
+    "sha256": "840b69ef76082b080257a0880705a87aea129649c3974e2c64fafb01bc840084"
+  },
+  {
+    "name": "tximport",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/tximport_1.40.0.tgz",
+    "bytes": 362733,
+    "unpacked": 1029783,
+    "sha256": "8954d1e549f5ee8ace49601d176b7761cc1e478c9a436e93f6c26ab1f5c96d71"
+  },
+  {
+    "name": "vegan",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/vegan_2.7-8.tgz",
+    "bytes": 3164257,
+    "unpacked": 3814290,
+    "sha256": "f49daa0ee2ae0232e09815b575a7b3fa9ed1fc45ca8b714bcfbd9f1af640e613"
+  },
+  {
+    "name": "iClusterPlus",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/iClusterPlus_1.48.0.tgz",
+    "bytes": 17719439,
+    "unpacked": 23015235,
+    "sha256": "1128911b0622bdb3a1ec9f002137fd415de0e4fb450bea7e9b8f06a7d16247d7"
+  },
+  {
+    "name": "dupRadar",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/dupRadar_1.42.0.tgz",
+    "bytes": 5058087,
+    "unpacked": 6376569,
+    "sha256": "456fcb9de94510b374c9c01271720260efb5171bcf914ce311e458aa082270a6"
+  },
+  {
+    "name": "Rsubread",
+    "url": "https://bioconductor.org/packages/3.23/bioc/bin/macosx/sonoma-arm64/contrib/4.6/Rsubread_2.26.0.tgz",
+    "bytes": 13858449,
+    "unpacked": 38756102,
+    "sha256": "8e5ae87bde7aeba709a5091a52032e4893fb0a8a471910ee7d31dbdefaed34b1"
+  },
+  {
+    "name": "S7",
+    "url": "https://cloud.r-project.org/bin/macosx/sonoma-arm64/contrib/4.6/S7_1.0.1.tgz",
+    "bytes": 595272,
+    "unpacked": 1072235,
+    "sha256": "71125c83d525c0b21557c8a7e0f3c3bf7b6254c3f269496c0c516c8e4cfeeb49"
+  }
+]

@@ -1,0 +1,9 @@
+# borrow smoke: statsmodels
+date: 2026-12-18
+env: sc
+cmd: .venv-sc/bin/python -c import numpy as np, statsmodels.api as sm
+X=sm.add_constant(np.arange(5.)); r=sm.OLS(np.array([1,2,3,4,5.]), X).fit(); print('statsmodels', sm.__version__, r.params.round(2).tolist())
+exit_code: 0
+elapsed_s: 1.44
+--- output ---
+statsmodels 0.15.0 [1.0, 1.0]

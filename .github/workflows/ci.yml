@@ -50,6 +50,9 @@ jobs:
       - name: Pre-commit gate (no local paths, e-mails, tokens, large files)
         run: python scripts/precommit_check.py
 
+      - name: Golden regression tests (synthetic fixtures + expected values)
+        run: python -m unittest tests.test_golden -v
+
       - name: Unit tests
         run: python -m unittest discover -s tests
 
@@ -59,3 +62,23 @@ jobs:
           grep -q "24/24 VERIFIED" demo.log
           grep -q "0 REFUTED" demo.log
           grep -q "0 UNVERIFIABLE" demo.log
+
+  smoke-sc-spatial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install with single-cell and spatial extras
+        run: python -m pip install -e ".[sc,spatial]"
+
+      - name: Smoke test scrna and spatial CLIs on tiny synthetic inputs
+        run: python tests/smoke_sc_spatial.py

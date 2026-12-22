@@ -1,0 +1,8 @@
+# borrow smoke: pyyaml
+date: 2026-12-18
+env: base
+cmd: .venv/bin/python -c import yaml; print(yaml.safe_load('project: smoke\nversion: 1'))
+exit_code: 0
+elapsed_s: 0.04
+--- output ---
+{'project': 'smoke', 'version': 1}

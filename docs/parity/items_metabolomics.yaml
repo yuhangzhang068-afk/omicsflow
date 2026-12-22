@@ -1,0 +1,74 @@
+schema: omicsflow.parity.items/2
+modality: metabolomics
+display_name: 代谢组
+standard: P1_omicsflow v1.0 + P1附录 3.3
+reference_design:
+  groups: 3
+  samples_per_group: 6
+  samples: 18
+  pairwise_comparisons: 3
+  clusters: 0
+measured: null
+# 注册表字段：id / level / name / implementation / outputs / multiplicity / feature_levels / value_forms / base_files
+# outputs 取值：figure / table / doc；multiplicity 取值：global / per_group / per_sample / per_comparison
+# value_forms 取值：absolute / relative / normalized；feature_levels 取值：代谢物分类或注释库
+# 不确定的包名标注“待核实”
+# 设计下限，待逐项绑定真实产物和独立审定。
+items:
+  - {id: ME01, level: 1.QC, name: 数据预处理与 QC, implementation: MetaboAnalystR/mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [absolute, normalized], base_files: 5}
+  - {id: ME02, level: 2.Mapping, name: 物质注释表, implementation: HMDB+KEGG 本地库, outputs: [figure, table], multiplicity: global, feature_levels: [hmdb, kegg, lipid_maps], value_forms: [absolute], base_files: 5}
+  - {id: ME03, level: 2.Mapping, name: 质量精度与 RT 校正, implementation: pyOpenMS, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [absolute], base_files: 5}
+  - {id: ME04, level: 3.Quant, name: 样本 PCA, implementation: mixOmics/ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME05, level: 3.Quant, name: 样本相关热图, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME06, level: 3.Quant, name: 代谢物分类饼图, implementation: HMDB+ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [hmdb_class, kegg_class, lipid_maps_class], value_forms: [absolute], base_files: 5}
+  - {id: ME07, level: 4.Differential, name: PLS-DA, implementation: mixOmics/ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME08, level: 4.Differential, name: OPLS-DA 与置换检验, implementation: ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME09, level: 4.Differential, name: VIP 表与图, implementation: ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME10, level: 4.Differential, name: 差异代谢物火山图, implementation: ropls/scipy, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME11, level: 4.Differential, name: 火柴杆图, implementation: ggplot2, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME12, level: 4.Differential, name: 箱线图, implementation: ggplot2, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [metabolite], value_forms: [absolute, normalized], base_files: 5}
+  - {id: ME13, level: 4.Differential, name: 小提琴图, implementation: ggplot2, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [metabolite], value_forms: [absolute, normalized], base_files: 5}
+  - {id: ME14, level: 4.Differential, name: 差异代谢物表, implementation: ropls/scipy, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME15, level: 4.Differential, name: K-Means 聚类, implementation: scikit-learn, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME16, level: 4.Differential, name: 相关性分析图, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME17, level: 4.Differential, name: 和弦图, implementation: circlize, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [relative], base_files: 5}
+  - {id: ME18, level: 4.Differential, name: Z-score 图, implementation: ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME19, level: 4.Differential, name: 层次聚类热图, implementation: ComplexHeatmap, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME20, level: 5.Enrichment, name: 代谢通路富集气泡图, implementation: MetaboAnalystR/超几何, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: ME21, level: 5.Enrichment, name: 通路拓扑分析, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: ME22, level: 5.Enrichment, name: KEGG 调控网络图, implementation: KEGG 本地库/igraph, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway, metabolite], value_forms: [relative], base_files: 5}
+  - {id: ME23, level: 5.Enrichment, name: GSEA/MSEA 代谢集富集, implementation: MetaboAnalystR/fgsea, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway, metabolite_set], value_forms: [normalized], base_files: 5}
+  - {id: ME24, level: 4.Differential, name: ROC 曲线, implementation: pROC, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME25, level: 9.Advanced, name: 阶段特异性代谢物, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: per_group, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME26, level: 8.WGCNA, name: WGCNA 代谢共表达模块, implementation: WGCNA (R), outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME27, level: 9.Advanced, name: 代谢-转录相关, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite, gene], value_forms: [normalized], base_files: 5}
+  - {id: ME28, level: 9.Advanced, name: 典型相关分析 CCA, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite, gene], value_forms: [normalized], base_files: 5}
+  - {id: ME29, level: 9.Advanced, name: 代谢-微生物相关, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite, genus], value_forms: [normalized], base_files: 5}
+  - {id: ME30, level: 9.Advanced, name: 差异代谢物-基因互作网络, implementation: igraph/mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite, gene], value_forms: [normalized], base_files: 5}
+  - {id: ME31, level: 9.Advanced, name: 共同 pathway 图, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: ME32, level: 4.Differential, name: 多组比较 Venn 图, implementation: VennDiagram, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [metabolite], value_forms: [absolute], base_files: 5}
+  - {id: ME33, level: 4.Differential, name: 总差异代谢聚类热图, implementation: ComplexHeatmap, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME34, level: 1.QC, name: 峰表/峰检测与对齐（入口 B）, implementation: pyOpenMS/XCMS, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [absolute], base_files: 5}
+  - {id: ME35, level: 1.QC, name: QC 样本 RSD 分布, implementation: MetaboAnalystR/ggplot2, outputs: [figure, table], multiplicity: per_sample, feature_levels: [metabolite], value_forms: [absolute], base_files: 5}
+  - {id: ME36, level: 1.QC, name: 缺失值过滤与填充, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [absolute], base_files: 5}
+  - {id: ME37, level: 1.QC, name: 数据归一化（总和/中位数）, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [absolute, normalized], base_files: 5}
+  - {id: ME38, level: 1.QC, name: 数据变换（Log2/Pareto）, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME39, level: 1.QC, name: QC 样本 PCA, implementation: mixOmics/ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME40, level: 2.Mapping, name: HMDB 注释表, implementation: HMDB 本地库, outputs: [figure, table], multiplicity: global, feature_levels: [hmdb], value_forms: [absolute], base_files: 5}
+  - {id: ME41, level: 2.Mapping, name: KEGG 注释表, implementation: KEGG 本地库, outputs: [figure, table], multiplicity: global, feature_levels: [kegg], value_forms: [absolute], base_files: 5}
+  - {id: ME42, level: 2.Mapping, name: LIPID MAPS 注释表, implementation: LIPID MAPS 本地库, outputs: [figure, table], multiplicity: global, feature_levels: [lipid_maps], value_forms: [absolute], base_files: 5}
+  - {id: ME43, level: 2.Mapping, name: MSI 等级统计, implementation: HMDB+ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [hmdb], value_forms: [absolute], base_files: 5}
+  - {id: ME44, level: 4.Differential, name: PCA 载荷图, implementation: mixOmics/ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME45, level: 4.Differential, name: PLS-DA 置换检验, implementation: mixOmics/ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME46, level: 4.Differential, name: S-plot, implementation: ropls, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME47, level: 4.Differential, name: VIP 条形图, implementation: ropls+ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME48, level: 9.Advanced, name: 随机森林分类器, implementation: randomForest (R), outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME49, level: 9.Advanced, name: 随机森林重要性图, implementation: randomForest (R), outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME50, level: 3.Quant, name: 样本距离聚类树, implementation: ape/vegan, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME51, level: 1.QC, name: 样本间相关性 QC 热图, implementation: mixOmics/ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME52, level: 4.Differential, name: 差异代谢物趋势聚类, implementation: Mfuzz/ComplexHeatmap, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME53, level: 5.Enrichment, name: 代谢通路变化图, implementation: KEGG 本地库/pathview, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: ME54, level: 4.Differential, name: 代谢物互作网络, implementation: igraph, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 5}
+  - {id: ME55, level: 3.Quant, name: 代谢物分类堆积柱状图, implementation: HMDB+ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [hmdb_class, kegg_class], value_forms: [absolute, relative], base_files: 5}
+  - {id: ME56, level: 3.Quant, name: 样本定量表导出, implementation: MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [absolute, normalized], base_files: 5}
+  - {id: ME57, level: 9.Advanced, name: 代谢组分析报告, implementation: MetaboAnalystR/rmarkdown, outputs: [doc, figure, table], multiplicity: global, feature_levels: [metabolite], value_forms: [normalized], base_files: 6}

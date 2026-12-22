@@ -1,0 +1,8 @@
+# borrow smoke: seaborn
+date: 2026-12-18
+env: base
+cmd: .venv/bin/python -c import matplotlib; matplotlib.use('Agg'); import seaborn as sns; import numpy as np; import matplotlib.pyplot as plt; sns.heatmap(np.eye(3)); plt.savefig('.cache/borrow/smoke_out/sns.png', dpi=60); print('seaborn', sns.__version__)
+exit_code: 0
+elapsed_s: 1.61
+--- output ---
+seaborn 0.13.2

@@ -1,0 +1,117 @@
+{
+  "matchms": {
+    "tools": [],
+    "requirements": [
+      "matchms"
+    ],
+    "status": "installed"
+  },
+  "mass": {
+    "tools": [
+      "pyOpenMS"
+    ],
+    "requirements": [
+      "pyopenms==3.6.0"
+    ],
+    "python": "3.12",
+    "status": "installed"
+  },
+  "single": {
+    "tools": [
+      "scanpy",
+      "BBKNN",
+      "scrublet",
+      "CellTypist",
+      "PAGA",
+      "infercnvpy",
+      "scVelo",
+      "Scanorama"
+    ],
+    "requirements": [
+      "bbknn==1.6.0",
+      "celltypist @ https://github.com/Teichlab/celltypist/archive/fe357564a6625d3b1732a022fd39f18e55696e80.zip",
+      "infercnvpy==0.7.0",
+      "scanorama==1.7.4",
+      "scanpy==1.13.1",
+      "scrublet @ https://github.com/swolock/scrublet/archive/67f8ecbad14e8e1aa9c89b43dac6638cebe38640.zip",
+      "scvelo==0.3.4"
+    ],
+    "status": "failed uv pip compile"
+  },
+  "latent": {
+    "tools": [
+      "scVI",
+      "scANVI",
+      "CellAssign",
+      "Stereoscope",
+      "cell2location"
+    ],
+    "requirements": [
+      "cell2location==0.1.5",
+      "scvi-tools==1.5.3"
+    ],
+    "python": "3.12",
+    "status": "installed"
+  },
+  "spatial": {
+    "tools": [
+      "Squidpy",
+      "SpaGCN",
+      "CellCharter",
+      "bin2cell",
+      "Tangram"
+    ],
+    "requirements": [
+      "bin2cell==0.3.5",
+      "cellcharter==0.4.0",
+      "spagcn==1.2.7",
+      "squidpy==1.8.5",
+      "tangram-sc @ https://github.com/broadinstitute/Tangram/archive/4c68995a418f41dc8caef567598c4d9b47781a13.zip"
+    ],
+    "python": "3.12",
+    "status": "failed uv pip compile"
+  },
+  "signals": {
+    "tools": [
+      "CellPhoneDB",
+      "pySCENIC"
+    ],
+    "requirements": [
+      "cellphonedb==5.0.1",
+      "pyscenic==0.12.1"
+    ],
+    "python": "3.12",
+    "status": "installed"
+  },
+  "ms2": {
+    "tools": [
+      "MS2Query"
+    ],
+    "requirements": [
+      "ms2query==1.5.4"
+    ],
+    "python": "3.11",
+    "status": "installed"
+  },
+  "scanpy": {
+    "tools": [
+      "scanpy",
+      "PAGA"
+    ],
+    "requirements": [
+      "scanpy==1.13.1"
+    ],
+    "python": "3.13",
+    "status": "installed"
+  },
+  "squidpy": {
+    "tools": [
+      "Squidpy"
+    ],
+    "requirements": [
+      "squidpy==1.8.5"
+    ],
+    "python": "3.13",
+    "status": "installed"
+  }
+}

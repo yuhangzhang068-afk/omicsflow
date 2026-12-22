@@ -1,0 +1,8 @@
+# borrow smoke: gseapy
+date: 2026-12-18
+env: base
+cmd: .venv/bin/python -c import gseapy; print('gseapy', gseapy.__version__, [n for n in dir(gseapy) if n in ('gsea','enrichr','prerank')])
+exit_code: 0
+elapsed_s: 1.49
+--- output ---
+gseapy 1.3.2 ['enrichr', 'gsea', 'prerank']

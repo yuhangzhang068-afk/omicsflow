@@ -1,0 +1,8 @@
+# borrow smoke: celldex
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(celldex)); cat("celldex", as.character(packageVersion("celldex")), "\n")
+exit_code: 0
+elapsed_s: 8.69
+--- output ---
+celldex 1.22.0

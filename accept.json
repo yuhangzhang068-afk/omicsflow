@@ -1,0 +1,308 @@
+{
+  "standard": "P1_omicsflow v1.0",
+  "commit": "322c8b1134f77a738d7b75ca5950a44b31d0629f",
+  "date": "2026-12-20T12:12:43+08:00",
+  "quick": true,
+  "gates": [
+    {
+      "id": "O1",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "尚无六模态实测账本与独立冻结记录",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O2",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O3",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O4",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O5",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O6",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O7",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O8",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O9",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O10",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O11",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O12",
+      "status": "FAIL",
+      "cmd": "make doctor",
+      "exit": null,
+      "summary": "NOT-RUN，快速恢复未执行长任务",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": ".cache/doctor.json"
+    },
+    {
+      "id": "O13",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O14",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O15",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O16",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "O9a",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "六段说明与真实交付树逐文件核对尚未完成",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-RUN",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "未取得 P1 两轮全新克隆验证",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-TEST",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "未取得 P1 连续三轮测试与覆盖率记录",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-SOAK",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-RED",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-BLIND",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-AES",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-IDENT",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-BORROW",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "旧版 full 只查数量与接入。尚需 P1 各能力块采用证据和 P-15 核对",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-STRANGER",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-SEC",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-TRACE",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-DOC",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "NOT-RUN，尚未接入完整验收",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    },
+    {
+      "id": "G-RESEARCH",
+      "status": "FAIL",
+      "cmd": "",
+      "exit": null,
+      "summary": "须有独立审阅及 crosscheck 核验记录，见 docs/research/QUOTE_AUDIT.json",
+      "started": "2026-12-20T12:12:43+08:00",
+      "ended": "2026-12-20T12:12:43+08:00",
+      "evidence": null
+    }
+  ]
+}

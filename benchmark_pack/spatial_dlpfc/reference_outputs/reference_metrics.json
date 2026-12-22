@@ -1,0 +1,18 @@
+{
+  "engine": "BayesSpace (R) + independent row-standardised 6-NN Moran's I",
+  "bayesspace_version": "1.22.0",
+  "sve_version": "1.22.0",
+  "q": 7,
+  "nrep": 5000,
+  "burn_in": 500,
+  "thin": 100,
+  "seed": 123,
+  "n_spots": 3239,
+  "n_genes": 18802,
+  "n_hvg": 2000,
+  "ari_vs_labels": 0.5328,
+  "nmi_vs_labels": 0.6625,
+  "preprocess_seconds": 37.25,
+  "cluster_seconds": 83.88,
+  "total_seconds": 137.73
+}

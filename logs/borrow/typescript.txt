@@ -1,0 +1,8 @@
+# borrow smoke: typescript
+date: 2026-12-18
+env: web
+cmd: sh -c ./node_modules/.bin/tsc --version
+exit_code: 0
+elapsed_s: 0.07
+--- output ---
+Version 5.9.3

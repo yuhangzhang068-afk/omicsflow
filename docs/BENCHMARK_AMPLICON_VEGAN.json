@@ -1,0 +1,92 @@
+{
+  "schema": "omicsflow.amplicon_vegan/1",
+  "generated": "2026-12-16 11:51:16",
+  "seconds": 1.21,
+  "dataset": "benchmark_amplicon.simulate(SEED_MIXED=20261218, with_de=True): 60 taxa x 16 samples, 8 vs 8",
+  "vegan_version": "2.7.6",
+  "tolerances": {
+    "f_rel": 0.0001,
+    "r2_abs": 0.0001,
+    "p_abs": 0.1
+  },
+  "permutations": 999,
+  "seed": 123,
+  "rows": [
+    {
+      "metric": "bray_curtis",
+      "ours": {
+        "permanova_f": 11.797,
+        "permanova_r2": 0.4573,
+        "permanova_p": 0.001,
+        "permdisp_f": 0.9258,
+        "permdisp_p": 0.407
+      },
+      "vegan": {
+        "permanova_f": 11.797,
+        "permanova_r2": 0.4573,
+        "permanova_p": 0.002,
+        "permdisp_f": 0.9258,
+        "permdisp_p": 0.378
+      },
+      "errors": {
+        "permanova_f_rel": 3.0172614138568805e-06,
+        "permanova_r2_abs": 4.877647930001672e-07,
+        "permanova_p_abs": 0.001,
+        "permdisp_f_rel": 1.757338196706204e-05,
+        "permdisp_p_abs": 0.02899999999999997
+      },
+      "pass": true
+    },
+    {
+      "metric": "jaccard",
+      "ours": {
+        "permanova_f": 0.1628,
+        "permanova_r2": 0.0115,
+        "permanova_p": 0.967,
+        "permdisp_f": 2.0196,
+        "permdisp_p": 0.228
+      },
+      "vegan": {
+        "permanova_f": 0.1628,
+        "permanova_r2": 0.0115,
+        "permanova_p": 0.98,
+        "permdisp_f": 2.0196,
+        "permdisp_p": 0.18
+      },
+      "errors": {
+        "permanova_f_rel": 9.302325580995419e-06,
+        "permanova_r2_abs": 5.747126436800656e-06,
+        "permanova_p_abs": 0.013000000000000012,
+        "permdisp_f_rel": 9.409564068959887e-06,
+        "permdisp_p_abs": 0.048000000000000015
+      },
+      "pass": true
+    },
+    {
+      "metric": "aitchison",
+      "ours": {
+        "permanova_f": 12.3856,
+        "permanova_r2": 0.4694,
+        "permanova_p": 0.001,
+        "permdisp_f": 0.9197,
+        "permdisp_p": 0.354
+      },
+      "vegan": {
+        "permanova_f": 12.3856,
+        "permanova_r2": 0.4694,
+        "permanova_p": 0.002,
+        "permdisp_f": 0.9197,
+        "permdisp_p": 0.367
+      },
+      "errors": {
+        "permanova_f_rel": 1.680603395718478e-06,
+        "permanova_r2_abs": 7.974214757011655e-06,
+        "permanova_p_abs": 0.001,
+        "permdisp_f_rel": 3.697597708507416e-05,
+        "permdisp_p_abs": 0.013000000000000012
+      },
+      "pass": true
+    }
+  ],
+  "status": "PASS"
+}

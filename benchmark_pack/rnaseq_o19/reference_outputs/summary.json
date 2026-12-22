@@ -1,0 +1,94 @@
+{
+  "dataset": "rnaseq_o19_subset",
+  "subset_description": "4413 genes selected deterministically from the 52,636-gene public counts matrix (top 1,500 by padj union top 3,500 by baseMean; overlapping IDs deduplicated); 12 samples from samplesheet",
+  "n_samples": 12,
+  "n_genes": 4413,
+  "groups": {
+    "Control": 6,
+    "Treated": 6
+  },
+  "n_significant_padj_lt_0_1": 152,
+  "top_genes": [
+    {
+      "gene_id": "ENSMUSG00000023067",
+      "gene_name": "Cdkn1a",
+      "baseMean": 14188.883860487258,
+      "log2FoldChange": -0.23774480313786645,
+      "pvalue": 1.4356074820213612e-13,
+      "padj": 6.335335818160267e-10
+    },
+    {
+      "gene_id": "ENSMUSG00000000056",
+      "gene_name": "Narf",
+      "baseMean": 2941.7339752058415,
+      "log2FoldChange": -0.2582104211482724,
+      "pvalue": 9.375221423990243e-13,
+      "padj": 2.068642607203447e-09
+    },
+    {
+      "gene_id": "ENSMUSG00000042745",
+      "gene_name": "Id1",
+      "baseMean": 2142.262361753042,
+      "log2FoldChange": 0.5287424626962816,
+      "pvalue": 1.3430633549828862e-10,
+      "padj": 1.9756461951798257e-07
+    },
+    {
+      "gene_id": "ENSMUSG00000026932",
+      "gene_name": "Nacc2",
+      "baseMean": 4547.445312526807,
+      "log2FoldChange": -0.15482867867388514,
+      "pvalue": 2.464769602388897e-10,
+      "padj": 2.7192570638355506e-07
+    },
+    {
+      "gene_id": "ENSMUSG00000003032",
+      "gene_name": "Klf4",
+      "baseMean": 2370.2877384970943,
+      "log2FoldChange": -0.29372167798380683,
+      "pvalue": 1.7700359578450435e-08,
+      "padj": 1.5150472517582693e-05
+    },
+    {
+      "gene_id": "ENSMUSG00000031778",
+      "gene_name": "Cx3cl1",
+      "baseMean": 1226.1128745751669,
+      "log2FoldChange": 0.34496599271560696,
+      "pvalue": 2.059887493892956e-08,
+      "padj": 1.5150472517582693e-05
+    },
+    {
+      "gene_id": "ENSMUSG00000004568",
+      "gene_name": "Arhgef18",
+      "baseMean": 6700.217629325452,
+      "log2FoldChange": -0.14956960096643349,
+      "pvalue": 5.647841198721388e-08,
+      "padj": 3.560560458565355e-05
+    },
+    {
+      "gene_id": "ENSMUSG00000035900",
+      "gene_name": "Gramd4",
+      "baseMean": 5515.108070659803,
+      "log2FoldChange": 0.11840101367652728,
+      "pvalue": 6.68460316443997e-08,
+      "padj": 3.6873942205841984e-05
+    },
+    {
+      "gene_id": "ENSMUSG00000041801",
+      "gene_name": "Phlda3",
+      "baseMean": 6397.501881461228,
+      "log2FoldChange": -0.19712598079802304,
+      "pvalue": 1.7686512443830854e-07,
+      "padj": 8.672286601625061e-05
+    },
+    {
+      "gene_id": "ENSMUSG00000028599",
+      "gene_name": "Tnfrsf1b",
+      "baseMean": 1605.7571637623616,
+      "log2FoldChange": 0.22173875452325248,
+      "pvalue": 3.211888776991467e-07,
+      "padj": 0.00014174065172863344
+    }
+  ],
+  "reference_pipeline": "OmicsFlow 0.2.0 PyDESeq2 differential pipeline"
+}

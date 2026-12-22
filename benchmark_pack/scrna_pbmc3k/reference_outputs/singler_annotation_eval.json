@@ -1,0 +1,222 @@
+{
+  "evaluated": true,
+  "metric": "weighted_accuracy",
+  "definition": "sum_type (n_type/N) * recall_type; unannotated counts as wrong; labelled cells only",
+  "n_labelled_cells": 2230,
+  "n_reference_types": 6,
+  "weighted_accuracy": 0.561883,
+  "macro_recall": 0.531919,
+  "per_type": [
+    {
+      "reference_label": "B",
+      "n_cells": 318,
+      "recall": 0.525157,
+      "assigned_as": {
+        "B": 167,
+        "CD4 T": 105,
+        "CD14 Mono": 19,
+        "CD8 T": 12,
+        "DC": 6,
+        "NK": 5,
+        "Platelet": 2,
+        "FCGR3A Mono": 2
+      }
+    },
+    {
+      "reference_label": "CD14 Mono",
+      "n_cells": 457,
+      "recall": 0.531729,
+      "assigned_as": {
+        "CD14 Mono": 243,
+        "FCGR3A Mono": 136,
+        "B": 30,
+        "CD4 T": 22,
+        "NK": 13,
+        "DC": 6,
+        "Platelet": 5,
+        "CD8 T": 2
+      }
+    },
+    {
+      "reference_label": "CD4 T",
+      "n_cells": 772,
+      "recall": 0.854922,
+      "assigned_as": {
+        "CD4 T": 660,
+        "B": 53,
+        "CD8 T": 43,
+        "NK": 13,
+        "CD14 Mono": 2,
+        "Platelet": 1
+      }
+    },
+    {
+      "reference_label": "CD8 T",
+      "n_cells": 386,
+      "recall": 0.341969,
+      "assigned_as": {
+        "CD4 T": 218,
+        "CD8 T": 132,
+        "NK": 20,
+        "B": 15,
+        "FCGR3A Mono": 1
+      }
+    },
+    {
+      "reference_label": "DC",
+      "n_cells": 261,
+      "recall": 0.076628,
+      "assigned_as": {
+        "CD14 Mono": 141,
+        "B": 30,
+        "CD4 T": 28,
+        "FCGR3A Mono": 25,
+        "DC": 20,
+        "NK": 13,
+        "CD8 T": 3,
+        "Platelet": 1
+      }
+    },
+    {
+      "reference_label": "NK",
+      "n_cells": 36,
+      "recall": 0.861111,
+      "assigned_as": {
+        "NK": 31,
+        "CD4 T": 3,
+        "CD8 T": 2
+      }
+    }
+  ],
+  "unannotated_fraction_in_labelled": 0.0,
+  "singler_reference": "celldex::MonacoImmuneData (label.fine preferred)",
+  "n_excluded_unmapped_reference_labels": 354,
+  "singler_label_counts": {
+    "Intermediate monocytes": 298,
+    "Myeloid dendritic cells": 269,
+    "Naive CD4 T cells": 231,
+    "Vd2 gd T cells": 187,
+    "Naive CD8 T cells": 170,
+    "T regulatory cells": 145,
+    "Terminal effector CD8 T cells": 145,
+    "Classical monocytes": 141,
+    "Th2 cells": 119,
+    "Follicular helper T cells": 103,
+    "Plasmablasts": 97,
+    "Exhausted B cells": 96,
+    "Naive B cells": 79,
+    "Th17 cells": 79,
+    "Th1/Th17 cells": 71,
+    "Central memory CD8 T cells": 62,
+    "MAIT cells": 53,
+    "Switched memory B cells": 47,
+    "Non-Vd2 gd T cells": 45,
+    "Th1 cells": 44,
+    "Non classical monocytes": 43,
+    "Natural killer cells": 38,
+    "Progenitor cells": 37,
+    "Effector memory CD8 T cells": 31,
+    "Low-density neutrophils": 24,
+    "Non-switched memory B cells": 21,
+    "Terminal effector CD4 T cells": 9,
+    "Low-density basophils": 8,
+    "Plasmacytoid dendritic cells": 8
+  },
+  "cluster_level_concordance": {
+    "weighted_accuracy": 0.933777,
+    "n_cells_evaluable": 2552,
+    "n_clusters_evaluable": 8,
+    "n_clusters_agree": 7,
+    "per_cluster": [
+      {
+        "cluster": "0",
+        "n_cells": 611,
+        "n_mapped": 561,
+        "ours": "CD4 T",
+        "singler_majority": "CD4 T",
+        "majority_n": 306,
+        "majority_fraction": 0.5455,
+        "agreement": true
+      },
+      {
+        "cluster": "3",
+        "n_cells": 324,
+        "n_mapped": 295,
+        "ours": "B",
+        "singler_majority": "B",
+        "majority_n": 167,
+        "majority_fraction": 0.5661,
+        "agreement": true
+      },
+      {
+        "cluster": "1",
+        "n_cells": 537,
+        "n_mapped": 475,
+        "ours": "CD4 T",
+        "singler_majority": "CD4 T",
+        "majority_n": 354,
+        "majority_fraction": 0.7453,
+        "agreement": true
+      },
+      {
+        "cluster": "5",
+        "n_cells": 169,
+        "n_mapped": 164,
+        "ours": "FCGR3A Mono",
+        "singler_majority": "CD14 Mono",
+        "majority_n": 136,
+        "majority_fraction": 0.8293,
+        "agreement": false
+      },
+      {
+        "cluster": "6",
+        "n_cells": 161,
+        "n_mapped": 95,
+        "ours": "NK",
+        "singler_majority": "NK",
+        "majority_n": 31,
+        "majority_fraction": 0.3263,
+        "agreement": true
+      },
+      {
+        "cluster": "4",
+        "n_cells": 272,
+        "n_mapped": 194,
+        "ours": "CD8 T",
+        "singler_majority": "CD8 T",
+        "majority_n": 132,
+        "majority_fraction": 0.6804,
+        "agreement": true
+      },
+      {
+        "cluster": "2",
+        "n_cells": 443,
+        "n_mapped": 405,
+        "ours": "CD14 Mono",
+        "singler_majority": "CD14 Mono",
+        "majority_n": 243,
+        "majority_fraction": 0.6,
+        "agreement": true
+      },
+      {
+        "cluster": "7",
+        "n_cells": 35,
+        "n_mapped": 32,
+        "ours": "DC",
+        "singler_majority": "DC",
+        "majority_n": 20,
+        "majority_fraction": 0.625,
+        "agreement": true
+      },
+      {
+        "cluster": "8",
+        "n_cells": 12,
+        "n_mapped": 9,
+        "ours": "Platelet",
+        "singler_majority": null,
+        "agreement": null
+      }
+    ]
+  },
+  "notes_zh": "主口径为簇级多数一致度（按簇内细胞数加权）：SingleR 逐细胞标签噪声大，先对每个簇取有明确参考标签细胞的多数类，再与本引擎的簇级注释比较；逐细胞加权一致度作为诊断指标保留（受 CD4/CD8、CD14/DC 亚型粒度差异影响，偏低）。"
+}

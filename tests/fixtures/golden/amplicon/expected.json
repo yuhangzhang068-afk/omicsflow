@@ -1,0 +1,32 @@
+{
+  "alpha_sample_A1": {
+    "observed": 20.0,
+    "shannon": 2.8008,
+    "simpson": 0.9318
+  },
+  "beta": {
+    "aitchison": {
+      "permanova_f": 27.9199,
+      "permanova_p": 0.07,
+      "permanova_r2": 0.8231,
+      "permdisp_f": 0.837,
+      "permdisp_p": 0.47
+    },
+    "bray_curtis": {
+      "permanova_f": 59.1121,
+      "permanova_p": 0.07,
+      "permanova_r2": 0.9079,
+      "permdisp_f": 0.0393,
+      "permdisp_p": 0.78
+    },
+    "jaccard": {
+      "permanova_f": 0.0,
+      "permanova_p": 1.0,
+      "permanova_r2": 0.0,
+      "permdisp_f": 0.0,
+      "permdisp_p": 1.0
+    }
+  },
+  "n_features_filtered": 20,
+  "schema": "omicsflow.golden.amplicon/1"
+}

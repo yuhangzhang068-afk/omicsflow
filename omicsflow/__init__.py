@@ -6,4 +6,4 @@ lives here is the input layer, the delivery layout, the Chinese report layer and
 one-command entry point.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"

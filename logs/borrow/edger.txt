@@ -1,0 +1,8 @@
+# borrow smoke: edgeR
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(edgeR)); cat("edgeR", as.character(packageVersion("edgeR")), "\n")
+exit_code: 0
+elapsed_s: 0.29
+--- output ---
+edgeR 4.10.7

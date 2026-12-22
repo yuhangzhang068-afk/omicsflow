@@ -1,0 +1,124 @@
+{
+  "schema": "omicsflow.extra_genesets/1",
+  "generated": "2026-12-19",
+  "licence_url": "https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp",
+  "copyright": "Copyright (c) 2004-2025 Broad Institute, Inc., Massachusetts Institute of Technology, and Regents of the University of California",
+  "note": "Extra MSigDB collections downloaded on demand into .cache/genesets/ (not committed: file sizes and cache policy). KEGG is intentionally absent because of its licence restrictions; a local licensed GMT can still be supplied by the caller. Every file is verified against url/sha256/bytes before use.",
+  "collections": {
+    "go:bp": {
+      "name": "MSigDB C5 GO Biological Process (GO BP)",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; gene sets from Gene Ontology, CC BY 4.0)",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 GO Biological Process（m5.go.bp.v2023.2.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "m5.go.bp.v2023.2.Mm.symbols.gmt",
+          "release": "2023.2.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Mm/m5.go.bp.v2023.2.Mm.symbols.gmt",
+          "sha256": "970318b0cd8a72a060cbb2894340fa296c90f77d8a7508d96873f912821a58d1",
+          "bytes": 5144907,
+          "n_gene_sets": 7796,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-16"
+        },
+        "human": {
+          "label": "MSigDB 人源 GO Biological Process（c5.go.bp.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "c5.go.bp.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/c5.go.bp.v2023.2.Hs.symbols.gmt",
+          "sha256": "b4b3b49a267c2239fad40d39a56f2146a57743992943915e80ebed34ec7ebaae",
+          "bytes": 4929531,
+          "n_gene_sets": 7647,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-16"
+        }
+      }
+    },
+    "reactome": {
+      "name": "MSigDB C2 Reactome Pathways",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; Reactome pathway annotations are CC0 / CC BY 4.0)",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 Reactome 通路（m2.cp.reactome.v2023.2.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "m2.cp.reactome.v2023.2.Mm.symbols.gmt",
+          "release": "2023.2.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Mm/m2.cp.reactome.v2023.2.Mm.symbols.gmt",
+          "sha256": "b3e60fe0d40635afd6439161886992ad34ed41ae4c023c9ffe1c1578710678fa",
+          "bytes": 624297,
+          "n_gene_sets": 1261,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-19"
+        },
+        "human": {
+          "label": "MSigDB 人源 Reactome 通路（c2.cp.reactome.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "c2.cp.reactome.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/c2.cp.reactome.v2023.2.Hs.symbols.gmt",
+          "sha256": "4756d0898112c87a0fd0314dff761a8a181923be677f1e59c89046a6cbf91d12",
+          "bytes": 831433,
+          "n_gene_sets": 1692,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-19"
+        }
+      }
+    },
+    "wikipathways": {
+      "name": "MSigDB C2 WikiPathways",
+      "licence": "CC BY 4.0 (MSigDB licence terms, v2022.1 and above; WikiPathways content is CC0 / CC BY 4.0)",
+      "organisms": {
+        "mouse": {
+          "label": "MSigDB 小鼠 WikiPathways 通路（m2.cp.wikipathways.v2023.2.Mm.symbols.gmt，CC BY 4.0）",
+          "file": "m2.cp.wikipathways.v2023.2.Mm.symbols.gmt",
+          "release": "2023.2.Mm",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Mm/m2.cp.wikipathways.v2023.2.Mm.symbols.gmt",
+          "sha256": "417afdd3d195c31fe1214b6046189d4c95c53f78e1341021dc333ca31f9f07ed",
+          "bytes": 79575,
+          "n_gene_sets": 188,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-19"
+        },
+        "human": {
+          "label": "MSigDB 人源 WikiPathways 通路（c2.cp.wikipathways.v2023.2.Hs.symbols.gmt，CC BY 4.0）",
+          "file": "c2.cp.wikipathways.v2023.2.Hs.symbols.gmt",
+          "release": "2023.2.Hs",
+          "url": "https://data.broadinstitute.org/gsea-msigdb/msigdb/release/2023.2.Hs/c2.cp.wikipathways.v2023.2.Hs.symbols.gmt",
+          "sha256": "23c32034bfcc90f1416da047228f26517611ed229ef686877ea75200308b6ec3",
+          "bytes": 310637,
+          "n_gene_sets": 791,
+          "bundled": false,
+          "fetchable": true,
+          "retrieved": "2026-12-19"
+        }
+      }
+    }
+  },
+  "protein_interactions": {
+    "string": {
+      "name": "STRING v12.0 protein links (mouse)",
+      "licence": "CC BY 4.0 (STRING database; https://string-db.org/cgi/access.pl)",
+      "licence_url": "https://string-db.org/cgi/access.pl",
+      "note": "Compact derived cache built from the public STRING v12.0 mouse download files: protein identifiers are mapped to mouse gene symbols via protein.info and only edges with combined_score >= 700 are kept. Not committed; built into .cache/genesets/ by `python3 scripts/fetch_extra_genesets.py --with-ppi --organism mouse`.",
+      "organisms": {
+        "mouse": {
+          "label": "STRING v12.0 mouse protein links（combined_score >= 700，gene symbols）",
+          "file": "string_mouse_v12.0_ppi.tsv.gz",
+          "release": "12.0",
+          "info_url": "https://stringdb-downloads.org/download/protein.info.v12.0/10090.protein.info.v12.0.txt.gz",
+          "links_url": "https://stringdb-downloads.org/download/protein.links.v12.0/10090.protein.links.v12.0.txt.gz",
+          "info_id_column": "#string_protein_id",
+          "info_name_column": "preferred_name",
+          "min_combined_score": 700,
+          "sha256": "783ba2bcbc94410213c1372c84899e3a8e07c483926076cdb433af4a99f82824",
+          "bytes": 980158,
+          "n_edges": 201860,
+          "fetchable": true,
+          "retrieved": "2026-12-19"
+        }
+      }
+    }
+  }
+}

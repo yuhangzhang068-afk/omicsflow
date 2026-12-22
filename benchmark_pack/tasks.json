@@ -1,0 +1,171 @@
+{
+  "schema": "omicsflow.benchmark_pack/1",
+  "generated": "2026-12-16",
+  "omicsflow_version": "0.2.0",
+  "data_policy": "只使用 datasets/gate_registry.json 登记的公开数据；不含任何客户或课题组真实数据；单文件 <= 2 MB（严于任务要求的 5 MB）。",
+  "tasks": [
+    {
+      "id": "rnaseq_o19",
+      "modality": "RNA-seq (bulk counts)",
+      "dataset_title": "nf-core 公开 RNA-seq 测试计数矩阵（子集）",
+      "prompt_zh": "请分析输入文件 rnaseq_o19/inputs/counts_subset.tsv 与 samplesheet.csv：按 treatment 分组比较 Treated 组相对 Control 组的差异表达（使用 DESeq2 或 PyDESeq2，报告校正后 p 值 padj<0.1 的显著基因数、上调/下调数、Top 10 差异基因表、log2FC 的分布），并输出 PCA 图、火山图、MA 图与 Top 差异基因热图；同时说明样本级 QC 结果。请把数值结果写清楚并列出所用软件版本。",
+      "inputs": [
+        {
+          "path": "rnaseq_o19/inputs/counts_subset.tsv",
+          "description": "4413 基因 × 12 样本的公开测试 counts 子集（来自 nf-core/test-datasets 公开测试数据）"
+        },
+        {
+          "path": "rnaseq_o19/inputs/samplesheet.csv",
+          "description": "12 个样本分组表：Control 6、Treated 6"
+        }
+      ],
+      "reference_outputs": [
+        {
+          "path": "rnaseq_o19/reference_outputs/differential_treatment_Control_Treated.tsv",
+          "description": "参考流程的差异表达表（gene_id/gene_name/baseMean/log2FoldChange/lfcSE/stat/pvalue/padj）"
+        },
+        {
+          "path": "rnaseq_o19/reference_outputs/summary.json",
+          "description": "参考摘要：样本数、基因数、显著基因数与 Top 10 基因"
+        }
+      ],
+      "reference_images": [
+        {
+          "path": "rnaseq_o19/reference_images/pca.png",
+          "description": "PCA 图"
+        },
+        {
+          "path": "rnaseq_o19/reference_images/treatment_Control_Treated_volcano.png",
+          "description": "火山图"
+        },
+        {
+          "path": "rnaseq_o19/reference_images/treatment_Control_Treated_ma.png",
+          "description": "MA 图"
+        },
+        {
+          "path": "rnaseq_o19/reference_images/treatment_Control_Treated_top_genes_heatmap.png",
+          "description": "Top 差异基因热图"
+        }
+      ],
+      "reference_metrics": {
+        "n_samples": 12,
+        "n_genes": 4413,
+        "n_significant_padj_lt_0_1": 152
+      }
+    },
+    {
+      "id": "amplicon_dietswap",
+      "modality": "16S amplicon microbiome",
+      "dataset_title": "microbiome::dietswap 公开 16S 数据（O'Keefe 2015）",
+      "prompt_zh": "请分析公开 16S 扩增子数据 amplicon_dietswap/inputs/table.tsv 与 observations.tsv：按 group 分组比较 AAM 组与 AFR 组的菌群组成差异，完成 α 多样性、Bray-Curtis/Jaccard/Aitchison 三种距离的 PERMANOVA 与 PERMDISP（999 次置换，seed=123），并用至少两种差异丰度方法（如 ANCOM-BC、MaAsLin2、LinDA、ALDEx2）做共识差异丰度分析。请报告 PERMANOVA 的 pseudo-F、R²、p 值、共识阳性特征数，并明确写出是否存在阴性对照/污染警示。",
+      "inputs": [
+        {
+          "path": "amplicon_dietswap/inputs/table.tsv",
+          "description": "130 个分类单元 × 222 样本的公开计数表"
+        },
+        {
+          "path": "amplicon_dietswap/inputs/observations.tsv",
+          "description": "样本元数据（sample, group, sample_type）"
+        }
+      ],
+      "reference_outputs": [
+        {
+          "path": "amplicon_dietswap/reference_outputs/alpha_diversity.tsv",
+          "description": "α 多样性结果"
+        },
+        {
+          "path": "amplicon_dietswap/reference_outputs/permanova.tsv",
+          "description": "三种距离 PERMANOVA/PERMDISP 汇总"
+        },
+        {
+          "path": "amplicon_dietswap/reference_outputs/differential_consensus.tsv",
+          "description": "差异丰度共识表"
+        },
+        {
+          "path": "amplicon_dietswap/reference_outputs/amplicon_report.md",
+          "description": "参考流程报告"
+        },
+        {
+          "path": "amplicon_dietswap/reference_outputs/amplicon.json",
+          "description": "参考流程机器可读结果（含 warnings）"
+        }
+      ],
+      "reference_images": [
+        {
+          "path": "amplicon_dietswap/reference_images/permanova_r2.png",
+          "description": "PERMANOVA R² 参考图"
+        }
+      ],
+      "reference_metrics": {
+        "n_samples": 222,
+        "n_features_raw": 130,
+        "n_features_filtered": 110,
+        "groups": {
+          "AAM": 123,
+          "AFR": 99
+        },
+        "n_consensus_significant": 15
+      }
+    },
+    {
+      "id": "metabolomics_nutrimouse",
+      "modality": "metabolomics (lipid panel)",
+      "dataset_title": "mixOmics::nutrimouse 公开代谢组示例（Martin 2007）",
+      "prompt_zh": "请分析公开代谢组输入 metabolomics_nutrimouse/inputs/table.tsv 与 observations.tsv：按 genotype 分组比较 ppar 组相对 wt 组的脂质特征差异，完成缺失过滤、插补、归一化与 log2 变换，用线性模型给出每个特征的 log2FoldChange、p 值、BH 校正 q 值与显著特征（q<0.05，报告上调/下调数），并做防泄漏的 5 折 PLS-DA 交叉验证（报告平衡准确率与 Q²），输出 PCA 图与火山图。没有 QC 样本或进样顺序时请如实写出质控警示。",
+      "inputs": [
+        {
+          "path": "metabolomics_nutrimouse/inputs/table.tsv",
+          "description": "21 个脂质特征 × 40 只小鼠的公开定量表"
+        },
+        {
+          "path": "metabolomics_nutrimouse/inputs/observations.tsv",
+          "description": "样本分组表（wt 20、ppar 20）"
+        }
+      ],
+      "reference_outputs": [
+        {
+          "path": "metabolomics_nutrimouse/reference_outputs/differential_linear.tsv",
+          "description": "线性模型差异结果"
+        },
+        {
+          "path": "metabolomics_nutrimouse/reference_outputs/plsda_cv.tsv",
+          "description": "PLS-DA 交叉验证结果"
+        },
+        {
+          "path": "metabolomics_nutrimouse/reference_outputs/metabolomics_report.md",
+          "description": "参考流程报告"
+        },
+        {
+          "path": "metabolomics_nutrimouse/reference_outputs/metabolomics.json",
+          "description": "参考流程机器可读结果"
+        }
+      ],
+      "reference_images": [
+        {
+          "path": "metabolomics_nutrimouse/reference_images/volcano.png",
+          "description": "火山图"
+        },
+        {
+          "path": "metabolomics_nutrimouse/reference_images/pca.png",
+          "description": "PCA 图"
+        },
+        {
+          "path": "metabolomics_nutrimouse/reference_images/qc_cv.png",
+          "description": "QC CV 图"
+        }
+      ],
+      "reference_metrics": {
+        "n_samples": 40,
+        "groups": {
+          "wt": 20,
+          "ppar": 20
+        },
+        "n_features_raw": 21,
+        "n_features_filtered": 19,
+        "n_significant": 11,
+        "plsda_balanced_accuracy": 0.95,
+        "plsda_cv_q2": 0.797067
+      }
+    }
+  ]
+}

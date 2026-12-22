@@ -1,0 +1,111 @@
+schema: omicsflow.parity.items/2
+modality: amplicon
+display_name: 16S/扩增子
+standard: P1_omicsflow v1.0 + P1附录 3.2
+reference_design:
+  groups: 3
+  samples_per_group: 6
+  samples: 18
+  pairwise_comparisons: 3
+  clusters: 0
+measured:
+  files: 122
+  distinct_figures: 60
+  distinct_tables: 86
+  source: "P1 O1 + P1附录 2：作者本机诺禾 16S 实测文件 122 / 图 60（提案下限）/ 表 86；地板取 max(实测, 公式)"
+min_items: 70
+# 注册表字段：id / level / name / implementation / outputs / multiplicity / feature_levels / value_forms / base_files
+# outputs 取值：figure / table / doc；multiplicity 取值：global / per_group / per_sample / per_comparison
+# value_forms 取值：absolute / relative / normalized；feature_levels 取值：分类层级或注释库
+# 不确定的包名标注“待核实”
+# 设计下限，待逐项绑定真实产物和独立审定。
+items:
+  - {id: AM01, level: 01.DataInfo, name: 测序数据质控统计, implementation: FastQC+MultiQC, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM02, level: 01.DataInfo, name: 样本信息表, implementation: cutadapt, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM03, level: 01.DataInfo, name: 序列长度分布, implementation: DADA2/cutadapt, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM04, level: 02.FeatureAnalysis, name: ASV 特征表, implementation: DADA2, outputs: [figure, table], multiplicity: global, feature_levels: [asv], value_forms: [absolute], base_files: 5}
+  - {id: AM05, level: 02.FeatureAnalysis, name: ASV 去噪统计, implementation: DADA2, outputs: [figure, table], multiplicity: global, feature_levels: [asv], value_forms: [absolute], base_files: 5}
+  - {id: AM06, level: 02.FeatureAnalysis, name: ASV 分类注释表, implementation: DADA2+SILVA, outputs: [figure, table], multiplicity: global, feature_levels: [phylum, class, order, family, genus, species], value_forms: [absolute], base_files: 5}
+  - {id: AM07, level: 02.FeatureAnalysis, name: 系统发育树构建, implementation: QIIME2/ape, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM08, level: 02.FeatureAnalysis, name: OTU 聚类表, implementation: VSEARCH, outputs: [figure, table], multiplicity: global, feature_levels: [otu], value_forms: [absolute], base_files: 5}
+  - {id: AM09, level: 02.FeatureAnalysis, name: 物种注释评估, implementation: QIIME2/SILVA, outputs: [figure, table], multiplicity: global, feature_levels: [phylum, class, order, family, genus, species], value_forms: [absolute], base_files: 5}
+  - {id: AM10, level: 03.TaxonVisual, name: 界水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [kingdom], value_forms: [relative], base_files: 5}
+  - {id: AM11, level: 03.TaxonVisual, name: 门水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [phylum], value_forms: [relative], base_files: 5}
+  - {id: AM12, level: 03.TaxonVisual, name: 纲水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [class], value_forms: [relative], base_files: 5}
+  - {id: AM13, level: 03.TaxonVisual, name: 目水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [order], value_forms: [relative], base_files: 5}
+  - {id: AM14, level: 03.TaxonVisual, name: 科水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [family], value_forms: [relative], base_files: 5}
+  - {id: AM15, level: 03.TaxonVisual, name: 属水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [genus], value_forms: [relative], base_files: 5}
+  - {id: AM16, level: 03.TaxonVisual, name: 种水平物种组成, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [species], value_forms: [relative], base_files: 5}
+  - {id: AM17, level: 03.TaxonVisual, name: 物种组成热图, implementation: phyloseq+ComplexHeatmap, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM18, level: 03.TaxonVisual, name: Krona 物种可视化, implementation: KronaTools, outputs: [figure, table], multiplicity: per_sample, feature_levels: [phylum, class, order, family, genus, species], value_forms: [relative], base_files: 5}
+  - {id: AM19, level: 03.TaxonVisual, name: Top 物种丰度图, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species], value_forms: [relative, absolute], base_files: 5}
+  - {id: AM20, level: 03.TaxonVisual, name: 属水平相对丰度柱状图, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [genus], value_forms: [relative], base_files: 5}
+  - {id: AM21, level: 04.AlphaDiversity, name: Alpha 多样性指数表, implementation: vegan/phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute, relative], base_files: 5}
+  - {id: AM22, level: 04.AlphaDiversity, name: Chao1 指数, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM23, level: 04.AlphaDiversity, name: Simpson 指数, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM24, level: 04.AlphaDiversity, name: Shannon 指数, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM25, level: 04.AlphaDiversity, name: Observed features 指数, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM26, level: 04.AlphaDiversity, name: Pielou 均匀度, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM27, level: 04.AlphaDiversity, name: Dominance 指数, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM28, level: 04.AlphaDiversity, name: Goods coverage, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM29, level: 04.AlphaDiversity, name: 稀释曲线, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM30, level: 04.AlphaDiversity, name: 等级丰度曲线, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM31, level: 04.AlphaDiversity, name: Alpha 组间差异检验, implementation: vegan/Kruskal-Wallis, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [absolute, normalized], base_files: 5}
+  - {id: AM32, level: 05.BetaDiversity, name: Beta 距离矩阵, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute, relative], base_files: 5}
+  - {id: AM33, level: 05.BetaDiversity, name: PCoA Bray-Curtis, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM34, level: 05.BetaDiversity, name: PCoA weighted UniFrac, implementation: vegan/QIIME2, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM35, level: 05.BetaDiversity, name: PCoA unweighted UniFrac, implementation: vegan/QIIME2, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM36, level: 05.BetaDiversity, name: PCoA Jaccard, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM37, level: 05.BetaDiversity, name: NMDS 排序, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM38, level: 05.BetaDiversity, name: DCA 排序, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM39, level: 05.BetaDiversity, name: UPGMA 聚类树, implementation: vegan/ape, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM40, level: 05.BetaDiversity, name: 距离热图, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [normalized], base_files: 5}
+
+  - {id: AM41, level: 06.StatTest, name: PERMANOVA, implementation: vegan, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM42, level: 06.StatTest, name: PERMDISP, implementation: vegan, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM43, level: 06.StatTest, name: ANOSIM, implementation: vegan, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM44, level: 06.StatTest, name: MRPP, implementation: vegan, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM45, level: 06.StatTest, name: ANCOM-BC2 差异丰度, implementation: ANCOMBC (R), outputs: [figure, table], multiplicity: per_comparison, feature_levels: [genus, species, asv], value_forms: [absolute, relative], base_files: 5}
+  - {id: AM46, level: 06.StatTest, name: MaAsLin2 差异丰度, implementation: MaAsLin2 (R), outputs: [figure, table], multiplicity: per_comparison, feature_levels: [genus, species, asv], value_forms: [absolute, relative], base_files: 5}
+  - {id: AM47, level: 06.StatTest, name: LEfSe 差异物种, implementation: lefser (R), outputs: [figure, table], multiplicity: per_comparison, feature_levels: [phylum, class, order, family, genus, species], value_forms: [relative], base_files: 5}
+  - {id: AM48, level: 06.StatTest, name: DESeq2 差异丰度, implementation: DESeq2 (R), outputs: [figure, table], multiplicity: per_comparison, feature_levels: [genus, species, asv], value_forms: [absolute], base_files: 5}
+  - {id: AM49, level: 06.StatTest, name: Metastat 差异分析, implementation: Metastat 工具（包名待核实）, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [genus, species, otu], value_forms: [relative], base_files: 5}
+  - {id: AM50, level: 06.StatTest, name: ALDEx2 差异丰度, implementation: ALDEx2 (R), outputs: [figure, table], multiplicity: per_comparison, feature_levels: [genus, species, asv], value_forms: [absolute, relative], base_files: 5}
+  - {id: AM51, level: 06.StatTest, name: 多方法差异丰度共识, implementation: R 四方法共识, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, asv], value_forms: [relative], base_files: 5}
+  - {id: AM52, level: 06.StatTest, name: 差异物种箱线图, implementation: phyloseq, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [genus, species], value_forms: [relative, absolute], base_files: 5}
+  - {id: AM53, level: 06.StatTest, name: 差异物种 Venn/UpSet, implementation: R UpSetR, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, asv], value_forms: [absolute], base_files: 5}
+  - {id: AM54, level: 06.StatTest, name: 随机森林标志物, implementation: randomForest (R), outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, asv], value_forms: [relative], base_files: 5}
+  - {id: AM55, level: 06.StatTest, name: ROC 曲线, implementation: pROC (R), outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, asv], value_forms: [relative], base_files: 5}
+  - {id: AM56, level: 06.StatTest, name: 核心菌群分析, implementation: phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, otu], value_forms: [relative, absolute], base_files: 5}
+  - {id: AM57, level: 06.StatTest, name: 群落结构比较, implementation: vegan, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM58, level: 07.CorrelationAnalysis, name: 物种共现网络, implementation: SparCC/SPIEC-EASI, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, otu], value_forms: [relative], base_files: 5}
+  - {id: AM59, level: 07.CorrelationAnalysis, name: 网络拓扑参数表, implementation: igraph, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, otu], value_forms: [relative], base_files: 5}
+  - {id: AM60, level: 07.CorrelationAnalysis, name: 环境因子 Mantel 检验, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM61, level: 07.CorrelationAnalysis, name: RDA 分析, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, asv], value_forms: [relative], base_files: 5}
+  - {id: AM62, level: 07.CorrelationAnalysis, name: CCA 分析, implementation: vegan, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, asv], value_forms: [absolute], base_files: 5}
+  - {id: AM63, level: 07.CorrelationAnalysis, name: 物种相关性热图, implementation: ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species], value_forms: [relative], base_files: 5}
+  - {id: AM64, level: 07.CorrelationAnalysis, name: MicroPITA 代表性样本, implementation: R microPITA-style/vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM65, level: 07.CorrelationAnalysis, name: 样本聚类树, implementation: ape/vegan, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM66, level: 07.CorrelationAnalysis, name: 物种-样本关联网络, implementation: igraph, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, otu], value_forms: [relative], base_files: 5}
+  - {id: AM67, level: 08.FunctionPrediction, name: PICRUSt2 KO 表, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [ko], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM68, level: 08.FunctionPrediction, name: PICRUSt2 KO 柱状图, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [ko], value_forms: [relative], base_files: 5}
+  - {id: AM69, level: 08.FunctionPrediction, name: PICRUSt2 KO 热图, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [ko], value_forms: [normalized], base_files: 5}
+  - {id: AM70, level: 08.FunctionPrediction, name: PICRUSt2 KO PCA, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [ko], value_forms: [normalized], base_files: 5}
+  - {id: AM71, level: 08.FunctionPrediction, name: PICRUSt2 EC 表, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [ec], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM72, level: 08.FunctionPrediction, name: PICRUSt2 MetaCyc 表, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [metacyc], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM73, level: 08.FunctionPrediction, name: FAPROTAX 功能表, implementation: FAPROTAX, outputs: [figure, table], multiplicity: global, feature_levels: [faprotax], value_forms: [relative], base_files: 5}
+  - {id: AM74, level: 08.FunctionPrediction, name: FAPROTAX 功能柱状图, implementation: FAPROTAX, outputs: [figure, table], multiplicity: global, feature_levels: [faprotax], value_forms: [relative], base_files: 5}
+  - {id: AM75, level: 08.FunctionPrediction, name: KEGG 通路预测图, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [ko], value_forms: [relative], base_files: 5}
+  - {id: AM76, level: 08.FunctionPrediction, name: 功能差异检验, implementation: ALDEx2/DESeq2, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [ko, ec], value_forms: [relative], base_files: 5}
+  - {id: AM77, level: 08.FunctionPrediction, name: PICRUSt2 COG 表, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [cog], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM78, level: 08.FunctionPrediction, name: PICRUSt2 PFAM 表, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [pfam], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM79, level: 08.FunctionPrediction, name: PICRUSt2 TIGRFAM 表, implementation: PICRUSt2, outputs: [figure, table], multiplicity: global, feature_levels: [tigrfam], value_forms: [relative, normalized], base_files: 5}
+  - {id: AM80, level: 08.FunctionPrediction, name: BugBase 表型预测, implementation: BugBase（维护状态待核实）, outputs: [figure, table], multiplicity: global, feature_levels: [bugbase_phenotype], value_forms: [relative], base_files: 5}
+  - {id: AM81, level: 07.CorrelationAnalysis, name: SparCC 共现网络, implementation: SparCC, outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, otu], value_forms: [relative], base_files: 5}
+  - {id: AM82, level: 07.CorrelationAnalysis, name: SPIEC-EASI 网络, implementation: SpiecEasi (R), outputs: [figure, table], multiplicity: global, feature_levels: [genus, species, otu], value_forms: [relative], base_files: 5}
+  - {id: AM83, level: 06.StatTest, name: 组间共有特有 OTU Venn 图, implementation: VennDiagram/ggvenn, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM84, level: 06.StatTest, name: 组间共有特有 OTU UpSet 图, implementation: UpSetR/ComplexUpset, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM85, level: 07.CorrelationAnalysis, name: 环境因子相关性热图, implementation: ggplot2/psych, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}
+  - {id: AM86, level: 01.DataInfo, name: 测序深度与文库大小分布, implementation: phyloseq+ggplot2, outputs: [figure, table], multiplicity: per_sample, feature_levels: [asv, otu], value_forms: [absolute], base_files: 5}
+  - {id: AM87, level: 01.DataInfo, name: 抽平与稀释标准化, implementation: phyloseq (rarefy), outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [absolute, normalized], base_files: 5}
+  - {id: AM88, level: 01.DataInfo, name: 物种丰度稀疏度分布, implementation: phyloseq+ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [asv, otu], value_forms: [relative], base_files: 5}

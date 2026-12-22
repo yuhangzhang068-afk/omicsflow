@@ -1,0 +1,172 @@
+{
+  "schema": "omicsflow-amplicon-1",
+  "params": {
+    "group_column": "group",
+    "reference": "AFR",
+    "target": "AAM",
+    "permutations": 999,
+    "seed": 123,
+    "alpha": 0.05,
+    "alpha_da": 0.1,
+    "filter_min_total": 10,
+    "filter_min_prevalence": 0.1,
+    "low_biomass_reads": 1000
+  },
+  "input": {
+    "n_samples": 222,
+    "n_features_raw": 130,
+    "n_features_filtered": 110,
+    "samples_analysed": 222,
+    "groups": {
+      "AAM": 123,
+      "AFR": 99
+    }
+  },
+  "alpha_diversity": {
+    "by_group": {
+      "AAM": {
+        "n_samples": 123,
+        "observed_mean": 102.15,
+        "observed_sd": 2.08,
+        "shannon_mean": 2.7196,
+        "shannon_sd": 0.4966,
+        "simpson_mean": 0.8269,
+        "simpson_sd": 0.1192
+      },
+      "AFR": {
+        "n_samples": 99,
+        "observed_mean": 103.55,
+        "observed_sd": 1.9,
+        "shannon_mean": 2.3458,
+        "shannon_sd": 0.5502,
+        "simpson_mean": 0.7445,
+        "simpson_sd": 0.1383
+      }
+    }
+  },
+  "beta_diversity": {
+    "bray_curtis": {
+      "permanova": {
+        "pseudo_f": 47.0153,
+        "r2": 0.1761,
+        "p_value": 0.001,
+        "permutations": 999,
+        "seed": 123,
+        "alpha": 0.05,
+        "significant": true,
+        "n_samples": 222,
+        "n_groups": 2,
+        "group_sizes": {
+          "AAM": 123,
+          "AFR": 99
+        }
+      },
+      "permdist": {
+        "pseudo_f": 14.9553,
+        "p_value": 0.001,
+        "permutations": 999,
+        "seed": 124,
+        "alpha": 0.05,
+        "significant": true,
+        "mean_distance_to_centroid": {
+          "AAM": 0.392,
+          "AFR": 0.3433
+        }
+      }
+    },
+    "jaccard": {
+      "permanova": {
+        "pseudo_f": 33.6984,
+        "r2": 0.1328,
+        "p_value": 0.001,
+        "permutations": 999,
+        "seed": 123,
+        "alpha": 0.05,
+        "significant": true,
+        "n_samples": 222,
+        "n_groups": 2,
+        "group_sizes": {
+          "AAM": 123,
+          "AFR": 99
+        }
+      },
+      "permdist": {
+        "pseudo_f": 0.195,
+        "p_value": 0.674,
+        "permutations": 999,
+        "seed": 124,
+        "alpha": 0.05,
+        "significant": false,
+        "mean_distance_to_centroid": {
+          "AAM": 0.0275,
+          "AFR": 0.027
+        }
+      }
+    },
+    "aitchison": {
+      "permanova": {
+        "pseudo_f": 45.9745,
+        "r2": 0.1729,
+        "p_value": 0.001,
+        "permutations": 999,
+        "seed": 123,
+        "alpha": 0.05,
+        "significant": true,
+        "n_samples": 222,
+        "n_groups": 2,
+        "group_sizes": {
+          "AAM": 123,
+          "AFR": 99
+        }
+      },
+      "permdist": {
+        "pseudo_f": 5.5995,
+        "p_value": 0.018,
+        "permutations": 999,
+        "seed": 124,
+        "alpha": 0.05,
+        "significant": true,
+        "mean_distance_to_centroid": {
+          "AAM": 8.3175,
+          "AFR": 7.839
+        }
+      }
+    }
+  },
+  "da": {
+    "status": "ok",
+    "alpha_da": 0.1,
+    "reference": "AFR",
+    "target": "AAM",
+    "methods": {
+      "ancombc": {
+        "status": "ok"
+      },
+      "maaslin2": {
+        "status": "ok"
+      },
+      "linda": {
+        "status": "ok"
+      },
+      "aldex2": {
+        "status": "ok"
+      }
+    },
+    "n_consensus_significant": 70,
+    "n_features": 110
+  },
+  "warnings": [
+    {
+      "code": "W_NO_NEGATIVE_CONTROL",
+      "severity": "warning",
+      "message": "未提供阴性对照（空白对照）：无法区分真实菌群信号与试剂/环境污染，所有物种检出与组间差异只能作为探索性结果，不应据此下强结论；建议补做采样空白与提取空白对照。"
+    }
+  ],
+  "negative_control": {
+    "present": false,
+    "samples": [],
+    "low_biomass_samples": [],
+    "contamination_suspected_features": []
+  },
+  "rules": "docs/AMPLICON_RULES.md"
+}

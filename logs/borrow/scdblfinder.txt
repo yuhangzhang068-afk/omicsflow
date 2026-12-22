@@ -1,0 +1,8 @@
+# borrow smoke: scDblFinder
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(scDblFinder)); cat("scDblFinder", as.character(packageVersion("scDblFinder")), "\n")
+exit_code: 0
+elapsed_s: 5.43
+--- output ---
+scDblFinder 1.26.9

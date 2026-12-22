@@ -1,0 +1,53 @@
+schema: omicsflow.parity.items/2
+modality: multi_omics
+display_name: 多组学整合
+standard: P1_omicsflow v1.0 + P1附录 3.6
+reference_design:
+  groups: 3
+  samples_per_group: 6
+  samples: 18
+  pairwise_comparisons: 3
+  clusters: 0
+measured: null
+# 注册表字段：id / level / name / implementation / outputs / multiplicity / feature_levels / value_forms / base_files
+# outputs 取值：figure / table / doc；multiplicity 取值：global / per_group / per_sample / per_comparison / per_cluster
+# value_forms 取值：absolute / relative / normalized；feature_levels 取值：基因 / 代谢物 / 蛋白 / 通路 / 模块等
+# 不确定的包名标注“待核实”
+# 设计下限，待逐项绑定真实产物和独立审定。
+items:
+  - {id: OM01, level: 1.QC, name: 整合 QC, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM02, level: 3.Quant, name: 转录-代谢相关, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM03, level: 3.Quant, name: 转录-蛋白相关, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, protein], value_forms: [normalized], base_files: 5}
+  - {id: OM04, level: 4.Differential, name: 典型相关分析 CCA, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM05, level: 4.Differential, name: O2PLS 整合, implementation: ropls/mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM06, level: 9.Advanced, name: 代谢-微生物关联, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [metabolite, genus], value_forms: [normalized], base_files: 5}
+  - {id: OM07, level: 5.Enrichment, name: 差异基因-差异代谢物互作网络, implementation: igraph/mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM08, level: 5.Enrichment, name: 共同 pathway 图, implementation: clusterProfiler/MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: OM09, level: 8.WGCNA, name: WGCNA 多组学模块, implementation: WGCNA (R), outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite, module], value_forms: [normalized], base_files: 5}
+  - {id: OM10, level: 9.Advanced, name: MOFA2 因子分析, implementation: MOFA2 (R), outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite, factor], value_forms: [normalized], base_files: 5}
+  - {id: OM11, level: 9.Advanced, name: mixOmics DIABLO 整合, implementation: mixOmics (R), outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM12, level: 9.Advanced, name: 共识聚类, implementation: ConsensusClusterPlus, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [normalized], base_files: 5}
+  - {id: OM13, level: 9.Advanced, name: 跨组学评分, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM14, level: 9.Advanced, name: 组学间样本聚类, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [normalized], base_files: 5}
+  - {id: OM15, level: 3.Quant, name: 组学间相关热图, implementation: mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM16, level: 9.Advanced, name: 整合报告与 QC, implementation: 模板化报告, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM17, level: 3.Quant, name: 转录-代谢九象限图, implementation: ggplot2/mixOmics, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM18, level: 3.Quant, name: 差异基因-差异代谢物相关性热图, implementation: ggplot2/ComplexHeatmap, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM19, level: 9.Advanced, name: 多组学网络可视化, implementation: igraph/ggraph, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite, module], value_forms: [normalized], base_files: 5}
+  - {id: OM20, level: 5.Enrichment, name: 跨组学通路富集, implementation: clusterProfiler/MetaboAnalystR, outputs: [figure, table], multiplicity: global, feature_levels: [kegg_pathway], value_forms: [relative], base_files: 5}
+  - {id: OM21, level: 9.Advanced, name: 多组学样本聚类树, implementation: ape/ComplexHeatmap, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [normalized], base_files: 5}
+  - {id: OM22, level: 9.Advanced, name: 多组学降维 UMAP, implementation: mixOmics/Scanpy, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [normalized], base_files: 5}
+  - {id: OM23, level: 4.Differential, name: 组学间共享差异特征, implementation: VennDiagram/UpSetR, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [absolute], base_files: 5}
+  - {id: OM24, level: 9.Advanced, name: 多组学特征重要性, implementation: mixOmics/randomForest, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM25, level: 9.Advanced, name: 多组学预测模型, implementation: mixOmics (DIABLO), outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM26, level: 9.Advanced, name: 多组学 ROC, implementation: pROC/mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM27, level: 3.Quant, name: 多组学相关性矩阵, implementation: Hmisc/ggplot2, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite, protein], value_forms: [normalized], base_files: 5}
+  - {id: OM28, level: 9.Advanced, name: 跨组学相关性网络, implementation: igraph, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM29, level: 1.QC, name: 多组学批次校正, implementation: limma (removeBatchEffect), outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM30, level: 1.QC, name: 多组学数据合并, implementation: mixOmics/base R, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM31, level: 1.QC, name: 多组学元数据整合, implementation: base R/phyloseq, outputs: [figure, table], multiplicity: global, feature_levels: [sample], value_forms: [absolute], base_files: 5}
+  - {id: OM32, level: 9.Advanced, name: 分子分型, implementation: ConsensusClusterPlus/mixOmics, outputs: [figure, table], multiplicity: global, feature_levels: [sample, gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM33, level: 4.Differential, name: 组学间共享差异 Venn, implementation: VennDiagram, outputs: [figure, table], multiplicity: per_comparison, feature_levels: [gene, metabolite], value_forms: [absolute], base_files: 5}
+  - {id: OM34, level: 9.Advanced, name: 多组学整合仪表盘, implementation: Rmarkdown/Quarto, outputs: [doc, figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 6}
+  - {id: OM35, level: 9.Advanced, name: 多组学结果导出表, implementation: base R, outputs: [figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 5}
+  - {id: OM36, level: 9.Advanced, name: 多组学分析报告, implementation: rmarkdown/Quarto, outputs: [doc, figure, table], multiplicity: global, feature_levels: [gene, metabolite], value_forms: [normalized], base_files: 6}

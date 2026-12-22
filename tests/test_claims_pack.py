@@ -205,6 +205,28 @@ class ClaimsPackTest(unittest.TestCase):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             schema = json.loads((VENDOR / "schemas" / "claims.schema.json").read_text(encoding="utf-8"))
+            # The vendored schema predates the wave-5 structured fields required by
+            # agent-crosscheck docs/CONTRACTS.md §4 (comparison/unit/asserts_direction/design).
+            # Extend the vendored copy in-test so this validation covers the current contract.
+            claim_props = schema["$defs"]["claim"]["properties"]
+            claim_props.update({
+                "comparison": {"type": ["object", "null"]},
+                "unit": {"type": "string"},
+                "asserts_direction": {"enum": ["up", "down", "flat", None]},
+                "design": {"enum": ["observational", "interventional"]},
+                "statistic": {"type": ["string", "null"]},
+                # display spec (crosscheck 0.2.0 schemas/claims.schema.json $defs.display):
+                # declared printed form of a numeric claim (proportion/percent + decimals).
+                "display": {
+                    "type": ["object", "null"],
+                    "additionalProperties": False,
+                    "required": ["as"],
+                    "properties": {
+                        "as": {"enum": ["percent", "proportion"]},
+                        "decimals": {"type": "integer", "minimum": 0, "maximum": 12},
+                    },
+                },
+            })
             errors = module.validate(json.loads((pack / "claims.json").read_text(encoding="utf-8")), schema)
             self.assertEqual(errors, [])
 

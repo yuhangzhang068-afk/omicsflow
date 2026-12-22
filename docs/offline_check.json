@@ -1,0 +1,34 @@
+{
+  "schema": "omicsflow.offline_check/1",
+  "generated": "2026-12-16 12:03:54",
+  "seconds": 11.36,
+  "command": "omicsflow demo --out <temp>/demo（PYTHONPATH 注入 sitecustomize 拦截 socket）",
+  "returncode": 0,
+  "network_block_triggered": false,
+  "demo_completed": true,
+  "report_html_bytes": 473780,
+  "report_en_present": true,
+  "static_audit": {
+    "files_scanned": 34,
+    "network_imports": [
+      {
+        "file": "omicsflow/genesets.py",
+        "import": "urllib.request",
+        "line": 18
+      }
+    ],
+    "unexpected": [],
+    "allowlist": [
+      "omicsflow/genesets.py: urllib.request 只用于用户显式执行的 genesets fetch（按需下载 GO BP）"
+    ],
+    "clean": true
+  },
+  "status": "PASS",
+  "limitations": [
+    "只拦截子进程树里 Python 的 socket.connect/connect_ex/create_connection/getaddrinfo；",
+    "不拦截外部二进制（如 Rscript）或操作系统级网络；测试时已确认 demo 未调用网络工具；",
+    "不是系统防火墙，不能替代在真实断网机器上复验。"
+  ],
+  "stdout_tail": "据 … 完成（耗时 0.00 秒）；4 个文件校验通过（SRP254919）\n[2/8] 实验设计 … 完成（耗时 0.02 秒）；6 个样本，1 个对比（hND6 vs mCherry）；样本级 QC 状态 warn（1 条提示）\n[3/8] 差异分析 … 完成（耗时 8.89 秒）；pydeseq2 0.7.0，1000 个基因，显著 5 个（padj < 0.1）\n[4/8] 基因集富集 … 完成（耗时 0.25 秒）；检验 3 个基因集，FDR < 0.25 的 1 个\n[5/8] 交付目录 … 完成（耗时 0.02 秒）；/var/folders/r_/407dcd2d7jx_n_2260hx4vkc0000gn/T/tmpzfsjzccq/demo，共 16 个文件\n[6/8] 中文报告 … 完成（耗时 0.11 秒）；6.Report/report.html（461.5 KB）\n\ndemo/\n├── 0.SupFile/  补充文件（3 个文件，608 B）\n│     inputs/contrasts.yaml\n│     inputs/design.yaml\n│     inputs/observations.tsv\n│     readme.txt\n├── 1.QC/  质控（1 个文件，3.5 KB）\n│     qc.json\n│     readme.txt\n├── 2.Mapping/  比对（0 个文件，0 B）\n│     readme.txt\n├── 3.Quant/  定量（0 个文件，0 B）\n│     readme.txt\n├── 4.Differential/  差异分析（9 个文件，692.8 KB）\n│     differential/treatment_mCherry_hND6.tsv\n│     engine.json\n│     normalised_counts.tsv\n│     … 还有 6 个文件\n│     readme.txt\n├── 5.Enrichment/  富集（3 个文件，22.4 KB）\n│     enrichment/treatment_mCherry_hND6_gsea.tsv\n│     enrichment.json\n│     plots/treatment_mCherry_hND6_enrichment.png\n│     readme.txt\n├── 6.Report/  报告（2 个文件，918.0 KB）\n│     report.html\n│     report_en.html\n│     readme.txt\n├── result_tree.html\n└── delivery.json\n\n[7/8] 目录树与校验 … 完成（耗时 0.00 秒）；每级 readme.txt 含逐文件 sha256\n[8/8] 数值核对 … 完成（耗时 0.42 秒）；24/24 VERIFIED，0 REFUTED，0 UNVERIFIABLE，0 INVALID；启发式基线 0 条发现；报告已重新渲染\n\n总耗时 9.72 秒；中间产物在 /var/folders/r_/407dcd2d7jx_n_2260hx4vkc0000gn/T/tmpzfsjzccq/demo.work\n打开报告：/var/folders/r_/407dcd2d7jx_n_2260hx4vkc0000gn/T/tmpzfsjzccq/demo/6.Report/report.html\n",
+  "stderr_tail": ""
+}

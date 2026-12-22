@@ -10,6 +10,7 @@ files can be handed to that pipeline later.
 """
 
 from __future__ import annotations
+from .errors import OmicsFlowError, Severity
 
 import csv
 import shutil
@@ -19,8 +20,12 @@ from pathlib import Path
 import yaml
 
 
-class InputError(ValueError):
+class InputError(OmicsFlowError, ValueError):
     """Raised when the samplesheet or the design does not allow a consistent design."""
+
+    code = "E_INPUT"
+    severity = Severity.NEEDS_HUMAN
+    hint = "检查输入文件与 project.yaml；先运行 omicsflow validate --dir <项目目录> 看完整问题列表"
 
 
 def design_formula(variable: str, covariates: list[str]) -> str:
@@ -396,22 +401,8 @@ def cmd_prepare(args) -> int:
     return 0
 
 
-def cmd_init(args) -> int:
-    """Chinese multiple-choice wizard that writes ``design.yaml``."""
-    assume_yes = bool(getattr(args, "yes", False))
-    samplesheet = getattr(args, "samplesheet", None)
-    out = Path(getattr(args, "out", "design.yaml"))
-
-    if not samplesheet:
-        design = Design(
-            project=Path.cwd().name or "study",
-            levels=["control", "treated"],
-            contrasts=[Contrast(id="control_treated", variable="group", reference="control", target="treated")],
-        )
-        design.write_yaml(out)
-        print(f"[init] 没有给样本表，已写出带默认值的 {out}；请按实际情况修改。")
-        return 0
-
+def design_from_samplesheet(samplesheet: str | Path, assume_yes: bool = False) -> Design:
+    """Ask the six questions of ``omicsflow init`` and return the resulting :class:`Design`."""
     rows = read_table(samplesheet)
     header = list(rows[0].keys())
     id_default = header.index("sample") if "sample" in header else 0
@@ -447,12 +438,34 @@ def cmd_init(args) -> int:
     design = Design(project=project, sample_id_column=id_column, group_column=group_column,
                     levels=levels, batch_column=batch_column, contrasts=contrasts)
     design.validate()
+    return design
+
+
+def cmd_init(args) -> int:
+    """Chinese multiple-choice wizard that writes ``design.yaml``."""
+    assume_yes = bool(getattr(args, "yes", False))
+    samplesheet = getattr(args, "samplesheet", None)
+    out = Path(getattr(args, "out", "design.yaml"))
+
+    if not samplesheet:
+        design = Design(
+            project=Path.cwd().name or "study",
+            levels=["control", "treated"],
+            contrasts=[Contrast(id="control_treated", variable="group", reference="control", target="treated")],
+        )
+        design.write_yaml(out)
+        print(f"[init] 没有给样本表，已写出带默认值的 {out}；请按实际情况修改。")
+        return 0
+
+    design = design_from_samplesheet(samplesheet, assume_yes=assume_yes)
     design.write_yaml(out)
 
     print(f"\n[init] 已写出 {out}")
-    print(f"       样本 ID 列：{id_column}；分组列：{group_column}（水平：{', '.join(levels)}）")
-    print(f"       参考水平：{reference}；批次列：{batch_column or '无'}")
+    print(f"       样本 ID 列：{design.sample_id_column}；分组列：{design.group_column}"
+          f"（水平：{', '.join(design.levels)}）")
+    first = design.contrasts[0]
+    print(f"       参考水平：{first.reference}；批次列：{design.batch_column or '无'}")
     print("       如需纳入更多协变量（如时间点、性别），可在 design.yaml 里加一行 covariates: [列名, …]")
-    for contrast in contrasts:
+    for contrast in design.contrasts:
         print(f"       对比 {contrast.id}：{contrast.target} vs {contrast.reference}")
     return 0

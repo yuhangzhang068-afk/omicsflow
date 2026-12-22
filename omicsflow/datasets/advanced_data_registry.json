@@ -1,0 +1,75 @@
+{
+  "schema": "omicsflow.advanced_data/1",
+  "generated": "2026-12-19",
+  "note": "Large advanced-analysis priors are cached under .cache/advanced_data/ and are not committed. Each cached file is verified by sha256/bytes before use; if unavailable the corresponding analysis family degrades gracefully and reports the missing network in its summary.",
+  "datasets": {
+    "collectri": {
+      "name": "CollecTRI TF-target prior network (decoupleR)",
+      "description": "Curated transcription-factor target network with activation/repression mode; used for TF activity (ULM/WME).",
+      "reference": "Muller-Dott S, Tsirvoulis G, Seifert M, Turei D, Saez-Rodriguez J. Expanding the coverage of regulons from high-confidence prior knowledge for accurate estimation of transcription factor activities. Nucleic Acids Research (2023) 51(20):10934-10949. doi:10.1093/nar/gkad841",
+      "source": "OmniPath interactions REST API (datasets=collectri, genesymbols=1, fields=source_genesymbol,target_genesymbol,is_stimulation,is_inhibition,curation_effort)",
+      "source_url": "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&fields=source_genesymbol,target_genesymbol,is_stimulation,is_inhibition,curation_effort",
+      "upstream_repo": "https://github.com/saezlab/CollecTRI",
+      "license": "CollecTRI regulons are freely available for research use (saezlab/CollecTRI README: 'All the regulons are freely available'); repository code is GPL-3.0; constituent resources retain their original licenses (pypath resources.json); data redistributed via OmniPath",
+      "license_url": "https://github.com/saezlab/CollecTRI/blob/main/LICENSE",
+      "terms_url": "https://omnipathdb.org/info",
+      "cache_dir": ".cache/advanced_data",
+      "not_committed": true,
+      "file_pattern": "collectri_<organism>.tsv",
+      "columns": [
+        "source",
+        "target",
+        "mor",
+        "mode",
+        "confidence"
+      ],
+      "field_notes": {
+        "source": "TF gene symbol (OmniPath source_genesymbol)",
+        "target": "target gene symbol (OmniPath target_genesymbol)",
+        "mor": "mode of regulation: +1 activation (is_stimulation), -1 repression (is_inhibition)",
+        "mode": "activation or repression derived from mor",
+        "confidence": "OmniPath curation_effort used as confidence/evidence strength proxy (not provided: default 1.0)"
+      },
+      "organisms": {
+        "human": {
+          "label": "CollecTRI human (Homo sapiens)",
+          "file": "collectri_human.tsv",
+          "organism_code": 9606,
+          "url": "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&organisms=9606&fields=source_genesymbol,target_genesymbol,is_stimulation,is_inhibition,curation_effort",
+          "release": "OmniPath live snapshot (CollecTRI)",
+          "retrieved": "2026-12-19",
+          "validated": true,
+          "sha256": "ad489cfbbd82e8da2a512e778f414af21e14f4fc67b3e503f2a397b5e99db85a",
+          "bytes": 1845804,
+          "n_edges": 62411,
+          "n_tfs": 1201,
+          "n_targets": 6628,
+          "status": "cached_reused",
+          "last_error": null
+        },
+        "mouse": {
+          "label": "CollecTRI mouse (Mus musculus)",
+          "file": "collectri_mouse.tsv",
+          "organism_code": 10090,
+          "url": "https://omnipathdb.org/interactions?datasets=collectri&genesymbols=1&organisms=10090&fields=source_genesymbol,target_genesymbol,is_stimulation,is_inhibition,curation_effort",
+          "release": "OmniPath live snapshot (CollecTRI)",
+          "retrieved": "2026-12-19",
+          "validated": true,
+          "sha256": "351a6c5d0197b9ccf89ac619165494955754ec5bbb2c8f45dc8d1186d39f2f2c",
+          "bytes": 1162152,
+          "n_edges": 39521,
+          "n_tfs": 1106,
+          "n_targets": 6087,
+          "status": "cached_reused",
+          "last_error": null
+        }
+      },
+      "upstream_version": {
+        "repo": "saezlab/CollecTRI",
+        "latest_commit": "d2a2049e81470fbdd9f7fd92440f2b369d7cf6b7",
+        "latest_commit_date": "2026-11-26T14:04:07Z"
+      },
+      "last_fetch": "2026-12-19"
+    }
+  }
+}

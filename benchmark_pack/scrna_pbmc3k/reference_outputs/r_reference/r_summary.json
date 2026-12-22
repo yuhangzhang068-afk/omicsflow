@@ -1,0 +1,12 @@
+{
+  "n_cells": 2564,
+  "n_genes": 2000,
+  "n_hvg": 2000,
+  "n_pcs": 30,
+  "k": 15,
+  "resolution": 1,
+  "n_clusters": 9,
+  "doublet_check_ran": true,
+  "doublet_check_n_doublets": 82,
+  "engine": "R scran/scater + igraph cluster_leiden"
+}

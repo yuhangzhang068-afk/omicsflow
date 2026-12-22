@@ -1,0 +1,2701 @@
+cell	singler_label	singler_label_fine	pruned_label
+AAACATACAACCAC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+AAACATTGAGCTAC-1	B cells	Non-Vd2 gd T cells	B cells
+AAACATTGATCAGC-1	T cells	Vd2 gd T cells	T cells
+AAACCGTGCTTCCG-1	Monocytes	Intermediate monocytes	Monocytes
+AAACCGTGTATGCG-1	B cells	Low-density basophils	B cells
+AAACGCACTGGTAC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+AAACGCTGACCAGT-1	T cells	Progenitor cells	T cells
+AAACGCTGGTTCTT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AAACGCTGTAGCCA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AAACGCTGTTTCTG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AAACTTGAAAAACG-1	B cells	Switched memory B cells	B cells
+AAACTTGATCCAGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AAAGAGACGAGATA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+AAAGAGACGCGAGA-1	Dendritic cells	Classical monocytes	Dendritic cells
+AAAGAGACGGACTT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AAAGAGACGGCATT-1	B cells	Naive CD4 T cells	B cells
+AAAGATCTGGGCAA-1	Monocytes	Myeloid dendritic cells	Monocytes
+AAAGCAGAAGCCAT-1	T cells	Vd2 gd T cells	T cells
+AAAGCAGATATCGG-1	Monocytes	Intermediate monocytes	Monocytes
+AAAGCCTGTATGCG-1	Dendritic cells	Th2 cells	Dendritic cells
+AAAGGCCTGTCTAG-1	B cells	Effector memory CD8 T cells	B cells
+AAAGTTTGATCACG-1	B cells	Naive B cells	B cells
+AAAGTTTGGGGTGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AAAGTTTGTAGAGA-1	B cells	Non-Vd2 gd T cells	B cells
+AAAGTTTGTAGCGT-1	Neutrophils	Classical monocytes	Neutrophils
+AAATCAACAATGCC-1	CD8+ T cells	Intermediate monocytes	CD8+ T cells
+AAATCAACACCAGT-1	Progenitors	Myeloid dendritic cells	Progenitors
+AAATCAACCAGGAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AAATCAACCCTATT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AAATCAACGGAAGC-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+AAATCAACTCGCAA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+AAATCATGACCACA-1	Monocytes	Intermediate monocytes	Monocytes
+AAATCCCTCCACAA-1	CD4+ T cells	Terminal effector CD4 T cells	CD4+ T cells
+AAATCCCTGCTATG-1	Progenitors	Naive B cells	Progenitors
+AAATGTTGAACGAA-1	Monocytes	Myeloid dendritic cells	Monocytes
+AAATGTTGCCACAA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AAATGTTGTGGCAT-1	Neutrophils	Low-density neutrophils	Neutrophils
+AAATTCGAAGGTTC-1	B cells	T regulatory cells	B cells
+AAATTCGAATCACG-1	Monocytes	Classical monocytes	Monocytes
+AAATTCGAGCTGAT-1	Monocytes	Intermediate monocytes	Monocytes
+AAATTCGAGGAGTG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AAATTCGATTCTCA-1	T cells	Vd2 gd T cells	T cells
+AAATTGACACGACT-1	Progenitors	Plasmablasts	Progenitors
+AAATTGACTCGCTC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AACAAACTCATTTC-1	CD4+ T cells	Non-switched memory B cells	CD4+ T cells
+AACAAACTTTCGTT-1	T cells	Th2 cells	T cells
+AACAATACGACGAG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AACACGTGCAGAGG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+AACACGTGGAAAGT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AACACGTGGAACCT-1	Monocytes	Myeloid dendritic cells	Monocytes
+AACACGTGGCTACA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+AACACGTGTACGAC-1	Monocytes	Intermediate monocytes	Monocytes
+AACAGCACAAGAGT-1	Monocytes	Myeloid dendritic cells	Monocytes
+AACATTGATGGGAG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AACCAGTGATACCG-1	Monocytes	Intermediate monocytes	Monocytes
+AACCCAGATCGCTC-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+AACCGATGCTCCCA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AACCGATGGTCATG-1	B cells	Exhausted B cells	B cells
+AACCGATGTTCTAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AACCGCCTAGCGTT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+AACCGCCTCTACGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+AACCTACTGTGAGG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AACCTACTGTGTTG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AACCTTACGAGACG-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+AACCTTACGCGAGA-1	Monocytes	Th1/Th17 cells	Monocytes
+AACCTTACTAACGC-1	B cells	Intermediate monocytes	B cells
+AACCTTTGGACGGA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AACCTTTGTACGCA-1	Monocytes	Non classical monocytes	Monocytes
+AACGCAACAAGTAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AACGCATGACCCAA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AACGCATGCCTTCG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AACGCATGTACTTC-1	Progenitors	Exhausted B cells	Progenitors
+AACGCCCTCGGGAA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AACGCCCTCGTACA-1	T cells	Follicular helper T cells	T cells
+AACGCCCTGCTTAG-1	Progenitors	Myeloid dendritic cells	Progenitors
+AACGCCCTGGCATT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+AACGTCGAGTATCG-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+AACGTGTGAAAGCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AACGTGTGGCGGAA-1	B cells	Naive CD8 T cells	B cells
+AACGTGTGTCCAAG-1	B cells	Naive CD4 T cells	B cells
+AACGTGTGTGCTTT-1	T cells	T regulatory cells	T cells
+AACTACCTTAGAGA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+AACTCACTCAAGCT-1	Monocytes	Myeloid dendritic cells	Monocytes
+AACTCACTTGGAGG-1	Monocytes	Intermediate monocytes	Monocytes
+AACTCGGAAAGTGA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AACTCGGAAGGTCT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AACTCTTGCAGGAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AACTGTCTCCCTTG-1	Dendritic cells	Classical monocytes	Dendritic cells
+AACTTGCTACGCTA-1	Progenitors	Th1 cells	Progenitors
+AACTTGCTGGGACA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+AAGAACGAGTGTTG-1	B cells	Naive CD4 T cells	B cells
+AAGAAGACGTAGGG-1	B cells	Th17 cells	B cells
+AAGACAGAAGTCTG-1	B cells	Naive B cells	B cells
+AAGACAGAGGATCT-1	B cells	Naive CD4 T cells	B cells
+AAGACAGATTACCT-1	Dendritic cells	Non classical monocytes	Dendritic cells
+AAGAGATGGGTAGG-1	B cells	Plasmablasts	B cells
+AAGATGGAAAACAG-1	Dendritic cells	Classical monocytes	Dendritic cells
+AAGATGGAGAACTC-1	Monocytes	Intermediate monocytes	Monocytes
+AAGATGGAGATAAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+AAGATTACAACCTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AAGATTACAGATCC-1	Monocytes	Classical monocytes	Monocytes
+AAGATTACCCGTTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AAGATTACCGCCTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AAGATTACCTCAAG-1	Basophils	Classical monocytes	Basophils
+AAGATTACTCCTCG-1	Monocytes	Intermediate monocytes	Monocytes
+AAGCAAGAGCGAGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AAGCAAGAGCTTAG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AAGCAAGAGGTGTT-1	NK cells	Natural killer cells	NK cells
+AAGCACTGAGCAAA-1	B cells	Exhausted B cells	B cells
+AAGCACTGCATACG-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+AAGCACTGGTTCTT-1	Progenitors	T regulatory cells	Progenitors
+AAGCCAACGTGTTG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AAGCCATGAACTGC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+AAGCCATGACACGT-1	Monocytes	Intermediate monocytes	Monocytes
+AAGCCATGCGTGAT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AAGCCATGTCTCGC-1	Progenitors	Non classical monocytes	Progenitors
+AAGCCTGACATGCA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AAGCCTGACCGAAT-1	Monocytes	Classical monocytes	Monocytes
+AAGCGACTCCTCAC-1	Monocytes	Intermediate monocytes	Monocytes
+AAGCGACTGTGTCA-1	B cells	Naive CD8 T cells	B cells
+AAGCGACTTACAGC-1	B cells	Exhausted B cells	B cells
+AAGCGACTTTGACG-1	Monocytes	Intermediate monocytes	Monocytes
+AAGCGTACGTCTTT-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+AAGGCTTGCGAACT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AAGGTCACGGTTAC-1	Monocytes	Naive B cells	Monocytes
+AAGGTCACTGTTTC-1	B cells	Switched memory B cells	B cells
+AAGGTCACTTCCCG-1	T cells	Terminal effector CD8 T cells	T cells
+AAGGTCTGACAGTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AAGGTCTGCAGATC-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+AAGGTCTGGTATGC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AAGTAACTCTGAAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AAGTAACTGAGATA-1	Dendritic cells	Plasmablasts	Dendritic cells
+AAGTAGGATACAGC-1	T cells	Natural killer cells	T cells
+AAGTATACCGAACT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AAGTCCGACTTGTT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AAGTCCGATAGAAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AAGTCTCTAGTCGT-1	Progenitors	Naive B cells	Progenitors
+AAGTCTCTCGGAGA-1	Progenitors	Terminal effector CD8 T cells	Progenitors
+AAGTGGCTTGGAGG-1	Progenitors	Naive CD4 T cells	Progenitors
+AAGTTCCTCATTCT-1	Monocytes	Intermediate monocytes	Monocytes
+AAGTTCCTTCTTAC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AATAAGCTCGAATC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+AATAAGCTCGTTGA-1	B cells	Vd2 gd T cells	B cells
+AATACCCTGGACGA-1	B cells	Myeloid dendritic cells	B cells
+AATACCCTGGCATT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+AATACTGAAAGGGC-1	T cells	Vd2 gd T cells	T cells
+AATACTGAATTGGC-1	T cells	Natural killer cells	T cells
+AATAGGGAACCCTC-1	B cells	Intermediate monocytes	B cells
+AATAGGGAGAATGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AATCAAACTATCGG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AATCCGGAATGCTG-1	B cells	Exhausted B cells	B cells
+AATCCTACCGGTAT-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+AATCCTTGACGGGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AATCCTTGGTGAGG-1	Dendritic cells	Natural killer cells	Dendritic cells
+AATCGGTGGAACTC-1	CD8+ T cells	Non-Vd2 gd T cells	CD8+ T cells
+AATCGGTGTGCTTT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AATCTAGAAAAGTG-1	Monocytes	Th17 cells	Monocytes
+AATCTAGAATCGGT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AATCTCACAGCCTA-1	Monocytes	Intermediate monocytes	Monocytes
+AATCTCACTCTAGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AATCTCTGAACAGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AATCTCTGCTTTAC-1	T cells	Terminal effector CD8 T cells	T cells
+AATGATACACCAAC-1	T cells	Non-Vd2 gd T cells	T cells
+AATGATACGGTCAT-1	Monocytes	Classical monocytes	Monocytes
+AATGCGTGACACCA-1	T cells	Vd2 gd T cells	T cells
+AATGCGTGGACGGA-1	Dendritic cells	Exhausted B cells	Dendritic cells
+AATGCGTGGCTATG-1	B cells	Intermediate monocytes	B cells
+AATGGAGAATCGTG-1	Monocytes	Intermediate monocytes	Monocytes
+AATGGAGATCCTTA-1	T cells	Naive CD4 T cells	T cells
+AATGGCTGACACCA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AATGGCTGCGTGAT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AATGGCTGTAAAGG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AATGGCTGTACTCT-1	CD4+ T cells	Terminal effector CD4 T cells	CD4+ T cells
+AATGGCTGTGAAGA-1	T cells	Th2 cells	T cells
+AATGTAACGGTGGA-1	B cells	Exhausted B cells	B cells
+AATGTAACGTTTGG-1	T cells	Th17 cells	T cells
+AATGTCCTCTTCTA-1	T cells	Th1/Th17 cells	T cells
+AATGTTGACAGTCA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+AATGTTGAGTTGAC-1	Monocytes	Classical monocytes	Monocytes
+AATGTTGATCTACT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+AATTACGAATTCCT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AATTACGACTTCTA-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+AATTACGAGTAGCT-1	T cells	Non-Vd2 gd T cells	T cells
+AATTACGAGTGAGG-1	T cells	Th1/Th17 cells	T cells
+AATTACGATTGGCA-1	Dendritic cells	Th2 cells	Dendritic cells
+AATTCCTGCTCAGA-1	B cells	Plasmablasts	B cells
+AATTGATGTCGCAA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AATTGTGACTTGGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+ACAAAGGAGGGTGA-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+ACAAATTGATTCTC-1	Monocytes	Intermediate monocytes	Monocytes
+ACAAATTGCTCAGA-1	Neutrophils	Classical monocytes	Neutrophils
+ACAAATTGTTGCGA-1	Monocytes	Intermediate monocytes	Monocytes
+ACAACCGAGGGATG-1	T cells	Vd2 gd T cells	T cells
+ACAACCGAGTTACG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ACAAGAGAAGTCGT-1	Monocytes	Intermediate monocytes	Monocytes
+ACAAGAGACTTATC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACAAGAGAGTTGAC-1	B cells	Exhausted B cells	B cells
+ACAATCCTAACCGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ACAATCCTTAGCGT-1	B cells	Naive CD8 T cells	B cells
+ACAATTGACTGACA-1	Basophils	Terminal effector CD8 T cells	Basophils
+ACAATTGATGACTG-1	T cells	Vd2 gd T cells	T cells
+ACACAGACACCTGA-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+ACACAGACCATACG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACACCAGAGGGCAA-1	T cells	Terminal effector CD8 T cells	T cells
+ACACCCTGGTGTTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACACGAACAGTTCG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ACACGATGACGCAT-1	T cells	MAIT cells	T cells
+ACACGATGATGTGC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ACACGATGTCGTAG-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+ACACGATGTGGTCA-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+ACAGACACGGCATT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACAGACACGTTGTG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+ACAGCAACACCTAG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ACAGCAACCTCAAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACAGGTACCCCACT-1	Progenitors	Non classical monocytes	Progenitors
+ACAGGTACGCTGTA-1	T cells	MAIT cells	T cells
+ACAGGTACTGGTGT-1	T cells	Non-Vd2 gd T cells	T cells
+ACAGTCGACCCAAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACAGTCGACCGATA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ACAGTGACTCACCC-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+ACAGTGACTCTATC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+ACAGTGTGGTCACA-1	T cells	Naive CD4 T cells	T cells
+ACAGTGTGTTGCGA-1	Monocytes	Intermediate monocytes	Monocytes
+ACATCACTCTACTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACATGGTGAAGCCT-1	CD8+ T cells	Th2 cells	CD8+ T cells
+ACATGGTGCAACCA-1	B cells	Plasmablasts	B cells
+ACATGGTGCGAGTT-1	B cells	Naive CD4 T cells	B cells
+ACATGGTGCGTTGA-1	T cells	Myeloid dendritic cells	T cells
+ACATTCTGGCATAC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ACATTCTGGGAACG-1	Monocytes	Intermediate monocytes	Monocytes
+ACCAACGACATGCA-1	Monocytes	Intermediate monocytes	Monocytes
+ACCACAGAAAGTAG-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+ACCACAGAGTTGGT-1	Monocytes	Terminal effector CD4 T cells	Monocytes
+ACCACCTGTGTGCA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+ACCACGCTACAGCT-1	T cells	Vd2 gd T cells	T cells
+ACCACGCTACCCAA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ACCACGCTGCGAGA-1	T cells	Naive CD4 T cells	T cells
+ACCACGCTGCTGTA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ACCAGCCTGACAGG-1	T cells	Naive B cells	T cells
+ACCAGTGAACGGTT-1	Progenitors	Naive CD4 T cells	Progenitors
+ACCAGTGAATACCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACCAGTGAGGGATG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACCAGTGATGACTG-1	Neutrophils	Intermediate monocytes	Neutrophils
+ACCATTACCTTCTA-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+ACCATTACGAGATA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+ACCATTTGTCATTC-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+ACCCAAGAACTGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACCCAAGAATTCCT-1	Monocytes	Intermediate monocytes	Monocytes
+ACCCAAGAGGACAG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ACCCAAGATTCACT-1	Monocytes	Intermediate monocytes	Monocytes
+ACCCACTGCGCCTT-1	Monocytes	Intermediate monocytes	Monocytes
+ACCCACTGGACAGG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACCCACTGGTTCAG-1	Monocytes	Plasmacytoid dendritic cells	Monocytes
+ACCCACTGTCGTAG-1	B cells	Myeloid dendritic cells	B cells
+ACCCAGCTCAGAAA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ACCCAGCTGTTAGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACCCAGCTTGCTTT-1	CD8+ T cells	Plasmablasts	CD8+ T cells
+ACCCGTTGATGACC-1	B cells	Vd2 gd T cells	B cells
+ACCCGTTGCTGCAA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+ACCCGTTGCTTCTA-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+ACCCTCGACCTATT-1	T cells	Th17 cells	T cells
+ACCCTCGACGGTAT-1	Monocytes	Th1 cells	Monocytes
+ACCCTCGATAAGGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACCCTCGATCAAGC-1	Monocytes	Intermediate monocytes	Monocytes
+ACCGTGCTACCAGT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ACCGTGCTGGAACG-1	B cells	Exhausted B cells	B cells
+ACCTATTGCTGAGT-1	T cells	Myeloid dendritic cells	T cells
+ACCTATTGTGCCCT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACCTCCGAGTCCTC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+ACCTCCGATATGCG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+ACCTCCGATGCTGA-1	Progenitors	Follicular helper T cells	Progenitors
+ACCTCGTGAACCAC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ACCTGAGATATCGG-1	Neutrophils	Intermediate monocytes	Neutrophils
+ACCTGGCTAAGTAG-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ACCTGGCTGTCTTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ACCTTTGACTCCCA-1	Monocytes	Intermediate monocytes	Monocytes
+ACCTTTGAGGAACG-1	Monocytes	Myeloid dendritic cells	Monocytes
+ACCTTTGAGGAAGC-1	Monocytes	Intermediate monocytes	Monocytes
+ACGAACACCTTGTT-1	T cells	Vd2 gd T cells	T cells
+ACGAACTGGCTATG-1	Dendritic cells	Non classical monocytes	Dendritic cells
+ACGAAGCTCTCCAC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+ACGAAGCTCTGAGT-1	B cells	Plasmablasts	B cells
+ACGACCCTATCTCT-1	Monocytes	Intermediate monocytes	Monocytes
+ACGACCCTGATGAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACGACCCTTGACAC-1	Monocytes	Vd2 gd T cells	Monocytes
+ACGACCCTTGACCA-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+ACGAGGGACAGGAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACGAGGGACGAACT-1	T cells	Follicular helper T cells	T cells
+ACGAGGGATGTAGC-1	B cells	T regulatory cells	B cells
+ACGAGTACCCTAAG-1	B cells	Intermediate monocytes	B cells
+ACGAGTACGAATCC-1	B cells	Central memory CD8 T cells	B cells
+ACGATCGAGGACTT-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ACGATCGAGTCACA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACGATGACAATGCC-1	CD8+ T cells	Th2 cells	CD8+ T cells
+ACGATGACTGGTCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ACGATTCTACGGGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACGCAATGGTTCAG-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ACGCACCTGTTAGC-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+ACGCCACTGAACTC-1	Basophils	Intermediate monocytes	Basophils
+ACGCCGGAAACCAC-1	Monocytes	Plasmablasts	Monocytes
+ACGCCGGAAAGCCT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ACGCCGGAAATGCC-1	CD8+ T cells	Myeloid dendritic cells	CD8+ T cells
+ACGCCTTGCTCCCA-1	Monocytes	Intermediate monocytes	Monocytes
+ACGCGGTGGCGAGA-1	T cells	Vd2 gd T cells	T cells
+ACGCGGTGTGTGGT-1	B cells	Exhausted B cells	B cells
+ACGCGGTGTTTGCT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+ACGCTCACAGTACC-1	Dendritic cells	Exhausted B cells	Dendritic cells
+ACGCTCACCCTTGC-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+ACGCTGCTGTTCTT-1	NK cells	Terminal effector CD8 T cells	NK cells
+ACGGAACTCAGATC-1	T cells	Vd2 gd T cells	T cells
+ACGGAACTGTCGTA-1	Basophils	Intermediate monocytes	Basophils
+ACGGAGGACTCTTA-1	Neutrophils	Myeloid dendritic cells	Neutrophils
+ACGGATTGGGAGGT-1	Basophils	Myeloid dendritic cells	Basophils
+ACGGATTGGTTAGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ACGGCTCTGAGCAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ACGGCTCTTGCACA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ACGGTAACCGCTAA-1	T cells	Exhausted B cells	T cells
+ACGGTAACCTTCGC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ACGGTAACGGTGGA-1	Progenitors	Progenitor cells	Progenitors
+ACGGTAACTCGCAA-1	T cells	Vd2 gd T cells	T cells
+ACGGTATGAGTCGT-1	Monocytes	Classical monocytes	Monocytes
+ACGGTATGGGTATC-1	B cells	Naive B cells	B cells
+ACGGTATGGTTGTG-1	B cells	Plasmablasts	B cells
+ACGGTCCTAACGGG-1	Dendritic cells	Th2 cells	Dendritic cells
+ACGGTCCTCGGGAA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+ACGTAGACAACCAC-1	B cells	Naive CD4 T cells	B cells
+ACGTAGACTACAGC-1	B cells	Naive B cells	B cells
+ACGTCAGAAACGAA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+ACGTCAGAGAGCTT-1	Monocytes	Plasmablasts	Monocytes
+ACGTCAGAGGGATG-1	B cells	T regulatory cells	B cells
+ACGTCCTGATAAGG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ACGTCCTGTGAACC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACGTCGCTCCTGAA-1	B cells	Vd2 gd T cells	B cells
+ACGTCGCTCTATTC-1	B cells	Myeloid dendritic cells	B cells
+ACGTCGCTTCTCAT-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+ACGTGATGCCATGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACGTGATGGGTCTA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACGTGATGTAACCG-1	Monocytes	Intermediate monocytes	Monocytes
+ACGTGATGTGACAC-1	T cells	Intermediate monocytes	T cells
+ACGTGCCTCCGTAA-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+ACGTGCCTTCTATC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACGTTACTTTCCAT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ACGTTGGAAAAGCA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACGTTGGAAACCTG-1	CD8+ T cells	MAIT cells	CD8+ T cells
+ACGTTGGACCGTAA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ACGTTGGAGCCAAT-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+ACGTTGGATATGGC-1	B cells	Progenitor cells	B cells
+ACGTTGGATCAGGT-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ACGTTTACATCAGC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACTAAAACCCACAA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ACTAAAACTCGACA-1	Neutrophils	Plasmablasts	Neutrophils
+ACTACGGAATTTCC-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+ACTACGGACCTATT-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+ACTACGGATCGCTC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ACTACTACTAAGGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACTAGGTGGAACCT-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+ACTAGGTGGAACTC-1	T cells	T regulatory cells	T cells
+ACTATCACCTTGGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACTATCACTGCCAA-1	T cells	Follicular helper T cells	T cells
+ACTCAGGACTGAAC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ACTCAGGATCTATC-1	B cells	Naive CD4 T cells	B cells
+ACTCAGGATTCGTT-1	Dendritic cells	Plasmablasts	Dendritic cells
+ACTCCTCTCAACTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ACTCGCACGAAAGT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACTCGCACTACGAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ACTCTCCTGACACT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACTCTCCTGCATAC-1	Dendritic cells	Progenitor cells	Dendritic cells
+ACTCTCCTGTTTGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ACTGAGACAACCAC-1	T cells	Follicular helper T cells	T cells
+ACTGAGACCCATAG-1	Monocytes	Low-density neutrophils	Monocytes
+ACTGAGACGTTGGT-1	B cells	Follicular helper T cells	B cells
+ACTGCCACACACGT-1	T cells	Naive CD8 T cells	T cells
+ACTGCCACTCCGTC-1	T cells	Intermediate monocytes	T cells
+ACTGGCCTTCAGTG-1	T cells	Terminal effector CD8 T cells	T cells
+ACTGTGGACGTGTA-1	B cells	Terminal effector CD8 T cells	B cells
+ACTGTGGATCTAGG-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+ACTGTTACCCACAA-1	Monocytes	Low-density neutrophils	Monocytes
+ACTGTTACTGCAGT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACTTAAGAACCACA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ACTTAAGACCACAA-1	T cells	Follicular helper T cells	T cells
+ACTTAAGATTACTC-1	Dendritic cells	Non-switched memory B cells	Dendritic cells
+ACTTAGCTGCGTAT-1	Monocytes	Intermediate monocytes	Monocytes
+ACTTAGCTGGGAGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ACTTCAACAAGCAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ACTTCAACGTAGGG-1	T cells	Natural killer cells	T cells
+ACTTCCCTTTCCGC-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+ACTTCTGACATGCA-1	B cells	Intermediate monocytes	B cells
+ACTTGACTCCACAA-1	B cells	Plasmablasts	B cells
+ACTTGGGAGAAAGT-1	Monocytes	Intermediate monocytes	Monocytes
+ACTTGGGAGGTTTG-1	CD4+ T cells	Th1 cells	CD4+ T cells
+ACTTGGGATGTGAC-1	B cells	Vd2 gd T cells	B cells
+ACTTGGGATTGACG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ACTTGTACCCGAAT-1	T cells	Central memory CD8 T cells	T cells
+ACTTGTACCTGTCC-1	T cells	Myeloid dendritic cells	T cells
+ACTTTGTGCGATAC-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+ACTTTGTGGAAAGT-1	CD8+ T cells	Switched memory B cells	CD8+ T cells
+ACTTTGTGGATAGA-1	Monocytes	Intermediate monocytes	Monocytes
+AGAAACGAAAGTAG-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+AGAAAGTGCGCAAT-1	Monocytes	Naive B cells	Monocytes
+AGAAAGTGGGGATG-1	Monocytes	Intermediate monocytes	Monocytes
+AGAACAGAAATGCC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+AGAACAGACGACTA-1	Monocytes	Plasmablasts	Monocytes
+AGAACAGAGACAAA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGAACGCTTTGCTT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+AGAAGATGTGACTG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+AGAATGGAAGAAGT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AGAATTTGTAACCG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGAATTTGTAGAGA-1	B cells	Th2 cells	B cells
+AGACACACTGTAGC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGACACTGTCAAGC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGACCTGAAGTAGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AGACCTGACCAACA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGACCTGAGGAAGC-1	T cells	Th1/Th17 cells	T cells
+AGACGTACAGAGGC-1	B cells	T regulatory cells	B cells
+AGACGTACCCCTAC-1	Progenitors	T regulatory cells	Progenitors
+AGACGTACCTCTTA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGACGTACTCGTGA-1	Monocytes	Classical monocytes	Monocytes
+AGACTGACCATCAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGACTGACCCTTTA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGACTTCTCATGCA-1	Progenitors	Naive B cells	Progenitors
+AGAGATGACAGTCA-1	Progenitors	Exhausted B cells	Progenitors
+AGAGATGACTGAAC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGAGATGAGGTTTG-1	Monocytes	Intermediate monocytes	Monocytes
+AGAGATGATCTCGC-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+AGAGATGATTGTGG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AGAGCGGAGGCAAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AGAGGTCTACAGCT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+AGAGTCTGGTCGTA-1	Monocytes	Intermediate monocytes	Monocytes
+AGAGTGCTCAGCTA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGAGTGCTCGAATC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGAGTGCTGTCATG-1	Progenitors	Vd2 gd T cells	Progenitors
+AGAGTGCTGTCCTC-1	T cells	Naive CD4 T cells	T cells
+AGAGTGCTGTGTTG-1	B cells	Myeloid dendritic cells	B cells
+AGATATACCCGTAA-1	NK cells	Vd2 gd T cells	NK cells
+AGATATACGATGAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AGATATACTGTTCT-1	B cells	Plasmablasts	B cells
+AGATATTGCCTACC-1	CD4+ T cells	Terminal effector CD4 T cells	CD4+ T cells
+AGATATTGGCCAAT-1	Monocytes	Classical monocytes	Monocytes
+AGATCGTGTCTGGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+AGATCGTGTTTGTC-1	Monocytes	Th1 cells	Monocytes
+AGATCTCTATCACG-1	B cells	Naive B cells	B cells
+AGATTAACGTTCTT-1	Monocytes	Intermediate monocytes	Monocytes
+AGATTCCTATCGTG-1	Monocytes	T regulatory cells	Monocytes
+AGATTCCTCACTTT-1	Monocytes	Intermediate monocytes	Monocytes
+AGATTCCTGACGAG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGATTCCTGTTCAG-1	Dendritic cells	Natural killer cells	Dendritic cells
+AGCAAAGATATGCG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGCACAACAGTCTG-1	CD8+ T cells	Th2 cells	CD8+ T cells
+AGCACTGAGGGAGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGCACTGATATGCG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AGCACTGATGCTTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+AGCACTGATTGCGA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGCATCGAAGATCC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGCATCGAAGGGTG-1	B cells	Plasmablasts	B cells
+AGCATCGAGCTTCC-1	Monocytes	Classical monocytes	Monocytes
+AGCATCGAGTGAGG-1	CD4+ T cells	Naive B cells	CD4+ T cells
+AGCATCGATAACCG-1	Dendritic cells	Classical monocytes	Dendritic cells
+AGCATGACGATGAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGCCAATGGGGAGT-1	Basophils	Non classical monocytes	Basophils
+AGCCAATGTATCTC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGCCACCTGGATCT-1	T cells	Central memory CD8 T cells	T cells
+AGCCGGTGCCAATG-1	Dendritic cells	Th1/Th17 cells	Dendritic cells
+AGCCGGTGTGTTTC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+AGCCGTCTCAATCG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGCCGTCTGAGAGC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AGCCTCACGTTCGA-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+AGCCTCACTGTCAG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGCCTCTGCAGTTG-1	B cells	Naive B cells	B cells
+AGCCTCTGCCAATG-1	B cells	Terminal effector CD8 T cells	B cells
+AGCGAACTGGATCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGCGAACTTACTGG-1	T cells	T regulatory cells	T cells
+AGCGATACGGAGCA-1	Basophils	Terminal effector CD8 T cells	Basophils
+AGCGATTGAGATCC-1	NK cells	Vd2 gd T cells	NK cells
+AGCGCCGAATCTCT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+AGCGCCGACAGAGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGCGCTCTACCTTT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGCGGCACCGGGAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGCGGCTGATGTGC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+AGCGGGCTTGCCAA-1	T cells	Plasmablasts	T cells
+AGCGTAACATGCTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGCGTAACTGAGAA-1	Monocytes	Intermediate monocytes	Monocytes
+AGCTCGCTACTGGT-1	T cells	Th2 cells	T cells
+AGCTCGCTCTGCTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGCTGAACCATACG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGCTGAACCTCTCG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGCTGCCTTGGGAG-1	B cells	Follicular helper T cells	B cells
+AGCTGCCTTTCATC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGCTGCCTTTCTGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGCTGTGATCCAAG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AGCTTTACAAGTAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGCTTTACACCAAC-1	T cells	Non-Vd2 gd T cells	T cells
+AGCTTTACTCTCAT-1	Monocytes	Naive B cells	NA
+AGGAAATGAGGAGC-1	CD8+ T cells	Th1/Th17 cells	CD8+ T cells
+AGGAACCTCTTAGG-1	Dendritic cells	Non classical monocytes	Dendritic cells
+AGGAACCTTGCCTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGGAATGATAACGC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGGAATGATTTGTC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGGAGTCTGGTTTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGGAGTCTTGTCAG-1	CD4+ T cells	Naive B cells	CD4+ T cells
+AGGATAGACATTTC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+AGGATAGAGGATTC-1	B cells	Vd2 gd T cells	B cells
+AGGATGCTACTAGC-1	B cells	Switched memory B cells	B cells
+AGGATGCTTTAGGC-1	T cells	Non-Vd2 gd T cells	T cells
+AGGCAACTGAAGGC-1	T cells	Th2 cells	T cells
+AGGCAGGAGTACCA-1	T cells	MAIT cells	T cells
+AGGCCTCTAGTCGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGGCCTCTCGGAGA-1	CD4+ T cells	Th1 cells	CD4+ T cells
+AGGCCTCTCGTAAC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+AGGGACGACGTTGA-1	T cells	Myeloid dendritic cells	T cells
+AGGGACGAGTCAAC-1	T cells	Natural killer cells	T cells
+AGGGACGAGTTGTG-1	CD8+ T cells	Exhausted B cells	CD8+ T cells
+AGGGACGATAGAGA-1	T cells	MAIT cells	T cells
+AGGGACGATGCATG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGGGAGTGAGCCTA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+AGGGCCACCATACG-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+AGGGCGCTAACCAC-1	Monocytes	Exhausted B cells	Monocytes
+AGGGCGCTATGGTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGGGTGGACAGTCA-1	B cells	Non-switched memory B cells	B cells
+AGGGTGGACTCAAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+AGGGTGGAGTTGCA-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+AGGGTTTGTTCATC-1	Progenitors	Myeloid dendritic cells	Progenitors
+AGGTCATGAGTGTC-1	B cells	Progenitor cells	B cells
+AGGTCATGCTTATC-1	T cells	Naive CD4 T cells	T cells
+AGGTCTGATTCTCA-1	Monocytes	Non classical monocytes	Monocytes
+AGGTGGGAAGAATG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+AGGTGGGAAGTTCG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGGTGTTGGTTACG-1	Progenitors	Exhausted B cells	Progenitors
+AGGTTCGAACCTCC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+AGGTTCGAACGTAC-1	Monocytes	Classical monocytes	Monocytes
+AGGTTCGAGGGTGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGTAAGGAGTTTGG-1	B cells	Vd2 gd T cells	B cells
+AGTAAGGATTCTTG-1	T cells	Intermediate monocytes	T cells
+AGTAATACATCACG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+AGTAATACCGAACT-1	B cells	Exhausted B cells	B cells
+AGTAATTGTCCCAC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGTACGTGAGGGTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGTACGTGCTGCAA-1	CD8+ T cells	Th2 cells	CD8+ T cells
+AGTACGTGCTTGGA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGTACTCTACGTGT-1	B cells	Switched memory B cells	B cells
+AGTACTCTCAACCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGTACTCTCGGTAT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+AGTAGGCTTGCCTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGTATAACTTGTCT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGTATCCTAGAACA-1	B cells	Exhausted B cells	B cells
+AGTCACGATGAGCT-1	T cells	Vd2 gd T cells	T cells
+AGTCAGACGAATAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+AGTCAGACGCTTAG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGTCAGACTAGAGA-1	T cells	Vd2 gd T cells	T cells
+AGTCAGACTGCACA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+AGTCCAGATATCTC-1	CD8+ T cells	Myeloid dendritic cells	CD8+ T cells
+AGTCCAGATTTCAC-1	CD4+ T cells	Natural killer cells	CD4+ T cells
+AGTCGAACCAACCA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+AGTCGCCTCCGTAA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGTCTACTAGGGTG-1	B cells	Myeloid dendritic cells	B cells
+AGTCTACTTGCATG-1	Monocytes	Intermediate monocytes	Monocytes
+AGTCTTACACCACA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGTCTTACTTCGCC-1	T cells	Vd2 gd T cells	T cells
+AGTCTTACTTCGGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+AGTGACTGCAACTG-1	Monocytes	Intermediate monocytes	Monocytes
+AGTGTTCTAACCTG-1	T cells	Non classical monocytes	T cells
+AGTGTTCTATAAGG-1	T cells	Naive CD8 T cells	T cells
+AGTGTTCTCACTTT-1	Dendritic cells	Plasmablasts	Dendritic cells
+AGTTAAACCACTTT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+AGTTATGAACAGTC-1	Monocytes	Intermediate monocytes	Monocytes
+AGTTATGACTGAGT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+AGTTATGAGTTCAG-1	CD4+ T cells	MAIT cells	CD4+ T cells
+AGTTCTACCAGCTA-1	Monocytes	Low-density neutrophils	Monocytes
+AGTTCTTGAAGCCT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+AGTTGTCTACTACG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+AGTTTAGATGGTCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGTTTCACGGTCTA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+AGTTTGCTACAGTC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+AGTTTGCTACTGGT-1	T cells	Vd2 gd T cells	T cells
+AGTTTGCTCCAAGT-1	CD4+ T cells	MAIT cells	CD4+ T cells
+ATAAACACAGTGCT-1	B cells	Plasmablasts	B cells
+ATAAACACCACCAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ATAACAACATGCTG-1	Monocytes	Classical monocytes	Monocytes
+ATAACAACGTCTAG-1	B cells	Follicular helper T cells	B cells
+ATAACAACTTTGTC-1	CD8+ T cells	Th1 cells	CD8+ T cells
+ATAACATGTACTCT-1	CD4+ T cells	Naive B cells	CD4+ T cells
+ATAACCCTGTTGGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ATAACCCTTGGTAC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATAAGTACGAATGA-1	B cells	Terminal effector CD8 T cells	B cells
+ATAAGTTGGTACGT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATAAGTTGTCTAGG-1	T cells	Th1 cells	T cells
+ATAATCGAGCTGAT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATAATCGATGGTTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATAATGACCTACTT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATAATGACTCGTGA-1	B cells	Follicular helper T cells	B cells
+ATACAATGTTAGGC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATACCACTCGTACA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATACCACTCTAAGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATACCACTGCCAAT-1	T cells	Natural killer cells	T cells
+ATACCGGAATGCTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATACCGGACATTTC-1	Monocytes	Myeloid dendritic cells	Monocytes
+ATACCGGACTTCGC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATACCGGAGGTGTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATACCGGATCTCGC-1	Progenitors	Th2 cells	Progenitors
+ATACCTACGCATCA-1	Progenitors	Th1 cells	Progenitors
+ATACCTTGGGGCAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ATACGGACAGACTC-1	Dendritic cells	Non classical monocytes	Dendritic cells
+ATACGGACCTACTT-1	Monocytes	Intermediate monocytes	Monocytes
+ATACGGACGAGGTG-1	B cells	Switched memory B cells	B cells
+ATACGGACTATGCG-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+ATACGGACTCTGGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATACGTCTTAACGC-1	Monocytes	Classical monocytes	Monocytes
+ATACTCTGCTTCGC-1	Monocytes	Classical monocytes	Monocytes
+ATACTCTGGTATGC-1	T cells	Th1/Th17 cells	T cells
+ATAGATACCATGGT-1	CD8+ T cells	Th2 cells	CD8+ T cells
+ATAGATACGACGAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATAGATTGGTGTAC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATAGCCGAACGGAG-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+ATAGCGTGCAGATC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATAGCGTGCCCTTG-1	Monocytes	Intermediate monocytes	Monocytes
+ATAGCGTGGTATCG-1	Basophils	Intermediate monocytes	Basophils
+ATAGCGTGTCTCTA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATAGCTCTCTGATG-1	CD8+ T cells	Progenitor cells	CD8+ T cells
+ATAGCTCTGAGGTG-1	B cells	Exhausted B cells	B cells
+ATAGGAGAAACAGA-1	Monocytes	Intermediate monocytes	Monocytes
+ATAGGCTGTCAGAC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATAGTCCTAGTGTC-1	Neutrophils	Myeloid dendritic cells	Neutrophils
+ATAGTCCTTGCATG-1	B cells	Switched memory B cells	B cells
+ATAGTCCTTGTCGA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+ATAGTTGACAACTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATAGTTGACCCTCA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATAGTTGAGACGTT-1	CD4+ T cells	Intermediate monocytes	CD4+ T cells
+ATAGTTGATAAGCC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATATACGAAGCCAT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATATACGAATTGGC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATATAGTGGAATGA-1	Monocytes	Classical monocytes	Monocytes
+ATATGCCTAGATCC-1	Monocytes	Intermediate monocytes	Monocytes
+ATATGCCTGGACAG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ATATGCCTTCTCTA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ATATGCCTTGGTAC-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+ATCAAATGAGCCTA-1	Monocytes	Intermediate monocytes	Monocytes
+ATCAAATGGGTAAA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATCAACCTAAACGA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+ATCAACCTGAGGAC-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+ATCAACCTTCTCTA-1	T cells	Terminal effector CD4 T cells	T cells
+ATCAACCTTTGTCT-1	T cells	Naive CD8 T cells	T cells
+ATCACACTTTGTCT-1	B cells	Th1/Th17 cells	B cells
+ATCACGGATTGCTT-1	Neutrophils	Classical monocytes	Neutrophils
+ATCACGGATTTCGT-1	T cells	Intermediate monocytes	T cells
+ATCATCTGACACCA-1	Dendritic cells	Plasmablasts	Dendritic cells
+ATCATGCTAGAGTA-1	Progenitors	Follicular helper T cells	Progenitors
+ATCATGCTGAACCT-1	B cells	Plasmablasts	B cells
+ATCCAGGACGCTAA-1	Monocytes	Intermediate monocytes	Monocytes
+ATCCAGGATGGAAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATCCATACTCCTTA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATCCATACTTCATC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATCCCGTGCAGTCA-1	T cells	Myeloid dendritic cells	T cells
+ATCCCGTGCATGCA-1	B cells	Naive CD4 T cells	B cells
+ATCCCGTGGCTGAT-1	B cells	Th17 cells	B cells
+ATCCGCACGCATCA-1	T cells	Non classical monocytes	T cells
+ATCCTAACGACGGA-1	B cells	Plasmablasts	B cells
+ATCCTAACGCTACA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATCGACGAAACTGC-1	Monocytes	Myeloid dendritic cells	Monocytes
+ATCGACGAATGACC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ATCGAGTGGACGTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ATCGCAGAATCTCT-1	Monocytes	Intermediate monocytes	Monocytes
+ATCGCAGAGTGTCA-1	Progenitors	Naive B cells	Progenitors
+ATCGCCACTGAGGG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ATCGCCTGGGTCAT-1	CD8+ T cells	Naive B cells	CD8+ T cells
+ATCGCCTGTGGCAT-1	CD4+ T cells	Naive B cells	CD4+ T cells
+ATCGCGCTCAGAGG-1	Monocytes	Classical monocytes	Monocytes
+ATCGCGCTGGGATG-1	T cells	T regulatory cells	T cells
+ATCGCGCTTTTCGT-1	B cells	Non-switched memory B cells	B cells
+ATCGGAACCAGTCA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATCGGTGAGTCAAC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATCGGTGATTGCAG-1	B cells	Naive CD4 T cells	B cells
+ATCGTTTGCCTACC-1	Monocytes	Intermediate monocytes	Monocytes
+ATCGTTTGGGTACT-1	Monocytes	Intermediate monocytes	Monocytes
+ATCGTTTGTGCCAA-1	Progenitors	Myeloid dendritic cells	Progenitors
+ATCTACACCCGCTT-1	Monocytes	Classical monocytes	Monocytes
+ATCTACACCGGGAA-1	CD4+ T cells	Central memory CD8 T cells	CD4+ T cells
+ATCTCAACAGGAGC-1	Monocytes	Naive B cells	Monocytes
+ATCTCAACCTCGAA-1	CD4+ T cells	Plasmacytoid dendritic cells	CD4+ T cells
+ATCTCAACCTTGTT-1	Monocytes	Classical monocytes	Monocytes
+ATCTGGGAAACCAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATCTGGGAAGTGTC-1	Monocytes	Intermediate monocytes	Monocytes
+ATCTGGGATTCCGC-1	T cells	Non-Vd2 gd T cells	T cells
+ATCTGTTGAACGGG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATCTGTTGACCTCC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATCTGTTGCCTTCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATCTGTTGGTTGCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATCTTGACACCAAC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+ATCTTGACCTCCCA-1	Monocytes	Myeloid dendritic cells	Monocytes
+ATCTTTCTGCATCA-1	Progenitors	Vd2 gd T cells	Progenitors
+ATCTTTCTGTTTCT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ATCTTTCTTGTCCC-1	T cells	Terminal effector CD8 T cells	T cells
+ATGAAACTCTGTGA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+ATGAAACTGAGGCA-1	Dendritic cells	Progenitor cells	Dendritic cells
+ATGAAGGAACAGCT-1	T cells	T regulatory cells	T cells
+ATGAAGGACCTGTC-1	Progenitors	Vd2 gd T cells	Progenitors
+ATGAAGGACCTTAT-1	B cells	Naive B cells	B cells
+ATGAAGGACTAGTG-1	Monocytes	Vd2 gd T cells	NA
+ATGAAGGACTTGCC-1	T cells	Intermediate monocytes	T cells
+ATGACGTGACGACT-1	B cells	Terminal effector CD8 T cells	B cells
+ATGACGTGATCGGT-1	Monocytes	Classical monocytes	Monocytes
+ATGAGAGAAAGTGA-1	Progenitors	Vd2 gd T cells	Progenitors
+ATGAGAGAACGCAT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+ATGAGAGAAGTAGA-1	B cells	Progenitor cells	B cells
+ATGAGCACACAGCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ATGAGCACATCTTC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATGATAACTTCACT-1	T cells	Vd2 gd T cells	T cells
+ATGATATGAAACAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATGATATGACTGGT-1	Progenitors	Intermediate monocytes	Progenitors
+ATGATATGAGCACT-1	T cells	Th2 cells	T cells
+ATGATATGGTCATG-1	T cells	Naive CD4 T cells	T cells
+ATGATATGGTGCTA-1	Monocytes	Vd2 gd T cells	Monocytes
+ATGATATGTTGTCT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATGCACGAATGTCG-1	B cells	Th2 cells	B cells
+ATGCACGACTGTAG-1	T cells	Vd2 gd T cells	T cells
+ATGCACGAGAACCT-1	T cells	Switched memory B cells	T cells
+ATGCACGAGTTCGA-1	B cells	Naive CD4 T cells	B cells
+ATGCACGATTGGTG-1	Monocytes	Intermediate monocytes	Monocytes
+ATGCAGTGTTACCT-1	Dendritic cells	Switched memory B cells	Dendritic cells
+ATGCAGTGTTCTAC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+ATGCCAGAACGACT-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+ATGCCAGACAGTCA-1	Neutrophils	Low-density neutrophils	Neutrophils
+ATGCCGCTTGAACC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATGCGATGCTATGG-1	Monocytes	Non classical monocytes	Monocytes
+ATGCGATGCTGAGT-1	Monocytes	Intermediate monocytes	Monocytes
+ATGCGATGGTTACG-1	Dendritic cells	Plasmablasts	Dendritic cells
+ATGCGCCTTCATTC-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+ATGCTTTGCGAATC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATGCTTTGGGCGAA-1	T cells	MAIT cells	T cells
+ATGCTTTGTAGTCG-1	Progenitors	Th2 cells	Progenitors
+ATGGACACATCGGT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATGGACACGCATCA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ATGGGTACAACCTG-1	B cells	Intermediate monocytes	B cells
+ATGGGTACATCGGT-1	T cells	Vd2 gd T cells	T cells
+ATGGGTACTATTCC-1	B cells	Exhausted B cells	B cells
+ATGGGTACTGGGAG-1	Dendritic cells	Th1 cells	Dendritic cells
+ATGTAAACACCTCC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+ATGTAAACCCGCTT-1	Dendritic cells	T regulatory cells	Dendritic cells
+ATGTAAACGGGATG-1	Monocytes	Intermediate monocytes	Monocytes
+ATGTAAACTCTCCG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATGTAAACTTCACT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+ATGTACCTCAGTCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ATGTACCTTAGTCG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+ATGTACCTTTATCC-1	Neutrophils	Classical monocytes	Neutrophils
+ATGTACCTTTCACT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ATGTCACTAATGCC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATGTCACTCTGCTC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATGTCGGAGGTGAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATGTTCACAGTCTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATGTTCACCGTAGT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATGTTGCTTTCAGG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ATTAACGATGAGAA-1	Progenitors	Low-density basophils	Progenitors
+ATTAACGATGCAAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+ATTAAGACTGCAGT-1	CD8+ T cells	Th1/Th17 cells	CD8+ T cells
+ATTACCTGCCTTAT-1	Monocytes	Intermediate monocytes	Monocytes
+ATTACCTGGAGGAC-1	Monocytes	Intermediate monocytes	Monocytes
+ATTACCTGGGCATT-1	B cells	Myeloid dendritic cells	B cells
+ATTAGATGTTTCAC-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+ATTATGGAATCTCT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+ATTCAAGAACGGGA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ATTCAAGACCTTTA-1	B cells	Non-Vd2 gd T cells	B cells
+ATTCAGCTCATTGG-1	Neutrophils	Low-density basophils	Neutrophils
+ATTCCAACCATTGG-1	Monocytes	Classical monocytes	Monocytes
+ATTCCAACTTAGGC-1	T cells	Myeloid dendritic cells	T cells
+ATTCGACTCACTAG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+ATTCGACTGAATAG-1	Monocytes	Vd2 gd T cells	Monocytes
+ATTCGACTTTTGTC-1	Monocytes	Non classical monocytes	Monocytes
+ATTCGGGAAAGGCG-1	Monocytes	Classical monocytes	Monocytes
+ATTCGGGATTAGGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATTCTTCTGATACC-1	Dendritic cells	Plasmablasts	Dendritic cells
+ATTGAATGGACGGA-1	T cells	Th1/Th17 cells	T cells
+ATTGATGAAGGTTC-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+ATTGATGACTGAGT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+ATTGATGAGCGAAG-1	B cells	Th2 cells	B cells
+ATTGATGATCTATC-1	B cells	Naive CD4 T cells	B cells
+ATTGCACTGACGGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+ATTGCACTGAGAGC-1	Monocytes	Intermediate monocytes	Monocytes
+ATTGCACTGGAGCA-1	Neutrophils	Low-density neutrophils	Neutrophils
+ATTGCACTTAGCCA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+ATTGCACTTGCTTT-1	Monocytes	Intermediate monocytes	Monocytes
+ATTGCTTGTTACTC-1	B cells	Th2 cells	B cells
+ATTGGTCTGACTAC-1	B cells	Exhausted B cells	B cells
+ATTGGTCTTGTCTT-1	B cells	Naive B cells	B cells
+ATTGTAGATTCCCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATTGTAGATTGCAG-1	CD8+ T cells	MAIT cells	CD8+ T cells
+ATTGTCTGCGTACA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATTTAGGAACCATG-1	Monocytes	Classical monocytes	Monocytes
+ATTTAGGACAGAGG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+ATTTCCGAGATGAA-1	Monocytes	Th2 cells	Monocytes
+ATTTCCGAGTGCTA-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+ATTTCGTGTATGGC-1	Progenitors	Vd2 gd T cells	Progenitors
+ATTTCTCTACTTTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+ATTTCTCTAGCAAA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+ATTTCTCTCACTTT-1	Monocytes	Myeloid dendritic cells	Monocytes
+ATTTCTCTTCCCAC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+ATTTGCACAAGATG-1	Monocytes	Classical monocytes	Monocytes
+CAAAGCACAGCTCA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+CAAAGCACCGTAAC-1	B cells	Naive CD4 T cells	B cells
+CAAAGCACGGTAAA-1	T cells	Non-Vd2 gd T cells	T cells
+CAAAGCTGAAAGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CAAAGCTGTTGCTT-1	Monocytes	Intermediate monocytes	Monocytes
+CAAATATGTGACAC-1	T cells	T regulatory cells	T cells
+CAAATTGAGGGCAA-1	T cells	Vd2 gd T cells	T cells
+CAAATTGATGGAGG-1	Monocytes	Intermediate monocytes	Monocytes
+CAACCAGAAAAGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CAACCAGAAGTGCT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CAACCAGAGTTCAG-1	Monocytes	Intermediate monocytes	Monocytes
+CAACCAGATAGAAG-1	Neutrophils	Classical monocytes	Neutrophils
+CAACCGCTGTTCAG-1	T cells	Naive CD4 T cells	T cells
+CAACCGCTTTGAGC-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+CAACGATGCGCAAT-1	Monocytes	Myeloid dendritic cells	Monocytes
+CAACGTGACTCCAC-1	Neutrophils	Myeloid dendritic cells	Neutrophils
+CAACGTGAGCCATA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAACGTGATCAAGC-1	Dendritic cells	Classical monocytes	Dendritic cells
+CAAGAAGACCACAA-1	T cells	Effector memory CD8 T cells	T cells
+CAAGAAGACGTCTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CAAGAAGATTCTAC-1	B cells	Naive CD8 T cells	B cells
+CAAGACTGACCTGA-1	Progenitors	Intermediate monocytes	Progenitors
+CAAGACTGAGTAGA-1	B cells	Intermediate monocytes	B cells
+CAAGCTGACCATAG-1	Monocytes	Intermediate monocytes	Monocytes
+CAAGCTGATCTATC-1	T cells	Terminal effector CD8 T cells	T cells
+CAAGGACTGTTCAG-1	CD8+ T cells	MAIT cells	CD8+ T cells
+CAAGGACTTCTTTG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAAGGTTGCTCCAC-1	T cells	Naive CD4 T cells	T cells
+CAAGGTTGTCATTC-1	B cells	Exhausted B cells	B cells
+CAAGGTTGTCTGGA-1	NK cells	Non-Vd2 gd T cells	NK cells
+CAAGTCGAAACAGA-1	B cells	Naive B cells	B cells
+CAAGTCGATAGCGT-1	Monocytes	Classical monocytes	Monocytes
+CAATAAACGCCATA-1	Neutrophils	Classical monocytes	Neutrophils
+CAATAATGAACTGC-1	Monocytes	Intermediate monocytes	Monocytes
+CAATATGACATGGT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CAATATGACCTTCG-1	Monocytes	Vd2 gd T cells	Monocytes
+CAATATGACGTTAG-1	CD8+ T cells	Th2 cells	CD8+ T cells
+CAATATGAGGAGCA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CAATCGGAGAAACA-1	T cells	Follicular helper T cells	T cells
+CAATCTACTGACTG-1	Dendritic cells	Th1/Th17 cells	Dendritic cells
+CAATTCACCCAACA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAATTCACGATAGA-1	B cells	Th2 cells	B cells
+CAATTCACTTGTGG-1	Progenitors	Progenitor cells	Progenitors
+CAATTCTGCTTGTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CAATTCTGGCGTAT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CACAACGATACGAC-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CACAATCTTGTTCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CACAATCTTTCCAT-1	CD4+ T cells	MAIT cells	CD4+ T cells
+CACACCTGCTTGAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CACACCTGTATGGC-1	CD4+ T cells	Intermediate monocytes	CD4+ T cells
+CACAGAACCCTTGC-1	B cells	Vd2 gd T cells	B cells
+CACAGAACCTGATG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CACAGATGGGATTC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+CACAGATGGTTTCT-1	Monocytes	Classical monocytes	Monocytes
+CACAGCCTGATACC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CACAGCCTTGCCAA-1	Monocytes	Classical monocytes	Monocytes
+CACAGCCTTGTAGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CACAGTGATGAAGA-1	Dendritic cells	Low-density neutrophils	Dendritic cells
+CACATACTACAGCT-1	T cells	MAIT cells	T cells
+CACATGGAACACGT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CACATGGAAGTCGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CACCACTGCCAACA-1	B cells	Naive CD4 T cells	B cells
+CACCACTGGCGAAG-1	Progenitors	Vd2 gd T cells	Progenitors
+CACCCATGTTCTGT-1	Dendritic cells	Th1 cells	Dendritic cells
+CACCGGGAATCGAC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+CACCGGGACGAGAG-1	B cells	Vd2 gd T cells	B cells
+CACCGGGACGTGTA-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+CACCGGGACTTCTA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CACCGGGACTTGCC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CACCGGGATTCGGA-1	T cells	Plasmablasts	T cells
+CACCGTACTAAGGA-1	B cells	Naive CD4 T cells	B cells
+CACCGTACTAGCGT-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+CACCTGACACCCAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CACCTGACCAGAAA-1	CD4+ T cells	Naive B cells	CD4+ T cells
+CACCTGACCTCAAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CACCTGACGAAAGT-1	B cells	Exhausted B cells	B cells
+CACCTGACTCGTAG-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+CACGAAACTTCCGC-1	Dendritic cells	Exhausted B cells	Dendritic cells
+CACGACCTCGATAC-1	B cells	Exhausted B cells	B cells
+CACGCTACAGAAGT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CACGCTACTGTTCT-1	B cells	Non classical monocytes	B cells
+CACGCTACTTGACG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CACGGGACAGAGTA-1	CD4+ T cells	Central memory CD8 T cells	CD4+ T cells
+CACGGGACATAAGG-1	T cells	Non-switched memory B cells	T cells
+CACGGGACGTAGGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CACGGGTGCTTCGC-1	CD8+ T cells	Non-Vd2 gd T cells	CD8+ T cells
+CACGGGTGGAGGAC-1	T cells	Vd2 gd T cells	T cells
+CACGGGTGTGTTTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CACTAACTCCTAAG-1	B cells	Switched memory B cells	B cells
+CACTAACTGAAAGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CACTAGGATGATGC-1	Progenitors	Myeloid dendritic cells	Progenitors
+CACTATACCCCGTT-1	B cells	Exhausted B cells	B cells
+CACTATACGTTTGG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CACTGAGACAGTCA-1	Monocytes	Low-density basophils	Monocytes
+CACTGCACTTCATC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+CACTGCTGAGACTC-1	Monocytes	Intermediate monocytes	Monocytes
+CACTGCTGGAAAGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CACTTAACCGAATC-1	T cells	Th2 cells	T cells
+CACTTAACCGTACA-1	Dendritic cells	Switched memory B cells	Dendritic cells
+CACTTTGACTCTAT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CACTTTGAGCTGTA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAGAAGCTCTCAAG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAGACATGAACGGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CAGACATGTCGACA-1	Dendritic cells	T regulatory cells	Dendritic cells
+CAGACCCTAAGGTA-1	Monocytes	Intermediate monocytes	Monocytes
+CAGACCCTAATGCC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CAGACCCTAGGAGC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CAGACTGAGTATGC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CAGATCGAATGTCG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAGATCGACCTGAA-1	T cells	Terminal effector CD8 T cells	T cells
+CAGATCGATATGGC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CAGATGACATTCTC-1	T cells	Terminal effector CD8 T cells	T cells
+CAGCAATGCCTTCG-1	CD4+ T cells	Intermediate monocytes	CD4+ T cells
+CAGCAATGGAGGGT-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CAGCAATGGTGCTA-1	Dendritic cells	Switched memory B cells	Dendritic cells
+CAGCAATGTCTACT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CAGCAATGTGACCA-1	T cells	Plasmablasts	T cells
+CAGCAATGTGAGGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CAGCACCTAAGCCT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CAGCACCTAGGCGA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CAGCACCTGTAGGG-1	Dendritic cells	Classical monocytes	Dendritic cells
+CAGCATGACAACCA-1	Monocytes	Myeloid dendritic cells	Monocytes
+CAGCATGAGACGTT-1	T cells	Vd2 gd T cells	T cells
+CAGCCTACCCAACA-1	B cells	Non-Vd2 gd T cells	B cells
+CAGCCTTGCTACCC-1	Dendritic cells	Classical monocytes	Dendritic cells
+CAGCCTTGGGGACA-1	T cells	Non-Vd2 gd T cells	T cells
+CAGCGGACACCCTC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CAGCGGACCTTTAC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+CAGCGTCTAAAGCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CAGCGTCTTATCGG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CAGCTAGATGTGAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+CAGCTCTGAGGCGA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+CAGCTCTGCAAGCT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CAGCTCTGTCGTAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+CAGCTCTGTGTGGT-1	T cells	Natural killer cells	T cells
+CAGGAACTAACTGC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CAGGAACTCTCAGA-1	Monocytes	Classical monocytes	Monocytes
+CAGGCCGAACACCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CAGGCCGAACACGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CAGGCCGAACGACT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CAGGCCGAATCTCT-1	Dendritic cells	Non classical monocytes	Dendritic cells
+CAGGCCGACTAGCA-1	Progenitors	Non-switched memory B cells	Progenitors
+CAGGGCACCATACG-1	B cells	Naive B cells	B cells
+CAGGGCACCCAACA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+CAGGGCACTCCCGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CAGGTAACAGACTC-1	Monocytes	Intermediate monocytes	Monocytes
+CAGGTATGAGTCGT-1	Dendritic cells	Follicular helper T cells	Dendritic cells
+CAGGTATGTGCTTT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CAGGTTGAGGATCT-1	B cells	Myeloid dendritic cells	B cells
+CAGTGATGGACGGA-1	Progenitors	Vd2 gd T cells	Progenitors
+CAGTGATGGCTAAC-1	Dendritic cells	Terminal effector CD8 T cells	Dendritic cells
+CAGTGATGGGACAG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CAGTGATGTAAGGA-1	B cells	Myeloid dendritic cells	B cells
+CAGTGATGTACGCA-1	CD4+ T cells	Non-switched memory B cells	CD4+ T cells
+CAGTGTGAACACGT-1	Progenitors	Naive CD4 T cells	Progenitors
+CAGTGTGATGTCAG-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+CAGTTACTAAGGTA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CAGTTACTGATAGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CAGTTGGAAAGAGT-1	Dendritic cells	Non classical monocytes	Dendritic cells
+CAGTTGGACATACG-1	Progenitors	Follicular helper T cells	Progenitors
+CAGTTTACACACGT-1	T cells	Natural killer cells	T cells
+CAGTTTACCCCAAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CATAAAACGGAGCA-1	Monocytes	Classical monocytes	Monocytes
+CATAAATGAACTGC-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+CATAACCTTCTCCG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CATACTACCTCGAA-1	T cells	Naive CD4 T cells	T cells
+CATACTACCTGAAC-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+CATACTACGTACCA-1	Monocytes	Intermediate monocytes	Monocytes
+CATACTTGGGTTAC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CATAGTCTAATCGC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CATAGTCTCACTTT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CATATAGACTAAGC-1	CD8+ T cells	Myeloid dendritic cells	CD8+ T cells
+CATATAGATCAGGT-1	B cells	Follicular helper T cells	B cells
+CATCAACTAGAAGT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CATCAACTCCCTCA-1	Dendritic cells	Switched memory B cells	Dendritic cells
+CATCAGGACTTCCG-1	Basophils	Natural killer cells	Basophils
+CATCAGGATAGCCA-1	T cells	Intermediate monocytes	T cells
+CATCAGGATCCTAT-1	Monocytes	Intermediate monocytes	Monocytes
+CATCAGGATGCACA-1	Monocytes	Intermediate monocytes	Monocytes
+CATCAGGATTTCGT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CATCATACCGCATA-1	Monocytes	Myeloid dendritic cells	Monocytes
+CATCATACGGAGCA-1	Monocytes	Classical monocytes	Monocytes
+CATCATACTCAAGC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CATCGCTGGGATCT-1	Progenitors	Th17 cells	Progenitors
+CATCGCTGTGGCAT-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+CATCGGCTATGCTG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CATCGGCTTTGGCA-1	Progenitors	T regulatory cells	Progenitors
+CATCTCCTATGTGC-1	B cells	Exhausted B cells	B cells
+CATCTCCTCGAACT-1	Monocytes	Intermediate monocytes	Monocytes
+CATGAGACACGGGA-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+CATGAGACGTTGAC-1	T cells	Vd2 gd T cells	T cells
+CATGAGACTCGCCT-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+CATGCCACGGGTGA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CATGCCACTGCCAA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CATGCGCTAGTCAC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CATGCGCTCAGATC-1	Progenitors	Naive B cells	Progenitors
+CATGCGCTTTGCAG-1	Monocytes	Intermediate monocytes	Monocytes
+CATGGCCTAGGGTG-1	Monocytes	Progenitor cells	Monocytes
+CATGGCCTGTGCAT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CATGTACTATCGTG-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CATGTTACAGTCGT-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CATGTTACCTGAGT-1	T cells	Naive CD8 T cells	T cells
+CATGTTTGGGGATG-1	Monocytes	Progenitor cells	Monocytes
+CATTACACACGGAG-1	B cells	Myeloid dendritic cells	B cells
+CATTACACCAACTG-1	T cells	Vd2 gd T cells	T cells
+CATTACACGGAGTG-1	CD4+ T cells	Th1 cells	CD4+ T cells
+CATTACACTACTCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CATTAGCTCCACAA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CATTGACTAGCGGA-1	Monocytes	Intermediate monocytes	Monocytes
+CATTGGGACTCGAA-1	Progenitors	Th1/Th17 cells	Progenitors
+CATTGTACAGCGTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CATTGTACTCGATG-1	B cells	Switched memory B cells	B cells
+CATTGTACTTATCC-1	T cells	Naive CD4 T cells	T cells
+CATTGTACTTTGCT-1	Monocytes	Intermediate monocytes	Monocytes
+CATTGTTGCTAGTG-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+CATTTCGACTCTAT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CATTTCGAGATACC-1	B cells	Non-Vd2 gd T cells	B cells
+CATTTGACCACACA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CATTTGACCCTGAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CATTTGTGACGACT-1	Dendritic cells	Naive CD8 T cells	Dendritic cells
+CATTTGTGCATTGG-1	Dendritic cells	Follicular helper T cells	Dendritic cells
+CATTTGTGCGGAGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CATTTGTGGGATCT-1	Progenitors	Non-switched memory B cells	Progenitors
+CCAAAGTGCTACGA-1	Monocytes	Classical monocytes	Monocytes
+CCAAAGTGTGAGAA-1	Progenitors	Intermediate monocytes	Progenitors
+CCAACCTGAAGTAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCAACCTGACGTAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCAACCTGTTCGCC-1	Monocytes	Intermediate monocytes	Monocytes
+CCAAGAACCCAATG-1	B cells	T regulatory cells	B cells
+CCAAGAACGTAGCT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CCAAGAACGTGTCA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CCAAGAACTACTGG-1	Monocytes	Non-Vd2 gd T cells	Monocytes
+CCAAGAACTCCTAT-1	T cells	Myeloid dendritic cells	T cells
+CCAAGATGTCATTC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CCAAGATGTTTCAC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CCAAGTGAGGAACG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CCAAGTGATCAAGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CCAATGGAACAGCT-1	Monocytes	Classical monocytes	Monocytes
+CCAATTTGAACGTC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CCACCATGAACGTC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CCACCATGATCGGT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CCACCATGGACGAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCACCATGGGGAGT-1	Dendritic cells	T regulatory cells	Dendritic cells
+CCACCATGTCCTGC-1	NK cells	Natural killer cells	NK cells
+CCACTGACCCGCTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCACTGTGGGAAGC-1	Neutrophils	Low-density neutrophils	Neutrophils
+CCACTGTGTGTAGC-1	B cells	Naive CD4 T cells	B cells
+CCACTTCTCGGGAA-1	Monocytes	Myeloid dendritic cells	Monocytes
+CCAGAAACCCTGTC-1	CD8+ T cells	Intermediate monocytes	CD8+ T cells
+CCAGAAACGAACTC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CCAGAAACGGTCTA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CCAGACCTCTGAGT-1	B cells	Exhausted B cells	B cells
+CCAGACCTTGTGGT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CCAGCACTGCGATT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCAGCGGAAAGGCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCAGCGGACGACTA-1	Monocytes	Myeloid dendritic cells	Monocytes
+CCAGCGGATGGGAG-1	B cells	Follicular helper T cells	B cells
+CCAGCTACACAGTC-1	T cells	Follicular helper T cells	T cells
+CCAGCTACCAGCTA-1	B cells	Intermediate monocytes	B cells
+CCAGGTCTACACCA-1	Progenitors	Exhausted B cells	Progenitors
+CCAGGTCTAGCATC-1	Monocytes	Myeloid dendritic cells	Monocytes
+CCAGGTCTATGGTC-1	B cells	Naive CD8 T cells	B cells
+CCAGTCACACTGGT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CCAGTCACACTGTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCAGTCACGTTGTG-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+CCAGTCTGCGGAGA-1	B cells	Exhausted B cells	B cells
+CCAGTGCTAACCAC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CCAGTGCTCGTAGT-1	B cells	T regulatory cells	B cells
+CCATCCGAAAGCAA-1	Basophils	Central memory CD8 T cells	Basophils
+CCATCCGAACGACT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CCATCCGAAGGTTC-1	B cells	Naive B cells	B cells
+CCATCCGATTCGCC-1	Neutrophils	Low-density neutrophils	Neutrophils
+CCATCGTGAACGGG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CCATCGTGCTAGAC-1	Monocytes	Intermediate monocytes	Monocytes
+CCCAACACCTCGCT-1	B cells	Follicular helper T cells	B cells
+CCCAACACGCATCA-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+CCCAACACTTTGTC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CCCAACTGCAATCG-1	Monocytes	Low-density neutrophils	Monocytes
+CCCAGACTGCCTTC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CCCAGACTGGTTTG-1	Monocytes	Exhausted B cells	Monocytes
+CCCAGACTTTCGCC-1	Monocytes	Intermediate monocytes	Monocytes
+CCCAGTTGCAGTTG-1	Monocytes	Myeloid dendritic cells	Monocytes
+CCCAGTTGGGTACT-1	T cells	Exhausted B cells	T cells
+CCCAGTTGTCTATC-1	Dendritic cells	Naive B cells	Dendritic cells
+CCCGATTGTGTTTC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+CCCGGAGAAGGGTG-1	Dendritic cells	Low-density basophils	Dendritic cells
+CCCTACGAATTGGC-1	B cells	Myeloid dendritic cells	B cells
+CCCTAGTGCAAAGA-1	T cells	Follicular helper T cells	T cells
+CCCTCAGACACTTT-1	B cells	Naive B cells	B cells
+CCCTCAGACGAGAG-1	T cells	Naive CD4 T cells	T cells
+CCCTCAGAGGTCAT-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+CCCTGAACTAAAGG-1	Monocytes	Non-switched memory B cells	Monocytes
+CCCTGATGCAACCA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CCCTGATGCAAGCT-1	T cells	Naive CD4 T cells	T cells
+CCCTTACTAACCAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCCTTACTGCAGTT-1	T cells	Plasmacytoid dendritic cells	T cells
+CCGAAAACCTTGTT-1	Monocytes	Classical monocytes	Monocytes
+CCGACACTGGTTTG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CCGACTACCCAGTA-1	B cells	Myeloid dendritic cells	B cells
+CCGACTACCGTGTA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+CCGACTACTGAGGG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CCGATAGACCTAAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CCGATAGAGTTGGT-1	Monocytes	Classical monocytes	Monocytes
+CCGCGAGACACACA-1	Monocytes	Non classical monocytes	Monocytes
+CCGCGAGAGGTTCA-1	T cells	Vd2 gd T cells	T cells
+CCGCTATGGGACGA-1	T cells	Vd2 gd T cells	T cells
+CCGCTATGTGCAAC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCGCTATGTGCACA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CCGGTACTGTCCTC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CCGTACACAAGCAA-1	T cells	Vd2 gd T cells	T cells
+CCGTACACAGCGTT-1	B cells	Plasmablasts	B cells
+CCGTACACGTCATG-1	T cells	Non-Vd2 gd T cells	T cells
+CCGTACACGTTGGT-1	Monocytes	Classical monocytes	Monocytes
+CCGTACACTAACGC-1	T cells	MAIT cells	T cells
+CCTAAACTTTCGTT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+CCTAAGGACCCAAA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CCTAAGGACTAGCA-1	Neutrophils	Classical monocytes	Neutrophils
+CCTAAGGAGGGCAA-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CCTAAGGATGATGC-1	B cells	Plasmablasts	B cells
+CCTAAGGATGTCAG-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CCTACCGACTCTTA-1	Dendritic cells	Naive CD8 T cells	Dendritic cells
+CCTACCGAGGGATG-1	B cells	Exhausted B cells	B cells
+CCTAGAGAGGTGAG-1	Monocytes	Non-switched memory B cells	Monocytes
+CCTATAACCAAAGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CCTATAACGAGACG-1	Monocytes	Intermediate monocytes	Monocytes
+CCTATAACTCAGAC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CCTATAACTGCATG-1	Monocytes	Intermediate monocytes	Monocytes
+CCTCGAACACTTTC-1	T cells	Natural killer cells	T cells
+CCTCGAACCCGTAA-1	Dendritic cells	Low-density neutrophils	Dendritic cells
+CCTCGAACGTATCG-1	CD8+ T cells	Th1/Th17 cells	CD8+ T cells
+CCTCGAACTTACTC-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+CCTCTACTCTTCGC-1	Monocytes	Intermediate monocytes	Monocytes
+CCTCTACTGGCATT-1	CD8+ T cells	Th2 cells	CD8+ T cells
+CCTGACTGAAGTAG-1	NK cells	Effector memory CD8 T cells	NK cells
+CCTGACTGGGGAGT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CCTGACTGTGTCTT-1	T cells	Plasmablasts	T cells
+CCTGCAACACGTTG-1	Neutrophils	Intermediate monocytes	Neutrophils
+CCTGGACTCGTGAT-1	CD4+ T cells	Naive B cells	CD4+ T cells
+CCTTAATGCCCAAA-1	Progenitors	Naive CD8 T cells	Progenitors
+CCTTAATGTTCTAC-1	Dendritic cells	Non classical monocytes	Dendritic cells
+CCTTCACTACGACT-1	B cells	Naive CD8 T cells	B cells
+CCTTCACTCAGTCA-1	Progenitors	Naive B cells	Progenitors
+CCTTCACTGGAGTG-1	Monocytes	Low-density neutrophils	Monocytes
+CCTTTAGATTCATC-1	Monocytes	Myeloid dendritic cells	Monocytes
+CGAACATGCCCTAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+CGAACATGTCAGAC-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+CGAAGACTGGAACG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CGAAGACTGTTACG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGAAGGGAAACCTG-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+CGAAGGGATCCGAA-1	B cells	Naive CD4 T cells	B cells
+CGAAGTACCAACTG-1	Progenitors	Naive B cells	Progenitors
+CGAATCGAGGAGCA-1	Monocytes	T regulatory cells	Monocytes
+CGAATCGAGGAGGT-1	B cells	Naive CD4 T cells	B cells
+CGACAAACCCATAG-1	B cells	Th2 cells	B cells
+CGACAAACCGACAT-1	B cells	Vd2 gd T cells	B cells
+CGACCACTAAAGTG-1	Dendritic cells	Natural killer cells	Dendritic cells
+CGACCACTGCCAAT-1	CD8+ T cells	Non-Vd2 gd T cells	CD8+ T cells
+CGACCGGAAGGTCT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGACCGGATGGAAA-1	Monocytes	Follicular helper T cells	Monocytes
+CGACCTTGCTAGTG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CGACCTTGGCAAGG-1	Progenitors	Non-switched memory B cells	Progenitors
+CGACGTCTATCGTG-1	T cells	Th2 cells	T cells
+CGACGTCTCGTGTA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CGACGTCTGAGGCA-1	CD4+ T cells	Non-Vd2 gd T cells	CD4+ T cells
+CGACTCACGTCGTA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CGACTCACGTTGCA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CGACTCTGTGTGAC-1	T cells	Th1/Th17 cells	T cells
+CGACTGCTTCCTCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CGAGAACTAAGGCG-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CGAGAACTACGTTG-1	Monocytes	Naive CD4 T cells	Monocytes
+CGAGAACTTGTTCT-1	Monocytes	Classical monocytes	Monocytes
+CGAGATTGGACACT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGAGATTGGCCATA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CGAGCCGAACACCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CGAGCCGACGACAT-1	T cells	MAIT cells	T cells
+CGAGCCGAGGCGAA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CGAGCGTGCTCCAC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CGAGCGTGGATACC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGAGCGTGTATGCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CGAGGAGACCTCCA-1	B cells	Naive B cells	B cells
+CGAGGAGATGTCGA-1	B cells	Vd2 gd T cells	B cells
+CGAGGCACCTATGG-1	T cells	Vd2 gd T cells	T cells
+CGAGGCACTATGCG-1	Monocytes	Myeloid dendritic cells	Monocytes
+CGAGGCACTCTTCA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CGAGGCTGACGCTA-1	NK cells	Natural killer cells	NK cells
+CGAGGCTGGCAGTT-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CGAGGGCTACGACT-1	Monocytes	Vd2 gd T cells	Monocytes
+CGAGGGCTCGAATC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CGAGTATGTCACCC-1	Monocytes	Intermediate monocytes	Monocytes
+CGATACGAACAGTC-1	Monocytes	Intermediate monocytes	Monocytes
+CGATACGACAGGAG-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+CGATACGATTCACT-1	Progenitors	Switched memory B cells	Progenitors
+CGATAGACCCGTAA-1	Monocytes	Myeloid dendritic cells	Monocytes
+CGATAGACCGTACA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CGATAGACGTAGGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CGATAGACTGTTCT-1	T cells	Th2 cells	T cells
+CGATCAGAAGAACA-1	T cells	Central memory CD8 T cells	T cells
+CGATCAGAGAGGGT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CGATCAGAGGTACT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGATCAGATGTGAC-1	Dendritic cells	Exhausted B cells	Dendritic cells
+CGATCCACCGGGAA-1	T cells	MAIT cells	T cells
+CGATCCACTTCCAT-1	CD4+ T cells	Plasmacytoid dendritic cells	CD4+ T cells
+CGCAAATGCTCGAA-1	T cells	Naive B cells	T cells
+CGCAACCTCCTTGC-1	Monocytes	Follicular helper T cells	NA
+CGCAACCTGGACGA-1	T cells	Vd2 gd T cells	T cells
+CGCACGGAGGACGA-1	Progenitors	Non classical monocytes	Progenitors
+CGCACGGATCTTTG-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+CGCACTACAGAATG-1	B cells	Follicular helper T cells	B cells
+CGCACTACAGCCAT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CGCACTACATTGGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGCACTACTCGCCT-1	B cells	T regulatory cells	B cells
+CGCACTACTCGTGA-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CGCACTTGTCACGA-1	Monocytes	Classical monocytes	Monocytes
+CGCAGGACAGATCC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CGCAGGACCTACTT-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+CGCAGGACTTGTCT-1	Monocytes	Intermediate monocytes	Monocytes
+CGCAGGTGCACTGA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CGCAGGTGCCATAG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CGCAGGTGGGAACG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CGCATAGATCACGA-1	Monocytes	Classical monocytes	Monocytes
+CGCCATACTGCAAC-1	Dendritic cells	Th1/Th17 cells	Dendritic cells
+CGCCATTGAGAGGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGCCATTGCTATGG-1	CD4+ T cells	Central memory CD8 T cells	CD4+ T cells
+CGCCATTGGAGACG-1	B cells	Follicular helper T cells	B cells
+CGCCATTGGAGCAG-1	B cells	Exhausted B cells	B cells
+CGCCATTGTACTGG-1	Progenitors	Naive B cells	Progenitors
+CGCCGAGAGCTTAG-1	T cells	Vd2 gd T cells	T cells
+CGCCTAACGAATGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+CGCCTAACTGCTCC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CGCGAGACACAGCT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGCGAGACAGGTCT-1	B cells	Exhausted B cells	B cells
+CGCGAGACGCTACA-1	T cells	Intermediate monocytes	T cells
+CGCGATCTCAGTCA-1	B cells	Myeloid dendritic cells	B cells
+CGCGATCTGTTGAC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CGCGATCTTTCTTG-1	B cells	Switched memory B cells	B cells
+CGCGGATGGCCAAT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGCTAAGAATGTCG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGCTAAGACAACTG-1	Monocytes	T regulatory cells	Monocytes
+CGCTAAGACCCTTG-1	CD4+ T cells	Naive B cells	CD4+ T cells
+CGCTACTGAACAGA-1	Monocytes	Classical monocytes	Monocytes
+CGCTACTGAGAACA-1	T cells	Naive CD8 T cells	T cells
+CGCTACTGTGAGCT-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+CGCTACTGTTCCCG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGCTCATGCATTTC-1	Monocytes	Low-density neutrophils	Monocytes
+CGGAATTGCACTAG-1	T cells	Th1/Th17 cells	T cells
+CGGAATTGGTTTGG-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+CGGAATTGTGGAGG-1	B cells	T regulatory cells	B cells
+CGGACCGATGCGTA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGGACCGATGGGAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CGGACTCTAAACAG-1	B cells	Intermediate monocytes	B cells
+CGGACTCTCCAATG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CGGACTCTCCTCGT-1	Progenitors	Non-Vd2 gd T cells	Progenitors
+CGGAGGCTATTCCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CGGAGGCTTGGATC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CGGATAACAACGAA-1	Monocytes	Intermediate monocytes	Monocytes
+CGGATAACAGCTCA-1	B cells	Terminal effector CD8 T cells	B cells
+CGGATAACTCAGTG-1	Monocytes	Intermediate monocytes	Monocytes
+CGGCACGAACTCAG-1	T cells	Vd2 gd T cells	T cells
+CGGCACGAAGGGTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGGCACGACTACGA-1	Dendritic cells	Low-density neutrophils	Dendritic cells
+CGGCATCTTAGAAG-1	T cells	Terminal effector CD8 T cells	T cells
+CGGCATCTTCGTAG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CGGCCAGAAAGGTA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CGGCCAGAGAGGCA-1	CD8+ T cells	MAIT cells	CD8+ T cells
+CGGCGAACCAGTCA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CGGCGAACGACAAA-1	T cells	Non-Vd2 gd T cells	T cells
+CGGCGAACGGTCTA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CGGCGAACTACTTC-1	NK cells	Natural killer cells	NK cells
+CGGGACTGCGTGTA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGGGACTGGAATAG-1	CD8+ T cells	MAIT cells	CD8+ T cells
+CGGGCATGACCCAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGGGCATGTCTCTA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CGGGCATGTTGTGG-1	T cells	T regulatory cells	T cells
+CGGTAAACTCGCAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGGTCACTGTTTGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGGTCACTTACTTC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CGTAACGAATCAGC-1	Dendritic cells	Plasmablasts	Dendritic cells
+CGTAACGATCGCCT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGTACCACACACAC-1	CD4+ T cells	Non-switched memory B cells	CD4+ T cells
+CGTACCACACGTTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGTACCACCTCATT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CGTACCACGCTACA-1	T cells	Non-Vd2 gd T cells	T cells
+CGTACCACGGAGCA-1	T cells	Vd2 gd T cells	T cells
+CGTACCTGGACGAG-1	T cells	Intermediate monocytes	T cells
+CGTACCTGGCATCA-1	T cells	Natural killer cells	T cells
+CGTAGCCTCTCTCG-1	Monocytes	Classical monocytes	Monocytes
+CGTAGCCTGCGAAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGTAGCCTGTATGC-1	Monocytes	Intermediate monocytes	Monocytes
+CGTCAAGAAAGGTA-1	Monocytes	Intermediate monocytes	Monocytes
+CGTCAAGAACGTGT-1	CD4+ T cells	Naive B cells	CD4+ T cells
+CGTCAAGACAGAGG-1	CD4+ T cells	Th1 cells	CD4+ T cells
+CGTCAAGACAGGAG-1	CD4+ T cells	MAIT cells	CD4+ T cells
+CGTCCATGCTCTTA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CGTCGACTTTCCGC-1	T cells	MAIT cells	T cells
+CGTGATGACGCTAA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CGTGATGAGGTTCA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CGTGCACTTATGGC-1	Monocytes	Intermediate monocytes	Monocytes
+CGTGTAGAAAAACG-1	T cells	Th1 cells	T cells
+CGTGTAGACGATAC-1	T cells	Vd2 gd T cells	T cells
+CGTGTAGAGTTACG-1	NK cells	Naive CD4 T cells	NK cells
+CGTGTAGAGTTCAG-1	Neutrophils	Classical monocytes	Neutrophils
+CGTGTAGATTCGGA-1	T cells	Vd2 gd T cells	T cells
+CGTTAGGAAACCAC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+CGTTAGGATCATTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CGTTATACCCTGAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CGTTTAACTGGTCA-1	B cells	Follicular helper T cells	B cells
+CTAAACCTCTGACA-1	Progenitors	Th1/Th17 cells	Progenitors
+CTAAACCTGTGCAT-1	B cells	Exhausted B cells	B cells
+CTAACACTAACGTC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTAACACTAGTGCT-1	B cells	Classical monocytes	B cells
+CTAACGGAACCGAT-1	T cells	MAIT cells	T cells
+CTAACGGATTTCTG-1	B cells	Plasmablasts	B cells
+CTAACTACGGCAAG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CTAAGGACACCATG-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+CTAAGGACCGTTAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTAAGGACGCCATA-1	Monocytes	Classical monocytes	Monocytes
+CTAAGGTGCCTAAG-1	Monocytes	Naive B cells	NA
+CTAAGGTGTTGCAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTAAGGTGTTTCTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTAATAGAGCTATG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTAATGCTTGTGGT-1	Monocytes	Intermediate monocytes	Monocytes
+CTACAACTCCCGTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CTACCTCTCAACCA-1	Dendritic cells	Switched memory B cells	Dendritic cells
+CTACGCACACCTAG-1	Monocytes	Intermediate monocytes	Monocytes
+CTACGCACTCTCCG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CTACGCACTGGTCA-1	Monocytes	Th17 cells	Monocytes
+CTACGGCTTTCTTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CTACTATGAACCAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+CTACTATGATGTGC-1	Monocytes	Classical monocytes	Monocytes
+CTACTATGCTAAGC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+CTACTATGTAAAGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CTACTCCTATGTCG-1	NK cells	Myeloid dendritic cells	NK cells
+CTACTCCTGCCATA-1	Neutrophils	Classical monocytes	Neutrophils
+CTAGAGACACTTTC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CTAGAGACAGCATC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CTAGAGACTTTGGG-1	Monocytes	Intermediate monocytes	Monocytes
+CTAGATCTCTCTAT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CTAGATCTTCGACA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTAGGATGAGCCTA-1	B cells	Plasmablasts	B cells
+CTAGGATGATCGTG-1	T cells	Intermediate monocytes	T cells
+CTAGGCCTCTCAGA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CTAGGTGATGGTTG-1	Monocytes	Intermediate monocytes	Monocytes
+CTAGTTACCAGAGG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CTAGTTACCGCATA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+CTAGTTACGAAACA-1	NK cells	Natural killer cells	NK cells
+CTAGTTTGAGTACC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTATAAGATCGTTT-1	B cells	Exhausted B cells	B cells
+CTATACTGAGGTTC-1	B cells	Intermediate monocytes	B cells
+CTATACTGCCAGTA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTATACTGCGCTAA-1	Monocytes	Classical monocytes	Monocytes
+CTATACTGCTACGA-1	Progenitors	Terminal effector CD8 T cells	Progenitors
+CTATACTGTCTCAT-1	NK cells	Vd2 gd T cells	NK cells
+CTATACTGTTCGTT-1	Dendritic cells	Progenitor cells	Dendritic cells
+CTATAGCTGTCACA-1	B cells	Vd2 gd T cells	B cells
+CTATAGCTTCGCTC-1	Monocytes	Classical monocytes	Monocytes
+CTATAGCTTGCCTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CTATCAACGAACTC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CTATCAACGCAGAG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CTATCAACTTTGGG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTATCCCTCCACCT-1	Monocytes	Classical monocytes	Monocytes
+CTATGTACGAGAGC-1	B cells	Myeloid dendritic cells	B cells
+CTATGTACGCTTAG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CTATGTACTGTTTC-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+CTATGTTGAAAGCA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+CTATGTTGTCCTCG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTATGTTGTCTCGC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CTATTGACAAACGA-1	Monocytes	Low-density neutrophils	Monocytes
+CTATTGACACTGGT-1	B cells	Intermediate monocytes	B cells
+CTATTGACGGTGAG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+CTATTGTGGCAAGG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CTCAATTGGTTCAG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CTCAATTGGTTGCA-1	Monocytes	Classical monocytes	Monocytes
+CTCAGAGATAGAAG-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+CTCAGCACTCTAGG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTCAGCACTGAACC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+CTCAGCACTTGCAG-1	B cells	Naive CD4 T cells	B cells
+CTCAGCTGAACCTG-1	Monocytes	Classical monocytes	Monocytes
+CTCAGCTGCAGTTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTCAGCTGTTTCTG-1	CD8+ T cells	Terminal effector CD4 T cells	CD8+ T cells
+CTCAGGCTCGTTGA-1	Monocytes	Intermediate monocytes	Monocytes
+CTCAGGCTGCTAAC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CTCATTGACCTTAT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTCATTGATGCTTT-1	B cells	Intermediate monocytes	B cells
+CTCATTGATTGCTT-1	Progenitors	Intermediate monocytes	Progenitors
+CTCCACGAGAGATA-1	Dendritic cells	Classical monocytes	Dendritic cells
+CTCCATCTCTTAGG-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+CTCCATCTGACGAG-1	CD4+ T cells	MAIT cells	CD4+ T cells
+CTCCGAACAAGTGA-1	Monocytes	Intermediate monocytes	Monocytes
+CTCCTACTGCCTTC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CTCGAAGATGTGGT-1	CD8+ T cells	Th2 cells	CD8+ T cells
+CTCGAAGATTAGGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CTCGACTGCTCTAT-1	CD8+ T cells	MAIT cells	CD8+ T cells
+CTCGACTGGGTGAG-1	Monocytes	Intermediate monocytes	Monocytes
+CTCGACTGGTTGAC-1	T cells	Intermediate monocytes	T cells
+CTCGAGCTCTGGAT-1	T cells	Naive B cells	T cells
+CTCGCATGACTTTC-1	Monocytes	Terminal effector CD8 T cells	Monocytes
+CTCGCATGCTTAGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTCTAAACCTCGAA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTCTAAACGGCGAA-1	T cells	Vd2 gd T cells	T cells
+CTCTAATGTCCAAG-1	Neutrophils	Classical monocytes	Neutrophils
+CTGAACGACAGTCA-1	B cells	T regulatory cells	B cells
+CTGAACGATGAGGG-1	Progenitors	Th17 cells	Progenitors
+CTGAAGACCCAACA-1	CD8+ T cells	Th17 cells	CD8+ T cells
+CTGAAGACGTGCAT-1	B cells	Plasmablasts	B cells
+CTGAAGTGAAGCCT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+CTGAAGTGCAGCTA-1	B cells	Progenitor cells	B cells
+CTGAAGTGGCTATG-1	T cells	Naive CD4 T cells	T cells
+CTGAAGTGTCCAGA-1	T cells	Naive CD4 T cells	T cells
+CTGAATCTGAATAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CTGACAGAATCGTG-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CTGACCACAGCAAA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CTGAGAACCGGGAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CTGAGAACGTAAAG-1	NK cells	Vd2 gd T cells	NK cells
+CTGATACTAGTAGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTGATTTGGTGTTG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CTGCAGCTAACCGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTGCAGCTGACACT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CTGCAGCTGGATTC-1	Dendritic cells	Non classical monocytes	Dendritic cells
+CTGCAGCTTGGCAT-1	T cells	T regulatory cells	T cells
+CTGCCAACAGGAGC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CTGCCAACCAGCTA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTGCCAACTAACCG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CTGCCAACTGCTCC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CTGCCAACTTGCAG-1	CD8+ T cells	Th2 cells	CD8+ T cells
+CTGCCAACTTGCTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CTGCGACTCCACCT-1	CD8+ T cells	MAIT cells	CD8+ T cells
+CTGGAAACAAACGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CTGGAAACATCGAC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTGGATGACTGGAT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CTGGATGACTTGTT-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+CTGGATGATGTGAC-1	Dendritic cells	Naive CD8 T cells	Dendritic cells
+CTGGCACTCAAGCT-1	Neutrophils	Intermediate monocytes	Neutrophils
+CTGGCACTGGACAG-1	T cells	MAIT cells	T cells
+CTGTAACTAACCAC-1	T cells	Th2 cells	T cells
+CTGTAACTAGCGTT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CTGTATACGTAAAG-1	T cells	Terminal effector CD8 T cells	T cells
+CTGTATACGTACGT-1	Monocytes	Intermediate monocytes	Monocytes
+CTGTATACGTTGGT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+CTGTGAGACAACCA-1	Monocytes	Non classical monocytes	Monocytes
+CTGTGAGACCTTGC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+CTGTGAGACGAACT-1	Monocytes	Intermediate monocytes	Monocytes
+CTGTGAGACTGTAG-1	Neutrophils	Classical monocytes	Neutrophils
+CTTAAAGAACCTGA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CTTAACACCTGTAG-1	Monocytes	Naive B cells	Monocytes
+CTTAACACGAGCTT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTTAACACTATCGG-1	B cells	Naive B cells	B cells
+CTTAAGCTACCTAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTTAAGCTAGTACC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+CTTAAGCTCATCAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTTAAGCTCCGCTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+CTTAAGCTTCCTCG-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CTTACAACTAACGC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CTTACAACTCCCGT-1	Monocytes	Classical monocytes	Monocytes
+CTTACTGACGTACA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+CTTAGACTAAACGA-1	CD4+ T cells	Naive B cells	CD4+ T cells
+CTTAGGGACTTGCC-1	T cells	Vd2 gd T cells	T cells
+CTTAGGGAGAATCC-1	T cells	Naive CD4 T cells	T cells
+CTTATCGACTCATT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTTCACCTACCTGA-1	Monocytes	Intermediate monocytes	Monocytes
+CTTCATGAAGCATC-1	Progenitors	Plasmablasts	Progenitors
+CTTCATGAAGTACC-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+CTTCATGACCGAAT-1	T cells	Th17 cells	T cells
+CTTGAACTACGCAT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+CTTGATTGAGGTTC-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CTTGATTGATCTTC-1	B cells	Non classical monocytes	B cells
+CTTGATTGCATTCT-1	T cells	Th1/Th17 cells	T cells
+CTTGATTGTTTCGT-1	CD8+ T cells	Switched memory B cells	CD8+ T cells
+CTTGTATGACACCA-1	B cells	Vd2 gd T cells	B cells
+CTTGTATGCGCAAT-1	Monocytes	Th17 cells	Monocytes
+CTTTACGAGCGAAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+CTTTAGACCGTGAT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+CTTTAGACGAGACG-1	T cells	Naive CD8 T cells	T cells
+CTTTAGACGATACC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+CTTTAGACGTTGGT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+CTTTAGACTCATTC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+CTTTAGTGACGGGA-1	T cells	Vd2 gd T cells	T cells
+CTTTAGTGGGTGGA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+CTTTCAGAGAAACA-1	B cells	Naive CD4 T cells	B cells
+CTTTGATGAGCACT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+CTTTGATGTCTAGG-1	T cells	MAIT cells	T cells
+CTTTGATGTGTCCC-1	Dendritic cells	Plasmablasts	Dendritic cells
+CTTTGATGTGTGGT-1	Progenitors	Th2 cells	Progenitors
+GAAACAGAACTACG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAAACAGAATCACG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GAAACAGACATTCT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAAACCTGATCGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAAACCTGATGCCA-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+GAAACCTGCTTATC-1	B cells	Vd2 gd T cells	B cells
+GAAACCTGGACTAC-1	Monocytes	Non classical monocytes	Monocytes
+GAAACCTGTGCTAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAAAGATGATTTCC-1	B cells	Plasmablasts	B cells
+GAAAGATGCTGATG-1	Monocytes	Intermediate monocytes	Monocytes
+GAAAGATGCTTCGC-1	Dendritic cells	Classical monocytes	Dendritic cells
+GAAAGATGTAAGGA-1	Monocytes	Th17 cells	Monocytes
+GAAAGATGTTTGCT-1	T cells	Natural killer cells	T cells
+GAAAGCCTACGTTG-1	B cells	Plasmablasts	B cells
+GAAAGTGAAAGTGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GAAAGTGACCACAA-1	Monocytes	Classical monocytes	Monocytes
+GAAAGTGACTCAAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GAAATACTACCAAC-1	Basophils	Plasmablasts	Basophils
+GAAATACTCTTAGG-1	B cells	Exhausted B cells	B cells
+GAAATACTTCCTCG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAACACACGTGCAT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAACACACTGCCTC-1	T cells	Naive CD4 T cells	T cells
+GAACAGCTAACTGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAACAGCTCTCAGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GAACCAACCACAAC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAACCAACTTCCGC-1	T cells	Non-Vd2 gd T cells	T cells
+GAACCTGAACGTGT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+GAACCTGAGAGACG-1	Basophils	Switched memory B cells	Basophils
+GAACCTGATGAACC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAACGGGATACTTC-1	CD4+ T cells	Naive B cells	CD4+ T cells
+GAACGTTGACGGAG-1	T cells	Effector memory CD8 T cells	T cells
+GAACTGTGACCTGA-1	Monocytes	Intermediate monocytes	Monocytes
+GAACTGTGCCAGTA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAAGAATGCAATCG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GAAGCGGACCTATT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GAAGCTACGAATGA-1	Monocytes	Intermediate monocytes	Monocytes
+GAAGCTACGGTTTG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GAAGGGTGAAAGTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GAAGGGTGCTTAGG-1	Neutrophils	Low-density neutrophils	Neutrophils
+GAAGGTCTGAAAGT-1	T cells	Naive CD8 T cells	T cells
+GAAGGTCTGTTGCA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAAGGTCTTAAAGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAAGTAGACTCCCA-1	T cells	Naive CD4 T cells	T cells
+GAAGTAGATCCAAG-1	Monocytes	Non classical monocytes	Monocytes
+GAAGTCACCCTCGT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAAGTCACCCTGTC-1	B cells	Exhausted B cells	B cells
+GAAGTCTGTCGCAA-1	B cells	Plasmablasts	B cells
+GAAGTCTGTTCTGT-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+GAAGTGCTAAACGA-1	T cells	T regulatory cells	T cells
+GAAGTGCTCCGCTT-1	Monocytes	Non classical monocytes	Monocytes
+GAAGTGCTTAACCG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GAATGCACCCTAAG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GAATGCACCTTCGC-1	Monocytes	Myeloid dendritic cells	Monocytes
+GAATGCTGCGGTAT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAATGGCTAAGATG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAATTAACGATAAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAATTAACGGTCAT-1	Progenitors	T regulatory cells	Progenitors
+GAATTAACGTCGTA-1	Dendritic cells	Terminal effector CD4 T cells	Dendritic cells
+GAATTAACTGAAGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GACAACACAGGCGA-1	Dendritic cells	Plasmablasts	Dendritic cells
+GACAACACATCGTG-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+GACAACACTCGCCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACAACTGAGGTTC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GACAGGGAAGAGTA-1	B cells	Naive B cells	B cells
+GACAGGGAATGCCA-1	T cells	Intermediate monocytes	T cells
+GACAGTACGAGCTT-1	Dendritic cells	Non classical monocytes	Dendritic cells
+GACAGTACTTCGGA-1	Monocytes	Intermediate monocytes	Monocytes
+GACAGTTGAGTAGA-1	B cells	Myeloid dendritic cells	B cells
+GACATTCTCCACCT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GACCAAACGACTAC-1	Basophils	Intermediate monocytes	Basophils
+GACCAAACGTATCG-1	Monocytes	Classical monocytes	Monocytes
+GACCATGACTCTCG-1	B cells	Myeloid dendritic cells	B cells
+GACCCTACTAAAGG-1	T cells	Naive B cells	T cells
+GACCTAGACCTCAC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GACCTAGACGAGAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GACCTCACAAGGTA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACCTCACGTACGT-1	Monocytes	Classical monocytes	Monocytes
+GACCTCTGCATCAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACGAACTCCCACT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GACGATTGCCAATG-1	B cells	Classical monocytes	B cells
+GACGCCGACCTTCG-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+GACGCTCTCTCTCG-1	Dendritic cells	Progenitor cells	Dendritic cells
+GACGGCACACGGGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GACGGCACGAGATA-1	Dendritic cells	Classical monocytes	Dendritic cells
+GACGTAACCTATGG-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+GACGTAACCTGTGA-1	Progenitors	T regulatory cells	Progenitors
+GACGTAACTATGGC-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+GACGTATGTTGACG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACGTATGTTTGCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACGTCCTACGGAG-1	Dendritic cells	Switched memory B cells	Dendritic cells
+GACGTCCTCTCAAG-1	Monocytes	Classical monocytes	Monocytes
+GACGTCCTGATAAG-1	Dendritic cells	Th1/Th17 cells	Dendritic cells
+GACTACGATGGTCA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GACTCCTGCTCGCT-1	T cells	Naive CD8 T cells	T cells
+GACTCCTGGGTTAC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACTCCTGTTATCC-1	Dendritic cells	Plasmablasts	Dendritic cells
+GACTCCTGTTGGTG-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+GACTGAACAACCGT-1	B cells	Vd2 gd T cells	B cells
+GACTGAACCAATCG-1	Neutrophils	Classical monocytes	Neutrophils
+GACTGATGTGATGC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GACTTTACATGCCA-1	Progenitors	Naive B cells	Progenitors
+GACTTTACGACAGG-1	Monocytes	Terminal effector CD8 T cells	Monocytes
+GAGAAATGTTCTCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GAGATAGAAAAAGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAGATCACGACAAA-1	Monocytes	Intermediate monocytes	Monocytes
+GAGATGCTCTGGAT-1	NK cells	Th2 cells	NK cells
+GAGATGCTGAATGA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GAGCAGGATTCCCG-1	T cells	Terminal effector CD8 T cells	T cells
+GAGCATACTTTGCT-1	Monocytes	Intermediate monocytes	Monocytes
+GAGCGCACGCGTAT-1	Monocytes	Classical monocytes	Monocytes
+GAGCGCACGGTGAG-1	T cells	Terminal effector CD8 T cells	T cells
+GAGCGCTGAAGATG-1	T cells	Intermediate monocytes	T cells
+GAGCGCTGTCTTAC-1	Neutrophils	Myeloid dendritic cells	Neutrophils
+GAGCGGCTGGGAGT-1	Monocytes	Plasmablasts	NA
+GAGGACGACTCAGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAGGATCTGAAAGT-1	B cells	Plasmablasts	B cells
+GAGGCAGACTTGCC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GAGGGAACACCAGT-1	Monocytes	Th1 cells	Monocytes
+GAGGGAACGAGGGT-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+GAGGGATGGGAAAT-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+GAGGGCCTTCACCC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GAGGGTGAAGAGTA-1	Dendritic cells	T regulatory cells	Dendritic cells
+GAGGTACTACGGTT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAGGTACTACTCAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+GAGGTACTGACACT-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+GAGGTACTGGGAGT-1	Progenitors	T regulatory cells	Progenitors
+GAGGTACTTAGCGT-1	Neutrophils	Intermediate monocytes	Neutrophils
+GAGGTGGAGTACGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GAGGTGGATCCTCG-1	T cells	Vd2 gd T cells	T cells
+GAGGTTACTCGTTT-1	Monocytes	Intermediate monocytes	Monocytes
+GAGGTTTGTAAGCC-1	B cells	Myeloid dendritic cells	B cells
+GAGTCAACCATTCT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GAGTCAACGGGAGT-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+GAGTCTGATCGTGA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GAGTCTGATTTGGG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GAGTGACTCAGCTA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GAGTGACTCGGTAT-1	T cells	Non-Vd2 gd T cells	T cells
+GAGTGACTCTTGCC-1	B cells	Switched memory B cells	B cells
+GAGTGACTGACTAC-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+GAGTGACTGTCTAG-1	B cells	Naive CD8 T cells	B cells
+GAGTGGGAGTCTTT-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+GAGTGGGATGCCCT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GAGTGGGATGCTGA-1	Progenitors	Plasmablasts	Progenitors
+GAGTGTTGCTGTAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GAGTGTTGTGGTCA-1	T cells	Naive CD4 T cells	T cells
+GAGTTGTGCATGGT-1	Neutrophils	Intermediate monocytes	Neutrophils
+GAGTTGTGCTGAGT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+GAGTTGTGGCGAGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GAGTTGTGGTAGCT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GAGTTGTGTATGCG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GATAAGGAGAAACA-1	Neutrophils	Classical monocytes	Neutrophils
+GATAAGGATTCACT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GATACTCTATCGGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GATACTCTTACTTC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GATACTCTTGACTG-1	Dendritic cells	Classical monocytes	Dendritic cells
+GATAGAGAAGGGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GATAGAGACTGTGA-1	Dendritic cells	Th17 cells	Dendritic cells
+GATAGAGATCACGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+GATAGCACCCATAG-1	T cells	Follicular helper T cells	T cells
+GATAGCACGAAGGC-1	Monocytes	Intermediate monocytes	Monocytes
+GATAGCACTTGTCT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GATATAACAAGGTA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GATATAACACGCAT-1	T cells	Follicular helper T cells	T cells
+GATATATGCTGGAT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GATATATGTCCGTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GATATATGTGGAGG-1	Dendritic cells	Classical monocytes	Dendritic cells
+GATATCCTAGAAGT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GATATCCTCCCGTT-1	Monocytes	Classical monocytes	Monocytes
+GATATTGACAGGAG-1	CD4+ T cells	Th1 cells	CD4+ T cells
+GATATTGACGAGTT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GATATTGAGCCAAT-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+GATCCCTGACCTTT-1	NK cells	Natural killer cells	NK cells
+GATCCCTGTGTAGC-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+GATCCGCTGGTCAT-1	Monocytes	Classical monocytes	Monocytes
+GATCGAACCGAGAG-1	T cells	Th17 cells	T cells
+GATCGATGACTAGC-1	Monocytes	Exhausted B cells	Monocytes
+GATCGATGGTAAAG-1	CD8+ T cells	Naive B cells	CD8+ T cells
+GATCGATGTAAGGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GATCGTGACACTAG-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GATCGTGATTCACT-1	B cells	Follicular helper T cells	B cells
+GATCTACTGGTGAG-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GATCTACTTTGCAG-1	B cells	Naive B cells	B cells
+GATCTTACACCCAA-1	Dendritic cells	Non classical monocytes	Dendritic cells
+GATCTTACCCTACC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GATCTTACGAATAG-1	Monocytes	Intermediate monocytes	Monocytes
+GATCTTACGAGATA-1	Monocytes	Classical monocytes	Monocytes
+GATGCAACTCCAGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GATGCCCTACGTAC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GATGCCCTCTCATT-1	Dendritic cells	Th2 cells	Dendritic cells
+GATGCCCTGGCAAG-1	Dendritic cells	Low-density neutrophils	Dendritic cells
+GATGCCCTTTTGCT-1	T cells	Naive CD4 T cells	T cells
+GATTACCTTGTTCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GATTCGGAACGACT-1	B cells	Follicular helper T cells	B cells
+GATTCGGACAGGAG-1	Monocytes	Intermediate monocytes	Monocytes
+GATTCGGAGAAGGC-1	Dendritic cells	Non classical monocytes	Dendritic cells
+GATTCTTGATTCGG-1	Monocytes	Intermediate monocytes	Monocytes
+GATTCTTGCCGATA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+GATTCTTGCGAGTT-1	Progenitors	Exhausted B cells	Progenitors
+GATTGGACCCGTTC-1	B cells	Exhausted B cells	B cells
+GATTGGACGGTGTT-1	B cells	Intermediate monocytes	B cells
+GATTGGACTTTCGT-1	B cells	Naive B cells	B cells
+GATTGGTGTGTCAG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GATTTAGACACTCC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GATTTAGACTAAGC-1	Monocytes	Classical monocytes	Monocytes
+GATTTAGATTCGTT-1	B cells	Plasmablasts	B cells
+GATTTGCTAACGAA-1	B cells	Naive CD4 T cells	B cells
+GATTTGCTAACGGG-1	Monocytes	Classical monocytes	Monocytes
+GCAACCCTCCTCGT-1	Neutrophils	Intermediate monocytes	Neutrophils
+GCAACTGATTGCGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCAAGACTACTGGT-1	CD4+ T cells	MAIT cells	CD4+ T cells
+GCAAGACTAGGTCT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GCAAGACTCCCTTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GCAATCGACTGCAA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GCAATCGAGACGTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GCAATCGATCCTTA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GCAATTCTCGTGTA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GCAATTCTTCTCCG-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+GCACAAACAATGCC-1	T cells	Vd2 gd T cells	T cells
+GCACAAACGGTACT-1	Dendritic cells	Th1/Th17 cells	Dendritic cells
+GCACAATGGTGCAT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GCACACCTGTGCTA-1	CD8+ T cells	Myeloid dendritic cells	CD8+ T cells
+GCACCACTCATGAC-1	Dendritic cells	Naive B cells	Dendritic cells
+GCACCACTGTTTGG-1	Neutrophils	Classical monocytes	Neutrophils
+GCACCACTTCCTTA-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GCACCACTTTCGGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+GCACCTACGCGATT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GCACCTTGGCTGTA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GCACCTTGGGGAGT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GCACGGACCAGCTA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+GCACGGTGACCTCC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCACGGTGCTATGG-1	Monocytes	Classical monocytes	Monocytes
+GCACTAGAACGGGA-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+GCACTAGAAGATGA-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+GCACTAGACCTTTA-1	Dendritic cells	Non classical monocytes	Dendritic cells
+GCACTAGACGTAAC-1	T cells	Plasmablasts	T cells
+GCACTAGAGTCGTA-1	Progenitors	Naive B cells	Progenitors
+GCACTAGATGCAAC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCACTGCTGAGGCA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GCAGATACAGCGTT-1	T cells	Terminal effector CD8 T cells	T cells
+GCAGATACGACGGA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+GCAGATACGCAGAG-1	Monocytes	Exhausted B cells	Monocytes
+GCAGCCGACAGTCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GCAGCGTGCACTCC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+GCAGCTCTCAATCG-1	CD8+ T cells	Th1 cells	CD8+ T cells
+GCAGCTCTGTTTCT-1	Basophils	Th2 cells	Basophils
+GCAGGGCTAAGAAC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCAGGGCTAAGGGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GCAGGGCTATCGAC-1	T cells	Vd2 gd T cells	T cells
+GCAGGGCTTGGGAG-1	T cells	Progenitor cells	T cells
+GCAGTCCTAACTGC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GCAGTCCTCTCTTA-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+GCATCAGATGCGTA-1	CD4+ T cells	MAIT cells	CD4+ T cells
+GCATGTGACAAGCT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GCATTGGAGAAGGC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GCCAAAACGAGGCA-1	T cells	Effector memory CD8 T cells	T cells
+GCCAAATGATCGAC-1	T cells	MAIT cells	T cells
+GCCAACCTACGGTT-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+GCCAACCTCGCCTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GCCACGGAGGCGAA-1	B cells	Myeloid dendritic cells	B cells
+GCCACGGATACTGG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GCCACTACCTACTT-1	B cells	Plasmablasts	B cells
+GCCACTACGTCTTT-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GCCCAACTACCGAT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCCCAACTATGGTC-1	Monocytes	Intermediate monocytes	Monocytes
+GCCCATACAGCGTT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GCCGACGAACTCTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GCCGAGTGCGTTGA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+GCCGGAACGAACTC-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GCCGGAACGTTCTT-1	T cells	Terminal effector CD8 T cells	T cells
+GCCGGAACTGCACA-1	T cells	Vd2 gd T cells	T cells
+GCCGGAACTTACTC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCCGTACTACCTGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCCGTACTGGCAAG-1	Monocytes	Low-density neutrophils	Monocytes
+GCCTACACAGTTCG-1	T cells	Natural killer cells	T cells
+GCCTACACCACTGA-1	Dendritic cells	Non classical monocytes	Dendritic cells
+GCCTACACCTTGAG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GCCTAGCTACGGAG-1	B cells	T regulatory cells	B cells
+GCCTAGCTCTATTC-1	Monocytes	Follicular helper T cells	Monocytes
+GCCTAGCTTCTCAT-1	Progenitors	Plasmablasts	Progenitors
+GCCTAGCTTCTCTA-1	Monocytes	Intermediate monocytes	Monocytes
+GCCTCAACCATGGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCCTCAACTCTTTG-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+GCCTCATGTCTTAC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GCCTGACTCTCAAG-1	Monocytes	Classical monocytes	Monocytes
+GCGAAGGAACTCTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GCGAAGGAGAGCTT-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+GCGAAGGATGCCAA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GCGAGAGAGGGACA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GCGAGCACTGTCGA-1	B cells	Naive CD4 T cells	B cells
+GCGAGCACTTGACG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCGAGCACTTGCTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GCGATATGGTACGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GCGATATGGTGTTG-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+GCGCACGAAGTCGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCGCACGACTTTAC-1	Monocytes	Classical monocytes	Monocytes
+GCGCATCTAGGTCT-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+GCGCATCTGGTTAC-1	Progenitors	Naive CD4 T cells	Progenitors
+GCGCATCTTCGATG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GCGCATCTTGCTCC-1	B cells	Vd2 gd T cells	B cells
+GCGCATCTTTCTAC-1	T cells	Th2 cells	T cells
+GCGCGAACGTTCTT-1	T cells	Naive CD4 T cells	T cells
+GCGCGATGAACGGG-1	Monocytes	T regulatory cells	NA
+GCGCGATGGTGCAT-1	T cells	Natural killer cells	T cells
+GCGGAGCTCCTGAA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GCGGCAACCCGATA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCGGCAACGGAGGT-1	B cells	Switched memory B cells	B cells
+GCGGCAACTGTCGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GCGTAAACACGGTT-1	Monocytes	Intermediate monocytes	Monocytes
+GCGTAATGCACCAA-1	Monocytes	Intermediate monocytes	Monocytes
+GCGTATGAACACCA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCGTATGATGAGAA-1	B cells	Myeloid dendritic cells	B cells
+GCTACAGAAAGGTA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GCTACAGAATCTTC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GCTACAGATCTTAC-1	T cells	Vd2 gd T cells	T cells
+GCTACCTGAGAAGT-1	Monocytes	Classical monocytes	Monocytes
+GCTACCTGATCACG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GCTACGCTAGAATG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCTACGCTAGCTAC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GCTACGCTCCCTAC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GCTAGAACAGAGGC-1	B cells	Exhausted B cells	B cells
+GCTAGAACGGATCT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GCTAGAACTCCCGT-1	CD4+ T cells	Non-switched memory B cells	CD4+ T cells
+GCTAGATGAGCTCA-1	Monocytes	Classical monocytes	Monocytes
+GCTAGATGGCGATT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GCTATACTAAGGCG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GCTATACTAGCGTT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GCTATACTCTCTTA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GCTATACTGGACGA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GCTCAAGAACCATG-1	Monocytes	Intermediate monocytes	Monocytes
+GCTCAAGAAGTCAC-1	Monocytes	Intermediate monocytes	Monocytes
+GCTCAGCTGTCTAG-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+GCTCCATGAGAAGT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GCTCCATGCCGAAT-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+GCTCGACTCTAGTG-1	Monocytes	Exhausted B cells	Monocytes
+GCTGATGAGGTATC-1	Monocytes	Myeloid dendritic cells	Monocytes
+GCTTAACTACAGTC-1	Monocytes	Myeloid dendritic cells	Monocytes
+GCTTAACTACTGGT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GCTTAACTGCTGAT-1	CD4+ T cells	Non-switched memory B cells	CD4+ T cells
+GCTTAACTTAGACC-1	B cells	Myeloid dendritic cells	B cells
+GCTTAACTTCAGTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GGAACACTCACTTT-1	Neutrophils	Low-density basophils	Neutrophils
+GGAACACTTCAGAC-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+GGAACTACTACTTC-1	B cells	T regulatory cells	B cells
+GGAACTTGAAGGTA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GGAACTTGAGAATG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GGAACTTGCTCCAC-1	Monocytes	Intermediate monocytes	Monocytes
+GGAACTTGGGTAGG-1	Dendritic cells	Naive B cells	Dendritic cells
+GGAAGGACATCGGT-1	Progenitors	Intermediate monocytes	Progenitors
+GGAAGGACCACTAG-1	B cells	Vd2 gd T cells	B cells
+GGAAGGACGAGGGT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GGAAGGACGCGAAG-1	T cells	Naive CD8 T cells	T cells
+GGAAGGTGGCGAGA-1	Monocytes	Intermediate monocytes	Monocytes
+GGAATCTGAAGGGC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GGAATCTGAGGAGC-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+GGAATCTGCTTAGG-1	B cells	Non-switched memory B cells	B cells
+GGAATCTGCTTGTT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGAATCTGGGAGGT-1	T cells	Th1/Th17 cells	T cells
+GGAATGCTTTCTAC-1	Dendritic cells	Th2 cells	Dendritic cells
+GGACAGGAAAGGGC-1	CD4+ T cells	Non-Vd2 gd T cells	CD4+ T cells
+GGACAGGAGTGCTA-1	B cells	Progenitor cells	B cells
+GGACAGGATCTCGC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GGACCCGAAGCTAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGACCGTGCTTACT-1	Basophils	Myeloid dendritic cells	Basophils
+GGACCGTGGGAACG-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGACCGTGTAACGC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GGACCTCTGTAAGA-1	Neutrophils	Classical monocytes	Neutrophils
+GGACCTCTTTTCTG-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+GGACGAGAGTGTCA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GGACGCTGACGCAT-1	T cells	Th1/Th17 cells	T cells
+GGACGCTGCTAGCA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GGACGCTGTCCTCG-1	T cells	Vd2 gd T cells	T cells
+GGAGAGACGTGAGG-1	Monocytes	Naive CD4 T cells	Monocytes
+GGAGCAGATTCAGG-1	B cells	Exhausted B cells	B cells
+GGAGCCACCTTCTA-1	B cells	Myeloid dendritic cells	B cells
+GGAGCGCTACGCAT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGAGCGCTCCGAAT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GGAGGATGCCACCT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GGAGGATGGTTGAC-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GGAGGATGTCAGTG-1	Monocytes	Intermediate monocytes	Monocytes
+GGAGGCCTCGTTGA-1	T cells	Vd2 gd T cells	T cells
+GGAGGCCTTTCTTG-1	CD4+ T cells	Intermediate monocytes	CD4+ T cells
+GGAGGTGATACGCA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GGAGGTGATCGCTC-1	Dendritic cells	Th1/Th17 cells	Dendritic cells
+GGATACTGCAGCTA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GGATACTGTCTAGG-1	Progenitors	Progenitor cells	Progenitors
+GGATAGCTCGTCTC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GGATAGCTCTGAAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGATGTACCAAAGA-1	B cells	Naive B cells	B cells
+GGATGTACGCGAAG-1	CD8+ T cells	Th17 cells	CD8+ T cells
+GGATGTACGTCTTT-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+GGATGTACGTGTCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGATTTCTAGGTTC-1	Basophils	Follicular helper T cells	Basophils
+GGATTTCTTTGTCT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGCAAGGAAAAAGC-1	T cells	Intermediate monocytes	T cells
+GGCAAGGAAGAAGT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+GGCAAGGACTTGGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GGCAAGGAGGACTT-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+GGCAATACGCTAAC-1	Progenitors	Naive CD4 T cells	Progenitors
+GGCAATACGGCATT-1	CD8+ T cells	MAIT cells	CD8+ T cells
+GGCAATACGTTTCT-1	B cells	Intermediate monocytes	B cells
+GGCACGTGGCTTAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GGCACGTGTGAGAA-1	Dendritic cells	Plasmablasts	Dendritic cells
+GGCACTCTTTTGTC-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GGCATATGCTTATC-1	T cells	Non-Vd2 gd T cells	T cells
+GGCATATGGGGAGT-1	Basophils	Plasmacytoid dendritic cells	Basophils
+GGCATATGTGTGAC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GGCCACGACAGAGG-1	CD4+ T cells	Th1 cells	CD4+ T cells
+GGCCAGACTGGTTG-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+GGCCCAGAAAGTAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGCCGAACAACGAA-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+GGCCGAACGCAGAG-1	T cells	Natural killer cells	T cells
+GGCCGAACGTAGGG-1	T cells	Naive CD4 T cells	T cells
+GGCCGAACTCTAGG-1	Progenitors	T regulatory cells	Progenitors
+GGCCGATGCAGGAG-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+GGCCGATGCCGAAT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+GGCCGATGTACTCT-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+GGCGACACTGCCCT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+GGCGACTGCGTAAC-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+GGCGCATGCCTAAG-1	Neutrophils	Intermediate monocytes	Neutrophils
+GGCGCATGCTCCAC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GGCGCATGTGGAAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GGCGGACTAGAGGC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GGCGGACTAGGAGC-1	T cells	MAIT cells	T cells
+GGCGGACTCTGACA-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+GGCGGACTCTTGGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGCGGACTTACTGG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGCGGACTTGAACC-1	Progenitors	Naive CD4 T cells	Progenitors
+GGCTAAACACCTGA-1	NK cells	Natural killer cells	NK cells
+GGCTAAACTCTTAC-1	CD8+ T cells	Plasmablasts	CD8+ T cells
+GGCTAATGAGCACT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGCTAATGGTCTAG-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GGCTCACTACTCAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GGGAACGAAGCTCA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GGGAACGACACAAC-1	Progenitors	Naive B cells	Progenitors
+GGGAACGAGTGTCA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GGGAAGTGTTGAGC-1	Monocytes	Intermediate monocytes	Monocytes
+GGGACCACACGTTG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGGACCACAGAACA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GGGACCACGAATAG-1	CD4+ T cells	Intermediate monocytes	CD4+ T cells
+GGGACCACGTCATG-1	CD8+ T cells	MAIT cells	CD8+ T cells
+GGGACCACTCAAGC-1	T cells	Naive CD4 T cells	T cells
+GGGACCACTCGTGA-1	B cells	T regulatory cells	B cells
+GGGACCACTGCATG-1	B cells	T regulatory cells	B cells
+GGGACCTGACCCTC-1	Monocytes	Myeloid dendritic cells	Monocytes
+GGGACCTGCTTGCC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GGGACCTGTGGAGG-1	B cells	Non-switched memory B cells	B cells
+GGGATGGACGACAT-1	Dendritic cells	Classical monocytes	Dendritic cells
+GGGATGGATACTTC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GGGATGGATGGTTG-1	Dendritic cells	Progenitor cells	Dendritic cells
+GGGATTACGTCTAG-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GGGCAAGATGCATG-1	Dendritic cells	Low-density neutrophils	Dendritic cells
+GGGCACACGGTGAG-1	B cells	Intermediate monocytes	B cells
+GGGCACACGTTGCA-1	B cells	Naive CD8 T cells	B cells
+GGGCAGCTTGGGAG-1	T cells	Vd2 gd T cells	T cells
+GGGCAGCTTTTCTG-1	CD4+ T cells	Th1 cells	CD4+ T cells
+GGGCCAACCTTGGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GGGCCAACGCGTTA-1	Monocytes	Non classical monocytes	Monocytes
+GGGCCAACTACGCA-1	Monocytes	Intermediate monocytes	Monocytes
+GGGCCAACTCCAAG-1	Dendritic cells	Progenitor cells	Dendritic cells
+GGGCCATGATGGTC-1	T cells	Vd2 gd T cells	T cells
+GGGCCATGTTGACG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GGGTAACTCAGCTA-1	T cells	Naive CD4 T cells	T cells
+GGGTAACTCTAGTG-1	B cells	Naive B cells	B cells
+GGGTAACTCTGGAT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+GGGTTAACGTGCAT-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+GGTAAAGAGCTAAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGTACAACTGCAAC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GGTACATGAAAGCA-1	B cells	Myeloid dendritic cells	B cells
+GGTACATGAGCTCA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GGTACATGCGGTAT-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+GGTACATGGTTACG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GGTACATGTGGGAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GGTACTGAACTCTT-1	Monocytes	Classical monocytes	Monocytes
+GGTAGTACACCACA-1	T cells	MAIT cells	T cells
+GGTAGTACACTAGC-1	Monocytes	Intermediate monocytes	Monocytes
+GGTAGTACCCTGTC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+GGTAGTACGCCATA-1	Dendritic cells	Classical monocytes	Dendritic cells
+GGTAGTACTGTCTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GGTATCGAGACAAA-1	Neutrophils	Low-density neutrophils	Neutrophils
+GGTATCGATGAACC-1	B cells	Follicular helper T cells	B cells
+GGTCAAACCAAAGA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GGTCTAGAGAAACA-1	Monocytes	Classical monocytes	Monocytes
+GGTCTAGATAGCGT-1	B cells	Switched memory B cells	B cells
+GGTGATACCGACTA-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GGTGATACGACTAC-1	Monocytes	Classical monocytes	Monocytes
+GGTGATACTGTTTC-1	B cells	Th1 cells	B cells
+GGTGGAGAAACGGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GGTGGAGAAGTAGA-1	CD4+ T cells	Th1 cells	CD4+ T cells
+GGTGGAGACAGATC-1	T cells	T regulatory cells	T cells
+GGTGGAGATCGATG-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+GGTGGAGATCTCTA-1	Monocytes	Classical monocytes	Monocytes
+GGTGGAGATTACTC-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+GGTTTACTACGCAT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTAACGTGACCTCC-1	Dendritic cells	Low-density neutrophils	Dendritic cells
+GTAACGTGATCGGT-1	B cells	Switched memory B cells	B cells
+GTAACGTGCAGCTA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTAACGTGGTTGAC-1	B cells	Non classical monocytes	B cells
+GTAAGCACAACGGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GTAAGCACTCATTC-1	Dendritic cells	Switched memory B cells	Dendritic cells
+GTAAGCTGGTACCA-1	Dendritic cells	Classical monocytes	Dendritic cells
+GTAATAACCTTCTA-1	Monocytes	Intermediate monocytes	Monocytes
+GTAATAACGTTGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTACCCTGACAGTC-1	Monocytes	Intermediate monocytes	Monocytes
+GTACCCTGGAGCTT-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+GTACCCTGTCCTTA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTACCCTGTGAACC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+GTACGTGAACGTTG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTACTTTGTCGACA-1	T cells	T regulatory cells	T cells
+GTAGACTGAGATGA-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GTAGACTGTATTCC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GTAGCAACAGTCGT-1	Monocytes	Intermediate monocytes	Monocytes
+GTAGCAACCATTTC-1	B cells	Progenitor cells	B cells
+GTAGCAACGGTAGG-1	Neutrophils	Classical monocytes	Neutrophils
+GTAGCATGCACTCC-1	Monocytes	Switched memory B cells	Monocytes
+GTAGCATGTAAGCC-1	Neutrophils	Naive B cells	Neutrophils
+GTAGCCCTGACGTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTAGCTGAAGCTAC-1	Monocytes	Classical monocytes	Monocytes
+GTAGCTGAATTCGG-1	Dendritic cells	Non-switched memory B cells	Dendritic cells
+GTAGGTACACGGGA-1	Neutrophils	Classical monocytes	Neutrophils
+GTAGTGACCTCATT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTAGTGTGAGCGGA-1	T cells	Plasmacytoid dendritic cells	T cells
+GTAGTGTGAGGCGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GTAGTGTGTGGTTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTATCACTGGTAGG-1	Monocytes	Myeloid dendritic cells	Monocytes
+GTATCTACAGAAGT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTATCTACGACGAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTATCTACGTTACG-1	T cells	Plasmablasts	T cells
+GTATTAGAAACAGA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GTATTAGAGGTCTA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GTATTCACACAGCT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GTATTCACGGGTGA-1	T cells	Effector memory CD8 T cells	T cells
+GTCAACGACACTGA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GTCAACGAGTGTAC-1	Neutrophils	Myeloid dendritic cells	Neutrophils
+GTCAACGATCAGGT-1	T cells	Natural killer cells	T cells
+GTCAATCTACACCA-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+GTCAATCTGTAGCT-1	T cells	Non-Vd2 gd T cells	T cells
+GTCAATCTTGTGGT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTCACCTGCCTCCA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTCACCTGTCCCGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTCATACTAATCGC-1	CD8+ T cells	Plasmablasts	CD8+ T cells
+GTCATACTGCGATT-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+GTCATACTTCGCCT-1	T cells	Intermediate monocytes	T cells
+GTCATACTTTACCT-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+GTCATACTTTGACG-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+GTCCAAGAAAAACG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTCCACTGACCTCC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+GTCCACTGGGTACT-1	Monocytes	Intermediate monocytes	Monocytes
+GTCCAGCTACGGGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTCCCATGTGGTGT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GTCGAATGAAGGCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GTCGACCTGAATGA-1	NK cells	Vd2 gd T cells	NK cells
+GTCGACCTGTTCAG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+GTCGCACTTGAGAA-1	B cells	Switched memory B cells	B cells
+GTCTAACTGGTCTA-1	Monocytes	Intermediate monocytes	Monocytes
+GTCTAGGAGCTTCC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GTGAACACACTCTT-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+GTGAACACAGATCC-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+GTGAACACTCAGGT-1	CD4+ T cells	MAIT cells	CD4+ T cells
+GTGACCCTTAAGCC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTGATGACAAGTGA-1	CD4+ T cells	Central memory CD8 T cells	CD4+ T cells
+GTGATGACCTGAGT-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+GTGATGACGGTTTG-1	T cells	Naive CD8 T cells	T cells
+GTGATTCTCATTTC-1	B cells	Th17 cells	B cells
+GTGATTCTCTCTCG-1	Dendritic cells	Classical monocytes	Dendritic cells
+GTGATTCTGGTTCA-1	T cells	Vd2 gd T cells	T cells
+GTGATTCTGTCGAT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTGATTCTTAGCGT-1	Progenitors	Non-switched memory B cells	Progenitors
+GTGCCACTCAGGAG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+GTGGATTGCACTAG-1	Monocytes	Intermediate monocytes	Monocytes
+GTGGATTGCGGAGA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+GTGGATTGTAACGC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTGTACGATCAGTG-1	Progenitors	Naive CD4 T cells	Progenitors
+GTGTAGTGGGTACT-1	Progenitors	Th2 cells	Progenitors
+GTGTATCTAGCCTA-1	CD4+ T cells	Naive B cells	CD4+ T cells
+GTGTATCTAGTAGA-1	T cells	Vd2 gd T cells	T cells
+GTGTATCTGTTACG-1	B cells	Exhausted B cells	B cells
+GTGTCAGAAGCGTT-1	CD8+ T cells	Th1 cells	CD8+ T cells
+GTGTCAGAATGCTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTTAAAACCGAGAG-1	NK cells	Natural killer cells	NK cells
+GTTAAAACTTCGCC-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+GTTAAATGCTCGAA-1	T cells	Vd2 gd T cells	T cells
+GTTAAATGTCGACA-1	B cells	Naive B cells	B cells
+GTTAACCTAGCTAC-1	T cells	Th1/Th17 cells	T cells
+GTTAACCTTGCTTT-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GTTAGGTGCACTCC-1	CD4+ T cells	Central memory CD8 T cells	CD4+ T cells
+GTTAGGTGCCAGTA-1	Monocytes	Myeloid dendritic cells	Monocytes
+GTTAGGTGCCCAAA-1	Monocytes	Intermediate monocytes	Monocytes
+GTTAGGTGGAACTC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+GTTAGTCTAAGAAC-1	T cells	Non-Vd2 gd T cells	T cells
+GTTATAGAGGACAG-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+GTTATGCTTTCATC-1	T cells	Naive CD4 T cells	T cells
+GTTCAACTGGGACA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+GTTCAACTTATGCG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+GTTGACGAGCCCTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTTGACGATATCGG-1	Progenitors	Vd2 gd T cells	Progenitors
+GTTGAGTGGTCTTT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+GTTGAGTGTGCTTT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+GTTGATCTGGGACA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+GTTGATCTTTTCAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTTGGATGTTTACC-1	Monocytes	Intermediate monocytes	Monocytes
+GTTGTACTATTCCT-1	Monocytes	Myeloid dendritic cells	Monocytes
+GTTGTACTTTTGGG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+GTTTAAGACCATGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+GTTTAAGACTGTCC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TAAACAACCAACCA-1	CD4+ T cells	Non-Vd2 gd T cells	CD4+ T cells
+TAAACAACGAATCC-1	B cells	Th1 cells	B cells
+TAAAGACTCAGGAG-1	Monocytes	Central memory CD8 T cells	Monocytes
+TAAATCGATGAGGG-1	T cells	Th1/Th17 cells	T cells
+TAACAATGTGCCCT-1	B cells	Plasmablasts	B cells
+TAACACCTTCGCTC-1	Monocytes	Intermediate monocytes	Monocytes
+TAACACCTTCGTAG-1	Monocytes	Classical monocytes	Monocytes
+TAACACCTTGTTTC-1	B cells	Plasmablasts	B cells
+TAACATGACACTAG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TAACCGGACTTACT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TAACGTCTCAACCA-1	Neutrophils	Low-density neutrophils	Neutrophils
+TAACGTCTCATTGG-1	CD4+ T cells	Non-switched memory B cells	CD4+ T cells
+TAACTAGAATTTCC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TAACTAGACTTAGG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TAACTAGATCTGGA-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+TAACTCACGAGGAC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TAACTCACGTACAC-1	B cells	Switched memory B cells	B cells
+TAACTCACGTATCG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAACTCACTCTACT-1	Progenitors	Myeloid dendritic cells	Progenitors
+TAAGAACTGTGTCA-1	Monocytes	Classical monocytes	Monocytes
+TAAGAGGACTAAGC-1	B cells	Intermediate monocytes	B cells
+TAAGAGGACTTGTT-1	T cells	Vd2 gd T cells	T cells
+TAAGATACCCACAA-1	CD8+ T cells	Th1 cells	CD8+ T cells
+TAAGATACGGTTCA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAAGATTGCGTAGT-1	CD4+ T cells	Th1 cells	CD4+ T cells
+TAAGATTGTTGCTT-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+TAAGCGTGAGGTTC-1	Monocytes	Myeloid dendritic cells	Monocytes
+TAAGCGTGGACAAA-1	Monocytes	Non classical monocytes	Monocytes
+TAAGCGTGGGAAAT-1	Monocytes	Naive CD4 T cells	Monocytes
+TAAGCGTGTGCTCC-1	Monocytes	Intermediate monocytes	Monocytes
+TAAGGCTGCCATGA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TAAGGCTGCTGCTC-1	Monocytes	T regulatory cells	Monocytes
+TAAGGCTGTCTCGC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TAAGGGCTGCTGTA-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+TAAGGGCTTTACTC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+TAAGTAACCGAGAG-1	B cells	Myeloid dendritic cells	B cells
+TAAGTAACCTCCAC-1	B cells	Naive CD4 T cells	B cells
+TAAGTAACCTGTAG-1	Progenitors	Follicular helper T cells	Progenitors
+TAAGTAACTTGTCT-1	CD8+ T cells	Intermediate monocytes	CD8+ T cells
+TAATGATGAGCGGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TAATGCCTCATGAC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TAATGCCTCGTCTC-1	T cells	Natural killer cells	T cells
+TAATGTGAAGATGA-1	Dendritic cells	Terminal effector CD8 T cells	Dendritic cells
+TAATGTGACTGCAA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAATGTGATTACTC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+TACAAATGGGTACT-1	Monocytes	Follicular helper T cells	Monocytes
+TACAATGAAAACAG-1	Monocytes	Classical monocytes	Monocytes
+TACAATGACTTAGG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TACAATGATGCTAG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TACACACTCACACA-1	T cells	Naive B cells	T cells
+TACACACTCTTACT-1	B cells	Exhausted B cells	B cells
+TACATAGAACGCAT-1	T cells	Vd2 gd T cells	T cells
+TACATCACACGGGA-1	Dendritic cells	Th2 cells	Dendritic cells
+TACATCACCTGTTT-1	B cells	Intermediate monocytes	B cells
+TACATCACGCTAAC-1	B cells	Naive CD4 T cells	B cells
+TACATCACTGAACC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TACCATTGAGGTTC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+TACCATTGCGGGAA-1	Monocytes	Intermediate monocytes	Monocytes
+TACCATTGGGGATG-1	B cells	Intermediate monocytes	B cells
+TACCATTGTGAGGG-1	Monocytes	Th17 cells	Monocytes
+TACCGGCTGTTGGT-1	CD8+ T cells	Th2 cells	CD8+ T cells
+TACGAGTGATCTCT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TACGAGTGATGCTG-1	Monocytes	Classical monocytes	Monocytes
+TACGAGTGCGGAGA-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+TACGAGTGGTTGGT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TACGATCTAGTGTC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TACGATCTCACTGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TACGATCTTACGAC-1	T cells	Vd2 gd T cells	T cells
+TACGCAGACGTCTC-1	B cells	Plasmacytoid dendritic cells	B cells
+TACGCAGAGAATCC-1	T cells	Myeloid dendritic cells	T cells
+TACGCCACATTCCT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TACGCCACTCCCAC-1	Monocytes	Intermediate monocytes	Monocytes
+TACGCCACTCCGAA-1	B cells	Plasmablasts	B cells
+TACGCGCTCTTCTA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TACGGAACGCGTTA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TACGGCCTGGGACA-1	NK cells	Natural killer cells	NK cells
+TACGGCCTGTCCTC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TACGTACTACGGAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TACGTACTCAGTTG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TACGTACTCCCGTT-1	B cells	Follicular helper T cells	B cells
+TACGTTACAGAAGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TACGTTACCAAGCT-1	Monocytes	Classical monocytes	Monocytes
+TACTAAGAAAGGTA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TACTAAGAATCACG-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+TACTAAGATGATGC-1	Monocytes	Intermediate monocytes	Monocytes
+TACTAAGATTGCGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TACTACACGAGAGC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TACTACACTTACCT-1	Progenitors	Progenitor cells	Progenitors
+TACTACTGAACCTG-1	Monocytes	Myeloid dendritic cells	Monocytes
+TACTACTGATGTCG-1	CD8+ T cells	Non-Vd2 gd T cells	CD8+ T cells
+TACTACTGATTCTC-1	CD4+ T cells	Terminal effector CD4 T cells	CD4+ T cells
+TACTACTGTATGGC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TACTCAACGGTCTA-1	Monocytes	Classical monocytes	Monocytes
+TACTCAACTGCTAG-1	B cells	Naive B cells	B cells
+TACTCCCTCAGTTG-1	Progenitors	Th2 cells	Progenitors
+TACTCTGAATCGAC-1	T cells	Natural killer cells	T cells
+TACTCTGACGAGTT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TACTCTGATTGACG-1	B cells	Naive CD4 T cells	B cells
+TACTGGGATCGATG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TACTGTTGAAAGCA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TACTGTTGAGGCGA-1	NK cells	T regulatory cells	NK cells
+TACTGTTGCTGAAC-1	Dendritic cells	Plasmablasts	Dendritic cells
+TACTTGACTCCTCG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TACTTGACTGGTGT-1	Dendritic cells	Progenitor cells	Dendritic cells
+TACTTTCTTTTGGG-1	T cells	Vd2 gd T cells	T cells
+TAGAAACTAATCGC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TAGAAACTGCTTCC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAGAAACTGGGATG-1	T cells	Terminal effector CD8 T cells	T cells
+TAGAATTGCGACAT-1	Monocytes	Vd2 gd T cells	Monocytes
+TAGAATTGTATCGG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TAGACGTGCTTGAG-1	Progenitors	Th17 cells	Progenitors
+TAGACGTGTCGCTC-1	Monocytes	Naive CD4 T cells	Monocytes
+TAGAGCACCTTACT-1	Progenitors	Naive B cells	Progenitors
+TAGATTGACTTGTT-1	Progenitors	Naive CD8 T cells	Progenitors
+TAGATTGAGGCATT-1	B cells	Th17 cells	B cells
+TAGCATCTCAGCTA-1	T cells	Natural killer cells	T cells
+TAGCATCTCCCTCA-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TAGCATCTGCTGTA-1	Monocytes	Non classical monocytes	Monocytes
+TAGCATCTGGGACA-1	Progenitors	Th2 cells	Progenitors
+TAGCATCTTGTCGA-1	B cells	Th1/Th17 cells	B cells
+TAGCCCACAAAAGC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TAGCCCACAGCCAT-1	T cells	Th2 cells	T cells
+TAGCCCACAGCTAC-1	B cells	Intermediate monocytes	B cells
+TAGCCCACCCACAA-1	T cells	Exhausted B cells	T cells
+TAGCCCTGCGGAGA-1	CD8+ T cells	MAIT cells	CD8+ T cells
+TAGCCGCTTACGAC-1	Progenitors	Central memory CD8 T cells	Progenitors
+TAGCCGCTTACTTC-1	T cells	Exhausted B cells	T cells
+TAGCCGCTTTCCAT-1	Monocytes	Intermediate monocytes	Monocytes
+TAGCTACTGAATAG-1	B cells	Naive B cells	B cells
+TAGCTACTGTAGCT-1	Monocytes	Switched memory B cells	Monocytes
+TAGCTACTTTTGCT-1	CD4+ T cells	MAIT cells	CD4+ T cells
+TAGGACTGTGCTGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TAGGAGCTAAGGCG-1	Progenitors	Naive CD4 T cells	Progenitors
+TAGGAGCTGAGGGT-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+TAGGAGCTTGCATG-1	B cells	Naive B cells	B cells
+TAGGCAACCGTCTC-1	B cells	Exhausted B cells	B cells
+TAGGCATGCTCTCG-1	Dendritic cells	Plasmablasts	Dendritic cells
+TAGGCATGGCGAGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TAGGCTGATGCCTC-1	Neutrophils	Classical monocytes	Neutrophils
+TAGGGACTGAACTC-1	T cells	Natural killer cells	T cells
+TAGGTCGACACTGA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+TAGGTCGAGGATCT-1	Monocytes	Follicular helper T cells	Monocytes
+TAGGTGACACACTG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TAGGTGACACGTTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAGGTGTGTTCTGT-1	B cells	Follicular helper T cells	B cells
+TAGGTTCTGAAGGC-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+TAGGTTCTTCTTAC-1	Monocytes	Intermediate monocytes	Monocytes
+TAGGTTCTTGCTGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAGTAAACCTCGCT-1	Progenitors	Naive CD4 T cells	Progenitors
+TAGTAAACGTCACA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TAGTAATGAGATCC-1	T cells	Naive CD4 T cells	T cells
+TAGTACCTAAGAAC-1	Dendritic cells	Naive B cells	Dendritic cells
+TAGTATGATCTTAC-1	Dendritic cells	Exhausted B cells	Dendritic cells
+TAGTATGATTCTCA-1	T cells	Th17 cells	T cells
+TAGTCTTGGCTGTA-1	B cells	Plasmacytoid dendritic cells	B cells
+TAGTCTTGGGACTT-1	Dendritic cells	Exhausted B cells	Dendritic cells
+TAGTCTTGTGGAAA-1	B cells	Vd2 gd T cells	B cells
+TAGTGGTGAAGTGA-1	NK cells	Vd2 gd T cells	NK cells
+TAGTTAGAACCACA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TAGTTAGATGAACC-1	Monocytes	Th2 cells	Monocytes
+TATAAGACAACAGA-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+TATAAGACAGCTCA-1	Dendritic cells	Non classical monocytes	Dendritic cells
+TATAAGTGACACCA-1	Monocytes	Non classical monocytes	Monocytes
+TATAAGTGTATCGG-1	Monocytes	Classical monocytes	Monocytes
+TATAAGTGTGGTGT-1	Monocytes	Intermediate monocytes	Monocytes
+TATACAGAACCCTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TATACAGAAGAACA-1	B cells	Exhausted B cells	B cells
+TATACAGATCCAGA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TATACCACCTGATG-1	B cells	Naive B cells	B cells
+TATACGCTACCAAC-1	CD4+ T cells	Central memory CD8 T cells	CD4+ T cells
+TATAGATGGACGGA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TATAGATGTTCCGC-1	Monocytes	Intermediate monocytes	Monocytes
+TATCACTGACTGTG-1	Neutrophils	Intermediate monocytes	Neutrophils
+TATCCAACCAGCTA-1	Monocytes	Classical monocytes	Monocytes
+TATCCAACTCTCTA-1	T cells	Vd2 gd T cells	T cells
+TATCGACTACTAGC-1	T cells	Naive B cells	T cells
+TATCGACTCGATAC-1	Monocytes	Classical monocytes	Monocytes
+TATCGTACAGATGA-1	T cells	T regulatory cells	T cells
+TATCGTACATTCCT-1	Monocytes	Myeloid dendritic cells	Monocytes
+TATCTCGAGAGATA-1	CD8+ T cells	Plasmablasts	CD8+ T cells
+TATCTGACAGGTTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TATCTGACTGTTTC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TATCTTCTAAACAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TATGAATGGAGGAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TATGAATGTTTGCT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TATGCGGATAACCG-1	NK cells	Th1/Th17 cells	NA
+TATGGGTGCATCAG-1	T cells	Natural killer cells	T cells
+TATGGGTGCTAGCA-1	B cells	Exhausted B cells	B cells
+TATGGTCTCTACCC-1	CD4+ T cells	Th1 cells	CD4+ T cells
+TATGTCACGGAACG-1	B cells	Exhausted B cells	B cells
+TATGTCACTAACCG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TATGTCACTTCTCA-1	B cells	Myeloid dendritic cells	B cells
+TATGTGCTCCGATA-1	Monocytes	Classical monocytes	Monocytes
+TATGTGCTGGATTC-1	CD4+ T cells	MAIT cells	CD4+ T cells
+TATTGCTGAAGAAC-1	Monocytes	Classical monocytes	Monocytes
+TATTGCTGCCGTTC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TATTGCTGTCTGGA-1	CD4+ T cells	Th1 cells	CD4+ T cells
+TATTGCTGTGCACA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TATTTCCTATTGGC-1	Monocytes	Exhausted B cells	Monocytes
+TATTTCCTGGAGGT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TATTTCCTGGTGTT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TCAACACTGTTTGG-1	T cells	Vd2 gd T cells	T cells
+TCAAGGACAGCGTT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+TCAAGGACATTCTC-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+TCAAGGACGGTGTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TCAATCACACTCTT-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TCAATCACAGTCGT-1	Monocytes	Intermediate monocytes	Monocytes
+TCACAACTATGTGC-1	B cells	Naive CD4 T cells	B cells
+TCACAACTTTGCTT-1	Monocytes	Intermediate monocytes	Monocytes
+TCACATACACTTTC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TCACATACAGGGTG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TCACCCGAGACGGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TCACCGTGCTCGCT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TCACCTCTACGACT-1	T cells	Effector memory CD8 T cells	T cells
+TCACCTCTTCCAAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+TCACGAGAGGAGGT-1	B cells	Progenitor cells	B cells
+TCACTATGGGGCAA-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TCACTATGGTTGTG-1	B cells	Th1 cells	B cells
+TCAGACGACGCTAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TCAGACGACGTTAG-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+TCAGAGACTCCAGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TCAGCAGACTCCAC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TCAGCGCTCTAGTG-1	T cells	Natural killer cells	T cells
+TCAGCGCTGGATCT-1	B cells	Switched memory B cells	B cells
+TCAGCGCTGGTATC-1	CD4+ T cells	MAIT cells	CD4+ T cells
+TCAGGATGAAGTAG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TCAGGATGCCTTTA-1	Monocytes	Intermediate monocytes	Monocytes
+TCAGTGGAAGATCC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TCAGTTACCTACGA-1	Dendritic cells	Classical monocytes	Dendritic cells
+TCAGTTACTAGAAG-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+TCATCAACCCGATA-1	T cells	Plasmablasts	T cells
+TCATCAACTGTTCT-1	Dendritic cells	Exhausted B cells	Dendritic cells
+TCATCATGCAGTTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TCATCCCTTACTGG-1	Monocytes	Th1/Th17 cells	NA
+TCATTCGATACAGC-1	Monocytes	Non classical monocytes	Monocytes
+TCCACGTGGAAACA-1	B cells	Naive CD8 T cells	B cells
+TCCACTCTACACTG-1	Dendritic cells	Th1 cells	Dendritic cells
+TCCACTCTGAGCTT-1	Monocytes	Classical monocytes	Monocytes
+TCCACTCTTACTTC-1	B cells	Naive B cells	B cells
+TCCATAACAAAGTG-1	Monocytes	Plasmablasts	Monocytes
+TCCATAACCGTAGT-1	B cells	Myeloid dendritic cells	B cells
+TCCATAACGATGAA-1	Dendritic cells	Follicular helper T cells	Dendritic cells
+TCCATAACTACGCA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TCCATCCTCCCTAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TCCCACGATCATTC-1	CD4+ T cells	Switched memory B cells	CD4+ T cells
+TCCCATCTCAAAGA-1	Dendritic cells	Classical monocytes	Dendritic cells
+TCCCGAACACAGTC-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+TCCCGAACTTCGCC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TCCCGATGAGATCC-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TCCCGATGCCTGAA-1	Monocytes	Intermediate monocytes	Monocytes
+TCCCGATGCTGTGA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TCCCTACTCAACTG-1	B cells	Myeloid dendritic cells	B cells
+TCCGAAGACAATCG-1	Neutrophils	Intermediate monocytes	Neutrophils
+TCCGAAGACGTTAG-1	B cells	Progenitor cells	B cells
+TCCGGACTGAGGTG-1	T cells	Terminal effector CD8 T cells	T cells
+TCCGGACTGTACGT-1	T cells	MAIT cells	T cells
+TCCTAAACATCGAC-1	B cells	MAIT cells	B cells
+TCCTAAACCGAGAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TCCTAAACCGCATA-1	T cells	Vd2 gd T cells	T cells
+TCCTAATGGTTTGG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TCCTACCTGTCGTA-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TCCTATGAAAAGCA-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+TCGAATCTCTGGTA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TCGACCTGCCGATA-1	Monocytes	Myeloid dendritic cells	Monocytes
+TCGACGCTTCTATC-1	B cells	Intermediate monocytes	B cells
+TCGACGCTTTGACG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TCGAGAACGACAGG-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TCGAGAACGTTAGC-1	Progenitors	T regulatory cells	Progenitors
+TCGAGCCTATCAGC-1	B cells	Naive B cells	B cells
+TCGAGCCTGCGAGA-1	T cells	MAIT cells	T cells
+TCGAGCCTTGTGAC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TCGATACTATTCCT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TCGATACTTGCACA-1	B cells	T regulatory cells	B cells
+TCGATTTGATGCCA-1	Monocytes	Myeloid dendritic cells	Monocytes
+TCGATTTGCACTCC-1	B cells	Plasmablasts	B cells
+TCGATTTGCAGCTA-1	T cells	Myeloid dendritic cells	T cells
+TCGATTTGCCTACC-1	Monocytes	Classical monocytes	Monocytes
+TCGATTTGTCGTGA-1	B cells	Switched memory B cells	B cells
+TCGCACACCATCAG-1	Monocytes	Classical monocytes	Monocytes
+TCGCAGCTAGATCC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+TCGCCATGAGACTC-1	CD4+ T cells	Naive CD8 T cells	CD4+ T cells
+TCGCCATGTGGTCA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TCGGACCTAACAGA-1	B cells	Classical monocytes	B cells
+TCGGACCTATAAGG-1	Progenitors	Th17 cells	Progenitors
+TCGGACCTGTACAC-1	Progenitors	Naive CD4 T cells	Progenitors
+TCGGTAGAGTAGGG-1	Progenitors	Naive CD4 T cells	Progenitors
+TCGGTAGATCCCAC-1	B cells	Vd2 gd T cells	B cells
+TCGTAGGATCGACA-1	T cells	Vd2 gd T cells	T cells
+TCGTGAGAACTGTG-1	B cells	Switched memory B cells	B cells
+TCGTTATGGACAAA-1	Basophils	Naive CD4 T cells	Basophils
+TCTAACACCAGTTG-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+TCTAACACGAGCAG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TCTAACTGAACCAC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TCTAAGCTAATGCC-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TCTAAGCTTAGTCG-1	CD8+ T cells	Non-Vd2 gd T cells	CD8+ T cells
+TCTAAGCTTCTAGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TCTAAGCTTGTTCT-1	Dendritic cells	Exhausted B cells	Dendritic cells
+TCTAAGCTTTCGCC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TCTACAACGACTAC-1	B cells	Exhausted B cells	B cells
+TCTAGACTTAGAAG-1	Monocytes	Classical monocytes	Monocytes
+TCTAGTTGCACCAA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TCTATGTGAAGAGT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TCTATGTGAGTCTG-1	T cells	Non-Vd2 gd T cells	T cells
+TCTCAAACCTAAGC-1	B cells	Non-switched memory B cells	B cells
+TCTCTAGAATTTCC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TCTGATACACGTGT-1	Dendritic cells	T regulatory cells	Dendritic cells
+TCTGATACTCGCCT-1	Dendritic cells	Follicular helper T cells	Dendritic cells
+TCTTACGAACCTGA-1	Monocytes	Classical monocytes	Monocytes
+TCTTCAGAGCTACA-1	Monocytes	Myeloid dendritic cells	Monocytes
+TCTTGATGCGGAGA-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+TGAAATTGGTGAGG-1	Monocytes	Myeloid dendritic cells	Monocytes
+TGAACCGAAAACGA-1	CD4+ T cells	Non classical monocytes	CD4+ T cells
+TGAACCGACTACTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGAACCGATTCGGA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGAAGCACTCACGA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+TGAAGCTGAACGAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TGAAGCTGAGACTC-1	Dendritic cells	Plasmablasts	Dendritic cells
+TGAAGCTGCATGGT-1	B cells	Intermediate monocytes	B cells
+TGAAGCTGCGTAAC-1	CD4+ T cells	Myeloid dendritic cells	CD4+ T cells
+TGAATAACCACTTT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGAATAACTCCCAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TGACACGACCTTAT-1	Progenitors	Switched memory B cells	Progenitors
+TGACCAGACAACCA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGACCAGAGGATTC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TGACCGCTAAAAGC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGACCGCTCTGCAA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TGACGATGCAAAGA-1	Dendritic cells	Low-density basophils	Dendritic cells
+TGACGCCTGTACCA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TGACGCCTTTACTC-1	T cells	Vd2 gd T cells	T cells
+TGACTGGAAGAGAT-1	Monocytes	Classical monocytes	Monocytes
+TGACTGGACCGTAA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TGACTGGACGCAAT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TGACTGGAGGACAG-1	B cells	Exhausted B cells	B cells
+TGACTGGATTCTCA-1	T cells	Th17 cells	T cells
+TGACTTACACACCA-1	Progenitors	Th2 cells	Progenitors
+TGACTTACAGTCTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGACTTTGCGCATA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGACTTTGTTTGTC-1	T cells	Th17 cells	T cells
+TGAGACACAAGGTA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGAGACACTCAAGC-1	T cells	Non-Vd2 gd T cells	T cells
+TGAGACACTGTGCA-1	T cells	Follicular helper T cells	T cells
+TGAGCTGAATGCTG-1	Monocytes	Non classical monocytes	Monocytes
+TGAGCTGACTGGAT-1	Monocytes	Classical monocytes	Monocytes
+TGAGCTGAGCGAGA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGAGCTGATGCTAG-1	Monocytes	Plasmablasts	Monocytes
+TGAGGACTCTCATT-1	Monocytes	Classical monocytes	Monocytes
+TGAGGACTTCATTC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TGAGGTACGAACCT-1	Neutrophils	Classical monocytes	Neutrophils
+TGAGTCGAGTTACG-1	Dendritic cells	Naive B cells	Dendritic cells
+TGAGTGACTGAGCT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TGATAAACGAATCC-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TGATAAACTCCGTC-1	T cells	T regulatory cells	T cells
+TGATAAACTTTCAC-1	Dendritic cells	Plasmablasts	Dendritic cells
+TGATACCTCACTAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+TGATACCTGTTGGT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TGATACCTTATGCG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGATACCTTGAAGA-1	T cells	Vd2 gd T cells	T cells
+TGATATGAACCTTT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TGATCACTAGCATC-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+TGATCACTCTCGCT-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGATCACTTCTACT-1	Dendritic cells	Terminal effector CD8 T cells	Dendritic cells
+TGATCGGACTGACA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGATCGGAGGAGCA-1	CD8+ T cells	Switched memory B cells	CD8+ T cells
+TGATCGGATATGCG-1	B cells	Intermediate monocytes	B cells
+TGATTAGACATTGG-1	CD8+ T cells	MAIT cells	CD8+ T cells
+TGATTAGATGACTG-1	B cells	Intermediate monocytes	B cells
+TGATTAGATGCTAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGATTCACTATGCG-1	CD8+ T cells	Switched memory B cells	CD8+ T cells
+TGATTCACTGTCAG-1	B cells	Naive B cells	B cells
+TGATTCTGCCGAAT-1	T cells	Follicular helper T cells	T cells
+TGATTCTGCTCTTA-1	CD4+ T cells	Th1 cells	CD4+ T cells
+TGCAAGTGAGAACA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TGCAAGTGGGTAGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGCAATCTTCAGGT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGCACAGACGACAT-1	T cells	Myeloid dendritic cells	T cells
+TGCCAAGAGCAGTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGCCAAGATCTCTA-1	B cells	Follicular helper T cells	B cells
+TGCCACTGAACGTC-1	CD8+ T cells	Th2 cells	CD8+ T cells
+TGCCACTGCGATAC-1	T cells	Vd2 gd T cells	T cells
+TGCCAGCTTGGCAT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TGCCCAACAGCAAA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGCCCAACCGCATA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGCCGACTCTCCCA-1	Dendritic cells	Switched memory B cells	Dendritic cells
+TGCGAAACAGTCAC-1	B cells	Follicular helper T cells	B cells
+TGCGAAACGTTGCA-1	B cells	Exhausted B cells	B cells
+TGCGATGAACGGTT-1	CD8+ T cells	Follicular helper T cells	CD8+ T cells
+TGCGATGACCTCGT-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+TGCGATGACTAGTG-1	T cells	Exhausted B cells	T cells
+TGCGATGACTGCTC-1	Progenitors	Naive B cells	Progenitors
+TGCGATGACTTGCC-1	B cells	Plasmablasts	B cells
+TGCGATGAGTGCTA-1	Monocytes	Classical monocytes	Monocytes
+TGCGCACTCTTGAG-1	Monocytes	Myeloid dendritic cells	Monocytes
+TGCGTAGAATAAGG-1	Dendritic cells	Low-density basophils	Dendritic cells
+TGCGTAGACGGGAA-1	B cells	Naive CD4 T cells	B cells
+TGCGTAGATGGTCA-1	Monocytes	Intermediate monocytes	Monocytes
+TGCTAGGAAACCGT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TGCTAGGATAGTCG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TGCTATACGGTTCA-1	B cells	Myeloid dendritic cells	B cells
+TGCTATACTGCTGA-1	T cells	Terminal effector CD8 T cells	T cells
+TGCTGAGAGAGCAG-1	NK cells	Natural killer cells	NK cells
+TGCTGAGATTATCC-1	CD4+ T cells	Intermediate monocytes	CD4+ T cells
+TGGAAAGACTCTCG-1	B cells	Exhausted B cells	B cells
+TGGAAAGAGCGATT-1	Monocytes	T regulatory cells	Monocytes
+TGGAAAGAGGTCAT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGGAAAGATATGGC-1	T cells	Th2 cells	T cells
+TGGAACACAAACAG-1	T cells	Th2 cells	T cells
+TGGAACACGCTAAC-1	T cells	MAIT cells	T cells
+TGGAAGCTCAGATC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGGACCCTACACTG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGGACCCTCATGGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TGGACCCTGGTACT-1	Monocytes	Classical monocytes	Monocytes
+TGGACTGAGTATGC-1	T cells	Vd2 gd T cells	T cells
+TGGAGACTATCAGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGGAGACTGAAACA-1	CD8+ T cells	Th17 cells	CD8+ T cells
+TGGAGACTTCAAGC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TGGAGACTTGACCA-1	T cells	Non-Vd2 gd T cells	T cells
+TGGAGGGACGGAGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGGAGGGAGCTATG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TGGATCGATAAAGG-1	Dendritic cells	Naive CD4 T cells	Dendritic cells
+TGGATGTGACCTAG-1	T cells	Effector memory CD8 T cells	T cells
+TGGATGTGATGTCG-1	T cells	Terminal effector CD8 T cells	T cells
+TGGATGTGTGAAGA-1	B cells	Naive B cells	B cells
+TGGATTCTCATACG-1	T cells	Terminal effector CD8 T cells	T cells
+TGGCAATGCTTGTT-1	Monocytes	Naive B cells	NA
+TGGCAATGGAGGGT-1	T cells	MAIT cells	T cells
+TGGCACCTTCACGA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGGCACCTTCAGTG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGGGTATGAAGAGT-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+TGGGTATGCACAAC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TGGGTATGGTACGT-1	B cells	Exhausted B cells	B cells
+TGGGTATGTTTGGG-1	Monocytes	Classical monocytes	Monocytes
+TGGTAGACATGCCA-1	T cells	Th1 cells	T cells
+TGGTAGACCCTCAC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+TGGTAGACCTGATG-1	Progenitors	Follicular helper T cells	Progenitors
+TGGTAGTGCACTGA-1	Monocytes	Non classical monocytes	Monocytes
+TGGTATCTAAACAG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGGTATCTCTTCCG-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TGGTCAGACCCAAA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGGTCAGACCGTTC-1	T cells	Myeloid dendritic cells	T cells
+TGGTTACTGACGTT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGGTTACTGTTCTT-1	CD8+ T cells	Central memory CD8 T cells	CD8+ T cells
+TGTAACCTAGAGGC-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TGTAACCTTGCCTC-1	B cells	Intermediate monocytes	B cells
+TGTAATGACACAAC-1	T cells	Natural killer cells	T cells
+TGTAATGAGGTAAA-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+TGTACTTGCTCTAT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TGTAGGTGCGAGAG-1	Dendritic cells	Terminal effector CD4 T cells	Dendritic cells
+TGTAGGTGCTATGG-1	CD4+ T cells	Non-Vd2 gd T cells	CD4+ T cells
+TGTAGGTGCTCTAT-1	Monocytes	Myeloid dendritic cells	Monocytes
+TGTAGGTGTGCTGA-1	Dendritic cells	Follicular helper T cells	Dendritic cells
+TGTAGTCTTCCAGA-1	Dendritic cells	Progenitor cells	Dendritic cells
+TGTAGTCTTGCACA-1	T cells	Naive B cells	T cells
+TGTATCTGTTAGGC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TGTATGCTCATGGT-1	B cells	Intermediate monocytes	B cells
+TGTATGCTGTAGGG-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+TGTATGCTTTCATC-1	CD4+ T cells	Progenitor cells	CD4+ T cells
+TGTCAGGAATACCG-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TGTCAGGAGATGAA-1	Monocytes	Intermediate monocytes	Monocytes
+TGTCTAACCCCTTG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TGTGACGATTCTCA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TGTGAGACTGTCAG-1	Monocytes	Intermediate monocytes	Monocytes
+TGTGAGACTTGAGC-1	T cells	Th17 cells	T cells
+TGTGAGTGACCACA-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TGTGAGTGAGTGCT-1	Monocytes	Intermediate monocytes	Monocytes
+TGTGAGTGGAGATA-1	CD8+ T cells	MAIT cells	CD8+ T cells
+TGTGATCTCTCTAT-1	Progenitors	Naive CD4 T cells	Progenitors
+TGTGATCTGACACT-1	Progenitors	Naive CD4 T cells	Progenitors
+TGTGGATGGCCAAT-1	B cells	Myeloid dendritic cells	B cells
+TGTTAAGACAAAGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TGTTAAGATAAGGA-1	Monocytes	Low-density neutrophils	Monocytes
+TGTTAAGATTGGCA-1	Neutrophils	Classical monocytes	Neutrophils
+TGTTACACCGCATA-1	Monocytes	Intermediate monocytes	Monocytes
+TGTTACACGACTAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+TGTTACTGGCTACA-1	T cells	Terminal effector CD8 T cells	T cells
+TGTTACTGTAGTCG-1	T cells	Non-Vd2 gd T cells	T cells
+TTAACCACCGTAAC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TTAACCACTAAGGA-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+TTAACCACTCAGAC-1	T cells	Naive CD4 T cells	T cells
+TTACACACGTGTTG-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TTACACACTCCTAT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TTACCATGAATCGC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTACCATGGTTGAC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TTACCATGTGTCTT-1	T cells	Th2 cells	T cells
+TTACCATGTTGTGG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+TTACGACTGAGAGC-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TTACGACTTGACAC-1	Neutrophils	Classical monocytes	Neutrophils
+TTACGTACGTTCAG-1	Neutrophils	Classical monocytes	Neutrophils
+TTACTCGAACGTTG-1	Dendritic cells	Plasmablasts	Dendritic cells
+TTACTCGAAGAATG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TTACTCGACGCAAT-1	Dendritic cells	Plasmablasts	Dendritic cells
+TTACTCGAGGGTGA-1	T cells	Th1 cells	T cells
+TTACTCGATCTACT-1	T cells	Vd2 gd T cells	T cells
+TTAGAATGTGGTGT-1	CD4+ T cells	Th17 cells	CD4+ T cells
+TTAGAATGTGTAGC-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TTAGACCTCCTACC-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TTAGACCTCCTTTA-1	Monocytes	Classical monocytes	Monocytes
+TTAGCTACAACCGT-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TTAGCTACTGTCCC-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTAGCTACTTTCGT-1	CD4+ T cells	MAIT cells	CD4+ T cells
+TTAGGGACGCGAAG-1	T cells	Th1/Th17 cells	T cells
+TTAGGGTGCTGGAT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTAGGGTGTCCTGC-1	Monocytes	Intermediate monocytes	Monocytes
+TTAGGTCTACTTTC-1	Monocytes	Classical monocytes	Monocytes
+TTAGTCACCAGTTG-1	T cells	Naive CD8 T cells	T cells
+TTAGTCTGAAAGCA-1	T cells	Vd2 gd T cells	T cells
+TTAGTCTGCCAACA-1	T cells	Natural killer cells	T cells
+TTAGTCTGTGCACA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TTATCCGACTAGTG-1	B cells	Plasmablasts	B cells
+TTATCCGAGAAAGT-1	Dendritic cells	Non-Vd2 gd T cells	Dendritic cells
+TTATGAGAGATAAG-1	B cells	Terminal effector CD8 T cells	B cells
+TTATGCACGTCACA-1	CD4+ T cells	Naive B cells	CD4+ T cells
+TTATGGCTTATGGC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+TTATTCCTATGCTG-1	Monocytes	Intermediate monocytes	Monocytes
+TTATTCCTGGACAG-1	T cells	MAIT cells	T cells
+TTATTCCTGGTACT-1	B cells	Naive B cells	B cells
+TTATTCCTTCGTGA-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TTCAAAGATAAAGG-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+TTCAACACAACAGA-1	CD4+ T cells	Natural killer cells	CD4+ T cells
+TTCAACACCCCAAA-1	B cells	Myeloid dendritic cells	B cells
+TTCAACACGGACGA-1	Monocytes	Myeloid dendritic cells	Monocytes
+TTCAAGCTAAGAAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+TTCAAGCTAGATGA-1	Basophils	Intermediate monocytes	Basophils
+TTCAAGCTGTTGAC-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TTCAAGCTTCCAAG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TTCAAGCTTGATGC-1	CD8+ T cells	T regulatory cells	CD8+ T cells
+TTCAAGCTTTCGCC-1	B cells	Naive CD8 T cells	B cells
+TTCACAACCCGTTC-1	B cells	Myeloid dendritic cells	B cells
+TTCACAACGTCTGA-1	Monocytes	Intermediate monocytes	Monocytes
+TTCAGACTACCCAA-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TTCAGACTCTCGAA-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TTCAGTACCGACTA-1	CD4+ T cells	Exhausted B cells	CD4+ T cells
+TTCAGTACTCAAGC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+TTCAGTACTCCTAT-1	Monocytes	Classical monocytes	Monocytes
+TTCAGTTGCCAAGT-1	Dendritic cells	Th1 cells	Dendritic cells
+TTCAGTTGTCCTTA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTCAGTTGTCTAGG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TTCAGTTGTCTCGC-1	Dendritic cells	Vd2 gd T cells	Dendritic cells
+TTCATCGAGGTGGA-1	Monocytes	Classical monocytes	Monocytes
+TTCATGTGTGGTGT-1	Monocytes	Intermediate monocytes	Monocytes
+TTCATTCTATGTCG-1	Monocytes	Intermediate monocytes	Monocytes
+TTCATTCTTCTCTA-1	B cells	Follicular helper T cells	B cells
+TTCCAAACCTATGG-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTCCAAACCTCCCA-1	CD4+ T cells	Plasmablasts	CD4+ T cells
+TTCCAAACTCCCAC-1	T cells	Terminal effector CD8 T cells	T cells
+TTCCAAACTTGACG-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TTCCATGACGAGAG-1	Monocytes	Intermediate monocytes	Monocytes
+TTCCATGACTGTCC-1	Progenitors	Plasmablasts	Progenitors
+TTCCCACTTGAGGG-1	Dendritic cells	Exhausted B cells	Dendritic cells
+TTCCCACTTGTCTT-1	Monocytes	Myeloid dendritic cells	Monocytes
+TTCCTAGAAAGTGA-1	B cells	Naive CD4 T cells	B cells
+TTCCTAGACTAGTG-1	Monocytes	Myeloid dendritic cells	Monocytes
+TTCGAGGACTCTAT-1	CD8+ T cells	Th1/Th17 cells	CD8+ T cells
+TTCGAGGAGGGCAA-1	CD4+ T cells	Vd2 gd T cells	CD4+ T cells
+TTCGAGGATAGAAG-1	Dendritic cells	Non classical monocytes	Dendritic cells
+TTCGATTGAGCATC-1	T cells	Naive CD8 T cells	T cells
+TTCGGAGAATGCCA-1	Monocytes	Classical monocytes	Monocytes
+TTCGGAGATGTGCA-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TTCGTATGAAAAGC-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+TTCGTATGGATAGA-1	CD8+ T cells	Effector memory CD8 T cells	CD8+ T cells
+TTCGTATGGTCTGA-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TTCGTATGTCCTTA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TTCTACGAACGTAC-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+TTCTACGAGTTGGT-1	T cells	Naive CD4 T cells	T cells
+TTCTAGTGACACGT-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TTCTAGTGCATGAC-1	Monocytes	Myeloid dendritic cells	Monocytes
+TTCTAGTGGAGAGC-1	T cells	Intermediate monocytes	T cells
+TTCTAGTGGTCACA-1	Monocytes	Myeloid dendritic cells	Monocytes
+TTCTCAGAAGAGAT-1	CD4+ T cells	Th2 cells	CD4+ T cells
+TTCTCAGAAGCATC-1	B cells	Plasmablasts	B cells
+TTCTCAGATGGAGG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TTCTGATGGAGACG-1	T cells	Terminal effector CD8 T cells	T cells
+TTCTTACTCTGGAT-1	Monocytes	Low-density neutrophils	Monocytes
+TTGAACCTCCTTGC-1	B cells	Naive CD4 T cells	B cells
+TTGAATGAACTACG-1	Dendritic cells	Non classical monocytes	Dendritic cells
+TTGAATGACTTACT-1	CD4+ T cells	Naive CD4 T cells	CD4+ T cells
+TTGAATGATCTCAT-1	B cells	Myeloid dendritic cells	B cells
+TTGACACTCTGTAG-1	CD4+ T cells	Terminal effector CD8 T cells	CD4+ T cells
+TTGACACTGATAAG-1	Progenitors	Th2 cells	Progenitors
+TTGAGGACAGAACA-1	Monocytes	Classical monocytes	Monocytes
+TTGAGGACTACGCA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTGAGGTGGACGGA-1	CD4+ T cells	Naive B cells	CD4+ T cells
+TTGCATTGAGCTAC-1	CD8+ T cells	MAIT cells	CD8+ T cells
+TTGCATTGCTAAGC-1	Monocytes	Classical monocytes	Monocytes
+TTGCATTGTGACTG-1	CD4+ T cells	Follicular helper T cells	CD4+ T cells
+TTGCTAACACCAAC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TTGCTAACACGCTA-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TTGCTAACCACTCC-1	CD8+ T cells	Terminal effector CD8 T cells	CD8+ T cells
+TTGCTATGGTACGT-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TTGCTATGGTAGGG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TTGGAGACCAATCG-1	CD8+ T cells	Vd2 gd T cells	CD8+ T cells
+TTGGAGACGCTATG-1	Monocytes	Classical monocytes	Monocytes
+TTGGAGACTATGGC-1	B cells	Myeloid dendritic cells	B cells
+TTGGGAACTGAACC-1	CD8+ T cells	Naive CD8 T cells	CD8+ T cells
+TTGGTACTACTGGT-1	Dendritic cells	Non classical monocytes	Dendritic cells
+TTGGTACTCTTAGG-1	CD4+ T cells	T regulatory cells	CD4+ T cells
+TTGGTACTGAATCC-1	Progenitors	Progenitor cells	Progenitors
+TTGGTACTGGATTC-1	B cells	Th2 cells	B cells
+TTGTACACGTTGTG-1	B cells	Naive B cells	B cells
+TTGTACACTTGCAG-1	T cells	Effector memory CD8 T cells	T cells
+TTGTAGCTAGCTCA-1	CD4+ T cells	Th1/Th17 cells	CD4+ T cells
+TTGTAGCTCTCTTA-1	B cells	Th2 cells	B cells
+TTGTCATGGACGGA-1	B cells	Terminal effector CD8 T cells	B cells
+TTTAGAGATCCTCG-1	Progenitors	Plasmablasts	Progenitors
+TTTAGCTGATACCG-1	CD8+ T cells	Naive CD4 T cells	CD8+ T cells
+TTTAGCTGGATACC-1	Monocytes	Intermediate monocytes	Monocytes
+TTTAGCTGTACTCT-1	Dendritic cells	Switched memory B cells	Dendritic cells
+TTTAGGCTCCTTTA-1	Monocytes	Classical monocytes	Monocytes
+TTTATCCTGTTGTG-1	Dendritic cells	Intermediate monocytes	Dendritic cells
+TTTCACGAGGTTCA-1	T cells	Plasmablasts	T cells
+TTTCAGTGGAAGGC-1	T cells	Th1/Th17 cells	T cells
+TTTCAGTGTCACGA-1	Progenitors	Non-switched memory B cells	Progenitors
+TTTCAGTGTCTATC-1	Neutrophils	Myeloid dendritic cells	Neutrophils
+TTTCAGTGTGCAGT-1	Monocytes	Naive B cells	Monocytes
+TTTCCAGAGGTGAG-1	B cells	Terminal effector CD8 T cells	B cells
+TTTCGAACACCTGA-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTTCGAACTCTCAT-1	Dendritic cells	Myeloid dendritic cells	Dendritic cells
+TTTCTACTGAGGCA-1	Dendritic cells	Plasmablasts	Dendritic cells
+TTTCTACTTCCTCG-1	Dendritic cells	Plasmablasts	Dendritic cells
+TTTGCATGAGAGGC-1	B cells	Terminal effector CD8 T cells	B cells
+TTTGCATGCCTCAC-1	CD4+ T cells	Th2 cells	CD4+ T cells

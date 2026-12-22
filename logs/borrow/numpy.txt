@@ -1,0 +1,8 @@
+# borrow smoke: numpy
+date: 2026-12-18
+env: base
+cmd: .venv/bin/python -c import numpy as np; print('det', round(float(np.linalg.det(np.eye(3))),3), 'sum', int(np.arange(5).sum()))
+exit_code: 0
+elapsed_s: 0.09
+--- output ---
+det 1.0 sum 10

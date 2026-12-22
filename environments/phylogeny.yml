@@ -1,0 +1,11 @@
+name: omicsflow-phylogeny
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- muscle
+- mafft
+- iqtree
+- fasttree
+- raxml-ng

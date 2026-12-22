@@ -1,0 +1,16 @@
+{
+  "n_gene_sets_in_gmt": 4,
+  "n_gene_sets_tested": 4,
+  "n_ranked_genes": 40,
+  "n_significant": 1,
+  "schema": "omicsflow.golden.enrichment/1",
+  "term_order": [
+    "SET0",
+    "SET1",
+    "SET2",
+    "SET3"
+  ],
+  "top_fdr": 0.154639,
+  "top_nes": 1.3615,
+  "top_term": "SET0"
+}

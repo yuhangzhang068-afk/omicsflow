@@ -1,0 +1,52 @@
+{
+  "project": "NutrimouseClientDrill",
+  "dataset": "metabolomics_nutrimouse",
+  "omicsflow_version": "0.2.0",
+  "total_seconds": 7.94,
+  "steps": [
+    {
+      "step": "1_contract_templates",
+      "seconds": 0.0,
+      "result": "5 templates in templates"
+    },
+    {
+      "step": "2_intake_checklist",
+      "seconds": 0.0,
+      "result": "filled intake checklist: 01_intake_checklist_filled.md"
+    },
+    {
+      "step": "3_receive_and_validate_public_data",
+      "seconds": 0.0,
+      "result": "21 features × 40 samples; groups={'wt': 20, 'ppar': 20}"
+    },
+    {
+      "step": "4_gate_flow",
+      "seconds": 7.93,
+      "result": "exit=0; {'total': 1, 'passed': 1, 'failed': 0, 'passed_ids': ['metabolomics_nutrimouse'], 'failed_ids': []}"
+    },
+    {
+      "step": "5_delivery_package_and_methodology",
+      "seconds": 0.01,
+      "result": "package files=45; methods_zh=True; methods_en=True; manifest written"
+    },
+    {
+      "step": "6_data_destruction_record",
+      "seconds": 0.0,
+      "result": "destroyed_received=True; removed_run2=False; files=2"
+    }
+  ],
+  "gate": {
+    "exit_code": 0,
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "passed_ids": [
+        "metabolomics_nutrimouse"
+      ],
+      "failed_ids": []
+    }
+  },
+  "blockers": [],
+  "passed": true
+}

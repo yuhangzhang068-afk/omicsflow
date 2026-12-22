@@ -1,0 +1,118 @@
+# Analysis stack requested by P1. Install after the workflow environment.
+# QIIME 2 requires a separate upstream release environment. R uses scripts/r_sources.csv.
+name: omicsflow-analysis
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  # ---- 基础 ----
+  - python=3.12
+  - pip
+  - r-base=4.6
+  - r-renv
+  - r-biocmanager
+  - perl
+  - pigz
+  - parallel
+  - aria2
+
+  # ---- 测序质控与预处理 ----
+  - fastp
+  - fastqc
+  - multiqc
+  - trimmomatic
+  - cutadapt
+  - seqtk
+  - seqkit
+  - vsearch
+
+  # ---- 比对与定量 ----
+  - star
+  - hisat2
+  - salmon
+  - kallisto
+  - bwa
+  - bowtie2
+  - minimap2
+  - subread
+  - stringtie
+  - rseqc
+  - qualimap
+  - preseq
+  - picard
+
+  # ---- 变异与重测序 ----
+  - samtools
+  - bcftools
+  - htslib
+  - bedtools
+  - gatk4
+  - vcftools
+  - plink
+  - plink2
+  - rmats
+
+  # ---- 扩增子 / 宏基因组 ----
+  - kraken2
+  - metaphlan
+  - humann
+  - diamond
+  - mmseqs2
+  - blast
+  - cd-hit
+
+  # ---- 组装 / 注释 / 系统发育 ----
+  - spades
+  - megahit
+  - flye
+  - quast
+  - prokka
+  - muscle
+  - mafft
+  - iqtree
+  - fasttree
+  - raxml-ng
+
+  # ---- 工作流与工程 ----
+  - git
+  - make
+  - jq
+
+  # ---- Python 工具（pip） ----
+  - pip:
+      - numpy
+      - pandas
+      - scipy
+      - scikit-learn
+      - statsmodels
+      - matplotlib
+      - seaborn
+      - openpyxl
+      - pyyaml
+      - jinja2
+      - tqdm
+      - requests
+      - biopython
+      - pysam
+      - scanpy
+      - anndata
+      - mudata
+      - muon
+      - squidpy
+      - scvi-tools
+      - harmonypy
+      - scrublet
+      - celltypist
+      - leidenalg
+      - igraph
+      - umap-learn
+      - pynndescent
+      - loompy
+      - zarr
+      - spatialdata
+      - decoupler
+      - pydeseq2
+      - gseapy
+      - scvelo
+      - cellrank

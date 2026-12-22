@@ -1,0 +1,13 @@
+name: omicsflow-taxonomy
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- kraken2
+- metaphlan
+- humann
+- diamond
+- mmseqs2
+- blast
+- cd-hit

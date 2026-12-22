@@ -1,0 +1,110 @@
+[
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/d6d4326ce51389fb2ec476752775e3a0dc247afb",
+    "sha256": "1e864886b8a018527b507248e17d50c3b1bb8e69cc2983468323bffa26238dfc",
+    "version": "2.0",
+    "declared_license": "MIT + file LICENSE",
+    "license_file": true,
+    "exports": 145,
+    "no_direct_assignment": [
+      "CreateFooter",
+      "CreateMDPRnwReport",
+      "CreateRHistAppendix",
+      "CreateSDPRnwReport",
+      "PerformMantelTest",
+      "PerformPartialCorr",
+      "PreparePDFReport",
+      "UpdateConfItems"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/e112976c55abb09f99cb848e9a7c93e0e71544d3",
+    "sha256": "72cfea43fb5eb88e85f0684a95fdd565c83db58d999eee5c3403ab954acd1d8b",
+    "version": "2.0",
+    "declared_license": "MIT + file LICENSE",
+    "license_file": true,
+    "exports": 145,
+    "no_direct_assignment": [
+      "CreateFooter",
+      "CreateMDPRnwReport",
+      "CreateRHistAppendix",
+      "CreateSDPRnwReport",
+      "PerformMantelTest",
+      "PerformPartialCorr",
+      "PreparePDFReport",
+      "UpdateConfItems"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/9c11595ddd2379d62952f919dccb49cd6e801ad2",
+    "sha256": "efeefb940f1aa98693dac02b9e2782376c4a0a1e5e925f384ff2a81ae4851ad6",
+    "version": "2.0",
+    "declared_license": "MIT + file LICENSE",
+    "license_file": true,
+    "exports": 144,
+    "no_direct_assignment": [
+      "CreateFooter",
+      "CreateMDPRnwReport",
+      "CreateRHistAppendix",
+      "CreateSDPRnwReport",
+      "PerformMantelTest",
+      "PerformPartialCorr",
+      "PreparePDFReport",
+      "UpdateConfItems"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/7e32d7d08e347a0ffa65183fc077d917302955a7",
+    "sha256": "9396ea49cd2702dacb23a21503362568b534fae31375abe7d1db662d8354ae20",
+    "version": "2.0",
+    "declared_license": "What license is it under?",
+    "license_file": false,
+    "exports": 144,
+    "no_direct_assignment": [
+      "CreateFooter",
+      "CreateMDPRnwReport",
+      "CreateRHistAppendix",
+      "CreateSDPRnwReport",
+      "PerformMantelTest",
+      "PerformPartialCorr",
+      "PreparePDFReport",
+      "UpdateConfItems"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/6de97c4eb4a138ed53ab6c345cb34a5eabbf7412",
+    "sha256": "3008bffaf83b06300556bb16144a8f327ba60cc1242420faac945ab6961b8685",
+    "version": "2.0",
+    "declared_license": "What license is it under?",
+    "license_file": false,
+    "exports": 142,
+    "no_direct_assignment": [
+      "CreateFooter",
+      "CreateMDPRnwReport",
+      "CreateRHistAppendix",
+      "CreateSDPRnwReport",
+      "PerformMantelTest",
+      "PerformPartialCorr",
+      "PreparePDFReport",
+      "UpdateConfItems"
+    ]
+  },
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/a6c9de287e8f0e7b05312e247ca08e288b506291",
+    "sha256": "a6f606ee5501cc6dad7764818337ea28565f43158854bf1b72cbd0a7fba3fdfd",
+    "version": "2.0",
+    "declared_license": "What license is it under?",
+    "license_file": false,
+    "exports": 134,
+    "no_direct_assignment": []
+  },
+  {
+    "url": "https://codeload.github.com/xia-lab/MicrobiomeAnalystR/tar.gz/c9e0620585b41dc56e26e1259b6a7a10962af588",
+    "sha256": "dcf2bd3eea7fc39d87498c15469021721fcc8221a80038c60f9a85861e9f3756",
+    "version": "2.0",
+    "declared_license": "What license is it under?",
+    "license_file": false,
+    "exports": 135,
+    "no_direct_assignment": []
+  }
+]

@@ -1,0 +1,6 @@
+contrasts:
+- comparison:
+  - group
+  - ctrl
+  - treat
+  id: treatment_ctrl_treat

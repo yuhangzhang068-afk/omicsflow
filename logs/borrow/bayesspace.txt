@@ -1,0 +1,8 @@
+# borrow smoke: BayesSpace
+date: 2026-12-18
+env: R
+cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(BayesSpace)); cat("BayesSpace", as.character(packageVersion("BayesSpace")), "\n")
+exit_code: 0
+elapsed_s: 4.92
+--- output ---
+BayesSpace 1.22.0

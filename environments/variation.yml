@@ -1,0 +1,10 @@
+name: omicsflow-variation
+channels:
+- conda-forge
+- bioconda
+- nodefaults
+dependencies:
+- gatk4
+- vcftools
+- plink
+- plink2
