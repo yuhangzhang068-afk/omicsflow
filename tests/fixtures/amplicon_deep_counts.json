@@ -1,0 +1,42 @@
+{
+  "01.DataInfo": {
+    "files": 17,
+    "figures": 4,
+    "tables": 8
+  },
+  "02.FeatureAnalysis": {
+    "files": 38,
+    "figures": 7,
+    "tables": 21
+  },
+  "03.TaxonVisual": {
+    "files": 89,
+    "figures": 27,
+    "tables": 34
+  },
+  "04.AlphaDiversity": {
+    "files": 54,
+    "figures": 15,
+    "tables": 23
+  },
+  "05.BetaDiversity": {
+    "files": 64,
+    "figures": 17,
+    "tables": 28
+  },
+  "06.StatTest": {
+    "files": 40,
+    "figures": 13,
+    "tables": 13
+  },
+  "07.CorrelationAnalysis": {
+    "files": 44,
+    "figures": 13,
+    "tables": 17
+  },
+  "08.FunctionPrediction": {
+    "files": 2,
+    "figures": 0,
+    "tables": 0
+  }
+}

@@ -177,7 +177,9 @@ class AmpliconDeepSyntheticTest(unittest.TestCase):
             self.assertTrue((self.pkg1 / level).is_dir(), level)
         floors = json.loads(FLOORS_PATH.read_text(encoding="utf-8"))
         amplicon_floors = floors["amplicon"]
-        thresholds = amplicon_floors["floor"]
+        # This two-group fixture has no functional input. Its baseline is
+        # independent of the three-comparison full delivery target.
+        thresholds = json.loads((REPO_ROOT / "tests/fixtures/amplicon_deep_counts.json").read_text())
         for required in amplicon_floors["required_levels"]:
             self.assertIn(required, LEVELS)
             self.assertGreater(_scan_dir(self.pkg1 / required)["files"], 0, required)
@@ -190,9 +192,22 @@ class AmpliconDeepSyntheticTest(unittest.TestCase):
             self.assertEqual(self.manifest["levels"][level]["files"], counts["files"])
             self.assertEqual(self.manifest["levels"][level]["figures"], counts["figures"])
             self.assertEqual(self.manifest["levels"][level]["tables"], counts["tables"])
-        self.assertGreaterEqual(totals["files"], thresholds["files"])
-        self.assertGreaterEqual(totals["figures"], thresholds["distinct_figures"])
-        self.assertGreaterEqual(totals["tables"], thresholds["distinct_tables"])
+        self.assertEqual(set(thresholds), set(LEVELS))
+        for level, expected in thresholds.items():
+            measured = _scan_dir(self.pkg1 / level)
+            for key in ("files", "figures", "tables"):
+                self.assertGreaterEqual(measured[key], expected[key], (level, key))
+        from scripts.parity_check import evaluate
+        metrics = {"files": totals["files"], "distinct_figures": totals["figures"],
+                   "distinct_tables": totals["tables"]}
+        scan = {"total": metrics, "by_level": self.manifest["levels"]}
+        result = evaluate(scan, [], amplicon_floors, "amplicon")
+        for key, value in metrics.items():
+            target = amplicon_floors["floor"][key]
+            self.assertEqual(result["metrics"][key]["passed"], value >= target)
+            self.assertEqual(result["metrics"][key]["shortfall"], max(0, target - value))
+        self.assertEqual(result["passed"], all(v >= amplicon_floors["floor"][k]
+                                               for k, v in metrics.items()))
         self.assertEqual(self.manifest["family"], "amplicon_deep")
         self.assertEqual(set(self.manifest["levels"]), set(LEVELS))
         self.assertEqual(self.manifest["summary"]["totals"]["figures"], totals["figures"])
