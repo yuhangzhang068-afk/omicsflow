@@ -182,7 +182,10 @@ def plot_qc(qb: FigureBook, qc_tables: dict, qc: dict):
 def plot_hvg_pca(qb: FigureBook, adata, info_pre: dict):
     hv = info_pre["hvg_table"].copy()
     fig, ax = plt.subplots(figsize=(5.4, 3.8))
-    if "means" in hv.columns and "variances" in hv.columns and hv["means"].notna().any():
+    from .hvg_axes import positive_pairs
+    pairs = positive_pairs(hv)
+    if not pairs.empty:
+        hv = pairs
         ax.scatter(hv["means"], hv["variances"], s=4, alpha=0.4, color=theme.neutral_color(),
                    label="other genes", rasterized=True)
         hi = hv["highly_variable"].astype(bool)

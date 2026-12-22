@@ -142,11 +142,23 @@ def run_preprocess(
     hvg_mask = adata.var["highly_variable"].astype(bool).to_numpy()
     info["hvg"] = {"params": hvg_params, "n_hvg": int(hvg_mask.sum()),
                    "n_genes_tested": int(adata.n_vars)}
+    # Seurat fallback reports dispersion, not variance. Compute both plotting
+    # coordinates on the same raw-count scale without changing HVG selection.
+    if hvg_params["flavor"] == "seurat":
+        raw = counts.astype(np.float64)
+        means = np.asarray(raw.mean(axis=0)).ravel()
+        variances = np.maximum(np.asarray(raw.power(2).mean(axis=0)).ravel() - means**2, 0)
+        if raw.shape[0] > 1:
+            variances *= raw.shape[0] / (raw.shape[0] - 1)
+        info["hvg"]["plot_statistics"] = "raw count mean and sample variance"
+    else:
+        means = adata.var["means"].to_numpy() if "means" in adata.var else np.nan
+        variances = adata.var["variances"].to_numpy() if "variances" in adata.var else np.nan
     hvg_table = pd.DataFrame({
         "gene": adata.var_names.astype(str),
         "highly_variable": hvg_mask,
-        "means": adata.var["means"].to_numpy() if "means" in adata.var else np.nan,
-        "variances": adata.var["variances"].to_numpy() if "variances" in adata.var else np.nan,
+        "means": means,
+        "variances": variances,
         "variances_norm": adata.var["variances_norm"].to_numpy() if "variances_norm" in adata.var else np.nan,
         "rank": adata.var["highly_variable_rank"].to_numpy() if "highly_variable_rank" in adata.var else np.nan,
     })

@@ -1389,26 +1389,30 @@ def _level_normalization(ctx: _Context, b: _Builder) -> None:
 
     # ---- figure 2: mean-variance
     fig, ax = plt.subplots(figsize=(5.0, 3.8))
-    if "means" in hvg.columns and "variances" in hvg.columns and hvg["means"].notna().any():
-        hi = hvg["highly_variable"].astype(str).str.lower().isin(("true", "1")) if "highly_variable" in hvg.columns else pd.Series(True, index=hvg.index)
-        ax.scatter(hvg.loc[~hi, "means"], hvg.loc[~hi, "variances"], s=4, alpha=0.4,
+    from .hvg_axes import positive_pairs
+    pairs = positive_pairs(hvg)
+    if not pairs.empty:
+        hi = pairs["highly_variable"].astype(str).str.lower().isin(("true", "1")) if "highly_variable" in pairs.columns else pd.Series(True, index=pairs.index)
+        ax.scatter(pairs.loc[~hi, "means"], pairs.loc[~hi, "variances"], s=4, alpha=0.4,
                    color=theme.neutral_color(), label=f"other (n={int((~hi).sum())})", rasterized=True)
-        ax.scatter(hvg.loc[hi, "means"], hvg.loc[hi, "variances"], s=6, alpha=0.7,
+        ax.scatter(pairs.loc[hi, "means"], pairs.loc[hi, "variances"], s=6, alpha=0.7,
                    color=theme.up_color(), label=f"HVG (n={int(hi.sum())})", rasterized=True)
-        for _, row in hvg.head(min(8, n_hvg)).iterrows():
+        for _, row in pairs.head(min(8, len(pairs))).iterrows():
             if pd.notna(row.get("means")) and pd.notna(row.get("variances")):
                 ax.annotate(str(row["gene"]), (row["means"], row["variances"]), fontsize=5.5)
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xlabel("mean expression")
         ax.set_ylabel("variance")
+        ax.legend(frameon=False, fontsize=6.5)
+    else:
+        ax.text(0.5, 0.5, "No positive mean-variance pairs", ha="center", va="center")
     ax.set_title(f"Mean-variance relationship (HVG={n_hvg})")
-    ax.legend(frameon=False, fontsize=6.5)
     f2 = b.figure(
         fig, level, "hvg_mean_variance_deep",
         title="均值-方差关系与高变基因",
-        caption=(f"{n_hvg} 个高变基因的平均表达与方差关系（对数坐标），标注前 {min(8, n_hvg)} 个基因；"
-                 f"最大方差 {hvg['variances'].max() if 'variances' in hvg.columns else 0:.2f}。"),
+        caption="没有可绘制的正均值与正方差配对。" if pairs.empty else (f"{len(pairs)} 个高变基因的平均表达与方差关系（对数坐标），标注前 {min(8, len(pairs))} 个基因；"
+                 f"最大方差 {pairs['variances'].max() if 'variances' in pairs.columns else 0:.2f}。"),
         how_to="高变基因位于均值-方差关系上方；极端高方差基因通常为细胞类型标志。",
         method="使用 hvg.tsv 的 means 与 variances；以 highly_variable 着色。",
         params={"n_hvg": n_hvg},
