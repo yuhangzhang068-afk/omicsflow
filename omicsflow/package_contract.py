@@ -448,6 +448,15 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def md5_file(path: Path) -> str:
+    """交付清单摘要：真实 MD5，委托方可直接 ``md5sum -c MD5.txt`` 核对。"""
+    h = hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def _read_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -527,8 +536,7 @@ def _render_readme(directory: Path, package: Path) -> str:
     rel = directory.relative_to(package).as_posix()
     title = "交付包总览" if rel == "." else rel
     lines = [f"# {title}", ""]
-    lines.append(f"> 本说明由 `omicsflow/package_contract.py` 从目录实际内容模板化生成；"
-                 f"文件数、图数、表数均为实时统计（非人工填写）。")
+    lines.append("> 本说明中的文件清单、图数与表数按本目录实际内容统计。")
     lines.append("")
     lines.append("## 1. 目的")
     lines.append("")
@@ -657,12 +665,12 @@ def _xlsx_determinize(path: Path) -> None:
 
 
 def _write_md5(root: Path) -> None:
-    """MD5.txt：全包 sha256 清单（除自身），写于其他全部文件生成之后。"""
+    """MD5.txt：全包 MD5 清单（除自身），写于其他全部文件生成之后。"""
     rows = []
     for p in sorted(_walk_files(root)):
         if p.name == "MD5.txt":
             continue
-        rows.append(f"{_sha256(p)}  {p.relative_to(root).as_posix()}")
+        rows.append(f"{md5_file(p)}  {p.relative_to(root).as_posix()}")
     (root / "MD5.txt").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
 
@@ -1111,8 +1119,6 @@ def _collect_input_checksums(package: Path) -> list[tuple[str, str]]:
         for name, value in recorded.items():
             if isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value):
                 rows.append((value, f"delivery.json:{name}"))
-    if not rows and (package / "delivery.json").is_file():
-        rows.append((_sha256(package / "delivery.json"), "delivery.json"))
     return sorted(set(rows), key=lambda r: r[1])
 
 
@@ -1125,18 +1131,15 @@ def _write_repro(package: Path, modality: str) -> None:
         cmd = " ".join(str(c) for c in cmd)
     cmd = str(cmd).strip()
     if not cmd:
-        cmd = ("# 用你的订单文件一键复现：\n"
-               "python -m omicsflow order run order.yaml --out <交付目录>\n"
-               "# 或按 METHODS.md 所载流程逐层重跑；本交付的输入与校验和见下。")
+        cmd = "echo '输入校验通过。重跑步骤见 ../METHODS.md。'"
     script = (
         "#!/usr/bin/env bash\n"
         "# 一条命令复现本交付包（P1 O4）：先核对输入校验和，再按记录的流程命令重跑。\n"
         "set -euo pipefail\n"
-        "HERE=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"\n"
-        "PKG=\"$(cd \"$HERE/..\" && pwd)\"\n"
-        "cd \"$HERE\"\n"
-        "if [ -f input_checksums.sha256 ] && command -v shasum >/dev/null 2>&1; then\n"
-        "  shasum -a 256 -c input_checksums.sha256 >/dev/null\n"
+        "cd \"$(dirname \"${BASH_SOURCE[0]}\")/..\"\n"
+        "# 只核对清单里的文件条目（delivery.json: 开头的是外部输入的登记值）\n"
+        "if grep -v '  delivery.json:' repro/input_checksums.sha256 | grep -q .; then\n"
+        "  grep -v '  delivery.json:' repro/input_checksums.sha256 | shasum -a 256 -c - >/dev/null\n"
         "fi\n"
         f"# 交付记录中的复现命令（模态：{modality}；项目：{data.get('project', package.name)}）\n"
         f"{cmd}\n"

@@ -23,9 +23,11 @@ import math
 import os
 import re
 import resource
+import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import zipfile
 from pathlib import Path
@@ -34,7 +36,9 @@ import numpy as np
 import pandas as pd
 
 from . import __version__
+from .crosscheck import find_crosscheck
 from .deliver import LEVEL_NAMES, refresh, scan_level
+from .package_contract import md5_file
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXED_TIMESTAMP = "2026-12-16 00:00:00 +0800"
@@ -971,8 +975,9 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
         shutil.copy2(src_obs, inputs_dir / "observations.tsv")
         if inp.get("taxonomy"):
             src_tax = _resolve(inp["taxonomy"], repo_root)
-            if src_tax.is_file():
-                shutil.copy2(src_tax, inputs_dir / "taxonomy.tsv")
+            if not src_tax.is_file():
+                raise RuntimeError(f"amplicon taxonomy missing: {src_tax}")
+            shutil.copy2(src_tax, inputs_dir / "taxonomy.tsv")
     else:
         export_script = _resolve(inp.get("export_script", "scripts/gate/export_r_datasets.R"), repo_root)
         _run_cmd([_rscript(), str(export_script), inp.get("r_dataset", "dietswap"), str(inputs_dir)],
@@ -1083,11 +1088,15 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
     pkg = _clean_dir(run_dir / "delivery")
     _copy_file(table, pkg / "0.SupFile" / "inputs" / "table.tsv")
     _copy_file(obs, pkg / "0.SupFile" / "inputs" / "observations.tsv")
+    if (inputs_dir / "taxonomy.tsv").is_file():
+        _copy_file(inputs_dir / "taxonomy.tsv", pkg / "0.SupFile" / "inputs" / "taxonomy.tsv")
     _copy_file(table, pkg / "3.Quant" / "feature_table.tsv")
     _copy_file(obs, pkg / "2.Mapping" / "observations.tsv")
     _write_json(pkg / "0.SupFile" / "provenance.json", {
-        "dataset": entry, "validation": validation,
-        "generated_with": "OmicsFlow gate", "fixed_timestamp": FIXED_TIMESTAMP,
+        "dataset": {**entry, "input": {k: (Path(v).name if isinstance(v, str) and Path(v).is_absolute() else v)
+                                       for k, v in inp.items()}},
+        "validation": validation,
+        "generated_with": "OmicsFlow", "fixed_timestamp": FIXED_TIMESTAMP,
         "excluded_nondeterministic_logs": [
             "analysis/da/maaslin2.log",
             "analysis/da/maaslin2_tmp/ (MaAsLin2 temporary directory with timestamps and local paths)",
@@ -1119,7 +1128,7 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
     pack = pkg / "0.SupFile" / "crosscheck_pack"
     _clean_dir(pack)
     book = GateBook(f"{name} · 数值核对包（crosscheck/0.1）",
-                    f"本包由 OmicsFlow {__version__} 从 gate 数据集 {name} 自动生成，"
+                    f"本包由 OmicsFlow {__version__} 从数据集 {name} 自动生成，"
                     f"覆盖 {reference} vs {target} 的 16S 分析。")
     samples_rel = "data/samples.csv"
     summary_rel = "data/summary.csv"
@@ -1129,8 +1138,8 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
     book.add_data_file(pack, samples_rel)
     values = {
         "sample_n": int(result["input"]["n_samples"]),
-        "group_AAM": int(groups.get("AAM", 0)),
-        "group_AFR": int(groups.get("AFR", 0)),
+        "group_target": int(groups[target]),
+        "group_reference": int(groups[reference]),
         "features_raw": int(result["input"]["n_features_raw"]),
         "features_filtered": int(result["input"]["n_features_filtered"]),
         "consensus_significant": int(result["da"].get("n_consensus_significant") or 0),
@@ -1155,57 +1164,65 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
                           column="value", value=val, decimals=decimals, quote=quote,
                           metric_key=key, direction=direction, comparison=comparison,
                           statistic=statistic)
-    add_summary("样本数：222。", "sample_n", 0, "样本数：{v}", statistic="count")
-    add_summary("AAM 组样本数：123。", "group_AAM", 0, "AAM 组样本数：{v}", statistic="count",
-                comparison={"column": "group", "numerator": "AAM", "reference": "AFR"})
-    add_summary("AFR 组样本数：99。", "group_AFR", 0, "AFR 组样本数：{v}", statistic="count",
-                comparison={"column": "group", "numerator": "AFR", "reference": "AAM"})
-    add_summary("原始特征数：130。", "features_raw", 0, "原始特征数：{v}", statistic="count")
-    add_summary("过滤后特征数：110。", "features_filtered", 0, "过滤后特征数：{v}", statistic="count")
+    add_summary(f"样本数：{values['sample_n']}。", "sample_n", 0, "样本数：{v}", statistic="count")
+    add_summary(f"{target} 组样本数：{values['group_target']}。", "group_target", 0,
+                f"{target} 组样本数：{{v}}", statistic="count",
+                comparison={"column": "group", "numerator": target, "reference": reference})
+    add_summary(f"{reference} 组样本数：{values['group_reference']}。", "group_reference", 0,
+                f"{reference} 组样本数：{{v}}", statistic="count",
+                comparison={"column": "group", "numerator": reference, "reference": target})
+    add_summary(f"原始特征数：{values['features_raw']}。", "features_raw", 0, "原始特征数：{v}", statistic="count")
+    add_summary(f"过滤后特征数：{values['features_filtered']}。", "features_filtered", 0,
+                "过滤后特征数：{v}", statistic="count")
     add_summary(f"差异丰度共识阳性特征数：{values['consensus_significant']}。",
                 "consensus_significant", 0, "差异丰度共识阳性特征数：{v}", statistic="count")
-    add_summary("差异丰度方法完成数：4。", "da_methods_ok", 0, "差异丰度方法完成数：{v}", statistic="count")
+    add_summary(f"差异丰度方法完成数：{values['da_methods_ok']}。", "da_methods_ok", 0,
+                "差异丰度方法完成数：{v}", statistic="count")
     metric_labels = {"bray_curtis": "Bray-Curtis", "jaccard": "Jaccard", "aitchison": "Aitchison"}
     for metric in ("bray_curtis", "jaccard", "aitchison"):
         label = metric_labels[metric]
-        comp = {"column": "group", "numerator": "AAM", "reference": "AFR"}
-        add_summary(f"AAM 组 vs AFR 组 的 {label} PERMANOVA pseudo-F = {values[metric + '_f']:.4f}。",
+        comp = {"column": "group", "numerator": target, "reference": reference}
+        add_summary(f"{target} 组 vs {reference} 组 的 {label} PERMANOVA pseudo-F = {values[metric + '_f']:.4f}。",
                     f"{metric}_f", 4, f"{label} PERMANOVA pseudo-F = {{v}}", statistic="ratio",
                     comparison=comp)
-        add_summary(f"AAM 组 vs AFR 组 的 {label} PERMANOVA R² = {values[metric + '_r2']:.4f}。",
+        add_summary(f"{target} 组 vs {reference} 组 的 {label} PERMANOVA R² = {values[metric + '_r2']:.4f}。",
                     f"{metric}_r2", 4, f"{label} PERMANOVA R² = {{v}}", statistic="proportion",
                     comparison=comp)
-        add_summary(f"AAM 组 vs AFR 组 的 {label} PERMANOVA p = {values[metric + '_p']:.4f}。",
+        add_summary(f"{target} 组 vs {reference} 组 的 {label} PERMANOVA p = {values[metric + '_p']:.4f}。",
                     f"{metric}_p", 4, f"{label} PERMANOVA p = {{v}}", statistic="p_value",
                     comparison=comp)
     book.add_data_file(pack, summary_rel)
     book.write(pack)
-    record = _run_crosscheck_for_package(pkg, _find_gate_crosscheck())
+    # 甲方出包用与 RNA 一键交付相同的核对器定位顺序；验收任务沿用同级仓库优先
+    record = _run_crosscheck_for_package(
+        pkg, find_crosscheck() if entry.get("repro_command") else _find_gate_crosscheck())
 
     groups_txt = ", ".join(f"{k}={v}" for k, v in groups.items())
     zh_sections = []
+    public = inp.get("r_dataset") == "dietswap"
     spec_summary_zh = [
-        f"数据集 {name} 为 16S 扩增子公开示例（dietswap，来源 O'Keefe et al. 2015 Nat Commun，"
-        f"doi:10.1038/ncomms7342；R 包 microbiome 数据对象）。",
+        (f"数据集 {name} 为 16S 扩增子公开示例（dietswap，来源 O'Keefe et al. 2015 Nat Commun，"
+         f"doi:10.1038/ncomms7342；R 包 microbiome 数据对象）。") if public else
+        "数据来源：委托方提供的特征计数表与样本分组表。",
         f"样本 {result['input']['n_samples']} 个（{groups_txt}）；原始特征 {result['input']['n_features_raw']} 个，"
         f"过滤后 {result['input']['n_features_filtered']} 个。",
-        f"PERMANOVA（AAM vs AFR）Bray-Curtis pseudo-F = {values['bray_curtis_f']:.3f}，"
+        f"PERMANOVA（{target} vs {reference}）Bray-Curtis pseudo-F = {values['bray_curtis_f']:.3f}，"
         f"R² = {values['bray_curtis_r2']:.3f}；差异丰度共识阳性 {values['consensus_significant']} 个。",
     ]
     zh_sections.append({"id": "summary", "title": "1. 摘要",
                         "paragraphs": spec_summary_zh})
     zh_sections.append({"id": "design", "title": "2. 输入与设计",
-                        "paragraphs": [f"分组列 group：AAM 组 vs AFR 组；置换 999 次，seed 123。"]})
+                        "paragraphs": [f"分组列 {group_col}：{target} 组 vs {reference} 组；置换 999 次，seed 123。"]})
     _qc_section(zh_sections, "zh", qc)
     methods_zh = _methods_lines("zh", [
         "过滤：总计数 ≥ 10 且在 ≥ 10% 样本检出；α 多样性、Bray-Curtis/Jaccard/Aitchison β 多样性。",
-        "PERMANOVA/PERMDISP 显著阈值 p < 0.05（自写实现，seed 123, 999 次置换），并与 vegan::adonis2 / betadisper 独立对照。",
+        "PERMANOVA/PERMDISP 显著阈值 p < 0.05（内置实现，seed 123, 999 次置换），并与 vegan::adonis2 / betadisper 独立对照。",
         "差异丰度：ANCOM-BC、MaAsLin2、LINDA、ALDEx2 四种 R 方法，q < 0.05 且至少两种方法方向一致计为共识阳性。",
         "没有阴性对照样本：W_NO_NEGATIVE_CONTROL 警示保留，结果仅供参考。",
     ], _software_versions())
     zh_sections.append({"id": "methods", "title": "4. 方法与软件版本",
                         "paragraphs": methods_zh,
-                        "tables": [{"header": ["距离", "自写 F", "vegan F", "自写 R²", "vegan R²", "p 差"],
+                        "tables": [{"header": ["距离", "本流程 F", "vegan F", "本流程 R²", "vegan R²", "p 差"],
                                     "rows": [[metric_labels[m],
                                               _fmt(ref_results[m]["ours"]["f"], 4),
                                               _fmt(ref_results[m]["vegan"]["f"], 4),
@@ -1229,15 +1246,16 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
                         ]})
     en_sections = []
     en_sections.append({"id": "summary", "title": "1. Summary", "paragraphs": [
-        f"Dataset {name} is the public 16S example dietswap (O'Keefe et al. 2015 Nat Commun, "
-        f"doi:10.1038/ncomms7342; bundled in R package microbiome).",
+        (f"Dataset {name} is the public 16S example dietswap (O'Keefe et al. 2015 Nat Commun, "
+         f"doi:10.1038/ncomms7342; bundled in R package microbiome).") if public else
+        "Data source: feature count table and sample sheet supplied by the client.",
         f"{result['input']['n_samples']} samples ({groups_txt}); {result['input']['n_features_raw']} raw "
         f"features, {result['input']['n_features_filtered']} after filtering.",
-        f"PERMANOVA (AAM vs AFR) Bray-Curtis pseudo-F = {values['bray_curtis_f']:.3f}, "
+        f"PERMANOVA ({target} vs {reference}) Bray-Curtis pseudo-F = {values['bray_curtis_f']:.3f}, "
         f"R² = {values['bray_curtis_r2']:.3f}; {values['consensus_significant']} consensus DA features.",
     ]})
     en_sections.append({"id": "design", "title": "2. Input and design",
-                        "paragraphs": ["Group column group: AAM vs AFR; 999 permutations, seed 123."]})
+                        "paragraphs": [f"Group column {group_col}: {target} vs {reference}; 999 permutations, seed 123."]})
     _qc_section(en_sections, "en", qc)
     methods_en = _methods_lines("en", [
         "Filtering: total count >= 10 in >= 10% of samples; alpha diversity and Bray-Curtis/Jaccard/Aitchison beta diversity.",
@@ -1293,6 +1311,8 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
     _write_level_note(pkg, "6.Report/methods_en.md", "\n".join(methods_en) + "\n")
     # refresh after methods files
     meta = _read_json(pkg / "delivery.json")
+    if entry.get("repro_command"):
+        meta["repro_command"] = entry["repro_command"]
     refresh(pkg, meta, timestamp=FIXED_TIMESTAMP)
     # P1 附录 §1 交付契约收尾（同 rnaseq：README.md/XLSX/METHODS/QC_SUMMARY/repro/MD5）
     from .package_contract import finalize_package
@@ -1309,6 +1329,52 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
             "delivery_check": _delivery_check(pkg),
         },
     }
+
+
+def build_amplicon_package(table: str | Path, observations: str | Path, out: str | Path, *,
+                           taxonomy: str | Path | None = None, group_column: str | None = None,
+                           reference: str | None = None, target: str | None = None,
+                           name: str | None = None, permutations: int = 999, seed: int = 123,
+                           alpha: float = 0.05, alpha_da: float = 0.05) -> dict:
+    """Turn a client's feature table + sample sheet into a finished 16S delivery package."""
+    out = Path(out).resolve()
+    if out.exists() and any(out.iterdir()):
+        raise RuntimeError(f"输出目录非空：{out}（返工请换一个新目录，原交付包保持不变）")
+    meta = pd.read_csv(observations, sep="\t", dtype=str)
+    group_column = group_column or ("group" if "group" in meta.columns else meta.columns[1])
+    if group_column not in meta.columns:
+        raise RuntimeError(f"样本表没有分组列：{group_column}")
+    levels = sorted(meta[group_column].dropna().astype(str).unique())
+    if not (reference and target):
+        if len(levels) != 2:
+            raise RuntimeError(f"分组多于或少于两组（{levels}），请指定 --reference 与 --target")
+        reference = reference or next(x for x in levels if x != target)
+        target = target or next(x for x in levels if x != reference)
+    name = name or out.name
+    command = ["python", "-m", "omicsflow", "amplicon", "--deliver",
+               "--table", "0.SupFile/inputs/table.tsv",
+               "--observations", "0.SupFile/inputs/observations.tsv",
+               "--group-column", group_column, "--reference", reference, "--target", target,
+               "--permutations", str(permutations), "--seed", str(seed),
+               "--alpha", str(alpha), "--alpha-da", str(alpha_da),
+               "--out", f"../{out.name}_rerun"]
+    if taxonomy:
+        command += ["--taxonomy", "0.SupFile/inputs/taxonomy.tsv"]
+    inp = {"table": str(Path(table).resolve()), "observations": str(Path(observations).resolve()),
+           "group_column": group_column, "reference": reference, "target": target, "min_features": 10}
+    if taxonomy:
+        inp["taxonomy"] = str(Path(taxonomy).resolve())
+    entry = {"id": name, "title": f"{name} · 16S 扩增子分析", "modality": "16s_amplicon", "input": inp,
+             "permutations": permutations, "seed": seed, "alpha": alpha, "alpha_da": alpha_da,
+             "repro_command": shlex.join(command)}
+    repo_root = Path(__file__).resolve().parents[1]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{out.name}.build-", dir=out.parent) as tmp:
+        built = _analyze_amplicon(entry, Path(tmp), repo_root)["delivery"]
+        if out.exists():
+            out.rmdir()
+        shutil.move(str(built), str(out))
+    return {"delivery": out, "crosscheck": _read_json(out / "0.SupFile" / "crosscheck_run.json")}
 
 
 def _analyze_metabolomics(entry: dict, run_dir: Path, repo_root: Path) -> dict:
@@ -2135,7 +2201,7 @@ def _spatial_delivery_check(pkg: Path) -> dict:
             if not fp.is_file():
                 problems.append(f"MD5 listed file missing: {rel}")
                 md5_ok = False
-            elif _sha256(fp) != digest:
+            elif md5_file(fp) != digest:
                 problems.append(f"MD5 mismatch: {rel}")
                 md5_ok = False
         actual = {p.relative_to(pkg).as_posix() for p in pkg.rglob("*")
@@ -2351,7 +2417,7 @@ def _scrna_delivery_check(pkg: Path) -> dict:
             if not fp.is_file():
                 problems.append(f"MD5 listed file missing: {rel}")
                 md5_ok = False
-            elif _sha256(fp) != digest:
+            elif md5_file(fp) != digest:
                 problems.append(f"MD5 mismatch: {rel}")
                 md5_ok = False
         actual = {p.relative_to(pkg).as_posix() for p in pkg.rglob("*")

@@ -198,6 +198,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_amp.add_argument("--alpha-da", type=float, default=0.10, help="差异丰度 q 值阈值（默认 0.10）")
     p_amp.add_argument("--rscript", help="Rscript 路径（默认 PATH 里的 Rscript 或 OMICSFLOW_RSCRIPT）")
     p_amp.add_argument("--skip-da", action="store_true", help="跳过 R 端差异丰度（只做多样性、PERMANOVA 与警示）")
+    p_amp.add_argument("--deliver", action="store_true",
+                       help="出完整交付包（编号目录、中文报告、数值核对、MD5.txt、repro/），--out 须为新目录")
+    p_amp.add_argument("--taxonomy", help="分类注释 TSV（feature_id、Phylum、Family、Genus），配合 --deliver")
     p_amp.set_defaults(handler=("amplicon", "cmd_amplicon"))
 
     p_met = sub.add_parser("metabolomics", help="代谢组下游：缺失值/QC CV 与漂移/归一化、线性与比值模型家族、PLS-DA 交叉验证、通路与图")

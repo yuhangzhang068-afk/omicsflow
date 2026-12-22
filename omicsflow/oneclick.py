@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import shlex
 import shutil
 import time
 from pathlib import Path
@@ -23,6 +24,7 @@ from .deliver import LEVEL_NAMES, refresh
 from .errors import OmicsFlowError, Severity
 from .geo import fetch_geo_series, suggest_design
 from .inputs import Contrast, Design, InputError, read_table
+from .package_contract import finalize_package
 from .project import EnrichmentSpec, init_project, run_project
 
 
@@ -240,6 +242,32 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
         (archive / "oneclick.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n",
                                                encoding="utf-8")
         refresh(out)
+        # 随包带上重跑所需的输入，并记录可直接执行的命令（repro/run.sh 在包根目录执行）
+        inputs_dir = out / "0.SupFile" / "inputs"
+        inputs_dir.mkdir(parents=True, exist_ok=True)
+        counts_name = f"counts{matrix.suffix.lower() or '.tsv'}"
+        shutil.copy2(matrix, inputs_dir / counts_name)
+        shutil.copy2(sheet_path, inputs_dir / "samplesheet.csv")
+        command = ["python", "-m", "omicsflow", "deliver",
+                   "--matrix", f"0.SupFile/inputs/{counts_name}",
+                   "--metadata", "0.SupFile/inputs/samplesheet.csv",
+                   "--group-column", design.group_column, "--organism", organism,
+                   "--alpha", str(alpha), "--palette", palette,
+                   "--name", name, "--out", f"../{out.name}_rerun"]
+        for flag, value in (("--reference", reference), ("--target", target)):
+            if value:
+                command += [flag, value]
+        if contrasts:
+            shutil.copy2(contrasts, inputs_dir / "contrasts.yaml")
+            command += ["--contrasts", "0.SupFile/inputs/contrasts.yaml"]
+        if daily_sets:
+            command += ["--gene-sets", ",".join(daily_sets)]
+        manifest_path = out / "delivery.json"
+        meta = json.loads(manifest_path.read_text(encoding="utf-8"))
+        meta["repro_command"] = shlex.join(command)
+        manifest_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        # 交付契约收尾：各层 README、TSV→XLSX、METHODS、QC_SUMMARY、repro 与 MD5.txt
+        finalize_package(out, "rnaseq")
         summary = {
             "out": str(out),
             "levels": {level: len(list((out / level).rglob("*"))) if (out / level).is_dir() else 0 for level in LEVEL_NAMES},

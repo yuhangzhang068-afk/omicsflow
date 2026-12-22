@@ -26,6 +26,12 @@ REQUIRED_LEVELS = [
 ]
 
 
+def _listed_digest(path, digest):
+    """MD5.txt 现写真实 MD5（32 位）；缓存里的旧包仍是 SHA-256（64 位）。"""
+    algo = hashlib.md5 if len(digest) == 32 else hashlib.sha256
+    return algo(path.read_bytes()).hexdigest()
+
+
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -137,7 +143,7 @@ class DeliveryContractTests(unittest.TestCase):
                 target = d / rel
                 if not target.is_file():
                     continue  # post-hoc evaluation JSONs are added after MD5 generation
-                self.assertEqual(_sha256(target), digest, f"{name}: MD5 mismatch for {rel}")
+                self.assertEqual(_listed_digest(target, digest), digest, f"{name}: MD5 mismatch for {rel}")
                 checked += 1
         if checked == 0:
             self.skipTest("no delivery MD5.txt found")

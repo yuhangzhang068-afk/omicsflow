@@ -42,6 +42,12 @@ FIGURE_IDS = [
 ]
 
 
+def _listed_digest(path, digest):
+    """MD5.txt 现写真实 MD5（32 位）；缓存里的旧包仍是 SHA-256（64 位）。"""
+    algo = hashlib.md5 if len(digest) == 32 else hashlib.sha256
+    return algo(path.read_bytes()).hexdigest()
+
+
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -164,7 +170,7 @@ class JointDeliveryContractTests(unittest.TestCase):
             rel = rel.strip()
             listed.add(rel)
             self.assertTrue((d / rel).is_file(), f"listed file missing: {rel}")
-            self.assertEqual(_sha256(d / rel), digest, f"MD5 mismatch for {rel}")
+            self.assertEqual(_listed_digest(d / rel, digest), digest, f"MD5 mismatch for {rel}")
         self.assertEqual(listed, actual)
         raw_files = {p.name for p in (d / "01.RawData").iterdir() if p.is_file()}
         self.assertEqual(

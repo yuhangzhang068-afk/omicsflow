@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ..package_contract import md5_file
 from .common import JOINT_GLOSSARY, LEVEL_META, LEVELS, MODALITY, sha256_file, write_json
 
 
@@ -34,7 +35,7 @@ def write_md5(out_root: Path) -> Path:
     rows = []
     for p in sorted(out_root.rglob("*")):
         if p.is_file() and p.name != "MD5.txt":
-            rows.append(f"{sha256_file(p)}  {p.relative_to(out_root).as_posix()}")
+            rows.append(f"{md5_file(p)}  {p.relative_to(out_root).as_posix()}")
     path = out_root / "MD5.txt"
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return path

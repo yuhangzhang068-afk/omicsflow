@@ -35,6 +35,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from .. import __version__
+from ..package_contract import md5_file
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MODALITIES = [
@@ -482,7 +483,8 @@ def _summarize_result(delivery: Path, modality: str) -> dict:
             digest, rel = parts
             fp = delivery / rel
             md5_info["checked"] += 1
-            if not fp.is_file() or _sha256_file(fp) != digest:
+            # 32 位摘要为 MD5；旧交付包的清单是 64 位 SHA-256
+            if not fp.is_file() or (md5_file(fp) if len(digest) == 32 else _sha256_file(fp)) != digest:
                 md5_info["ok"] = False
                 if len(md5_info["mismatch"]) < 10:
                     md5_info["mismatch"].append(rel)

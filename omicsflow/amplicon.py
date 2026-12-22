@@ -740,6 +740,19 @@ def format_amplicon(result: dict) -> str:
 
 
 def cmd_amplicon(args) -> int:
+    if getattr(args, "deliver", False):
+        from .gate import build_amplicon_package
+        if args.skip_da:
+            raise SystemExit("--deliver 需要差异丰度结果，不能与 --skip-da 同用")
+        built = build_amplicon_package(
+            args.table, args.observations, args.out, taxonomy=args.taxonomy,
+            group_column=args.group_column, reference=args.reference, target=args.target,
+            permutations=args.permutations, seed=args.seed, alpha=args.alpha, alpha_da=args.alpha_da)
+        summary = (built["crosscheck"].get("verify") or {}).get("summary", {})
+        print(f"[amplicon] 交付包：{built['delivery']}")
+        print(f"[amplicon] 数值核对：{summary.get('verified', 0)}/{summary.get('total', 0)} 通过，"
+              f"{summary.get('refuted', 0)} 项不符")
+        return 0 if summary.get("total") and not summary.get("refuted") else 3
     result = run_amplicon(
         args.table, args.observations, args.out,
         group_column=getattr(args, "group_column", None),
