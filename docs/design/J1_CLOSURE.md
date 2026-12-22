@@ -27,7 +27,7 @@
 
 - `web/src/style.css`：`.mod-list` 默认由 5 列改为 3 列（1440 下自然 3+2，与 1024 一致），英文卡宽充足；
 - `web/src/main.ts`：模态英文标签中的 `-` 使用不换行连字符 `‑`，配合 `word-break:keep-all; overflow-wrap:normal`；
-- 重建 `web` 并重拍：`docs/screenshots/LATEST_HOME_desktop.png` 中卡片标题 `SINGLE-CELL RNA`、`MULTI-OMICS (MultiOmics-GL)` 等完整单行，无断词/溢出；`design_shots_report.json` `overflow_x=[]`、`errors=[]`。
+- 重建 `web` 并重拍：`docs/screenshots/LATEST_HOME_desktop.png` 中卡片标题 `SINGLE-CELL RNA`、`MULTI-OMICS` 等完整单行，无断词/溢出；`design_shots_report.json` `overflow_x=[]`、`errors=[]`。
 
 ## P1-3 390 宽表格右缘贴边 → 已修复
 

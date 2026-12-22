@@ -26,7 +26,7 @@
 | 工作台功能矩阵（`docs/FEATURE_MATRIX.md`） | 有 23 / 部分 1 / 无 6 | 30 行：有 23、部分 1、无 6 | ✅ 一致 |
 | 六模态数值核对（`docs/crosscheck_six_modalities.json`） | 267/267 VERIFIED、0 REFUTED | 34+43+24+35+99+32 = 267；refuted 全 0 | ✅ 一致 |
 | 三客户场景（`docs/client_scenarios_result.json`） | 16s 79 文件 34/34 / 21,180 CNY / 58.05 s；rnaseq 71 文件 24/24 / 2,220 / 56.23 s；scrna 100 文件 99/99 / 4,850 / 51.19 s | JSON 逐项复核一致 | ✅ 一致 |
-| 磁盘图件（`demo_ready/*/delivery/figures_manifest.json`） | Provenio 基线 18/13/15/2；scrna 21；spatial 20 | amplicon 18、metabolomics 13、rnaseq 15、omt 2、scrna 21、spatial 20；manifest 引用 PNG 全部在位（双基目录复核） | ✅ 一致 |
+| 磁盘图件（`demo_ready/*/delivery/figures_manifest.json`） | Provenio 基线 18/13/15；scrna 21；spatial 20 | amplicon 18、metabolomics 13、rnaseq 15、scrna 21、spatial 20；manifest 引用 PNG 全部在位（双基目录复核） | ✅ 一致 |
 | 版本号 | 应为 0.3.0 | `/api/health`、`omicsflow/__init__.py`、根 `gate_report.json/md` 均 0.3.0；**`client_scenarios_result.json` 仍盖 0.2.0** | ⚠️ 1 处陈旧 |
 | 报价模型复算（`docs/CLIENT_ONE_PAGER.md` 表） | scrna 5900 / spatial 4500 / rnaseq 1740 = 12140 CNY；工时 13/18/5 = 36 h | 4500+350×4=5900；4500+0×4=4500；1500+60×4=1740；工时 10+0.75×4=13、10+2×4=18、4+0.25×4=5 | ✅ 自洽 |
 

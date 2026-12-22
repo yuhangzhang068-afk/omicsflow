@@ -98,5 +98,5 @@
 
 ## 附：figures_manifest 路径约定（兼容说明）
 
-- 新模态（scrna/spatial）与 MultiOmics-GL/amplicon/metabolomics 旧包使用相对 delivery 根的 `figures/...` 路径；bulk RNA-seq 旧包使用相对 manifest 所在目录的裸文件名。
+- 新模态（scrna/spatial）与 amplicon/metabolomics 旧包使用相对 delivery 根的 `figures/...` 路径；bulk RNA-seq 旧包使用相对 manifest 所在目录的裸文件名。
 - 为避免改动已验收 gate 交付包与 Provenio 期望图数（18/13/15/2），渲染器同时支持双基目录回退（`delivery/rel` 或 `manifest_dir/rel`）；新交付包建议统一 `figures/` 前缀，旧包保持兼容。

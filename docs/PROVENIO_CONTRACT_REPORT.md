@@ -16,7 +16,7 @@ cd ../provenio
 
 结果：**13 passed, 1 skipped**（12.96 s）。
 - skip 项：`test_oneclick_from_empty_archive_to_deliverable_crate` —— 因 OmicsFlow gate 已就绪（不再是 synthetic placeholder），该用例自述「需按真实数据集另行联调」而跳过；这是 Provenio 测试代码的显式 skip，不是失败。
-- 实跑通过项包含：`test_real_omicsflow_differential_contract`（200 基因×6 样本合成 counts → 检出≥8/16 人工放大基因、方向正确、engine.json/observations.tsv/contrasts.yaml 写出）；`test_gate_catalog_matches_real_omicsflow_state_without_leaking_paths`（catalog 无本地路径泄漏）；`tests/unit/test_s6_e0.py` 四个旧交付包真实读取（figures/pngs 数：amplicon 18、metabolomics 13、rnaseq 15、omt 2）；`test_scrna_spatial_cli_contract_args`；zero-write / MCP stdio 契约。
+- 实跑通过项包含：`test_real_omicsflow_differential_contract`（200 基因×6 样本合成 counts → 检出≥8/16 人工放大基因、方向正确、engine.json/observations.tsv/contrasts.yaml 写出）；`test_gate_catalog_matches_real_omicsflow_state_without_leaking_paths`（catalog 无本地路径泄漏）；`tests/unit/test_s6_e0.py` 四个旧交付包真实读取（figures/pngs 数：amplicon 18、metabolomics 13、rnaseq 15）；`test_scrna_spatial_cli_contract_args`；zero-write / MCP stdio 契约。
 
 ## 2. 新模态真实交付包适配（本地 demo_ready）
 

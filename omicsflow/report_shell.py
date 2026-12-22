@@ -219,7 +219,7 @@ def modality_key(raw: str | None) -> str:
         return "amplicon"
     if "metab" in text:
         return "metabolomics"
-    if "multi" in text or "omt" in text:
+    if "multi" in text:
         return "multi_omics"
     if "spatial" in text:
         return "spatial"

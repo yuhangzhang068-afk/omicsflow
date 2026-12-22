@@ -1,7 +1,7 @@
 """Tests for omicsflow.multiomics_deep (V2 Epic G).
 
 Covers:
-* gene-level omt mode on synthetic data with known truth + independent R base reference
+* gene-level on synthetic data with known truth + independent R base reference
   (Hallmark per-set regression, direction concordance, hypergeometric ORA, ssGSEA/GSVA),
   floor counts (>=50 figures, >=35 tables, >=100 files), relative manifest paths,
   byte-identical repeat runs;
@@ -139,7 +139,7 @@ def _check_manifest_deliverables(tc: unittest.TestCase, package: Path, manifest:
 def _write_gene_package(package: Path, scores_df: pd.DataFrame) -> None:
     inp = package / "0.SupFile" / "inputs"
     inp.mkdir(parents=True, exist_ok=True)
-    scores_df.to_csv(inp / "gene_scores.csv", index=False)
+    scores_df.to_csv(inp / "paired_statistics.csv", index=False)
 
 
 def _make_gene_scores(seed: int = 2024) -> tuple[pd.DataFrame, dict]:

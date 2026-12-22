@@ -149,7 +149,7 @@ make check                                                        # 含 parity s
 
 补充验收事实：
 - 已知真值与独立参考对照：bulk 各深度族、16S、代谢组、scRNA、空间、多组学均有合成已知真值测试 + 独立 R 参考（或 R/Python 参考）并在测试中执行；具体测试名与命令见各 `tests/test_*_deep.py` / `tests/test_rnaseq_*.py`。
-- 未验证/边界：KEGG 与 CIBERSORT 仍默认关闭（见 `NEEDS_AUTHOR.md`）；scRNA/空间 CNV、空间/代谢组去卷积等为代理/探索性方法，不冒充完整 inferCNV/CellPhoneDB/cell2location；多组学样本级模式仅有合成数据实跑（公开 omt 无样本级矩阵）；空间 gate 峰值 RSS 3.87GB 接近 4GB 预算上限。
+- 未验证/边界：KEGG 与 CIBERSORT 仍默认关闭（见 `NEEDS_AUTHOR.md`）；scRNA/空间 CNV、空间/代谢组去卷积等为代理/探索性方法，不冒充完整 inferCNV/CellPhoneDB/cell2location；多组学样本级模式仅有合成数据实跑；空间 gate 峰值 RSS 3.87GB 接近 4GB 预算上限。
 - 复现命令：
   ```bash
   python3 scripts/parity_check.py --modality rnaseq --package .cache/gate_test_rna3/rnaseq_o19/run1/project/results

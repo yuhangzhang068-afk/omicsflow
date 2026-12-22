@@ -303,5 +303,5 @@
 - **P1-1 airway 文档夸大 deep 富集**：根因是 `rnaseq_enrichment_deep._figure_ora` 在“无重叠/无可检验基因集”诊断分支引用未传入的 `min_size`/`max_size`，导致 airway enrichment 报 `NameError` 被记为 error；已补齐参数并回归测试，重跑 airway 后 9 族全部 ok（enrichment 77 图/63 表），交付 1159 文件/399 图/320 表、123.4s，`docs/PUBLIC_DATASET_SELFTEST.md` 已按实跑更新。
 - **P1-2 空间运行期联网**：移除 `omicsflow/spatial/pipeline.py` 的 `socket.create_connection(("omnipathdb.org", 443))` 探测及运行时网络调用路径，`_ligrec` 离线默认诚实 `not_run`（受配体分析由 `spatial/deep.py` 的 curated LR 离线模块承担）；空间 gate 重跑通过。
 - **P1-3 绝对路径泄露**：`environment_info()["executable"]` 改为 `os.path.basename(sys.executable)`；重跑 airway 后扫描 `run_manifest.json` 等 0 处用户主目录路径，`executable=python`。
-- **P1-4 账本夸大**：`docs/parity/multi_omics.csv` 中 CCA/WGCNA 多组学/MOFA2/DIABLO/共识聚类 5 行由「有」改「部分」并注明样本级方法仅在合成真值与 R 参考验证、公开 omt 交付为基因级一致性模式（诚实降级）；`docs/parity/rnaseq.csv` PPI 行改「部分」并注明 O19 空边真实输出；账本覆盖率仍 100%，六模态 `parity_check` 退出码 0。
+- **P1-4 账本夸大**：`docs/parity/multi_omics.csv` 中 CCA/WGCNA 多组学/MOFA2/DIABLO/共识聚类 5 行由「有」改「部分」并注明样本级方法仅在合成真值与 R 参考验证；`docs/parity/rnaseq.csv` PPI 行改「部分」并注明 O19 空边真实输出；账本覆盖率仍 100%，六模态 `parity_check` 退出码 0。
 - **P2（记录未改）**：账本 our_* 三列计数仍留 0/陈旧（覆盖判定不依赖它们，实测交付计数见 `PARITY_LEDGER.md §11`）；airway 多分类占位图、跨目录复算副本、代谢组 3 张无配对 PDF 等为真实副本/条件输出，未逐项消除。

@@ -461,7 +461,7 @@ def _package_modality(package: Path, modality: str | None = None) -> str:
     data = _read_json(package / "delivery.json") or {}
     name = str(data.get("project") or package.name).lower()
     for key, label in (("amplicon", "amplicon"), ("metagen", "amplicon"), ("scrna", "scrna"),
-                       ("spatial", "spatial"), ("multi", "multi_omics"), ("omt", "multi_omics"),
+                       ("spatial", "spatial"), ("multi", "multi_omics"),
                        ("metabol", "metabolomics")):
         if key in name:
             return label

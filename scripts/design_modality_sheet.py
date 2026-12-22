@@ -22,7 +22,7 @@ ZH = {
     "rnaseq": "批量 RNA-seq",
     "amplicon": "16S 扩增子",
     "metabolomics": "代谢组",
-    "multi_omics": "多组学（MultiOmics-GL）",
+    "multi_omics": "多组学",
 }
 ORDER = ["scrna", "spatial", "rnaseq", "amplicon", "metabolomics", "multi_omics"]
 

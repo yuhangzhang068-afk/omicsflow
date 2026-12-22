@@ -101,7 +101,7 @@
 
 ## E3 补齐评估（2026-12-18，按客户价值排序）
 
-> 约束：旧 3 模态 4 个 gate 交付包已通过验收，且跨产品 Provenio 的 `demo_ready` 契约期望固定图数（amplicon 18 / metabolomics 13 / rnaseq 15 / omt 2）。任何改变旧包图数/路径的补齐都必须与 gate 重跑、Provenio 契约更新同一提交完成，不能只改一端。
+> 约束：旧 3 模态 3 个 gate 交付包已通过验收，且跨产品 Provenio 的 `demo_ready` 契约期望固定图数（amplicon 18 / metabolomics 13 / rnaseq 15）。任何改变旧包图数/路径的补齐都必须与 gate 重跑、Provenio 契约更新同一提交完成，不能只改一端。
 
 | 优先级 | 缺口条目 | 客户价值 | 本轮决定 | 原因 / 路线图 |
 |---|---|---|---|---|

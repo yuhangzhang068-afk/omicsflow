@@ -27,8 +27,6 @@ CANDIDATES: list[tuple[str, list[str]]] = [
     ("RNA-seq", [
         ".cache/gate/rnaseq_o19/run1/project/results/5.Enrichment/plots",
     ]),
-    ("MultiOmics-GL / neoantigen", [
-    ]),
     ("scrna", [
         ".cache/gate/sc_pbmc3k/run1/delivery/figures",
         ".cache/gate_sc_pbmc3k/sc_pbmc3k/run1/delivery/figures",

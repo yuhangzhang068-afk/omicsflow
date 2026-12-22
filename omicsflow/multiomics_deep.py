@@ -8,7 +8,7 @@ owned by other modules.
 Two modes are auto-detected through the same entry point:
 
 * ``gene_level_concordance`` — when the package carries gene-level case-control z scores
-  (``gene_scores.csv`` with ``sym`` and two numeric columns, e.g. ``z_rnaseq`` /
+  (``paired_statistics.csv`` with ``sym`` and two numeric columns, e.g. ``z_rnaseq`` /
   ``score_array``) but no sample-level matrices.  Rich gene-level / pathway-level
   concordance, Hallmark per-set regression, gene-set scoring, ssGSEA-style scores,
   overlap networks and honest status tables for methods that require samples.
@@ -436,15 +436,15 @@ def _safe_legend(ax, *, loc: str = "best", fontsize: float = 7.0, ncol: int = 1)
 
 def _find_gene_scores(package: Path) -> Path | None:
     candidates = [
-        package / "0.SupFile" / "inputs" / "gene_scores.csv",
-        package / "inputs" / "gene_scores.csv",
-        package / "3.Quant" / "gene_scores.csv",
-        package / "0.SupFile" / "gene_scores.csv",
+        package / "0.SupFile" / "inputs" / "paired_statistics.csv",
+        package / "inputs" / "paired_statistics.csv",
+        package / "3.Quant" / "paired_statistics.csv",
+        package / "0.SupFile" / "paired_statistics.csv",
     ]
     for path in candidates:
         if path.is_file():
             return path
-    for path in sorted(package.rglob("gene_scores.csv")):
+    for path in sorted(package.rglob("paired_statistics.csv")):
         if path.is_file():
             return path
     return None
@@ -466,7 +466,7 @@ def _load_gene_frame(path: Path) -> dict[str, Any]:
     elif len(numeric_cols) >= 2:
         x_col, y_col = numeric_cols[0], numeric_cols[1]
     else:
-        raise ValueError("gene_scores.csv must contain two numeric columns")
+        raise ValueError("paired_statistics.csv must contain two numeric columns")
     raw_sym = raw[sym_col]
     bad_sym = raw_sym.isna() | raw_sym.astype(str).str.strip().eq("")
     n_missing_sym = int(bad_sym.sum())
@@ -502,7 +502,7 @@ def _gene_mode(package: Path, *, seed: int, alpha: float, top_n: int) -> dict[st
     scores_path = _find_gene_scores(package)
     if scores_path is None:
         manifest = _empty_manifest(
-            "gene_level_concordance", "no gene_scores.csv found in package",
+            "gene_level_concordance", "no paired_statistics.csv found in package",
             package, seed=seed, alpha=alpha, top_n=top_n,
         )
         return manifest
@@ -2059,7 +2059,7 @@ def _discover_views(package: Path) -> tuple[dict[str, Path], Path | None]:
         files = []
         for path in sorted(directory.rglob("*")):
             if path.is_file() and path.suffix.lower() in (".tsv", ".csv", ".txt"):
-                if path not in seen and path.name.lower() not in ("gene_scores.csv",):
+                if path not in seen and path.name.lower() not in ("paired_statistics.csv",):
                     files.append(path)
         for path in files:
             seen.add(path)
@@ -4974,7 +4974,7 @@ def run_multiomics_deep(
 
     Auto-detection:
     1. ``views`` explicitly supplied (non-empty mapping) -> sample-level multi-omics mode.
-    2. Otherwise a gene-level scores file (``gene_scores.csv``) found in the package ->
+    2. Otherwise a gene-level scores file (``paired_statistics.csv``) found in the package ->
        gene-level concordance mode.
     3. Otherwise multi-omics view matrices discovered in package inputs -> sample-level mode.
     4. Otherwise a degraded manifest is written (no fabricated figures/tables).
