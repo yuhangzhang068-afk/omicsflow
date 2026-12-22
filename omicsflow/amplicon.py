@@ -744,10 +744,12 @@ def cmd_amplicon(args) -> int:
         from .gate import build_amplicon_package
         if args.skip_da:
             raise SystemExit("--deliver 需要差异丰度结果，不能与 --skip-da 同用")
+        if args.alpha_da is not None:
+            raise SystemExit("--deliver 全包只用一个显著阈值，请用 --alpha，不要再给 --alpha-da")
         built = build_amplicon_package(
             args.table, args.observations, args.out, taxonomy=args.taxonomy,
             group_column=args.group_column, reference=args.reference, target=args.target,
-            permutations=args.permutations, seed=args.seed, alpha=args.alpha, alpha_da=args.alpha_da)
+            permutations=args.permutations, seed=args.seed, alpha=args.alpha)
         summary = (built["crosscheck"].get("verify") or {}).get("summary", {})
         print(f"[amplicon] 交付包：{built['delivery']}")
         print(f"[amplicon] 数值核对：{summary.get('verified', 0)}/{summary.get('total', 0)} 通过，"
@@ -761,7 +763,7 @@ def cmd_amplicon(args) -> int:
         permutations=getattr(args, "permutations", PERMUTATIONS_DEFAULT),
         seed=getattr(args, "seed", SEED_DEFAULT),
         alpha=getattr(args, "alpha", 0.05),
-        alpha_da=getattr(args, "alpha_da", ALPHA_DA_DEFAULT),
+        alpha_da=ALPHA_DA_DEFAULT if args.alpha_da is None else args.alpha_da,
         rscript=getattr(args, "rscript", None),
         skip_da=bool(getattr(args, "skip_da", False)),
     )

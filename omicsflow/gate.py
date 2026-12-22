@@ -963,6 +963,9 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
                            run_amplicon)
 
     inp = entry["input"]
+    # 报告里写出的阈值与置换设置必须就是实际运行值
+    perm, seed = int(entry.get("permutations", 999)), int(entry.get("seed", 123))
+    alpha, alpha_da = float(entry.get("alpha", 0.05)), float(entry.get("alpha_da", 0.05))
     inputs_dir = run_dir / "inputs"
     _clean_dir(inputs_dir)
     if inp.get("table") and inp.get("observations"):
@@ -1212,12 +1215,12 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
     zh_sections.append({"id": "summary", "title": "1. 摘要",
                         "paragraphs": spec_summary_zh})
     zh_sections.append({"id": "design", "title": "2. 输入与设计",
-                        "paragraphs": [f"分组列 {group_col}：{target} 组 vs {reference} 组；置换 999 次，seed 123。"]})
+                        "paragraphs": [f"分组列 {group_col}：{target} 组 vs {reference} 组；置换 {perm} 次，seed {seed}。"]})
     _qc_section(zh_sections, "zh", qc)
     methods_zh = _methods_lines("zh", [
         "过滤：总计数 ≥ 10 且在 ≥ 10% 样本检出；α 多样性、Bray-Curtis/Jaccard/Aitchison β 多样性。",
-        "PERMANOVA/PERMDISP 显著阈值 p < 0.05（内置实现，seed 123, 999 次置换），并与 vegan::adonis2 / betadisper 独立对照。",
-        "差异丰度：ANCOM-BC、MaAsLin2、LINDA、ALDEx2 四种 R 方法，q < 0.05 且至少两种方法方向一致计为共识阳性。",
+        f"PERMANOVA/PERMDISP 显著阈值 p < {alpha:g}（内置实现，seed {seed}, {perm} 次置换），并与 vegan::adonis2 / betadisper 独立对照。",
+        f"差异丰度：ANCOM-BC、MaAsLin2、LINDA、ALDEx2 四种 R 方法，q < {alpha_da:g} 且至少两种方法方向一致计为共识阳性。",
         "没有阴性对照样本：W_NO_NEGATIVE_CONTROL 警示保留，结果仅供参考。",
     ], _software_versions())
     zh_sections.append({"id": "methods", "title": "4. 方法与软件版本",
@@ -1255,12 +1258,12 @@ def _analyze_amplicon(entry: dict, run_dir: Path, repo_root: Path) -> dict:
         f"R² = {values['bray_curtis_r2']:.3f}; {values['consensus_significant']} consensus DA features.",
     ]})
     en_sections.append({"id": "design", "title": "2. Input and design",
-                        "paragraphs": [f"Group column {group_col}: {target} vs {reference}; 999 permutations, seed 123."]})
+                        "paragraphs": [f"Group column {group_col}: {target} vs {reference}; {perm} permutations, seed {seed}."]})
     _qc_section(en_sections, "en", qc)
     methods_en = _methods_lines("en", [
         "Filtering: total count >= 10 in >= 10% of samples; alpha diversity and Bray-Curtis/Jaccard/Aitchison beta diversity.",
-        "PERMANOVA/PERMDISP threshold p < 0.05 (seed 123, 999 permutations), compared with vegan::adonis2 / betadisper.",
-        "Differential abundance: ANCOM-BC, MaAsLin2, LINDA, ALDEx2; consensus requires q < 0.05 in at least two methods with concordant direction.",
+        f"PERMANOVA/PERMDISP threshold p < {alpha:g} (seed {seed}, {perm} permutations), compared with vegan::adonis2 / betadisper.",
+        f"Differential abundance: ANCOM-BC, MaAsLin2, LINDA, ALDEx2; consensus requires q < {alpha_da:g} in at least two methods with concordant direction.",
         "No negative control samples: W_NO_NEGATIVE_CONTROL is retained and results are exploratory.",
     ], _software_versions())
     en_sections.append({"id": "methods", "title": "4. Methods and software versions",
@@ -1335,7 +1338,7 @@ def build_amplicon_package(table: str | Path, observations: str | Path, out: str
                            taxonomy: str | Path | None = None, group_column: str | None = None,
                            reference: str | None = None, target: str | None = None,
                            name: str | None = None, permutations: int = 999, seed: int = 123,
-                           alpha: float = 0.05, alpha_da: float = 0.05) -> dict:
+                           alpha: float = 0.05) -> dict:
     """Turn a client's feature table + sample sheet into a finished 16S delivery package."""
     out = Path(out).resolve()
     if out.exists() and any(out.iterdir()):
@@ -1356,7 +1359,7 @@ def build_amplicon_package(table: str | Path, observations: str | Path, out: str
                "--observations", "0.SupFile/inputs/observations.tsv",
                "--group-column", group_column, "--reference", reference, "--target", target,
                "--permutations", str(permutations), "--seed", str(seed),
-               "--alpha", str(alpha), "--alpha-da", str(alpha_da),
+               "--alpha", str(alpha),
                "--out", f"../{out.name}_rerun"]
     if taxonomy:
         command += ["--taxonomy", "0.SupFile/inputs/taxonomy.tsv"]
@@ -1365,7 +1368,7 @@ def build_amplicon_package(table: str | Path, observations: str | Path, out: str
     if taxonomy:
         inp["taxonomy"] = str(Path(taxonomy).resolve())
     entry = {"id": name, "title": f"{name} · 16S 扩增子分析", "modality": "16s_amplicon", "input": inp,
-             "permutations": permutations, "seed": seed, "alpha": alpha, "alpha_da": alpha_da,
+             "permutations": permutations, "seed": seed, "alpha": alpha, "alpha_da": alpha,
              "repro_command": shlex.join(command)}
     repo_root = Path(__file__).resolve().parents[1]
     out.parent.mkdir(parents=True, exist_ok=True)

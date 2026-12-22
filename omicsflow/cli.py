@@ -195,7 +195,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_amp.add_argument("--permutations", type=int, default=999, help="PERMANOVA/PERMDISP 置换次数（默认 999）")
     p_amp.add_argument("--seed", type=int, default=123, help="随机种子（默认 123）")
     p_amp.add_argument("--alpha", type=float, default=0.05, help="PERMANOVA/PERMDISP 显著阈值（默认 0.05）")
-    p_amp.add_argument("--alpha-da", type=float, default=0.10, help="差异丰度 q 值阈值（默认 0.10）")
+    p_amp.add_argument("--alpha-da", type=float, help="差异丰度 q 值阈值（默认 0.10；--deliver 时跟随 --alpha）")
     p_amp.add_argument("--rscript", help="Rscript 路径（默认 PATH 里的 Rscript 或 OMICSFLOW_RSCRIPT）")
     p_amp.add_argument("--skip-da", action="store_true", help="跳过 R 端差异丰度（只做多样性、PERMANOVA 与警示）")
     p_amp.add_argument("--deliver", action="store_true",

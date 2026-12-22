@@ -109,8 +109,7 @@ def amplicon(work: Path) -> None:
         check("16S", "公开数据导出", False, str(work / "amp_export.log"))
         return
     base = ["amplicon", "--deliver", "--table", str(inputs / "table.tsv"), "--observations",
-            str(inputs / "observations.tsv"), "--taxonomy", str(inputs / "taxonomy.tsv"),
-            "--alpha-da", "0.05"]
+            str(inputs / "observations.tsv"), "--taxonomy", str(inputs / "taxonomy.tsv")]
     first, swapped = work / "amp", work / "amp_swapped"
     for label, out, ref, target in (("首次", first, "AFR", "AAM"), ("返工", swapped, "AAM", "AFR")):
         if not run(cli(*base, "--reference", ref, "--target", target, "--out", str(out)),
@@ -124,8 +123,10 @@ def amplicon(work: Path) -> None:
                   "4.Differential/analysis/alpha_diversity.tsv"], work / "amp_rerun.log")
     package_checks("16S", "返工", swapped)
     report = (swapped / "6.Report/report.html").read_text(encoding="utf-8")
-    check("16S", "返工: 比较标签更新", "PERMANOVA（AFR vs AAM）" not in report
-          and "PERMANOVA（AFR vs AAM）" not in report and "PERMANOVA（AAM vs AFR）" in report)
+    first_report = (first / "6.Report/report.html").read_text(encoding="utf-8")
+    check("16S", "返工: 比较标签更新",
+          "PERMANOVA（AAM vs AFR）" in first_report and "PERMANOVA（AFR vs AAM）" in report
+          and "PERMANOVA（AAM vs AFR）" not in report)
     a = pd.read_csv(first / table, sep="\t").set_index("feature_id")
     b = pd.read_csv(swapped / table, sep="\t").set_index("feature_id")
     hit = a.index[a.consensus_significant & b.reindex(a.index).consensus_significant.fillna(False)]
