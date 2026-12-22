@@ -1,0 +1,124 @@
+id,分析项,核查状态,包内候选表
+AM01,测序数据质控统计,待核,
+AM02,样本信息表,候选证据,01.DataInfo/tables/sample_metadata.tsv
+AM03,序列长度分布,待核,
+AM04,ASV 特征表,候选证据,3.Quant/feature_table.tsv
+AM05,ASV 去噪统计,待核,
+AM06,ASV 分类注释表,候选证据,02.FeatureAnalysis/tables/taxonomy_summary.tsv
+AM07,系统发育树构建,待核,
+AM08,OTU 聚类表,待核,
+AM09,物种注释评估,候选证据,02.FeatureAnalysis/tables/taxonomy_summary.tsv
+AM10,界水平物种组成,待核,
+AM11,门水平物种组成,候选证据,02.FeatureAnalysis/tables/aggregated/Phylum_relative.tsv
+AM12,纲水平物种组成,待核,
+AM13,目水平物种组成,待核,
+AM14,科水平物种组成,候选证据,02.FeatureAnalysis/tables/aggregated/Family_relative.tsv
+AM15,属水平物种组成,候选证据,02.FeatureAnalysis/tables/aggregated/Genus_relative.tsv
+AM16,种水平物种组成,待核,
+AM17,物种组成热图,候选证据,03.TaxonVisual/tables/matrix_relative_Genus.tsv
+AM18,Krona 物种可视化,待核,
+AM19,Top 物种丰度图,候选证据,03.TaxonVisual/tables/top10_Genus.tsv
+AM20,属水平相对丰度柱状图,候选证据,02.FeatureAnalysis/tables/aggregated/Genus_relative.tsv
+AM21,Alpha 多样性指数表,候选证据,04.AlphaDiversity/tables/alpha_diversity.tsv
+AM22,Chao1 指数,候选证据,04.AlphaDiversity/tables/alpha_index_chao1.tsv
+AM23,Simpson 指数,候选证据,04.AlphaDiversity/tables/alpha_index_simpson.tsv
+AM24,Shannon 指数,候选证据,04.AlphaDiversity/tables/alpha_index_shannon.tsv
+AM25,Observed features 指数,候选证据,04.AlphaDiversity/tables/alpha_index_observed.tsv
+AM26,Pielou 均匀度,候选证据,04.AlphaDiversity/tables/alpha_index_pielou_e.tsv
+AM27,Dominance 指数,候选证据,04.AlphaDiversity/tables/alpha_index_dominance.tsv
+AM28,Goods coverage,候选证据,04.AlphaDiversity/tables/alpha_index_goods_coverage.tsv
+AM29,稀释曲线,候选证据,04.AlphaDiversity/tables/rarefaction_curve.tsv
+AM30,等级丰度曲线,候选证据,02.FeatureAnalysis/tables/feature_rank_curve.tsv
+AM31,Alpha 组间差异检验,候选证据,04.AlphaDiversity/tables/alpha_tests_kruskal.tsv
+AM32,Beta 距离矩阵,候选证据,05.BetaDiversity/tables/distance_bray_curtis.tsv
+AM33,PCoA Bray-Curtis,候选证据,05.BetaDiversity/tables/pcoa_bray_curtis_coords.tsv
+AM34,PCoA weighted UniFrac,待核,
+AM35,PCoA unweighted UniFrac,待核,
+AM36,PCoA Jaccard,候选证据,05.BetaDiversity/tables/pcoa_jaccard_coords.tsv
+AM37,NMDS 排序,候选证据,05.BetaDiversity/tables/nmds_bray_curtis_coords.tsv
+AM38,DCA 排序,候选证据,05.BetaDiversity/tables/dca_coords.tsv
+AM39,UPGMA 聚类树,候选证据,03.TaxonVisual/tables/sample_upgma_merges.tsv
+AM40,距离热图,候选证据,05.BetaDiversity/tables/distance_heatmap_orders.tsv
+AM41,PERMANOVA,候选证据,4.Differential/analysis/permanova.tsv
+AM42,PERMDISP,候选证据,05.BetaDiversity/tables/beta_stats.tsv
+AM43,ANOSIM,候选证据,06.StatTest/tables/beta_test_summary.tsv
+AM44,MRPP,候选证据,06.StatTest/tables/beta_test_summary.tsv
+AM45,ANCOM-BC2 差异丰度,候选证据,4.Differential/analysis/da/ancombc.tsv
+AM46,MaAsLin2 差异丰度,候选证据,4.Differential/analysis/da/maaslin2.tsv
+AM47,LEfSe 差异物种,待核,
+AM48,DESeq2 差异丰度,待核,
+AM49,Metastat 差异分析,待核,
+AM50,ALDEx2 差异丰度,候选证据,4.Differential/analysis/da/aldex2.tsv
+AM51,多方法差异丰度共识,候选证据,4.Differential/analysis/da/consensus.tsv
+AM52,差异物种箱线图,候选证据,06.StatTest/tables/da_effect_matrix.tsv
+AM53,差异物种 Venn/UpSet,候选证据,06.StatTest/tables/da_consensus_hits.tsv
+AM54,随机森林标志物,待核,
+AM55,ROC 曲线,待核,
+AM56,核心菌群分析,待核,
+AM57,群落结构比较,候选证据,01.DataInfo/tables/group_summary.tsv
+AM58,物种共现网络,待核,
+AM59,网络拓扑参数表,待核,
+AM60,环境因子 Mantel 检验,待核,
+AM61,RDA 分析,待核,
+AM62,CCA 分析,待核,
+AM63,物种相关性热图,候选证据,07.CorrelationAnalysis/tables/taxa_spearman_rho.tsv
+AM64,MicroPITA 代表性样本,待核,
+AM65,样本聚类树,候选证据,03.TaxonVisual/tables/sample_upgma_order.tsv
+AM66,物种-样本关联网络,待核,
+AM67,PICRUSt2 KO 表,待核,
+AM68,PICRUSt2 KO 柱状图,待核,
+AM69,PICRUSt2 KO 热图,待核,
+AM70,PICRUSt2 KO PCA,待核,
+AM71,PICRUSt2 EC 表,待核,
+AM72,PICRUSt2 MetaCyc 表,待核,
+AM73,FAPROTAX 功能表,待核,
+AM74,FAPROTAX 功能柱状图,待核,
+AM75,KEGG 通路预测图,待核,
+AM76,功能差异检验,待核,
+AM77,PICRUSt2 COG 表,待核,
+AM78,PICRUSt2 PFAM 表,待核,
+AM79,PICRUSt2 TIGRFAM 表,待核,
+AM80,BugBase 表型预测,待核,
+AM81,SparCC 共现网络,待核,
+AM82,SPIEC-EASI 网络,待核,
+AM83,组间共有特有 OTU Venn 图,候选证据,03.TaxonVisual/tables/venn_regions.tsv
+AM84,组间共有特有 OTU UpSet 图,候选证据,03.TaxonVisual/tables/feature_sharing_patterns.tsv
+AM85,环境因子相关性热图,候选证据,07.CorrelationAnalysis/tables/env_assoc_overview_matrix.tsv
+AM86,测序深度与文库大小分布,候选证据,01.DataInfo/tables/sequencing_depth.tsv
+AM87,抽平与稀释标准化,候选证据,02.FeatureAnalysis/tables/feature_table_even.tsv
+AM88,物种丰度稀疏度分布,候选证据,02.FeatureAnalysis/tables/feature_prevalence_distribution.tsv
+RN01,原始测序质控,待核,
+RN02,接头与过滤统计,待核,
+RN03,MultiQC 汇总,待核,
+RN04,测序统计表,待核,
+RN05,比对率与区域分布,待核,
+RN06,比对统计表,待核,
+RN07,基因组区域分布图,待核,
+RN08,基因计数矩阵,候选证据,0.SupFile/reference_consistency/pydeseq2/normalised_counts.tsv
+RN09,样本相关性,待核,
+RN10,表达分布,候选证据,0.SupFile/reference_consistency/pydeseq2/normalised_counts.tsv
+RN11,共表达 Venn,待核,
+RN12,差异基因表与火山图,候选证据,4.Differential/deep/tables/cross_contrast_gene_status.tsv
+RN13,差异基因热图与聚类,待核,
+RN14,差异基因 Venn/UpSet,候选证据,4.Differential/deep/tables/cross_contrast_primary_sets.tsv
+RN15,差异基因注释,待核,
+RN16,GO ORA,候选证据,0.SupFile/GOclassification/go_classification_counts.tsv
+RN17,GO GSEA,待核,
+RN18,Reactome ORA,待核,
+RN19,Reactome GSEA,待核,
+RN20,WikiPathways 逐通路产出（KEGG 开放替代）,待核,
+RN21,PPI 网络,待核,
+RN22,通路活性 GSVA,候选证据,9.Advanced/integration/tables/pathway_activity.tsv
+RN23,转录因子活性,待核,
+RN24,免疫浸润,候选证据,9.Advanced/immune/tables/T01_immune_scores_ssgsea.tsv
+RN25,临床关联,候选证据,9.Advanced/clinical/tables/T01_phenotype_variables.tsv
+RN26,机器学习标志物,候选证据,9.Advanced/ml_biomarkers/tables/oof_predictions.tsv
+RN27,差异可变剪切表与图,待核,
+RN28,剪接事件作图,待核,
+RN29,变异检测表,待核,
+RN30,变异统计图,待核,
+RN31,软阈值选择,待核,
+RN32,模块划分,候选证据,8.WGCNA/tables/module_assignments.tsv
+RN33,模块特征与性状关联,候选证据,8.WGCNA/tables/module_trait_correlation.tsv
+RN34,调控网络文件,候选证据,8.WGCNA/tables/module_M1_turquoise_hub_edgelist.tsv
+RN35,多组学整合,候选证据,9.Advanced/integration/tables/joint_factors.tsv
