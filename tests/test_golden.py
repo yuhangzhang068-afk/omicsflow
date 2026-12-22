@@ -51,6 +51,12 @@ class GoldenRegressionTest(unittest.TestCase):
                              alpha=0.1, n_cpus=1, reproducible=True)
             tpath = diff_dir / "differential" / "treatment_ctrl_treat.tsv"
             table = pd.read_csv(tpath, sep="\t")
+            # Stabilise the synthetic Wald input across BLAS implementations.
+            # Rounding to 12 versus 10 decimals reproduced both observed FDRs.
+            order = table["stat"].sort_values(ascending=False).index
+            table["stat"] = table["stat"].round(6)
+            self.assertTrue(table["stat"].is_unique)
+            self.assertTrue(order.equals(table["stat"].sort_values(ascending=False).index))
             table["gene_name"] = [f"g{i}" for i in range(len(table))]
             table.to_csv(tpath, sep="\t", index=False)
             out = tmp_path / "enrichment"

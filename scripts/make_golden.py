@@ -82,6 +82,8 @@ def make_enrichment(out: Path, rnaseq_dir: Path) -> dict:
                               rnaseq_dir / "contrasts.yaml", work, alpha=0.1, n_cpus=1, reproducible=True)
     table_path = work / "differential" / "treatment_ctrl_treat.tsv"
     table = pd.read_csv(table_path, sep="\t")
+    # Match the synthetic precision contract in tests/test_golden.py.
+    table["stat"] = table["stat"].round(6)
     # give every gene a simple symbol g0..g39 so GMT matches
     table["gene_name"] = [f"g{i}" for i in range(len(table))]
     table.to_csv(table_path, sep="\t", index=False)
