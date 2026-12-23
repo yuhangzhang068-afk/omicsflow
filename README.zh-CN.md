@@ -23,11 +23,14 @@ omicsflow gate --registry datasets/gate_registry.json --out .cache/gate --report
 ```bash
 omicsflow deliver --matrix counts.tsv --metadata samplesheet.csv --group-column treatment --reference Control --out deliverables/rna_run
 omicsflow amplicon --deliver --table table.tsv --observations obs.tsv --taxonomy taxonomy.tsv --reference AFR --target AAM --out deliverables/16s_run
-python scripts/accept_t1.py      # 两条线在公开数据上的交付验收
+omicsflow joint --raw-dir raw_data --out deliverables/joint_run   # bulk + 单细胞联合分析（需分析环境与 R 包）
+python scripts/accept_t1.py      # 三条线在公开数据上的交付验收
 ```
 
 交付包含编号目录、各层说明、中文报告、数值核对记录和 `MD5.txt`（`md5sum -c MD5.txt`）。
 包内 `repro/run.sh` 可用随包输入重跑。改分组或换比较方向时输出到新目录，原包保持不变。
+联合分析包不随包分发原始数据：按 `01.RawData/fetch_data.py` 取得后运行 `bash repro/run.sh <原始数据目录>`；
+换比较方向加 `--reference T2D`。
 
 
 第三条命令每步打印一行，然后打印交付目录树，最后——如果

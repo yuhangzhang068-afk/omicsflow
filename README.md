@@ -15,12 +15,15 @@ Delivery packages from a matrix and a sample sheet (RNA-seq counts or a 16S feat
 ```bash
 omicsflow deliver --matrix counts.tsv --metadata samplesheet.csv --group-column treatment --reference Control --out deliverables/rna_run
 omicsflow amplicon --deliver --table table.tsv --observations obs.tsv --taxonomy taxonomy.tsv --reference AFR --target AAM --out deliverables/16s_run
-python scripts/accept_t1.py      # acceptance run of both paths on public data
+omicsflow joint --raw-dir raw_data --out deliverables/joint_run   # bulk + single-cell joint analysis (analysis environment and R packages)
+python scripts/accept_t1.py      # acceptance run of all three paths on public data
 ```
 
 Each package has numbered folders with guides, a Chinese report, a numeric-check record and
 `MD5.txt` (`md5sum -c MD5.txt`). `repro/run.sh` reruns the analysis from the bundled inputs.
 A rework with a different comparison goes to a new directory and leaves the first package untouched.
+The joint package does not redistribute raw data: fetch it with `01.RawData/fetch_data.py`, then run
+`bash repro/run.sh <raw_data_dir>`; pass `--reference T2D` to flip the comparison.
 
 From a clean clone, `./scripts/bootstrap.sh` restores the whole environment in one command:
 `.venv` from `requirements.lock` (every package pinned with a sha256, `--require-hashes`) plus the

@@ -18,6 +18,7 @@ import pandas as pd  # noqa: E402
 
 from .. import theme  # noqa: E402
 from .common import fmt  # noqa: E402
+from .contrast import diff_column, target_of
 from .deconvolution import CELL_TYPES  # noqa: E402
 
 FIGURE_DPI = int(theme.figure_spec()["dpi"])
@@ -134,7 +135,7 @@ def plot_group_differences(qb: FigureBook, t: dict) -> None:
         if ct in gd_m.index:
             row = gd_m.loc[ct]
             ax.text(0.02, 0.98,
-                    f"diff={row['mean_diff_t2d_minus_normal']:.3f}\n"
+                    f"diff={row[diff_column(t.get('reference', 'Normal'))]:.3f}\n"
                     f"Welch p={row['welch_p']:.3g}, BH q={row['welch_q']:.3g}",
                     transform=ax.transAxes, va="top", ha="left", fontsize=7.5)
     fig.suptitle("MuSiC proportions: Normal (n=66) vs T2D (n=11)", y=1.0)
@@ -318,7 +319,10 @@ def plot_bulk_de_volcano(qb: FigureBook, t: dict) -> None:
                edgecolors="none", label=f"up ({int(up.sum())})")
     ax.axhline(-np.log10(0.05), ls="--", lw=0.9, color=theme.color("muted"))
     ax.axvline(0, ls="-", lw=0.7, color=theme.color("muted"))
-    ax.set_xlabel("log2 fold change (T2D - Normal)")
+    ref = t.get("reference", "Normal")
+    tgt = target_of(ref)
+    n_bulk = t["bulk_marker_summary"]["bulk_de"]
+    ax.set_xlabel(f"log2 fold change ({tgt} - {ref})")
     ax.set_ylabel("-log10(BH adjusted P)")
     ax.set_title("Bulk limma-voom DE (GSE50244, n=77)")
     ax.legend(frameon=False, fontsize=8, loc="upper right")
@@ -330,12 +334,12 @@ def plot_bulk_de_volcano(qb: FigureBook, t: dict) -> None:
         fig, "bulk_de_volcano",
         "Bulk 差异表达火山图（limma-voom）",
         "Bulk differential expression volcano (limma-voom)",
-        "GSE50244 77 个样本（Normal 66、T2D 11）limma-voom 检验 18,539 个基因；BH adj.P.Val<0.05 显著 75 个（上调 39、下调 36；"
-        "严格 |logFC|>0.5 计数 71 个）。",
-        "limma-voom on 77 GSE50244 samples (Normal 66, T2D 11), 18,539 genes tested; 75 significant at BH adj.P.Val<0.05 (39 up, 36 down; "
-        "71 with |logFC|>0.5).",
-        "横轴为 T2D−Normal 的 log2FC，纵轴为 BH 校正 P 的负对数；虚线为 adj.P.Val=0.05。完整表见 04.BulkCellMapping/bulk_de_limma_voom.tsv。",
-        "x = T2D-Normal log2FC, y = -log10 BH adjusted P; dashed line = adj.P.Val 0.05. Full table in 04.BulkCellMapping/bulk_de_limma_voom.tsv.",
+        f"GSE50244 77 个样本（Normal 66、T2D 11）limma-voom 检验 {len(de):,} 个基因；BH adj.P.Val<0.05 显著 {int(sig.sum())} 个（上调 {int(up.sum())}、下调 {int(down.sum())}；"
+        f"严格 |logFC|>0.5 计数 {n_bulk['significant_bh_0.05_abs_logfc_gt_0.5']} 个）。",
+        f"limma-voom on 77 GSE50244 samples (Normal 66, T2D 11), {len(de):,} genes tested; {int(sig.sum())} significant at BH adj.P.Val<0.05 ({int(up.sum())} up, {int(down.sum())} down; "
+        f"{n_bulk['significant_bh_0.05_abs_logfc_gt_0.5']} with |logFC|>0.5).",
+        f"横轴为 {tgt}−{ref} 的 log2FC，纵轴为 BH 校正 P 的负对数；虚线为 adj.P.Val=0.05。完整表见 04.BulkCellMapping/bulk_de_limma_voom.tsv。",
+        f"x = {tgt}-{ref} log2FC, y = -log10 BH adjusted P; dashed line = adj.P.Val 0.05. Full table in 04.BulkCellMapping/bulk_de_limma_voom.tsv.",
         "bulk_de",
     )
 
@@ -385,29 +389,37 @@ def plot_decoupler_and_direction(qb: FigureBook, t: dict) -> None:
     ax.set_xticks(range(len(CELL_TYPES))); ax.set_xticklabels(CELL_TYPES)
     ax.set_ylabel("ULM score (bulk t-statistic)")
     ax.set_title("decoupleR cell-type marker activity")
+    ax.margins(y=0.22)  # room for the value labels above and below the bars
     for i, (v, p) in enumerate(zip(vals, dec["p_value"].astype(float))):
         ax.text(i, v + (0.4 if v >= 0 else -0.4), f"{v:.1f}\n(p={p:.1e})", ha="center",
                 va="bottom" if v >= 0 else "top", fontsize=7)
     ax = axes[1]
-    diffs = gm["mean_diff_t2d_minus_normal"].astype(float).to_numpy()
+    ref = t.get("reference", "Normal")
+    tgt = target_of(ref)
+    diffs = gm[diff_column(ref)].astype(float).to_numpy()
     colors2 = [theme.up_color() if v > 0 else theme.down_color() for v in diffs]
     ax.bar(range(len(CELL_TYPES)), diffs, color=colors2, alpha=0.85)
     ax.axhline(0, color=theme.color("ink"), lw=0.8)
     ax.set_xticks(range(len(CELL_TYPES))); ax.set_xticklabels(CELL_TYPES)
-    ax.set_ylabel("T2D - Normal mean proportion")
+    ax.set_ylabel(f"{tgt} - {ref} mean proportion")
     ax.set_title("MuSiC group difference (direction check)")
-    fig.suptitle("decoupleR activity vs MuSiC group difference direction (6/6 sign agreement)")
+    agree = t["bulk_marker_summary"]["direction_vs_music_trend"]["n_sign_agree_with_j1_music"]
+    by_type = dict(zip(dec["source"].astype(str), zip(dec["score"].astype(float), dec["p_value"].astype(float))))
+    beta_score, beta_p = by_type["beta"]
+    beta_diff = float(gm.loc["beta", diff_column(ref)])
+    cmp_text = "<" if beta_score < 0 else ">"
+    fig.suptitle(f"decoupleR activity vs MuSiC group difference direction ({agree}/6 sign agreement)")
     fig.tight_layout()
     qb.add(
         fig, "decoupler_celltype_activity",
         "decoupleR 细胞类型活性与 MuSiC 组间差方向",
         "decoupleR cell-type activity and MuSiC group-difference direction",
-        "bulk limma-voom t 统计量对 6 类 marker 网络（600 边）做 decoupleR run_ulm：beta 得分 −14.33（p=2.43e−46）<0，"
-        "与教程 beta 比例随 HbA1c 负相关（斜率 −0.061396）及 J1 MuSiC beta 组间差 −0.1184 方向一致；6 类符号与 J1 MuSiC 6/6 一致。",
-        "decoupleR run_ulm of bulk limma-voom t-statistics against the 6-type marker network (600 edges): beta score -14.33 (p=2.43e-46) < 0, "
-        "consistent with the tutorial beta HbA1c slope -0.061396 and J1 MuSiC beta difference -0.1184; 6/6 signs agree with J1 MuSiC.",
-        "左图 decoupleR 得分正负表示 marker 活性在 T2D 相对 Normal 的方向；右图为 MuSiC 比例均值差方向。两边颜色同号对应方向一致；数值来自 04.BulkCellMapping/decoupler_celltype_activity.tsv 与 02.Deconvolution/group_differences.tsv。",
-        "Left: decoupleR score sign gives marker activity direction in T2D vs Normal; right: MuSiC mean proportion difference direction. Same colour sign means agreement; values from 04.BulkCellMapping/decoupler_celltype_activity.tsv and 02.Deconvolution/group_differences.tsv.",
+        f"bulk limma-voom t 统计量（{tgt}−{ref}）对 6 类 marker 网络（600 边）做 decoupleR run_ulm：beta 得分 {beta_score:.2f}（p={beta_p:.2e}）{cmp_text}0，"
+        f"与教程 beta 比例随 HbA1c 负相关（斜率 −0.061396）及 J1 MuSiC beta 组间差 {beta_diff:.4f} 方向一致；6 类符号与 J1 MuSiC {agree}/6 一致。",
+        f"decoupleR run_ulm of bulk limma-voom t-statistics ({tgt}-{ref}) against the 6-type marker network (600 edges): beta score {beta_score:.2f} (p={beta_p:.2e}) {cmp_text} 0, "
+        f"consistent with the tutorial beta HbA1c slope -0.061396 and J1 MuSiC beta difference {beta_diff:.4f}; {agree}/6 signs agree with J1 MuSiC.",
+        f"左图 decoupleR 得分正负表示 marker 活性在 {tgt} 相对 {ref} 的方向；右图为 MuSiC 比例均值差方向。两边颜色同号对应方向一致；数值来自 04.BulkCellMapping/decoupler_celltype_activity.tsv 与 02.Deconvolution/group_differences.tsv。",
+        f"Left: decoupleR score sign gives marker activity direction in {tgt} vs {ref}; right: MuSiC mean proportion difference direction. Same colour sign means agreement; values from 04.BulkCellMapping/decoupler_celltype_activity.tsv and 02.Deconvolution/group_differences.tsv.",
         "bulk_cell_mapping",
     )
 
@@ -437,6 +449,9 @@ def plot_pseudobulk_summary(qb: FigureBook, t: dict) -> None:
     ax.set_xticks(x); ax.set_xticklabels(CELL_TYPES)
     ax.set_ylabel("genes tested")
     ax.set_title("muscat pbDS genes tested and significant")
+    hits = [(ct, int(per[ct]["up"]), int(per[ct]["down"])) for ct in CELL_TYPES if int(per[ct]["n_significant"])]
+    zh_hits = "、".join(f"{ct} 上调 {u} 个、下调 {d} 个" for ct, u, d in hits) or "无"
+    en_hits = ", ".join(f"{u} up and {d} down in {ct}" for ct, u, d in hits) or "none"
     fig.suptitle("muscat pseudo-bulk DE (2,038 cells, 10 donors; p_adj.loc < 0.05)")
     fig.tight_layout()
     qb.add(
@@ -444,9 +459,9 @@ def plot_pseudobulk_summary(qb: FigureBook, t: dict) -> None:
         "muscat pseudo-bulk 设计、检验基因数与显著基因数",
         "muscat pseudo-bulk design, genes tested and significant genes",
         "E-MTAB-5061 2,038 个细胞按供体×细胞类型聚合成 56 个保留 pseudo-sample（设计 60 行，min_cells=3）；"
-        "逐类检验基因 11,331–14,678 个，p_adj.loc<0.05 显著共 1 个（delta 上调 1 个）。",
+        f"逐类检验基因 {min(tested):,}–{max(tested):,} 个，p_adj.loc<0.05 显著共 {sum(sig)} 个（{zh_hits}）。",
         "2,038 E-MTAB-5061 cells aggregated by donor x cell type into 56 retained pseudo-samples (60 design rows, min_cells=3); "
-        "11,331-14,678 genes tested per type and 1 significant gene at p_adj.loc<0.05 (one up in delta).",
+        f"{min(tested):,}-{max(tested):,} genes tested per type; {sum(sig)} significant at p_adj.loc<0.05 ({en_hits}).",
         "左图堆叠柱为保留的 Normal/T2D 供体数，右图为检验基因数并标注显著数；每类保留样本与完整结果见 05.PseudobulkDE/pseudobulk_design_retained.tsv 与 muscat_de_all.tsv。",
         "Left stacked bars show retained Normal/T2D donors; right shows genes tested with significant counts annotated; retained samples and full results in 05.PseudobulkDE/pseudobulk_design_retained.tsv and muscat_de_all.tsv.",
         "pseudobulk",

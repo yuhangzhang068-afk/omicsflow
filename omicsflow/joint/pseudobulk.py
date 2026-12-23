@@ -104,7 +104,7 @@ def summarize_pseudobulk(out_root: Path) -> dict:
     comp = pd.DataFrame(comparison_rows)
     comp.to_csv(pdir / "pseudobulk_vs_bulk.tsv", sep="\t", index=False)
 
-    # Descriptive check: beta marker genes inside T2D vs Normal beta pseudobulk (within-cell-type change,
+    # Descriptive check: beta marker genes inside the beta pseudobulk comparison (within-cell-type change,
     # distinct from the composition trend; no pass/fail threshold, recorded factually).
     beta_marker_info = None
     if markers is not None and "cell_type" in markers.columns:
@@ -133,6 +133,7 @@ def summarize_pseudobulk(out_root: Path) -> dict:
 
     summary = {
         "schema": "omicsflow.joint.pseudobulk_summary/1",
+        "contrast": run_info.get("contrast") or {"reference": "Normal", "target": "T2D"},
         "design": {
             "input_cells": run_info.get("input", {}).get("cells"),
             "input_genes": run_info.get("input", {}).get("genes"),
@@ -168,7 +169,7 @@ def summarize_pseudobulk(out_root: Path) -> dict:
     return summary
 
 
-def run_pseudobulk(raw_dir: Path, out_root: Path, work_dir: Path) -> dict:
+def run_pseudobulk(raw_dir: Path, out_root: Path, work_dir: Path, *, reference: str = "Normal") -> dict:
     out_root = Path(out_root)
     work_dir = Path(work_dir)
     mdir = out_root / "04.BulkCellMapping"
@@ -177,6 +178,7 @@ def run_pseudobulk(raw_dir: Path, out_root: Path, work_dir: Path) -> dict:
             raise JointError(f"missing {req}; run --stage mapping first (or --stage all)", code="E_JOINT_STAGE")
     work_dir.mkdir(parents=True, exist_ok=True)
     run_r("scripts/joint/pseudobulk_muscat.R",
-          ["--raw-dir", str(Path(raw_dir)), "--out-dir", str(out_root), "--work-dir", str(work_dir)],
+          ["--raw-dir", str(Path(raw_dir)), "--out-dir", str(out_root), "--work-dir", str(work_dir),
+           "--reference", reference],
           log_path=work_dir / "logs" / "pseudobulk_muscat.log", timeout=3600)
     return summarize_pseudobulk(out_root)

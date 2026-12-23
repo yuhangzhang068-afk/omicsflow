@@ -17,6 +17,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+try:
+    import statsmodels  # noqa: F401  (analysis environment only)
+except ImportError as exc:
+    raise unittest.SkipTest("joint tests run in the analysis environment (.venv-sc)") from exc
+
 from omicsflow.joint.common import JointError
 from omicsflow.joint.package import run_deliver
 

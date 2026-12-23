@@ -273,6 +273,8 @@ def build_parser() -> argparse.ArgumentParser:
                       help="只运行指定阶段（默认 all，一条命令出完整交付包）")
     p_jt.add_argument("--seed", type=int, default=123, help="随机种子（默认 123）")
     p_jt.add_argument("--work-dir", default=None, help="中间工作目录（默认 <out>_work，不进入交付包）")
+    p_jt.add_argument("--reference", default="Normal", choices=["Normal", "T2D"],
+                      help="比较方向的参照组（默认 Normal，即 T2D − Normal）")
     p_jt.set_defaults(handler=("joint.run", "cmd_joint"))
 
     p_gs = sub.add_parser("genesets", help="基因集登记表：列出可用基因集/版本/许可，或下载 go:bp")

@@ -25,7 +25,7 @@ from .rawdata import prepare_rawdata
 
 
 def run_joint(raw_dir: str, out: str, *, stage: str = "all", name: str | None = None,
-              seed: int = 123, work_dir: str | None = None) -> dict:
+              seed: int = 123, work_dir: str | None = None, reference: str = "Normal") -> dict:
     out_root = Path(out).resolve()
     out_root.mkdir(parents=True, exist_ok=True)
     name = name or DEFAULT_NAME
@@ -37,16 +37,17 @@ def run_joint(raw_dir: str, out: str, *, stage: str = "all", name: str | None = 
     if stage == "raw":
         return result
     if stage in ("deconvolution", "knowntruth", "all"):
-        result["deconvolution"] = run_deconvolution(Path(raw_dir), out_root, work, seed=seed)
+        result["deconvolution"] = run_deconvolution(Path(raw_dir), out_root, work,
+                                                    seed=seed, reference=reference)
     if stage in ("deconvolution", "knowntruth"):
         return result
     if stage in ("mapping", "pseudobulk", "all"):
-        result["mapping"] = run_mapping(Path(raw_dir), out_root, work)
+        result["mapping"] = run_mapping(Path(raw_dir), out_root, work, reference=reference)
     if stage == "mapping":
         return result
     if stage in ("pseudobulk", "deliver", "all"):
         if stage != "deliver":
-            result["pseudobulk"] = run_pseudobulk(Path(raw_dir), out_root, work)
+            result["pseudobulk"] = run_pseudobulk(Path(raw_dir), out_root, work, reference=reference)
     if stage == "pseudobulk":
         return result
     if stage in ("deliver", "all"):
@@ -65,12 +66,15 @@ def build_parser() -> argparse.ArgumentParser:
                     help="只运行指定阶段（默认 all，一条命令出完整交付包）")
     ap.add_argument("--seed", type=int, default=123, help="随机种子（默认 123）")
     ap.add_argument("--work-dir", default=None, help="中间工作目录（默认 <out>_work，不进入交付包）")
+    ap.add_argument("--reference", default="Normal", choices=["Normal", "T2D"],
+                    help="比较方向的参照组（默认 Normal，即 T2D − Normal）")
     return ap
 
 
 def cmd_joint(args) -> int:
     res = run_joint(args.raw_dir, args.out, stage=args.stage, name=args.name, seed=args.seed,
-                    work_dir=getattr(args, "work_dir", None))
+                    work_dir=getattr(args, "work_dir", None),
+                    reference=getattr(args, "reference", "Normal"))
     if args.stage not in ("deliver", "all"):
         write_json(Path(args.out) / "joint_stage.json", res)
     print(f"joint {args.stage} OK -> {args.out}")

@@ -17,6 +17,7 @@ from pathlib import Path
 import pandas as pd
 
 from .common import fmt
+from .contrast import diff_column, target_of
 from .deconvolution import CELL_TYPES
 from ..report_shell import check_bar, module_check, render_shell
 
@@ -57,6 +58,11 @@ def _warning_html(warnings: list[dict]) -> str:
 
 
 def _methods_zh(ctx: dict) -> str:
+    ref = ctx.get("reference", "Normal")
+    tgt = target_of(ref)
+    dcol = diff_column(ref)
+    cmp_text = "<" if tgt == "T2D" else ">"
+    cmp_html = "&lt;" if tgt == "T2D" else "&gt;"
     tables = ctx["tables"]
     summ = ctx["summaries"]
     deconv = summ["deconv"]
@@ -104,17 +110,17 @@ def _methods_zh(ctx: dict) -> str:
 ## 5. Bulk 差异表达与细胞类型 marker 映射（J2，04.BulkCellMapping）
 
 - Bulk 输入：GSE50244 原始 counts，HbA1c 缺失的 12 个样本排除，n=77（Normal 66、T2D 11）；分组同 J1。
-- limma-voom：`DGEList(counts, group)` → `filterByExpr(y, design)` → `calcNormFactors`（TMM）→ `voom` → `lmFit`（design `~ group`，T2D − Normal）→ `eBayes` → `topTable(number=Inf, sort.by="none")`；判据预登记为 BH `adj.P.Val < 0.05`，up/down 按 logFC 符号；另记录 `|logFC|>0.5` 数量作描述。
+- limma-voom：`DGEList(counts, group)` → `filterByExpr(y, design)` → `calcNormFactors`（TMM）→ `voom` → `lmFit`（design `~ group`，{tgt} − {ref}）→ `eBayes` → `topTable(number=Inf, sort.by="none")`；判据预登记为 BH `adj.P.Val < 0.05`，up/down 按 logFC 符号；另记录 `|logFC|>0.5` 数量作描述。
 - marker：健康 995 细胞 × 25,453 基因经 `scuttle::logNormCounts` → `scran::scoreMarkers(groups=cell_type, lfc=0)`；每类按 `mean.logFC.cohen` 降序取正值前 100 个，共 6×100=600 条边（并列按基因名升序稳定排序）；字段包含 Cohen's d 与 AUC 等。
-- decoupleR：输入 bulk limma-voom t 统计量（基因×1 列，列名 `T2D_vs_Normal`；重复符号保留 |t| 最大行，并列取首次出现）；`decoupleR::run_ulm(mat, network, .source="source", .target="gene", .mor="mor", minsize=5)`（statistic = ulm）。
-- 方向一致性：核心检查 bulk decoupleR **beta marker 活性 score < 0**（T2D 相对 Normal 下调），与教程 beta 比例 HbA1c 斜率 −0.061396 及 J1 MuSiC 组间差 beta 方向一致；其余 5 类逐类报告符号是否与 J1 MuSiC 一致（描述性，不设额外阈值）。
+- decoupleR：输入 bulk limma-voom t 统计量（基因×1 列，列名 `{tgt}_vs_{ref}`；重复符号保留 |t| 最大行，并列取首次出现）；`decoupleR::run_ulm(mat, network, .source="source", .target="gene", .mor="mor", minsize=5)`（statistic = ulm）。
+- 方向一致性：核心检查 bulk decoupleR **beta marker 活性 score {cmp_text} 0**（{tgt} 相对 {ref}，即 T2D 一侧 beta marker 更低），与教程 beta 比例 HbA1c 斜率 −0.061396 及 J1 MuSiC 组间差 beta 方向一致；其余 5 类逐类报告符号是否与 J1 MuSiC 一致（描述性，不设额外阈值）。
 
 ## 6. muscat pseudo-bulk 差异（J2，05.PseudobulkDE）
 
-- 输入：E-MTAB-5061 质控 OK 的 6 大类 2,038 个细胞（健康 995 + T2D 1,043）× 25,453 基因；10 个供体（H1–H6 normal，T2D1–T2D4 T2D）；`cluster_id = cell_type`、`sample_id = individual`、`group_id = Normal/T2D`（Normal 参照）。
+- 输入：E-MTAB-5061 质控 OK 的 6 大类 2,038 个细胞（健康 995 + T2D 1,043）× 25,453 基因；10 个供体（H1–H6 normal，T2D1–T2D4 T2D）；`cluster_id = cell_type`、`sample_id = individual`、`group_id = Normal/T2D`（{ref} 参照）。
 - 聚合：`muscat::aggregateData(assay="counts", by=c("cluster_id","sample_id"), fun="sum")` → 每类 25,453 基因 × 10 供体 pseudo-bulk counts。
-- 差异：`muscat::pbDS(pb, method="edgeR", design=model.matrix(~ group_id), coef=2, min_cells=3, filter="both")`（T2D − Normal）；某供体在该细胞类型少于 3 个细胞时从该类型检验中剔除（设计表 60 行、保留 56 行）；判据为 muscat 局部 BH `p_adj.loc < 0.05`，up/down 按 logFC 符号。
-- 描述性对照（不设阈值）：逐类 muscat 与 bulk limma-voom 共同基因 logFC 的 Spearman 相关、显著基因重叠、共同显著基因方向一致比例（本数据 muscat 仅 delta 1 个显著基因，重叠为 0）；beta marker 在 muscat 中的平均 logFC 与 bulk 对照仅作描述，muscat 去除了组成比例影响，不能当作比例检验或因果推断。
+- 差异：`muscat::pbDS(pb, method="edgeR", design=model.matrix(~ group_id), coef=2, min_cells=3, filter="both")`（{tgt} − {ref}）；某供体在该细胞类型少于 3 个细胞时从该类型检验中剔除（设计表 60 行、保留 56 行）；判据为 muscat 局部 BH `p_adj.loc < 0.05`，up/down 按 logFC 符号。
+- 描述性对照（不设阈值）：逐类 muscat 与 bulk limma-voom 共同基因 logFC 的 Spearman 相关、显著基因重叠、共同显著基因方向一致比例（本数据 muscat 显著基因合计 {sum(v['n_significant'] for v in ps['per_cell_type'].values())} 个）；beta marker 在 muscat 中的平均 logFC 与 bulk 对照仅作描述，muscat 去除了组成比例影响，不能当作比例检验或因果推断。
 
 ## 7. 数值核对、复现与版本
 
@@ -134,6 +140,11 @@ def _methods_zh(ctx: dict) -> str:
 
 
 def _methods_en(ctx: dict) -> str:
+    ref = ctx.get("reference", "Normal")
+    tgt = target_of(ref)
+    dcol = diff_column(ref)
+    cmp_text = "<" if tgt == "T2D" else ">"
+    cmp_html = "&lt;" if tgt == "T2D" else "&gt;"
     summ = ctx["summaries"]
     kt_run = ctx["runs"]["known_truth"]
     return f"""# Bulk + single-cell joint analysis (joint) methods (English)
@@ -175,17 +186,17 @@ Report date: {REPORT_DATE}
 ## 5. Bulk differential expression and cell-type marker mapping (J2, 04.BulkCellMapping)
 
 - Bulk input: GSE50244 raw counts, 12 missing-HbA1c samples excluded, n=77 (Normal 66, T2D 11); grouping as J1.
-- limma-voom: `DGEList(counts, group)` -> `filterByExpr(y, design)` -> `calcNormFactors` (TMM) -> `voom` -> `lmFit` (design `~ group`, T2D - Normal) -> `eBayes` -> `topTable(number=Inf, sort.by="none")`; pre-registered criterion BH `adj.P.Val < 0.05`, up/down by logFC sign; `|logFC|>0.5` count reported descriptively.
+- limma-voom: `DGEList(counts, group)` -> `filterByExpr(y, design)` -> `calcNormFactors` (TMM) -> `voom` -> `lmFit` (design `~ group`, {tgt} - {ref}) -> `eBayes` -> `topTable(number=Inf, sort.by="none")`; pre-registered criterion BH `adj.P.Val < 0.05`, up/down by logFC sign; `|logFC|>0.5` count reported descriptively.
 - Markers: healthy 995 cells x 25,453 genes via `scuttle::logNormCounts` -> `scran::scoreMarkers(groups=cell_type, lfc=0)`; top 100 positive `mean.logFC.cohen` per type, ties broken by gene name ascending; 6x100 = 600 edges; fields include Cohen's d and AUC.
-- decoupleR: input bulk limma-voom t-statistics (gene x 1 column `T2D_vs_Normal`; duplicate symbols keep max |t|, ties first occurrence); `decoupleR::run_ulm(mat, network, .source="source", .target="gene", .mor="mor", minsize=5)` (statistic = ulm).
-- Direction check: core criterion is bulk decoupleR **beta marker activity score < 0** (lower beta markers in T2D), matching the tutorial beta HbA1c slope -0.061396 and the J1 MuSiC beta group difference; signs of the other 5 types are reported descriptively.
+- decoupleR: input bulk limma-voom t-statistics (gene x 1 column `{tgt}_vs_{ref}`; duplicate symbols keep max |t|, ties first occurrence); `decoupleR::run_ulm(mat, network, .source="source", .target="gene", .mor="mor", minsize=5)` (statistic = ulm).
+- Direction check: core criterion is bulk decoupleR **beta marker activity score {cmp_text} 0** ({tgt} relative to {ref}; lower beta markers in T2D), matching the tutorial beta HbA1c slope -0.061396 and the J1 MuSiC beta group difference; signs of the other 5 types are reported descriptively.
 
 ## 6. muscat pseudo-bulk DE (J2, 05.PseudobulkDE)
 
-- Input: E-MTAB-5061 QC-OK 6-major-type cells, 2,038 cells (healthy 995 + T2D 1,043) x 25,453 genes; 10 donors (H1-H6 normal, T2D1-T2D4 T2D); `cluster_id = cell_type`, `sample_id = individual`, `group_id = Normal/T2D` (Normal reference).
+- Input: E-MTAB-5061 QC-OK 6-major-type cells, 2,038 cells (healthy 995 + T2D 1,043) x 25,453 genes; 10 donors (H1-H6 normal, T2D1-T2D4 T2D); `cluster_id = cell_type`, `sample_id = individual`, `group_id = Normal/T2D` ({ref} reference).
 - Aggregation: `muscat::aggregateData(assay="counts", by=c("cluster_id","sample_id"), fun="sum")` -> per type 25,453 genes x 10 donor pseudo-bulk counts.
-- DE: `muscat::pbDS(pb, method="edgeR", design=model.matrix(~ group_id), coef=2, min_cells=3, filter="both")` (T2D - Normal); a donor with fewer than 3 cells in a type is dropped for that type (60 design rows, 56 retained); criterion is muscat local BH `p_adj.loc < 0.05`, up/down by logFC sign.
-- Descriptive comparison (no threshold): per-type Spearman correlation of muscat vs bulk limma-voom logFC on common genes, significant-gene overlap, same-direction fraction among overlapping significant genes (only 1 muscat significant gene in delta, overlap 0); mean beta-marker muscat logFC vs bulk is descriptive only because pseudo-bulk removes composition effects and is not a composition test or causal inference.
+- DE: `muscat::pbDS(pb, method="edgeR", design=model.matrix(~ group_id), coef=2, min_cells=3, filter="both")` ({tgt} - {ref}); a donor with fewer than 3 cells in a type is dropped for that type (60 design rows, 56 retained); criterion is muscat local BH `p_adj.loc < 0.05`, up/down by logFC sign.
+- Descriptive comparison (no threshold): per-type Spearman correlation of muscat vs bulk limma-voom logFC on common genes, significant-gene overlap, same-direction fraction among overlapping significant genes (muscat significant genes in total: {sum(v['n_significant'] for v in ctx['summaries']['pseudobulk']['per_cell_type'].values())}); mean beta-marker muscat logFC vs bulk is descriptive only because pseudo-bulk removes composition effects and is not a composition test or causal inference.
 
 ## 7. Crosscheck, reproducibility and versions
 
@@ -205,6 +216,11 @@ Report date: {REPORT_DATE}
 
 
 def write_reports(out_root: Path, ctx: dict) -> dict:
+    ref = ctx.get("reference", "Normal")
+    tgt = target_of(ref)
+    dcol = diff_column(ref)
+    cmp_text = "<" if tgt == "T2D" else ">"
+    cmp_html = "&lt;" if tgt == "T2D" else "&gt;"
     out_root = Path(out_root)
     name = ctx["name"]
     tables = ctx["tables"]
@@ -314,7 +330,7 @@ def write_reports(out_root: Path, ctx: dict) -> dict:
         "n_normal": gd["n_normal"].astype(int), "n_t2d": gd["n_t2d"].astype(int),
         "mean_normal": gd["mean_normal"].map(lambda v: fmt(v, 6)),
         "mean_t2d": gd["mean_t2d"].map(lambda v: fmt(v, 6)),
-        "diff": gd["mean_diff_t2d_minus_normal"].map(lambda v: fmt(v, 6)),
+        "diff": gd[dcol].map(lambda v: fmt(v, 6)),
         "welch_p": gd["welch_p"].map(lambda v: fmt(v, 6)),
         "welch_q": gd["welch_q"].map(lambda v: fmt(v, 6)),
         "wilcoxon_p": gd["wilcoxon_p"].map(lambda v: fmt(v, 6)),
@@ -327,7 +343,7 @@ def write_reports(out_root: Path, ctx: dict) -> dict:
         {"cell_type": ct, "ulm_score": fmt(dec["scores"][ct], 6),
          "p_value": f"{dec['p_values'][ct]:.6g}",
          "j1_music_diff": fmt([x for x in bm["direction_vs_music_trend"]["per_cell_type"]
-                               if x["cell_type"] == ct][0]["j1_music_mean_diff_t2d_minus_normal"], 6),
+                               if x["cell_type"] == ct][0][f"j1_music_{dcol}"], 6),
          "sign_agree": [x for x in bm["direction_vs_music_trend"]["per_cell_type"]
                         if x["cell_type"] == ct][0]["sign_agree"]}
         for ct in CELL_TYPES
@@ -426,6 +442,12 @@ def write_reports(out_root: Path, ctx: dict) -> dict:
     n_t2d = deconv["group_differences"]["n_t2d"]
     n_missing = deconv["group_differences"]["n_missing_hba1c"]
 
+    de_all = t["muscat_de"]
+    hits = de_all[de_all["p_adj.loc"].astype(float) < 0.05]
+    sig_zh = "；".join(
+        f"{r['cell_type']} {'上调' if float(r['logFC']) > 0 else '下调'} {r['gene']}，logFC {fmt(r['logFC'], 6)}，p_adj.loc {fmt(r['p_adj.loc'], 6)}"
+        for _, r in hits.head(10).iterrows()) or "无显著基因"
+
     body_html = f"""<h2 id="sec-data">数据与分析流程 / Data and analysis workflow</h2>
 <ul class="steps">
 <li><strong>1. 输入与固定 / Inputs and pinning</strong><br>
@@ -453,8 +475,8 @@ crosscheck 主张包（{cross_summary.get('claims')} 条）+ 双语模块 README
 <li>两方法比例相关（89 样本）：逐类中位数 r <b>{fmt(deconv['method_agreement']['median_type_pearson_r'], 4)}</b>（≥0.70，pass）、整体 534 对 r <b>{fmt(deconv['method_agreement']['overall_pearson_r'], 4)}</b>（&lt;0.75，deviation）、mean|diff| {fmt(deconv['method_agreement']['mean_abs_diff_overall'], 4)}。</li>
 <li>教程回归：MuSiC HbA1c 斜率 <b>{fmt(tut_music_slope, 6)}</b>（教程 −0.061396，差 {fmt(deconv['tutorial_check']['methods']['music']['slope_diff'], 6)}，容差 0.005，pass）、R² <b>{fmt(tut_music_r2, 6)}</b>（教程 0.2439，差 {fmt(deconv['tutorial_check']['methods']['music']['r_squared_diff'], 6)}，容差 0.03，pass）；NNLS 斜率 {fmt(tut_nnls_slope, 6)}、R² {fmt(tut_nnls_r2, 6)}，同样在容差内。</li>
 <li>Bulk limma-voom：检验 {bulk_de['genes_tested']:,} 基因，BH&lt;0.05 显著 <b>{bulk_de['significant_bh_0.05']}</b> 个（上调 {bulk_de['up']}、下调 {bulk_de['down']}；严格 |logFC|&gt;0.5 共 {bulk_de['significant_bh_0.05_abs_logfc_gt_0.5']} 个）。</li>
-<li>Marker/decoupleR：6×100 = {sum(markers['per_cell_type'].values())} 个 marker；beta decoupleR score <b>{fmt(dec['scores']['beta'], 4)}</b>（p {dec['p_values']['beta']:.2e}）&lt;0，与 MuSiC beta 组间差 {fmt(beta_gd['mean_diff_t2d_minus_normal'], 6)} 及教程 beta 比例负斜率方向一致；6/6 类符号与 J1 MuSiC 一致（discordant: {bm['direction_vs_music_trend']['discordant_types'] or '无'}）。</li>
-<li>muscat：{ps['design']['input_cells']:,} 细胞、{len(ps['design']['donors'])} 供体，设计 {ps['design']['n_design_rows']} 行 / 保留 {ps['design']['n_retained_rows']} 行；逐类检验 {sum(v['n_genes_tested'] for v in ps['per_cell_type'].values()):,} 基因，p_adj.loc&lt;0.05 显著 <b>{sum(v['n_significant'] for v in ps['per_cell_type'].values())}</b> 个（delta 上调 1 个：MAST1）。</li>
+<li>Marker/decoupleR：6×100 = {sum(markers['per_cell_type'].values())} 个 marker；beta decoupleR score <b>{fmt(dec['scores']['beta'], 4)}</b>（p {dec['p_values']['beta']:.2e}）{cmp_html}0，与 MuSiC beta 组间差 {fmt(beta_gd[dcol], 6)} 及教程 beta 比例负斜率方向一致；6/6 类符号与 J1 MuSiC 一致（discordant: {bm['direction_vs_music_trend']['discordant_types'] or '无'}）。</li>
+<li>muscat：{ps['design']['input_cells']:,} 细胞、{len(ps['design']['donors'])} 供体，设计 {ps['design']['n_design_rows']} 行 / 保留 {ps['design']['n_retained_rows']} 行；逐类检验 {sum(v['n_genes_tested'] for v in ps['per_cell_type'].values()):,} 基因，p_adj.loc&lt;0.05 显著 <b>{sum(v['n_significant'] for v in ps['per_cell_type'].values())}</b> 个（{sig_zh}）。</li>
 </ul></div>
 
 <h2 id="sec-deconv">去卷积与教程对照 / Deconvolution and tutorial check</h2>
@@ -480,7 +502,7 @@ crosscheck 主张包（{cross_summary.get('claims')} 条）+ 双语模块 README
 <p class="muted">逐类 Pearson r 中位数 {fmt(deconv['method_agreement']['median_type_pearson_r'], 6)}（阈值 ≥0.70，pass）；整体 534 对 Pearson r {fmt(deconv['method_agreement']['overall_pearson_r'], 6)}（阈值 ≥0.75，deviation）；overall mean|diff| {fmt(deconv['method_agreement']['mean_abs_diff_overall'], 6)}。来源：<code>02.Deconvolution/method_agreement.tsv</code>、<code>method_agreement.json</code>。</p>
 <h3>组间差异（Normal {n_normal} vs T2D {n_t2d}；Welch t 与 Wilcoxon，BH）/ Group differences</h3>
 {_df_table(gd_display, max_rows=12)}
-<p class="muted">两方法均无 BH q&lt;0.05 的细胞类型；MuSiC beta：Normal 均值 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['mean_normal'].iloc[0], 6)} vs T2D 均值 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['mean_t2d'].iloc[0], 6)}，差 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['mean_diff_t2d_minus_normal'].iloc[0], 6)}，Welch t {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['welch_t'].iloc[0], 6)}、p {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['welch_p'].iloc[0], 6)}、BH q {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['welch_q'].iloc[0], 6)}、Wilcoxon p {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['wilcoxon_p'].iloc[0], 6)}。来源：<code>02.Deconvolution/group_differences.tsv</code>。</p>
+<p class="muted">两方法均无 BH q&lt;0.05 的细胞类型；MuSiC beta：Normal 均值 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['mean_normal'].iloc[0], 6)} vs T2D 均值 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['mean_t2d'].iloc[0], 6)}，差 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')][dcol].iloc[0], 6)}，Welch t {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['welch_t'].iloc[0], 6)}、p {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['welch_p'].iloc[0], 6)}、BH q {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['welch_q'].iloc[0], 6)}、Wilcoxon p {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['wilcoxon_p'].iloc[0], 6)}。来源：<code>02.Deconvolution/group_differences.tsv</code>。</p>
 
 <h2 id="sec-mapping">Bulk 差异与细胞类型映射 / Bulk DE and cell mapping</h2>
 <p class="muted">Bulk limma-voom：{bulk_de['input_genes']:,} 基因 × {bulk_de['input_samples']} 样本（Normal {bulk_de['n_normal']}、T2D {bulk_de['n_t2d']}；排除 HbA1c 缺失 {bulk_de['excluded_missing_hba1c']}）→ filterByExpr 后检验 {bulk_de['genes_tested']:,} 基因；BH adj.P.Val&lt;0.05 显著 {bulk_de['significant_bh_0.05']} 个（up {bulk_de['up']}、down {bulk_de['down']}），严格 |logFC|&gt;0.5 共 {bulk_de['significant_bh_0.05_abs_logfc_gt_0.5']} 个。来源：<code>04.BulkCellMapping/bulk_de_limma_voom.tsv</code>、<code>bulk_marker_summary.json</code>。</p>
@@ -489,13 +511,13 @@ crosscheck 主张包（{cross_summary.get('claims')} 条）+ 双语模块 README
 {_df_table(top_markers_df)}
 <h3>decoupleR ULM 活性 / decoupleR ULM activity</h3>
 {_df_table(dec_display)}
-<p class="muted">核心检查 beta score {fmt(dec['scores']['beta'], 6)}（p {dec['p_values']['beta']:.6g}）&lt;0：{bm['direction_vs_music_trend']['beta']['status']}——与 MuSiC 教程 beta 比例随 HbA1c 负相关（斜率 −0.061396）及 J1 MuSiC beta 组间差 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')]['mean_diff_t2d_minus_normal'].iloc[0], 6)} 方向一致；6 类符号与 J1 MuSiC 一致 {bm['direction_vs_music_trend']['n_sign_agree_with_j1_music']}/{bm['direction_vs_music_trend']['n_cell_types']}，不一致类型：{bm['direction_vs_music_trend']['discordant_types'] or '无'}。来源：<code>04.BulkCellMapping/decoupler_celltype_activity.tsv</code>、<code>bulk_marker_summary.json</code>。</p>
+<p class="muted">核心检查 beta score {fmt(dec['scores']['beta'], 6)}（p {dec['p_values']['beta']:.6g}）{cmp_html}0：{bm['direction_vs_music_trend']['beta']['status']}——与 MuSiC 教程 beta 比例随 HbA1c 负相关（斜率 −0.061396）及 J1 MuSiC beta 组间差 {fmt(gd[(gd['method']=='music') & (gd['cell_type']=='beta')][dcol].iloc[0], 6)} 方向一致；6 类符号与 J1 MuSiC 一致 {bm['direction_vs_music_trend']['n_sign_agree_with_j1_music']}/{bm['direction_vs_music_trend']['n_cell_types']}，不一致类型：{bm['direction_vs_music_trend']['discordant_types'] or '无'}。来源：<code>04.BulkCellMapping/decoupler_celltype_activity.tsv</code>、<code>bulk_marker_summary.json</code>。</p>
 {figs_of('bulk_de', 'bulk_cell_mapping')}
 
 <h2 id="sec-pseudobulk">muscat pseudo-bulk 差异 / Pseudobulk DE</h2>
-<p class="muted">输入 E-MTAB-5061 质控 OK 6 大类 {ps['design']['input_cells']:,} 个细胞（Normal {ps['design']['groups']['Normal']}、T2D {ps['design']['groups']['T2D']}；{ps['design']['input_genes']:,} 基因），{len(ps['design']['donors'])} 个供体；按供体×细胞类型聚合，min_cells=3，design {ps['design']['n_design_rows']} 行、保留 {ps['design']['n_retained_rows']} 行。muscat pbDS（edgeR，T2D − Normal），判据 p_adj.loc&lt;0.05。来源：<code>05.PseudobulkDE/pseudobulk_summary.json</code>、<code>pseudobulk_design_retained.tsv</code>、<code>muscat_de_all.tsv</code>。</p>
+<p class="muted">输入 E-MTAB-5061 质控 OK 6 大类 {ps['design']['input_cells']:,} 个细胞（Normal {ps['design']['groups']['Normal']}、T2D {ps['design']['groups']['T2D']}；{ps['design']['input_genes']:,} 基因），{len(ps['design']['donors'])} 个供体；按供体×细胞类型聚合，min_cells=3，design {ps['design']['n_design_rows']} 行、保留 {ps['design']['n_retained_rows']} 行。muscat pbDS（edgeR，{tgt} − {ref}），判据 p_adj.loc&lt;0.05。来源：<code>05.PseudobulkDE/pseudobulk_summary.json</code>、<code>pseudobulk_design_retained.tsv</code>、<code>muscat_de_all.tsv</code>。</p>
 {_df_table(ps_table)}
-<p class="muted">显著基因合计 {sum(v['n_significant'] for v in ps['per_cell_type'].values())} 个（delta 上调 MAST1，logFC {fmt(t['muscat_de'][(t['muscat_de']['cell_type']=='delta') & (t['muscat_de']['gene']=='MAST1')]['logFC'].iloc[0], 6) if 'MAST1' in set(t['muscat_de']['gene'].astype(str)) else 'NA'}，p_adj.loc {fmt(t['muscat_de'][(t['muscat_de']['cell_type']=='delta') & (t['muscat_de']['gene']=='MAST1')]['p_adj.loc'].iloc[0], 6) if 'MAST1' in set(t['muscat_de']['gene'].astype(str)) else 'NA'}）；其余 5 类与 delta 其余基因均无 p_adj.loc&lt;0.05。</p>
+<p class="muted">显著基因合计 {sum(v['n_significant'] for v in ps['per_cell_type'].values())} 个（{sig_zh}）；完整结果见 <code>05.PseudobulkDE/muscat_de_all.tsv</code>。</p>
 <h3>与 bulk 的描述性对照 / Descriptive comparison with bulk</h3>
 {_df_table(vs_bulk)}
 <p class="muted">所有细胞类型 muscat 与 bulk logFC 的 Spearman rho 均为弱负相关（alpha {fmt([r for r in ps['vs_bulk'] if r['cell_type']=='alpha'][0]['spearman_logfc_muscat_vs_bulk'], 6)}、beta {fmt([r for r in ps['vs_bulk'] if r['cell_type']=='beta'][0]['spearman_logfc_muscat_vs_bulk'], 6)}、delta {fmt([r for r in ps['vs_bulk'] if r['cell_type']=='delta'][0]['spearman_logfc_muscat_vs_bulk'], 6)}、gamma {fmt([r for r in ps['vs_bulk'] if r['cell_type']=='gamma'][0]['spearman_logfc_muscat_vs_bulk'], 6)}、acinar {fmt([r for r in ps['vs_bulk'] if r['cell_type']=='acinar'][0]['spearman_logfc_muscat_vs_bulk'], 6)}、ductal {fmt([r for r in ps['vs_bulk'] if r['cell_type']=='ductal'][0]['spearman_logfc_muscat_vs_bulk'], 6)}），显著基因重叠均为 0，描述性报告不设阈值。</p>

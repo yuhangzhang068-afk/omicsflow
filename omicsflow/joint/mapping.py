@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from .common import JointError, read_json, run_r, write_json
+from .contrast import diff_column, label, target_of
 
 CELL_TYPES = ["alpha", "beta", "delta", "gamma", "acinar", "ductal"]
 TUTORIAL_BETA_HBA1C_SLOPE = -0.061396
@@ -42,11 +43,18 @@ def summarize_mapping(out_root: Path) -> dict:
     p_by_type = {str(r["source"]): (float(r["p_value"]) if "p_value" in act.columns and pd.notna(r["p_value"]) else None)
                  for _, r in act.iterrows()}
 
+    reference = (run_info.get("contrast") or {}).get("reference", "Normal")
+    target = target_of(reference)
+    dcol = diff_column(reference)
+    # pre-registered criterion: beta marker activity is lower on the T2D side
+    beta_sign = "negative" if target == "T2D" else "positive"
+    cmp_text = "<" if target == "T2D" else ">"
+
     music_gd = gd[gd["method"] == "music"].set_index("cell_type")
     per_type = []
     for ct in CELL_TYPES:
         score = score_by_type.get(ct)
-        diff = float(music_gd.loc[ct, "mean_diff_t2d_minus_normal"])
+        diff = float(music_gd.loc[ct, dcol])
         dec_sign = _sign(score) if score is not None else "missing"
         j1_sign = _sign(diff)
         per_type.append({
@@ -54,26 +62,27 @@ def summarize_mapping(out_root: Path) -> dict:
             "decoupler_score": score,
             "decoupler_p_value": p_by_type.get(ct),
             "decoupler_sign": dec_sign,
-            "j1_music_mean_diff_t2d_minus_normal": diff,
+            f"j1_music_{dcol}": diff,
             "j1_music_sign": j1_sign,
             "sign_agree": bool(dec_sign == j1_sign and dec_sign in ("positive", "negative")),
         })
     beta = next(r for r in per_type if r["cell_type"] == "beta")
-    beta_negative = bool(beta["decoupler_score"] is not None and beta["decoupler_score"] < 0)
-    beta_status = "consistent" if beta_negative else "discrepancy"
-    if not beta_negative:
+    beta_ok = bool(beta["decoupler_score"] is not None and _sign(beta["decoupler_score"]) == beta_sign)
+    beta_status = "consistent" if beta_ok else "discrepancy"
+    if not beta_ok:
         beta_reason = (
-            "bulk decoupleR beta marker activity score is not negative; does not match the MuSiC tutorial "
-            "negative HbA1c slope for beta proportion (T2D side lower beta). Recorded as discrepancy, thresholds unchanged."
+            f"bulk decoupleR beta marker activity score is not {beta_sign} ({label(reference)}); does not match the MuSiC "
+            "tutorial negative HbA1c slope for beta proportion (T2D side lower beta). Recorded as discrepancy, thresholds unchanged."
         )
     else:
         beta_reason = (
-            "bulk decoupleR beta marker activity score < 0 (lower beta markers in T2D bulk), matching the MuSiC "
-            "tutorial negative HbA1c slope for beta proportion and the J1 MuSiC T2D-vs-Normal beta difference."
+            f"bulk decoupleR beta marker activity score {cmp_text} 0 in {label(reference)} (lower beta markers in T2D bulk), "
+            "matching the MuSiC tutorial negative HbA1c slope for beta proportion and the J1 MuSiC beta difference."
         )
     n_agree = sum(1 for r in per_type if r["sign_agree"])
     summary = {
         "schema": "omicsflow.joint.bulk_marker_summary/1",
+        "contrast": {"reference": reference, "target": target},
         "bulk_de": run_info.get("bulk", {}),
         "markers": {
             "method": run_info.get("markers", {}).get("method"),
@@ -94,13 +103,13 @@ def summarize_mapping(out_root: Path) -> dict:
             "reference": {
                 "tutorial_beta_hba1c_slope": TUTORIAL_BETA_HBA1C_SLOPE,
                 "j1_music_group_differences": "02.Deconvolution/group_differences.tsv",
-                "criterion": "beta decoupleR score < 0 (T2D -> lower beta marker activity), matching tutorial beta decrease with HbA1c",
+                "criterion": f"beta decoupleR score {cmp_text} 0 in {label(reference)} (lower beta marker activity in T2D), matching tutorial beta decrease with HbA1c",
             },
             "beta": {
                 "decoupler_score": beta["decoupler_score"],
                 "decoupler_p_value": beta["decoupler_p_value"],
-                "beta_score_negative": beta_negative,
-                "j1_music_mean_diff_t2d_minus_normal": beta["j1_music_mean_diff_t2d_minus_normal"],
+                "beta_score_negative": bool(beta["decoupler_score"] is not None and beta["decoupler_score"] < 0),
+                f"j1_music_{dcol}": beta[f"j1_music_{dcol}"],
                 "j1_music_sign": beta["j1_music_sign"],
                 "status": beta_status,
                 "reason": beta_reason,
@@ -113,7 +122,7 @@ def summarize_mapping(out_root: Path) -> dict:
         "status": beta_status,
         "thresholds": {
             "bulk_de": "limma-voom adj.P.Val < 0.05 (BH)",
-            "beta_direction": "decoupleR run_ulm beta marker score < 0",
+            "beta_direction": f"decoupleR run_ulm beta marker score {cmp_text} 0",
         },
         "run": run_info,
     }
@@ -121,11 +130,12 @@ def summarize_mapping(out_root: Path) -> dict:
     return summary
 
 
-def run_mapping(raw_dir: Path, out_root: Path, work_dir: Path) -> dict:
+def run_mapping(raw_dir: Path, out_root: Path, work_dir: Path, *, reference: str = "Normal") -> dict:
     out_root = Path(out_root)
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     run_r("scripts/joint/bulk_mapping.R",
-          ["--raw-dir", str(Path(raw_dir)), "--out-dir", str(out_root), "--work-dir", str(work_dir)],
+          ["--raw-dir", str(Path(raw_dir)), "--out-dir", str(out_root), "--work-dir", str(work_dir),
+           "--reference", reference],
           log_path=work_dir / "logs" / "bulk_mapping.log", timeout=3600)
     return summarize_mapping(out_root)

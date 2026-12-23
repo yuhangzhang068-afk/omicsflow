@@ -15,6 +15,8 @@ from pathlib import Path
 import pandas as pd
 
 from .. import __version__
+from .contrast import target_of
+from .handover import write_handover
 from .common import (DEFAULT_NAME, JOINT_GLOSSARY, LEVELS, MODALITY, JointError,
                      fmt, read_json, sanitize_paths, sha256_file, write_json)
 from .crosscheck import build_claims_pack, verify_pack
@@ -194,8 +196,10 @@ def load_context(out_root: Path, name: str | None = None) -> dict:
         "rawdata_summary": read_json(out_root / "01.RawData" / "rawdata_summary.json"),
     }
     name = name or DEFAULT_NAME
+    reference = (deconv.get("contrast") or {}).get("reference", "Normal")
+    tables["reference"] = reference
     return {
-        "name": name, "out_root": out_root, "tables": tables,
+        "reference": reference, "name": name, "out_root": out_root, "tables": tables,
         "summaries": summaries, "runs": runs, "raw": raw,
         "figures": [], "warnings": [], "versions": {}, "params": {},
         "cross_summary": {}, "verify_summary": None,
@@ -293,7 +297,8 @@ def _params(ctx: dict) -> dict:
         "bulk_cell_mapping": {
             "bulk_de": {
                 "method": "limma 3.68.5 limma-voom with edgeR 4.10.7 TMM/filterByExpr",
-                "design": "~ group (T2D - Normal)",
+                "design": f"~ group ({target_of(ctx['reference'])} - {ctx['reference']})",
+                "reference_group": ctx["reference"],
                 "group_rule": "HbA1c > 6.5 -> T2D, else Normal; missing HbA1c excluded",
                 "threshold": "adj.P.Val < 0.05 (BH)",
                 "counts": bm["bulk_de"],
@@ -673,6 +678,9 @@ def run_deliver(out_root: str | Path, *, name: str | None = None) -> dict:
          "text_en": "All processing was local and offline; no data were uploaded. Not included: Scissor phenotype subpopulations, BayesPrism (skipped in J1), CIBERSORT / CIBERSORTx (license-restricted)."},
     ]
     write_top_readme(out_root, name, top_sections, figures, ctx["warnings"])
+
+    # ---------- package-root handover files (README / METHODS / QC / versions / repro) ----------
+    write_handover(out_root, ctx)
 
     # ---------- delivery.json + MD5 ----------
     all_files = sorted(p.relative_to(out_root).as_posix() for p in out_root.rglob("*") if p.is_file())

@@ -11,6 +11,10 @@ work_dir <- parse_arg(args, "--work-dir")
 if (is.null(raw_dir) || is.null(out_dir) || is.null(work_dir)) {
   stop("usage: bulk_mapping.R --raw-dir <> --out-dir <> --work-dir <>")
 }
+reference <- parse_arg(args, "--reference", "Normal")
+target <- setdiff(c("Normal", "T2D"), reference)
+stopifnot(length(target) == 1)
+contrast_name <- paste0(target, "_vs_", reference)
 joint_lib_paths()
 suppressPackageStartupMessages({
   library(Biobase)
@@ -27,16 +31,16 @@ dir.create(level_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(work_dir, recursive = TRUE, showWarnings = FALSE)
 t0 <- Sys.time()
 
-# ---------------- bulk limma-voom (GSE50244, T2D vs Normal) ----------------
+# ---------------- bulk limma-voom (GSE50244, target vs reference) ----------------
 bulk <- readRDS(file.path(raw_dir, "GSE50244bulkeset.rds"))
 bulk.mtx <- Biobase::exprs(bulk)
 pd <- Biobase::pData(bulk)
 group <- ifelse(is.na(pd$hba1c), NA, ifelse(pd$hba1c > 6.5, "T2D", "Normal"))
 keep <- !is.na(group)
 counts <- bulk.mtx[, keep, drop = FALSE]
-grp <- factor(group[keep], levels = c("Normal", "T2D"))
+grp <- factor(group[keep], levels = c(reference, target))
 design <- model.matrix(~ grp)
-colnames(design) <- c("Intercept", "T2D_vs_Normal")
+colnames(design) <- c("Intercept", contrast_name)
 cat("bulk DE:", nrow(counts), "genes x", ncol(counts), "samples;",
     paste(names(table(grp)), table(grp), sep = "=", collapse = ", "), "\n")
 
@@ -48,7 +52,7 @@ y <- edgeR::calcNormFactors(y)
 v <- limma::voom(y, design)
 fit <- limma::lmFit(v, design)
 fit <- limma::eBayes(fit)
-tt <- limma::topTable(fit, coef = "T2D_vs_Normal", number = Inf, sort.by = "none")
+tt <- limma::topTable(fit, coef = contrast_name, number = Inf, sort.by = "none")
 tt$gene <- rownames(tt)
 tt <- tt[, c("gene", "logFC", "AveExpr", "t", "P.Value", "adj.P.Val", "B")]
 write_tsv(tt, file.path(level_dir, "bulk_de_limma_voom.tsv"))
@@ -69,7 +73,7 @@ dup <- duplicated(tt_sorted$gene)
 dup_removed <- sum(dup)
 tt_map <- tt_sorted[!dup, , drop = FALSE]
 mat <- matrix(tt_map$t, ncol = 1,
-              dimnames = list(as.character(tt_map$gene), "T2D_vs_Normal"))
+              dimnames = list(as.character(tt_map$gene), contrast_name))
 cat("decoupleR input matrix:", nrow(mat), "unique genes x 1 contrast; duplicate symbols removed:",
     dup_removed, "\n")
 
@@ -138,6 +142,7 @@ names(p_by_type) <- act$source
 
 run_info <- list(
   schema = "omicsflow.joint.bulk_mapping_run/1",
+  contrast = list(reference = reference, target = target),
   bulk = list(
     input_genes = nrow(counts), input_samples = ncol(counts),
     n_normal = as.integer(sum(grp == "Normal")), n_t2d = as.integer(sum(grp == "T2D")),

@@ -12,6 +12,9 @@ work_dir <- parse_arg(args, "--work-dir")
 if (is.null(raw_dir) || is.null(out_dir) || is.null(work_dir)) {
   stop("usage: pseudobulk_muscat.R --raw-dir <> --out-dir <> --work-dir <>")
 }
+reference <- parse_arg(args, "--reference", "Normal")
+target <- setdiff(c("Normal", "T2D"), reference)
+stopifnot(length(target) == 1)
 joint_lib_paths()
 suppressPackageStartupMessages({
   library(SingleCellExperiment)
@@ -46,7 +49,7 @@ sce <- SingleCellExperiment::SingleCellExperiment(assays = list(counts = mat))
 cd <- data.frame(
   cluster_id = factor(meta$cell_type, levels = CELL_TYPES),
   sample_id = factor(meta$individual),
-  group_id = factor(meta$group_id, levels = c("Normal", "T2D")),
+  group_id = factor(meta$group_id, levels = c(reference, target)),
   row.names = meta$cell_id, stringsAsFactors = FALSE
 )
 SummarizedExperiment::colData(sce) <- S4Vectors::DataFrame(cd)
@@ -119,6 +122,7 @@ for (ct in CELL_TYPES) {
 }
 run_info <- list(
   schema = "omicsflow.joint.pseudobulk_run/1",
+  contrast = list(reference = reference, target = target),
   input = list(
     cells = ncol(sce), genes = nrow(sce),
     cells_per_type = as.list(table(factor(meta$cell_type, levels = CELL_TYPES))),

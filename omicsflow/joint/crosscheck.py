@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from .contrast import diff_column, label
 from .common import fmt, write_json
 
 PACK_SCHEMA = "crosscheck.claims/0.1"
@@ -180,6 +181,8 @@ def build_claims_pack(pack_dir: Path, ctx: dict) -> dict:
                             quote=quote_t.format(shown), metric_key=metric, unit=unit)
 
     # ---- group_differences.csv (MuSiC rows) ----
+    reference = tables.get("reference", "Normal")
+    dcol = diff_column(reference)
     gd_m = tables["group_differences"]
     gd_m = gd_m[gd_m["method"] == "music"].copy()
     rows = []
@@ -188,17 +191,17 @@ def build_claims_pack(pack_dir: Path, ctx: dict) -> dict:
             "method": "music", "cell_type": str(r["cell_type"]),
             "n_normal": str(int(r["n_normal"])), "n_t2d": str(int(r["n_t2d"])),
             "mean_normal": fmt(r["mean_normal"], 6), "mean_t2d": fmt(r["mean_t2d"], 6),
-            "mean_diff_t2d_minus_normal": fmt(r["mean_diff_t2d_minus_normal"], 6),
+            dcol: fmt(r[dcol], 6),
             "welch_p": fmt(r["welch_p"], 6), "welch_q": fmt(r["welch_q"], 6),
         })
     gd_df = pd.DataFrame(rows)
     gd_df.to_csv(data_dir / "group_differences.csv", index=False)
     for row in rows:
-        ct, shown = row["cell_type"], row["mean_diff_t2d_minus_normal"]
-        sentence = f"MuSiC 中 {ct} 的 T2D−Normal 比例均值差为 {shown}。"
+        ct, shown = row["cell_type"], row[dcol]
+        sentence = f"MuSiC 中 {ct} 的 {label(reference)} 比例均值差为 {shown}。"
         book.sentence_claim(sentence, file="data/group_differences.csv",
                             where={"method": "music", "cell_type": ct},
-                            column="mean_diff_t2d_minus_normal", shown=shown,
+                            column=dcol, shown=shown,
                             numeric=True, decimals=6,
                             quote=f"均值差为 {shown}", metric_key=f"music_diff_{ct}")
 

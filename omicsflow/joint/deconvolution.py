@@ -11,6 +11,7 @@ from statsmodels.stats.multitest import multipletests
 import statsmodels.api as sm
 
 from .common import JointError, read_json, run_r, write_json
+from .contrast import diff_column, target_of
 
 CELL_TYPES = ["alpha", "beta", "delta", "gamma", "acinar", "ductal"]
 
@@ -142,20 +143,22 @@ def tutorial_comparison(regressions: dict[str, dict]) -> tuple[pd.DataFrame, dic
     return df, {"tolerance": TOLERANCE, "thresholds": TUTORIAL, "methods": status}
 
 
-def group_differences(prop: pd.DataFrame, meta: pd.DataFrame, method: str) -> pd.DataFrame:
+def group_differences(prop: pd.DataFrame, meta: pd.DataFrame, method: str,
+                      reference: str = "Normal") -> pd.DataFrame:
     df = meta[["sample", "disease_group"]].merge(prop, on="sample", how="inner")
     normal = df[df["disease_group"] == "Normal"]
     t2d = df[df["disease_group"] == "T2D"]
     rows = []
     for ct in CELL_TYPES:
-        a = t2d[ct].dropna().to_numpy()
-        b = normal[ct].dropna().to_numpy()
+        n = normal[ct].dropna().to_numpy()
+        d = t2d[ct].dropna().to_numpy()
+        a, b = (d, n) if reference == "Normal" else (n, d)  # target, reference
         t_stat, p_t = stats.ttest_ind(a, b, equal_var=False)
         u_stat, p_w = stats.mannwhitneyu(a, b, alternative="two-sided")
         rows.append({
-            "method": method, "cell_type": ct, "n_normal": int(len(b)), "n_t2d": int(len(a)),
-            "mean_normal": float(np.mean(b)), "mean_t2d": float(np.mean(a)),
-            "mean_diff_t2d_minus_normal": float(np.mean(a) - np.mean(b)),
+            "method": method, "cell_type": ct, "n_normal": int(len(n)), "n_t2d": int(len(d)),
+            "mean_normal": float(np.mean(n)), "mean_t2d": float(np.mean(d)),
+            diff_column(reference): float(np.mean(a) - np.mean(b)),
             "welch_t": float(t_stat), "welch_p": float(p_t),
             "wilcoxon_u": float(u_stat), "wilcoxon_p": float(p_w),
         })
@@ -281,7 +284,8 @@ def known_truth_metrics(long_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
 
 # The full orchestration entry point (R calls + stats) lives in ``run_deconvolution``.
-def run_deconvolution(raw_dir: Path, out_root: Path, work_dir: Path, *, seed: int = 123) -> dict:
+def run_deconvolution(raw_dir: Path, out_root: Path, work_dir: Path, *, seed: int = 123,
+                      reference: str = "Normal") -> dict:
     out_root = Path(out_root)
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -312,8 +316,8 @@ def run_deconvolution(raw_dir: Path, out_root: Path, work_dir: Path, *, seed: in
     _tsv(tut_df, dec_dir / "tutorial_comparison.tsv")
     write_json(dec_dir / "tutorial_check.json", tut_summary)
 
-    gd_music = group_differences(music, meta, "music")
-    gd_bisque = group_differences(bisque, meta, "bisque")
+    gd_music = group_differences(music, meta, "music", reference)
+    gd_bisque = group_differences(bisque, meta, "bisque", reference)
     gd = pd.concat([gd_music, gd_bisque], ignore_index=True)
     _tsv(gd, dec_dir / "group_differences.tsv")
 
@@ -329,6 +333,7 @@ def run_deconvolution(raw_dir: Path, out_root: Path, work_dir: Path, *, seed: in
 
     dec_run = read_json(dec_dir / "deconvolution_run.json")
     summary = {
+        "contrast": {"reference": reference, "target": target_of(reference)},
         "reference": {
             "genes": dec_run.get("reference_genes"), "cells": dec_run.get("reference_cells"),
             "cell_types": dec_run.get("reference_cell_types"),

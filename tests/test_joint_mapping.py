@@ -8,6 +8,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+try:
+    import statsmodels  # noqa: F401  (analysis environment only)
+except ImportError as exc:
+    raise unittest.SkipTest("joint tests run in the analysis environment (.venv-sc)") from exc
+
 import pandas as pd
 
 from omicsflow.joint.mapping import CELL_TYPES, summarize_mapping

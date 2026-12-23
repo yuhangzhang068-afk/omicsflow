@@ -8,6 +8,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+try:
+    import statsmodels  # noqa: F401  (analysis environment only)
+except ImportError as exc:
+    raise unittest.SkipTest("joint tests run in the analysis environment (.venv-sc)") from exc
+
 import numpy as np
 import pandas as pd
 
@@ -114,6 +119,19 @@ class JointStatisticsTests(unittest.TestCase):
         self.assertLess(beta["welch_q"], 0.05)
         self.assertEqual(int(beta["n_t2d"]), 10)
         self.assertEqual(int(beta["n_normal"]), 30)
+
+    def test_group_differences_flips_with_reference_group(self):
+        meta = pd.DataFrame({"sample": [f"s{i}" for i in range(8)],
+                             "disease_group": ["T2D"] * 4 + ["Normal"] * 4})
+        prop = pd.DataFrame({"sample": meta["sample"]})
+        for k, ct in enumerate(CELL_TYPES):
+            prop[ct] = [0.1 + 0.01 * ((i * (k + 1)) % 5) for i in range(8)]
+        default = group_differences(prop, meta, "music")
+        swapped = group_differences(prop, meta, "music", "T2D")
+        self.assertNotIn("mean_diff_t2d_minus_normal", swapped.columns)
+        for a, b in zip(default["mean_diff_t2d_minus_normal"], swapped["mean_diff_normal_minus_t2d"]):
+            self.assertAlmostEqual(a, -b)
+        self.assertEqual(default["n_t2d"].tolist(), swapped["n_t2d"].tolist())
 
     def test_method_agreement_identical_and_deviating(self):
         samples = [f"S{i}" for i in range(20)]
