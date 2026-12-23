@@ -71,7 +71,7 @@ class TestPlateTheme(unittest.TestCase):
         """R 侧读取同一份 JSON：分类色板长度与 up/down 语义色必须与 Python 一致。"""
         rscript = REPO / "scripts" / "theme" / "omicsflow_plate.R"
         if not rscript.is_file():
-            self.skip("R 主题加载脚本尚未就位")
+            self.skipTest("R 主题加载脚本尚未就位")
         code = (
             'source("%s"); '
             'cat(length(plate_palette()), ",", plate_color("up"), ",", plate_color("down"))'
@@ -81,7 +81,7 @@ class TestPlateTheme(unittest.TestCase):
             out = subprocess.run(["Rscript", "-e", code], capture_output=True, text=True,
                                  timeout=60, cwd=str(REPO))
         except FileNotFoundError:
-            self.skip("Rscript 不可用")
+            self.skipTest("Rscript 不可用")
         if out.returncode != 0:
             self.fail("R 主题加载失败：\n" + out.stderr[-800:])
         length, up, down = [x.strip() for x in out.stdout.strip().split(",")]

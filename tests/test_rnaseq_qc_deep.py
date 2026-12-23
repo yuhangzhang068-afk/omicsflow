@@ -176,10 +176,11 @@ class DeepQcDiffTest(unittest.TestCase):
         obs = pd.DataFrame({"sample": cls.ctx["groups"].index,
                             "treatment": cls.ctx["groups"].to_numpy()})
         obs.to_csv(obs_path, sep="\t", index=False)
+        rscript = shutil.which("Rscript")  # CI 机器没有 R：只跳过 R 参考对照
         cls.r_proc = subprocess.run(
-            [shutil.which("Rscript") or "Rscript", str(R_SCRIPT), str(counts_path),
+            [rscript, str(R_SCRIPT), str(counts_path),
              str(obs_path), "treatment", "Control", "Treated", "0.05", str(cls.r_out)],
-            capture_output=True, text=True, timeout=180, cwd=str(ROOT))
+            capture_output=True, text=True, timeout=180, cwd=str(ROOT)) if rscript else None
         cls.r_json = json.loads(cls.r_out.read_text(encoding="utf-8")) if cls.r_out.is_file() else {}
 
     @classmethod
@@ -262,6 +263,7 @@ class DeepQcDiffTest(unittest.TestCase):
         self.assertTrue((boxes["n_target"] >= 2).all())
 
     # ------------------------------------------------------------------ (c)
+    @unittest.skipUnless(shutil.which("Rscript"), "Rscript 不可用")
     def test_r_reference_matches_python(self):
         self.assertEqual(self.r_proc.returncode, 0, self.r_proc.stderr[-1000:])
         self.assertTrue(self.r_json, "R reference JSON was not written")

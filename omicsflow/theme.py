@@ -99,6 +99,18 @@ def _register_fonts() -> None:
             continue
 
 
+def _installed_families(chain: list[str]) -> list[str]:
+    """回退链中本机实际存在的字体。
+
+    链里缺失的字体名会让 matplotlib 在每次绘制文字时打印一条 findfont 警告
+    （Linux CI 上日志因此超过 100 MB）；去掉缺失项不改变实际选用的字形。
+    """
+    from matplotlib import font_manager
+
+    names = {font.name for font in font_manager.fontManager.ttflist}
+    return [name for name in chain if name in names] or ["DejaVu Sans"]
+
+
 def apply_rcparams(plt: Any = None) -> dict[str, Any]:
     """把主题写入 matplotlib rcParams（幂等）。
 
@@ -115,7 +127,7 @@ def apply_rcparams(plt: Any = None) -> dict[str, Any]:
     line = theme["line"]
     axes = theme["axes"]
     figure = theme["figure"]
-    chain = theme["fonts"]["fallback_chain"]
+    chain = _installed_families(theme["fonts"]["fallback_chain"])
 
     plt.rcParams.update({
         "font.family": chain,
