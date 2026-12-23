@@ -220,7 +220,9 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
             "schema": "omicsflow.oneclick/1",
             "omicsflow_version": __version__,
             "matrix_name": matrix.name,
-            "metadata_source": str(metadata) if metadata is not None else (f"GEO:{geo}" if geo else None),
+            "metadata_source": (str(metadata) if str(metadata).upper().startswith("GSE") and Path(str(metadata)).suffix == ""
+                                else Path(str(metadata)).name) if metadata is not None
+            else (f"GEO:{geo}" if geo else None),
             "metadata_filtered_out": filtered_out,
             "geo": {k: geo_meta.get(k) for k in ("accession", "source_url", "n_samples", "design_suggestions")}
             if geo_meta else None,

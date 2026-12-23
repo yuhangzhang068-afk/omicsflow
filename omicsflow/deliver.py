@@ -185,15 +185,15 @@ def deliver(out: str | Path, differential: str | Path | None = None, enrichment:
             if source.is_file():
                 _copy(source, out / "0.SupFile" / "inputs" / name)
         meta["levels"]["0.SupFile"] = {
-            "source": str(inputs),
-            "lines": [f"输入层目录 {inputs} 下的 design.yaml / observations.tsv / contrasts.yaml / samplesheet.csv"],
+            "source": inputs.name,
+            "lines": [f"输入层目录 {inputs.name} 下的 design.yaml / observations.tsv / contrasts.yaml / samplesheet.csv"],
         }
         qc_source = inputs / "qc.json"
         if qc_source.is_file():
             _copy(qc_source, out / "1.QC" / "qc.json")
             qc_data = json.loads(qc_source.read_text(encoding="utf-8"))
             meta["levels"]["1.QC"] = {
-                "source": str(inputs),
+                "source": inputs.name,
                 "lines": [f"样本级质控（计数矩阵，规则见 docs/QC_RULES.md）：状态 {qc_data['status']}；"
                           f"{qc_data['verdict']}（{len(qc_data['issues'])} 条提示）"],
                 "params": {"qc_status": qc_data["status"], "recommend_delivery": qc_data["recommend_delivery"]},
@@ -212,15 +212,15 @@ def deliver(out: str | Path, differential: str | Path | None = None, enrichment:
             counts[level] = counts.get(level, 0) + 1
         for relative in unmapped:
             _copy(pipeline_out / relative, out / "0.SupFile" / "unmapped" / relative)
-        meta["rnaseq"] = {"source": str(pipeline_out), "pipeline": "nf-core/rnaseq 3.28.0",
+        meta["rnaseq"] = {"source": pipeline_out.name, "pipeline": "nf-core/rnaseq 3.28.0",
                           "mapped_files": counts, "unmapped_files": unmapped}
         for level, title in (("1.QC", "质控"), ("2.Mapping", "比对"), ("3.Quant", "定量")):
-            entry = meta["levels"].setdefault(level, {"source": str(pipeline_out), "lines": []})
+            entry = meta["levels"].setdefault(level, {"source": pipeline_out.name, "lines": []})
             entry.setdefault("lines", []).append(
-                f"nf-core/rnaseq 3.28.0 的 pipeline_out（{pipeline_out}），按路径规则映射；"
+                f"nf-core/rnaseq 3.28.0 的 pipeline_out（{pipeline_out.name}），按路径规则映射；"
                 f"本级 {counts.get(level, 0)} 个文件")
         if unmapped:
-            meta["levels"].setdefault("0.SupFile", {"source": str(pipeline_out), "lines": []})
+            meta["levels"].setdefault("0.SupFile", {"source": pipeline_out.name, "lines": []})
             meta["levels"]["0.SupFile"].setdefault("lines", []).append(
                 f"上游有 {len(unmapped)} 个文件没有匹配到映射规则，原样放在 0.SupFile/unmapped/ 下")
 
