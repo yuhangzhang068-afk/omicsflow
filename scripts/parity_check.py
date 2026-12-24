@@ -95,11 +95,18 @@ def scan_package(package: str | Path) -> dict:
     by_level = {}
     for level in sorted(grouped, key=_level_sort_key):
         by_level[level] = _stats(grouped[level])
+    # second-level folders ("5.Enrichment/3.Reactome") for required levels that name a subfolder
+    by_subdir: dict[str, int] = {}
+    for rel in files:
+        parts = rel.split("/")
+        if len(parts) > 2 and DI_LEVEL_RE.match(parts[0]):
+            by_subdir["/".join(parts[:2])] = by_subdir.get("/".join(parts[:2]), 0) + 1
     extensions = Counter(_ext(rel) or "(none)" for rel in files)
     return {
         "package": str(root),
         "total": total,
         "by_level": by_level,
+        "by_subdir": by_subdir,
         "root_files": root_files,
         "extensions": dict(extensions.most_common()),
     }
@@ -157,7 +164,15 @@ def evaluate(scan: dict, ledger_rows: list[dict], floor_entry: dict,
     required_levels = list(floor_entry.get("required_levels") or [])
     level_checks = []
     actual_levels = scan.get("by_level") or {}
+    subdirs = scan.get("by_subdir") or {}
     for req in required_levels:
+        if "/" in req:
+            hit = [k for k in subdirs if k.lower() == req.lower()]
+            files = sum(subdirs[k] for k in hit)
+            level_checks.append({"level": req, "matched": hit, "files": files, "passed": files > 0})
+            if not files:
+                failures.append(f"必需编号目录缺失或为空：{req}")
+            continue
         matched = [k for k in actual_levels if k.lower() == req.lower()]
         if not matched:
             matched = [k for k in actual_levels if k.lower().startswith(req.lower() + ".")]
