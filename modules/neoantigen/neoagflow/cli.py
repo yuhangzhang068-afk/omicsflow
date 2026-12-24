@@ -94,6 +94,20 @@ def _cmd_demo(args) -> int:
     return 0 if report["status"] == "PASS" else 1
 
 
+def _cmd_front(args) -> int:
+    from .frontend import FrontError, run_front
+    try:
+        result = run_front(tumor=args.tumor, normal=args.normal, reference=args.reference, out=args.out,
+                           hla_reads=args.hla_reads, sample=args.sample, threads=args.threads, rna_hla=args.rna_hla,
+                           intervals=args.intervals, germline=args.germline, panel=args.panel,
+                           vep_cache=args.vep_cache, assembly=args.assembly, transcripts=args.transcripts)
+    except FrontError as exc:
+        print(f"[front] 失败：{exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="neoagflow",
                                  description="NeoAgFlow: transparent class-I neoantigen candidate discovery")
@@ -111,6 +125,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--predictor", default="mhcflurry", choices=["mhcflurry"])
     p.add_argument("--name", default=None, help="Dataset name for report")
     p.set_defaults(func=_cmd_run)
+
+    p = sub.add_parser("front", help="Front half: tumour/normal reads -> somatic VCF, HLA types (and variants.tsv with a VEP cache)")
+    p.add_argument("--tumor", nargs="+", required=True, help="Tumour FASTQ (R1 [R2])")
+    p.add_argument("--normal", nargs="+", help="Matched normal FASTQ (R1 [R2]); without it Mutect2 runs tumour-only")
+    p.add_argument("--reference", required=True, help="Reference genome FASTA (indexed by bwa)")
+    p.add_argument("--out", required=True)
+    p.add_argument("--hla-reads", nargs="+", help="Reads for HLA typing (default: normal, else tumour)")
+    p.add_argument("--rna-hla", action="store_true", help="HLA reads are RNA-seq")
+    p.add_argument("--sample", default="sample")
+    p.add_argument("--threads", type=int, default=4)
+    p.add_argument("--intervals", help="Target regions (BED/interval list) for exome data")
+    p.add_argument("--germline", help="gnomAD-style germline resource VCF for Mutect2")
+    p.add_argument("--panel", help="Panel of normals VCF")
+    p.add_argument("--vep-cache", help="VEP cache directory; enables annotation and variants.tsv")
+    p.add_argument("--assembly", default="GRCh38")
+    p.add_argument("--transcripts", help="Transcript FASTA matching the VEP release (copied to transcripts.fa)")
+    p.set_defaults(func=_cmd_front)
 
     p = sub.add_parser("validate-public", help="Run reproducible validation on bundled public datasets")
     p.add_argument("--public-dir", default="data/public")
