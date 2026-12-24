@@ -271,7 +271,8 @@ def _psi(value: str) -> float:
 
 
 def write_as(package: Path, contrast: str, source: Path, reference: str, target: str) -> dict:
-    base = package / "6.AS" / contrast
+    base = package / "6.AS" / "1.daslist" / contrast        # tables
+    plots = package / "6.AS" / "2.dasplot" / contrast       # figures
     plt, theme = _figure(base)
     manifest: list[dict] = []
     counts: dict[str, dict] = {}
@@ -284,7 +285,7 @@ def write_as(package: Path, contrast: str, source: Path, reference: str, target:
         frame["delta_psi_target_minus_reference"] = -frame["IncLevelDifference"]  # rMATS reports sample1 - sample2
         frame["significant"] = (frame["FDR"] < FDR_CUT) & (frame["delta_psi_target_minus_reference"].abs() >= DPSI_CUT)
         frames[kind] = frame
-        _tsv(base / "tables" / f"{kind}_events.tsv", frame)
+        _tsv(base / f"{kind}_events.tsv", frame)
         sig = frame[frame["significant"]]
         counts[kind] = {"tested": int(frame["FDR"].notna().sum()), "significant": int(len(sig)),
                         "higher_in_target": int((sig["delta_psi_target_minus_reference"] > 0).sum()),
@@ -292,14 +293,17 @@ def write_as(package: Path, contrast: str, source: Path, reference: str, target:
                         "genes": int(sig["geneSymbol"].nunique())}
         top_rows.append(sig.assign(event_type=kind))
     summary = pd.DataFrame([{"event_type": k, "event_name": AS_NAMES[k], **v} for k, v in counts.items()])
-    _tsv(base / "tables" / "event_summary.tsv", summary)
+    _tsv(base / "event_summary.tsv", summary)
     significant = pd.concat(top_rows) if top_rows else pd.DataFrame()
     cols = ["event_type", "ID", "GeneID", "geneSymbol", "chr", "strand", "psi_reference", "psi_target",
             "delta_psi_target_minus_reference", "PValue", "FDR"]
-    _tsv(base / "tables" / "significant_events.tsv",
+    _tsv(base / "significant_events.tsv",
          significant[cols].sort_values("FDR") if len(significant) else pd.DataFrame(columns=cols))
-    _tsv(base / "tables" / "significant_genes.tsv",
+    _tsv(base / "significant_genes.tsv",
          pd.DataFrame({"geneSymbol": sorted(set(significant["geneSymbol"]))}) if len(significant) else pd.DataFrame(columns=["geneSymbol"]))
+    if not sum(c["tested"] for c in counts.values()):
+        # nothing testable (e.g. a reference without annotated introns): tables only, no empty figures
+        return {"contrast": contrast, **{f"{k}_significant": 0 for k in AS_TYPES}, "tested": 0, "genes": 0}
     note = f"{target} 对 {reference}；显著 = FDR < {FDR_CUT} 且 |ΔPSI| ≥ {DPSI_CUT}（rMATS junction-count 模型）"
     fig, axes = plt.subplots(1, 5, figsize=(16, 3.6), sharey=False)
     for ax, kind in zip(axes, AS_TYPES):
@@ -310,7 +314,7 @@ def write_as(package: Path, contrast: str, source: Path, reference: str, target:
         ax.axvline(DPSI_CUT, ls=":", lw=0.6, c="grey"); ax.axvline(-DPSI_CUT, ls=":", lw=0.6, c="grey")
         ax.set_title(f"{kind}（{counts[kind]['significant']}/{counts[kind]['tested']}）"); ax.set_xlabel("ΔPSI")
     axes[0].set_ylabel("-log10 FDR")
-    _save(plt, fig, base / "plots", "as_volcano", manifest, f"可变剪切火山图：{contrast}",
+    _save(plt, fig, plots, "as_volcano", manifest, f"可变剪切火山图：{contrast}",
           f"{note}。五类事件各一幅，括号为显著事件数/可检验事件数。",
           "横轴是目标组减参考组的剪接比例（PSI）差，纵轴越高越显著；右上与左上的彩色点是显著事件。", int(sum(c["tested"] for c in counts.values())),
           "rMATS likelihood-ratio test on junction counts, Benjamini-Hochberg FDR")
@@ -320,7 +324,7 @@ def write_as(package: Path, contrast: str, source: Path, reference: str, target:
     ax.bar([x - width / 2 for x in xs], [counts[k]["higher_in_target"] for k in AS_TYPES], width, color=theme.up_color(), label=f"{target} 更高")
     ax.bar([x + width / 2 for x in xs], [counts[k]["lower_in_target"] for k in AS_TYPES], width, color=theme.down_color(), label=f"{target} 更低")
     ax.set_xticks(list(xs)); ax.set_xticklabels(AS_TYPES); ax.set_ylabel("显著事件数"); ax.legend()
-    _save(plt, fig, base / "plots", "as_event_counts", manifest, f"显著可变剪切事件数：{contrast}", f"{note}。",
+    _save(plt, fig, plots, "as_event_counts", manifest, f"显著可变剪切事件数：{contrast}", f"{note}。",
           "按事件类型统计显著事件数，红色表示目标组中包含形式的比例更高。", int(sum(c["significant"] for c in counts.values())),
           "rMATS, FDR and |ΔPSI| thresholds")
     both = pd.concat([frames[k].dropna(subset=["psi_reference", "psi_target"]) for k in AS_TYPES])
@@ -329,12 +333,12 @@ def write_as(package: Path, contrast: str, source: Path, reference: str, target:
     sig = both[both["significant"]]
     ax.scatter(sig["psi_reference"], sig["psi_target"], s=5, c=theme.up_color())
     ax.plot([0, 1], [0, 1], lw=0.6, c="grey"); ax.set_xlabel(f"PSI（{reference}）"); ax.set_ylabel(f"PSI（{target}）")
-    _save(plt, fig, base / "plots", "psi_scatter", manifest, f"两组平均 PSI：{contrast}", f"{note}；全部可检验事件 n={len(both)}。",
+    _save(plt, fig, plots, "psi_scatter", manifest, f"两组平均 PSI：{contrast}", f"{note}；全部可检验事件 n={len(both)}。",
           "点越靠近对角线两组越相同；彩色点为显著事件。", int(len(both)), "descriptive")
     fig, ax = plt.subplots(figsize=(5.5, 3.8))
     ax.hist(both["delta_psi_target_minus_reference"].dropna(), bins=60, color=theme.categorical(0))
     ax.set_xlabel("ΔPSI"); ax.set_ylabel("事件数"); ax.set_yscale("log")
-    _save(plt, fig, base / "plots", "delta_psi_distribution", manifest, f"ΔPSI 分布：{contrast}", f"{note}；n={len(both)}。",
+    _save(plt, fig, plots, "delta_psi_distribution", manifest, f"ΔPSI 分布：{contrast}", f"{note}；n={len(both)}。",
           "分布集中在 0 附近属正常；两侧拖尾越长，组间剪接差异越多。", int(len(both)), "descriptive")
     # inclusion vs skipping junction counts for the most significant events (one figure each)
     if len(significant):
@@ -349,12 +353,12 @@ def write_as(package: Path, contrast: str, source: Path, reference: str, target:
             ax.bar(labels, skip1 + skip2, bottom=inc1 + inc2, label="跳跃形式读段", color=theme.categorical(2))
             ax.set_ylabel("跨剪接读段数"); ax.legend(fontsize=6); plt.setp(ax.get_xticklabels(), rotation=45, ha="right")
             stem = f"event_{event['event_type']}_{raw['geneSymbol']}_{int(event['ID'])}".replace("/", "_")
-            _save(plt, fig, base / "plots", stem, manifest, f"{event['event_type']} 事件：{raw['geneSymbol']}",
+            _save(plt, fig, plots, stem, manifest, f"{event['event_type']} 事件：{raw['geneSymbol']}",
                   f"{contrast} 中 FDR 最低的事件之一：{raw['geneSymbol']}（{raw['chr']}，{raw['strand']}），"
                   f"ΔPSI={event['delta_psi_target_minus_reference']:.2f}，FDR={event['FDR']:.2g}。",
                   "每根柱是一个样本的跨剪接读段，下部为包含形式、上部为跳跃形式；两组柱的比例不同即剪接差异。", len(labels),
                   "rMATS junction counts")
-    _write_manifest(base / "plots", manifest)
+    _write_manifest(plots, manifest)
     return {"contrast": contrast, **{f"{k}_significant": counts[k]["significant"] for k in AS_TYPES},
             "tested": sum(c["tested"] for c in counts.values()), "genes": int(len(set(significant["geneSymbol"]))) if len(significant) else 0}
 
@@ -377,7 +381,8 @@ def _gene_index(gtf: Path) -> dict[str, tuple[list[int], list[int], list[str]]]:
 def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, groups: dict[str, str],
               contrasts: list[tuple[str, str, str]]) -> dict:
     import subprocess
-    base = package / "7.SNP"
+    base = package / "7.SNP" / "1.snpsite"     # tables
+    stat = package / "7.SNP" / "3.stat"        # figures
     plt, theme = _figure(base)
     manifest: list[dict] = []
     genes = _gene_index(gtf)
@@ -403,7 +408,7 @@ def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, gr
     else:
         frame["gene"] = []
     names = list(vcfs)
-    _tsv(base / "tables" / "variants_per_sample.tsv", frame)
+    _tsv(base / "variants_per_sample.tsv", frame)
     stats = []
     for sample in names:
         sub = frame[frame["sample"] == sample]
@@ -413,11 +418,11 @@ def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, gr
                       "indels": int((sub["type"] == "indel").sum()), "ti_tv": round(transitions / max(len(snp) - transitions, 1), 3),
                       "heterozygous": int((sub["genotype"].str.contains("0[/|]1|1[/|]0|0[|/]2", regex=True)).sum()),
                       "median_depth": float(sub["depth"].median()) if len(sub) else 0.0})
-    _tsv(base / "tables" / "variant_summary.tsv", pd.DataFrame(stats))
+    _tsv(base / "variant_summary.tsv", pd.DataFrame(stats))
     present = frame.assign(key=frame["chrom"] + ":" + frame["pos"].astype(str) + ":" + frame["ref"] + ">" + frame["alt"])
     matrix = pd.crosstab(present["key"], present["sample"]).reindex(columns=names, fill_value=0) if len(present) else pd.DataFrame(columns=names)
     merged = matrix.reset_index()
-    _tsv(base / "tables" / "variants_merged_presence.tsv", merged)
+    _tsv(base / "variants_merged_presence.tsv", merged)
     group_rows = []
     for contrast, reference, target in contrasts:
         ref_samples = [s for s in names if groups.get(s) == reference]
@@ -435,22 +440,22 @@ def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, gr
             table["gene"] = [lookup.get((c, int(p)), "") if len(frame) else "" for c, p in zip(table["chrom"], table["pos"])]
         else:
             table = pd.DataFrame(columns=["chrom", "pos", "ref", "alt", "pattern", "gene"])
-        _tsv(base / "tables" / f"group_specific_variants_{contrast}.tsv", table)
+        _tsv(base / f"group_specific_variants_{contrast}.tsv", table)
         group_rows.append({"contrast": contrast, "only_in_target": len(only_t), "only_in_reference": len(only_r)})
     if group_rows:
-        _tsv(base / "tables" / "group_specific_variant_counts.tsv", pd.DataFrame(group_rows))
+        _tsv(base / "group_specific_variant_counts.tsv", pd.DataFrame(group_rows))
     ordered = pd.DataFrame(stats)
     fig, ax = plt.subplots(figsize=(max(6, 0.5 * len(names) + 3), 4))
     ax.bar(names, ordered["snps"], label="SNP", color=theme.categorical(0))
     ax.bar(names, ordered["indels"], bottom=ordered["snps"], label="indel", color=theme.categorical(2))
     ax.set_ylabel("变异数"); ax.legend(); plt.setp(ax.get_xticklabels(), rotation=60, ha="right")
-    _save(plt, fig, base / "plots", "variant_counts", manifest, "每个样本的变异数",
+    _save(plt, fig, stat, "variant_counts", manifest, "每个样本的变异数",
           f"RNA 比对上的变异检测（bcftools，QUAL≥30、深度≥10），样本 n={len(names)}。",
           "SNP 与插入缺失各一段；同组样本数量应接近。样本与参考基因组的品系差异会让所有样本共有大量变异。", len(names), "descriptive")
     fig, ax = plt.subplots(figsize=(5, 3.8))
     ax.bar(names, ordered["ti_tv"], color=theme.categorical(0)); ax.axhline(2.0, ls=":", c="grey", lw=0.7)
     ax.set_ylabel("转换/颠换比（Ti/Tv）"); plt.setp(ax.get_xticklabels(), rotation=60, ha="right")
-    _save(plt, fig, base / "plots", "ti_tv", manifest, "转换/颠换比", f"每个样本（n={len(names)}）SNP 的 Ti/Tv，虚线为 2.0。",
+    _save(plt, fig, stat, "ti_tv", manifest, "转换/颠换比", f"每个样本（n={len(names)}）SNP 的 Ti/Tv，虚线为 2.0。",
           "真实变异的 Ti/Tv 通常明显大于 0.5；明显偏低提示假阳性占比高。", len(names), "descriptive")
     subs = Counter()
     for r, a in zip(frame.loc[frame["type"] == "SNP", "ref"], frame.loc[frame["type"] == "SNP", "alt"]):
@@ -459,7 +464,7 @@ def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, gr
     labels = sorted(subs)
     ax.bar(labels, [subs[k] for k in labels], color=theme.categorical(0)); plt.setp(ax.get_xticklabels(), rotation=60, ha="right")
     ax.set_ylabel("SNP 数（全部样本合计）")
-    _save(plt, fig, base / "plots", "substitution_spectrum", manifest, "碱基替换谱",
+    _save(plt, fig, stat, "substitution_spectrum", manifest, "碱基替换谱",
           f"全部样本合计的 12 种单碱基替换计数，SNP n={int(sum(subs.values()))}。",
           "A>G 与 T>C 同时偏高是 RNA 编辑（A-to-I）的特征；其余类型反映品系差异和测序错误。", int(sum(subs.values())), "descriptive")
     fig, ax = plt.subplots(figsize=(5.5, 3.8))
@@ -469,7 +474,7 @@ def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, gr
     ax.set_xlabel("变异位点深度"); ax.set_ylabel("变异数"); ax.set_yscale("log")
     if len(names) <= 8:
         ax.legend(fontsize=6)
-    _save(plt, fig, base / "plots", "depth_distribution", manifest, "变异位点的深度分布", f"每个样本（n={len(names)}）变异位点的覆盖深度，大于 300 的并入 300。",
+    _save(plt, fig, stat, "depth_distribution", manifest, "变异位点的深度分布", f"每个样本（n={len(names)}）变异位点的覆盖深度，大于 300 的并入 300。",
           "深度集中在较高处说明检出的是稳定覆盖的位点。", len(names), "descriptive")
     order = HUMAN if any(c in HUMAN[19:] for c in frame["chrom"]) else CANONICAL
     counts = frame.groupby("chrom").size()
@@ -477,20 +482,20 @@ def write_snp(package: Path, vcfs: dict[str, Path], bcftools: str, gtf: Path, gr
     fig, ax = plt.subplots(figsize=(8, 3.6))
     ax.bar(per_chrom.index, per_chrom.values, color=theme.categorical(0)); plt.setp(ax.get_xticklabels(), rotation=60, ha="right")
     ax.set_ylabel("变异数（全部样本合计）")
-    _save(plt, fig, base / "plots", "variants_per_chromosome", manifest, "各染色体的变异数",
+    _save(plt, fig, stat, "variants_per_chromosome", manifest, "各染色体的变异数",
           f"全部样本合计的变异在染色体上的分布，n={len(frame)}。", "染色体越长、基因越多，变异通常越多；个别染色体异常集中提示区域性差异。", int(len(frame)), "descriptive")
     if len(names) > 1 and len(matrix):
         sets = {s: set(matrix.index[matrix[s] > 0]) for s in names}
         jac = pd.DataFrame([[len(sets[a] & sets[b]) / max(len(sets[a] | sets[b]), 1) for b in names] for a in names], index=names, columns=names)
-        _tsv(base / "tables" / "sample_variant_jaccard.tsv", jac.reset_index().rename(columns={"index": "sample"}))
+        _tsv(base / "sample_variant_jaccard.tsv", jac.reset_index().rename(columns={"index": "sample"}))
         fig, ax = plt.subplots(figsize=(5.2, 4.6))
         image = ax.imshow(jac.values, cmap=theme.continuous_cmap(), vmin=0, vmax=1)
         ax.set_xticks(range(len(names))); ax.set_xticklabels(names, rotation=60, ha="right", fontsize=6)
         ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=6); fig.colorbar(image, ax=ax, label="Jaccard 相似度")
-        _save(plt, fig, base / "plots", "sample_variant_similarity", manifest, "样本间变异相似度",
+        _save(plt, fig, stat, "sample_variant_similarity", manifest, "样本间变异相似度",
               f"两两样本检出变异集合的 Jaccard 相似度，样本 n={len(names)}。",
               "同一个体或同品系来源的样本相似度高；个别样本明显偏低可能是样本混淆或污染。", len(names), "descriptive")
-    _write_manifest(base / "plots", manifest)
+    _write_manifest(stat, manifest)
     return {"variants": int(len(frame)), "samples": len(names)}
 
 
@@ -535,7 +540,7 @@ def run_alignment(*, work: Path, package: Path, samples: dict, qc_rows: list[dic
         source = rmats_contrast(steps, work, rmats, reference_gtf, contrast.id, b1, b2, paired, read_length, libtype, threads)
         summaries.append(write_as(package, contrast.id, source, contrast.reference, contrast.target))
     if summaries:
-        _tsv(package / "6.AS" / "all_contrasts_summary.tsv", pd.DataFrame(summaries))
+        _tsv(package / "6.AS" / "1.daslist" / "all_contrasts_summary.tsv", pd.DataFrame(summaries))
     vcfs = {r["sample"]: call_variants(steps, work, bcftools, reference_fa, r["sample"], r["bam"], organism, threads) for r in rows}
     snp = write_snp(package, vcfs, bcftools, reference_gtf, groups,
                     [(c.id, c.reference, c.target) for c in resolved.contrasts])

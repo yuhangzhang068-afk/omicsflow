@@ -387,6 +387,11 @@ def run_upstream(*, fastq_dir: str, sheet: str, work: str | Path, reference_dir:
         "transcripts_without_gene": summary["transcripts_without_gene"],
         "genes": summary["genes"], "samples_below_50_percent_mapping": low,
     }, ensure_ascii=False, indent=2) + "\n")
+    from .readqc import write_read_qc
+    sheet_rows = read_table(per_sample)
+    design_cols = [c for c in sheet_rows[0] if c != "sample"]
+    group_col = (design or {}).get("group_column") or (design_cols[0] if design_cols else None)
+    write_read_qc(package, work, samples, {str(r["sample"]): str(r[group_col]) for r in sheet_rows} if group_col else None)
     if align:
         from .alignment import run_alignment
         genome_file = find_reference(directory, genome, r"genome\.(fa|fasta)(\.gz)?$", "基因组", True)

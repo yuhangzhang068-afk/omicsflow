@@ -32,17 +32,17 @@ class AlignmentTests(unittest.TestCase):
             source.mkdir()
             _write_rmats(source)
             summary = alignment.write_as(package, "t_vs_r", source, "ref", "tgt")
-            table = pd.read_csv(package / "6.AS" / "t_vs_r" / "tables" / "event_summary.tsv", sep="\t")
+            table = pd.read_csv(package / "6.AS" / "1.daslist" / "t_vs_r" / "event_summary.tsv", sep="\t")
             se = table[table["event_type"] == "SE"].iloc[0]
             self.assertEqual((se["tested"], se["significant"], se["higher_in_target"], se["lower_in_target"]), (3, 2, 1, 1))
             # rMATS reports sample1 - sample2; the delivery reports target - reference
-            events = pd.read_csv(package / "6.AS" / "t_vs_r" / "tables" / "significant_events.tsv", sep="\t")
+            events = pd.read_csv(package / "6.AS" / "1.daslist" / "t_vs_r" / "significant_events.tsv", sep="\t")
             first = events[(events["event_type"] == "SE") & (events["geneSymbol"] == "Geneone")].iloc[0]
             self.assertAlmostEqual(first["delta_psi_target_minus_reference"], 0.7)
             self.assertEqual(summary["genes"], 2)
-            manifest = json.loads((package / "6.AS" / "t_vs_r" / "plots" / "figures_manifest.json").read_text())
+            manifest = json.loads((package / "6.AS" / "2.dasplot" / "t_vs_r" / "figures_manifest.json").read_text())
             self.assertIn("as_volcano", {m["id"] for m in manifest})
-            self.assertTrue((package / "6.AS" / "t_vs_r" / "plots" / "as_volcano.png").is_file())
+            self.assertTrue((package / "6.AS" / "2.dasplot" / "t_vs_r" / "as_volcano.png").is_file())
 
     def test_optional_levels_follow_the_package(self):
         with tempfile.TemporaryDirectory() as tmp:
