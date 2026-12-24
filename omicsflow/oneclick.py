@@ -68,7 +68,7 @@ def _filter_sheet_to_matrix(sheet: Path, matrix_samples: list[str], out_path: Pa
 
 def _design_from_meta(sheet: Path, *, group_column: str | None, reference: str | None,
                       target: str | None, contrasts_path: str | None, name: str,
-                      geo_meta: dict | None = None) -> Design:
+                      geo_meta: dict | None = None, batch_column: str | None = None) -> Design:
     rows = read_table(sheet)
     header = list(rows[0].keys())
     id_col = "sample" if "sample" in header else header[0]
@@ -119,8 +119,10 @@ def _design_from_meta(sheet: Path, *, group_column: str | None, reference: str |
                      reference=reference, target=t)
             for t in targets
         ]
+    if batch_column and batch_column not in header:
+        raise OneClickError(f"样本表里没有批次/配对列 {batch_column!r}；现有列：{header}")
     return Design(project=name, sample_id_column=id_col, group_column=group_column,
-                  levels=levels, contrasts=contrasts)
+                  levels=levels, batch_column=batch_column, contrasts=contrasts)
 
 
 def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out: str | Path,
@@ -130,6 +132,7 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
                  geo: str | None = None, keep_work: bool = False,
                  reproducible: bool = True, palette: str = "default",
                  gene_sets: list[str] | None = None, upstream: Path | None = None,
+                 batch_column: str | None = None,
                  gmt: str | Path | None = None) -> dict:
     """Run the complete delivery pipeline from a count matrix and a phenotype table.
 
@@ -191,7 +194,7 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
         name = name or out.name
         design = _design_from_meta(sheet_path, group_column=group_column, reference=reference,
                                    target=target, contrasts_path=str(contrasts) if contrasts else None,
-                                   name=name, geo_meta=geo_meta)
+                                   name=name, geo_meta=geo_meta, batch_column=batch_column)
         created = time.strftime("%Y-%m-%d %H:%M:%S %z")
         init_project(project_dir, name=name, counts=matrix, samplesheet=sheet_path, design=design,
                      assume_yes=True,

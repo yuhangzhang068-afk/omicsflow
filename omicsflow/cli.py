@@ -85,6 +85,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_del.add_argument("--group-column", help="一键模式：分组列名（默认自动推断）")
     p_del.add_argument("--reference", help="一键模式：参考水平（默认自动识别 untreated/control 等）")
     p_del.add_argument("--target", help="一键模式：只做该目标水平 vs 参考水平（默认全部非参考水平）")
+    p_del.add_argument("--batch-column", help="一键模式：批次或配对列（如供体），作为协变量进入差异模型")
     p_del.add_argument("--contrasts", help="一键模式：contrasts.yaml 路径（覆盖自动展开）")
     p_del.add_argument("--organism", choices=["mouse", "human"], default="mouse", help="一键模式：物种（默认 mouse）")
     p_del.add_argument("--gmt", help="一键模式：用自带的 GMT 基因集做富集（替代 --organism 的登记基因集）")

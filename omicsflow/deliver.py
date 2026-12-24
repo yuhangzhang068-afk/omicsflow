@@ -717,7 +717,7 @@ def cmd_deliver(args) -> int:
                 reference=getattr(args, "reference", None), target=getattr(args, "target", None),
                 contrasts=getattr(args, "contrasts", None), organism=getattr(args, "organism", "mouse"),
                 alpha=float(getattr(args, "alpha", 0.1)), name=getattr(args, "name", None),
-                upstream=upstream, gmt=getattr(args, "gmt", None), geo=getattr(args, "geo", None), keep_work=bool(getattr(args, "keep_work", False)),
+                upstream=upstream, batch_column=getattr(args, "batch_column", None), gmt=getattr(args, "gmt", None), geo=getattr(args, "geo", None), keep_work=bool(getattr(args, "keep_work", False)),
                 reproducible=not bool(getattr(args, "non_reproducible", False)),
                 palette=getattr(args, "palette", "default") or "default",
                 gene_sets=[x.strip() for x in str(getattr(args, "gene_sets", "") or "").split(",") if x.strip()] or None,
