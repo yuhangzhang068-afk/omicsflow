@@ -110,6 +110,16 @@ class SyntheticQcTest(unittest.TestCase):
         self.assertFalse(report["recommend_delivery"])
         self.assertIn("Q_DETECTED_GENES_FAIL", [i["code"] for i in report["issues"]])
 
+    def test_large_annotation_does_not_turn_a_healthy_library_into_a_detection_failure(self):
+        # 77k annotated genes (GENCODE), 15k of them detected: 19% of the matrix but a normal library
+        n_genes, n_samples = 77_000, 4
+        matrix = np.zeros((n_genes, n_samples), dtype=int)
+        matrix[:15_000, :] = self.rng.integers(20, 400, size=(15_000, n_samples))
+        report = self._run(matrix, ["A", "A", "B", "B"])
+        codes = {i["code"] for i in report["issues"]}
+        self.assertNotIn("Q_DETECTED_GENES_FAIL", codes)
+        self.assertNotIn("Q_DETECTED_GENES_WARN", codes)
+
     def test_full_matrix_low_library_and_high_complexity_fail(self):
         n_genes, n_samples = THRESHOLDS["full_matrix_min_genes"], 4
         matrix = np.zeros((n_genes, n_samples), dtype=int)

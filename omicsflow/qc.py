@@ -46,6 +46,10 @@ THRESHOLDS = {
     "detected_count": 10,
     "min_detected_fraction": 0.20,
     "warn_detected_fraction": 0.40,
+    # A matrix quantified against a full annotation (GENCODE: ~77k mouse genes incl. lncRNA and pseudogenes)
+    # makes the fraction small for healthy libraries; the fraction rules apply only below these absolute counts.
+    "min_detected_genes": 10_000,
+    "warn_detected_genes": 12_000,
     "max_top100_share": 0.50,
     "warn_top100_share": 0.35,
     "min_within_group_spearman": 0.70,
@@ -258,13 +262,17 @@ def run_qc(counts_path: str | Path, observations_path: str | Path, out_path: str
         if warn_low:
             _issue(issues, "Q_LIBRARY_SIZE_WARN", "warn", "library_size",
                    f"{len(warn_low)} 个样本文库大小低于 {THRESHOLDS['warn_library_size']:,}", warn_low)
-    low_det = [samples[i] for i in range(n_samples) if detected_fraction[i] < THRESHOLDS["min_detected_fraction"]]
+    low_det = [samples[i] for i in range(n_samples)
+               if detected_fraction[i] < THRESHOLDS["min_detected_fraction"]
+               and detected[i] < THRESHOLDS["min_detected_genes"]]
     if low_det:
         _issue(issues, "Q_DETECTED_GENES_FAIL", "fail", "detected_genes",
                f"{len(low_det)} 个样本检出基因（计数≥{THRESHOLDS['detected_count']}）比例低于 "
                f"{THRESHOLDS['min_detected_fraction']:.0%}", low_det)
     warn_det = [samples[i] for i in range(n_samples)
-                if THRESHOLDS["min_detected_fraction"] <= detected_fraction[i] < THRESHOLDS["warn_detected_fraction"]]
+                if samples[i] not in low_det
+                and detected_fraction[i] < THRESHOLDS["warn_detected_fraction"]
+                and detected[i] < THRESHOLDS["warn_detected_genes"]]
     if warn_det:
         _issue(issues, "Q_DETECTED_GENES_WARN", "warn", "detected_genes",
                f"{len(warn_det)} 个样本检出基因比例低于 {THRESHOLDS['warn_detected_fraction']:.0%}", warn_det)
