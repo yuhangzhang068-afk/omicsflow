@@ -40,4 +40,45 @@ RNA-seq 数据无法检验。补充图与补充表本身未取得，相应条目
 
 ## 3. 结果
 
-全量运行后按编号逐条填写。
+运行：`docs/GATE1_FASTQ_EVIDENCE.md` 中的命令，代码提交见该文件；条目与判定标准未改动。判定由
+`scripts/bulkrna/validate_gse60450.py`（标准逐字取自第 2 节）从交付包的结果表计算，下表为其输出。
+同一符号对应多个基因编号时，取 baseMean（差异表）或总 TPM（表达量）较大者。
+
+**与第 1 节设定的偏离**：设定写的是"基因组作 decoy"，实际索引不带 decoy（本机建带 decoy 索引失败，见第①关证据）。
+这一偏离对 C4、C6 的影响见下。
+
+| 编号 | 判定 | 实测 |
+|---|---|---|
+| C1 | 一致 | luminal 3853 个，basal 1637 个，比值 2.35 |
+| C2 | 一致 | 交集 621，较小集合 1637，占 37.9% |
+| C3 | 一致 | Mcl1 log2FC −0.77，padj 6.1e−07 |
+| C4 | **不一致** | Egf log2FC 5.17，padj 2.6e−25，在 3647 个显著上调基因中排第 129 |
+| C5 | 一致 | Egf log2FC 5.17（36 倍），padj 2.6e−25 |
+| C6 | **不一致** | 上调的细胞因子/生长因子中 Egf 第 3：Ccl21a 7.93、Cmtm5 5.60、Egf 5.17、Cxcl3 3.98、Il15 3.87 |
+| C7 | 一致 | Egfr −0.33，Erbb2 −0.86，Erbb3 −1.39 |
+| C8 | 一致 | 十个配体中无一显著上调；Areg −2.62、Hbegf −1.82、Nrg4 −2.07、Tgfa −1.52 显著下调 |
+| C9 | 一致 | Nrg1 在妊娠、泌乳期 basal/luminal 平均 TPM 为 232.5/0.29、363.8/0.11；Nrg2 为 40.7/0.09、63.3/0.05 |
+| C10 | 一致 | Btc −3.38（padj 5.4e−10），Areg −8.27（padj 8.8e−92） |
+| C11 | 一致 | Huwe1 0.40，Fbxw7 −0.69，Trim17 0.75，Usp9x −0.94 |
+| C12 | 一致 | GO BP 上调（FDR<0.25）脂质合成类 18 条（如固醇、脂肪酸生物合成），转运类 7 条（如 GOBP_LIPID_LOCALIZATION） |
+| C13 | 一致 | basal 泌乳 vs 妊娠上调条目中肌肉或收缩类 27 条（如 GOBP_ACTOMYOSIN_STRUCTURE_ORGANIZATION） |
+
+合计：一致 11，不一致 2，无法核对 0。
+
+### 不一致的两条
+
+- **C4（Egf 的排名）**：Egf 上调方向、显著性和量级都与原文一致（C5），只是按 log2FC 排名靠后。排名靠前的是
+  `Gm4294`（15.2）、`Rpl10-ps1`（13.3）等预测基因和假基因：这些在 GENCODE M39 里有注释，而原文使用的参考版本是
+  2015 年的，不含这些条目；没有 decoy 时，源自基因组其他区域的读段也可能被计到假基因上，但本次没有做实验区分这两个原因。
+  这个排名作为事后参考不计入判定：只数 baseMean ≥ 100 的基因时 Egf 排第 26，仍不在前 10。
+- **C6（Egf 是上调最强的细胞因子/生长因子）**：Ccl21a（7.93）、Cmtm5（5.60）高于 Egf。原文判断 Egf 排第一，
+  本次数据在 GENCODE M39 与 salmon 定量下得不到这个排名。原文的定量方法、参考版本与过滤阈值本文件未取得，
+  差异原因无法进一步确定。
+
+### 说明
+
+- 原文的比较使用 qRT-PCR 与 RNA-seq 混合证据；本核对只用 RNA-seq 的结果表。每组只有两个独立样本，
+  dispersion 估计有限，padj 偏小的个别结论（如 Mcl1）应按效应方向和量级读。
+- C12 的关键词（合成：LIPID/FATTY_ACID/STEROL/PHOSPHOLIPID + BIOSYNTHETIC；转运：LIPID/FATTY_ACID + TRANSPORT、
+  LIPID_LOCALIZATION、LIPID + EXPORT）在看结果前写入脚本；转运类 7 条中含 `REGULATION_OF_LIPID_LOCALIZATION`，
+  按关键词计入，读者可对照 `5.Enrichment/tables/gsea/go_bp/luminal_lactate_vs_pregnant_GSEA.tsv` 自行复核。
