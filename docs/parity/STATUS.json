@@ -1,0 +1,191 @@
+{
+  "rnaseq": {
+    "package": ".cache/prof_rna/delivery",
+    "measured_on": "2026-12-24",
+    "actual": {
+      "files": 1381,
+      "distinct_figures": 349,
+      "distinct_tables": 267
+    },
+    "floor": {
+      "files": 2123,
+      "distinct_figures": 786,
+      "distinct_tables": 243
+    },
+    "missing_levels": [
+      "5.Enrichment/3.Reactome",
+      "6.AS",
+      "7.SNP"
+    ],
+    "levels": {
+      "0.SupFile": 64,
+      "1.QC": 3,
+      "2.Mapping": 2,
+      "3.Quant": 105,
+      "4.Differential": 197,
+      "5.Enrichment": 430,
+      "6.Report": 4,
+      "8.WGCNA": 79,
+      "9.Advanced": 478
+    },
+    "floor_verified": true,
+    "passed": false
+  },
+  "amplicon": {
+    "package": ".cache/gate_c0/amplicon_dietswap/run1/delivery",
+    "measured_on": "2026-12-24",
+    "actual": {
+      "files": 653,
+      "distinct_figures": 113,
+      "distinct_tables": 169
+    },
+    "floor": {
+      "files": 2305,
+      "distinct_figures": 461,
+      "distinct_tables": 461
+    },
+    "missing_levels": [],
+    "levels": {
+      "0.SupFile": 33,
+      "01.DataInfo": 28,
+      "1.QC": 3,
+      "02.FeatureAnalysis": 64,
+      "2.Mapping": 4,
+      "03.TaxonVisual": 130,
+      "3.Quant": 4,
+      "04.AlphaDiversity": 80,
+      "4.Differential": 65,
+      "05.BetaDiversity": 95,
+      "5.Enrichment": 3,
+      "06.StatTest": 56,
+      "6.Report": 6,
+      "07.CorrelationAnalysis": 56,
+      "08.FunctionPrediction": 3,
+      "8.WGCNA": 2,
+      "9.Advanced": 2
+    },
+    "floor_verified": true,
+    "passed": false
+  },
+  "metabolomics": {
+    "package": ".cache/metabolomics_deep_probe/pkg2",
+    "measured_on": "2026-12-24",
+    "actual": {
+      "files": 334,
+      "distinct_figures": 104,
+      "distinct_tables": 89
+    },
+    "floor": {
+      "files": 551,
+      "distinct_figures": 110,
+      "distinct_tables": 110
+    },
+    "missing_levels": [
+      "8.WGCNA"
+    ],
+    "levels": {
+      "0.SupFile": 18,
+      "1.QC": 31,
+      "2.Mapping": 3,
+      "3.Quant": 25,
+      "4.Differential": 159,
+      "5.Enrichment": 9,
+      "6.Report": 5,
+      "9.Advanced": 81
+    },
+    "floor_verified": false,
+    "passed": false
+  },
+  "scrna": {
+    "package": ".cache/scrna_deep_probe_multi/pkg",
+    "measured_on": "2026-12-24",
+    "actual": {
+      "files": 355,
+      "distinct_figures": 115,
+      "distinct_tables": 104
+    },
+    "floor": {
+      "files": 1602,
+      "distinct_figures": 320,
+      "distinct_tables": 320
+    },
+    "missing_levels": [],
+    "levels": {
+      "01.RawData": 2,
+      "02.QC": 21,
+      "03.Normalization_HVG": 18,
+      "04.Integration": 15,
+      "05.DimReduction_Clustering": 36,
+      "06.MarkerGenes": 23,
+      "07.CellAnnotation": 32,
+      "08.DifferentialExpression": 34,
+      "09.Composition": 18,
+      "10.Enrichment": 77,
+      "11.Trajectory": 3,
+      "12.CellCellCommunication": 19,
+      "98.SupFile": 18,
+      "99.Report": 5
+    },
+    "floor_verified": false,
+    "passed": false
+  },
+  "spatial": {
+    "package": ".cache/spatial_deep_probe_mouse/pkg",
+    "measured_on": "2026-12-24",
+    "actual": {
+      "files": 324,
+      "distinct_figures": 98,
+      "distinct_tables": 84
+    },
+    "floor": {
+      "files": 752,
+      "distinct_figures": 150,
+      "distinct_tables": 150
+    },
+    "missing_levels": [],
+    "levels": {
+      "01.RawData": 2,
+      "02.QC": 33,
+      "03.Normalization": 26,
+      "04.Clustering_SpatialDomains": 47,
+      "05.SpatiallyVariableGenes": 26,
+      "06.Neighborhood_CoOccurrence": 34,
+      "07.Markers_Overlay": 52,
+      "08.LigandReceptor": 17,
+      "09.Deconvolution": 21,
+      "98.SupFile": 12,
+      "99.Report": 5
+    },
+    "floor_verified": false,
+    "passed": false
+  },
+  "multi_omics": {
+    "package": ".cache/multiomics_deep_probe/pkg",
+    "measured_on": "2026-12-24",
+    "actual": {
+      "files": 288,
+      "distinct_figures": 80,
+      "distinct_tables": 96
+    },
+    "floor": {
+      "files": 394,
+      "distinct_figures": 78,
+      "distinct_tables": 78
+    },
+    "missing_levels": [
+      "8.WGCNA",
+      "9.Advanced"
+    ],
+    "levels": {
+      "0.SupFile": 28,
+      "1.QC": 2,
+      "2.Mapping": 3,
+      "3.Quant": 2,
+      "4.Differential": 51,
+      "5.Enrichment": 194,
+      "6.Report": 5
+    },
+    "floor_verified": false,
+    "passed": false
+  }
+}
