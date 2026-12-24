@@ -1,0 +1,9 @@
+sample,fastq_1,fastq_2,treatment,donor
+N61311_untreated,SRR1039508_1.fastq.gz,SRR1039508_2.fastq.gz,untreated,N61311
+N61311_Dex,SRR1039509_1.fastq.gz,SRR1039509_2.fastq.gz,dex,N61311
+N052611_untreated,SRR1039512_1.fastq.gz,SRR1039512_2.fastq.gz,untreated,N052611
+N052611_Dex,SRR1039513_1.fastq.gz,SRR1039513_2.fastq.gz,dex,N052611
+N080611_untreated,SRR1039516_1.fastq.gz,SRR1039516_2.fastq.gz,untreated,N080611
+N080611_Dex,SRR1039517_1.fastq.gz,SRR1039517_2.fastq.gz,dex,N080611
+N061011_untreated,SRR1039520_1.fastq.gz,SRR1039520_2.fastq.gz,untreated,N061011
+N061011_Dex,SRR1039521_1.fastq.gz,SRR1039521_2.fastq.gz,dex,N061011
