@@ -36,9 +36,20 @@ LEVELS = [
     ("8.WGCNA", "共表达网络", "软阈值、模块划分、模块-性状关联、模块特征基因、hub 基因与调控网络（R WGCNA）"),
     ("9.Advanced", "高级分析族", "通路活性（ssGSEA/GSVA）、转录因子活性、免疫浸润、临床关联、机器学习标志物与多组学整合"),
 ]
+# present only when the run aligned the reads (omicsflow deliver --align); other packages do not carry them
+OPTIONAL_LEVELS = [
+    ("6.AS", "可变剪切", "rMATS 逐比较的五类可变剪切事件全表、显著事件、ΔPSI 火山图与事件类型统计"),
+    ("7.SNP", "变异", "逐样本 RNA 变异检测（bcftools）、合并变异表、变异统计与样本间一致性"),
+]
 LEVEL_NAMES = [name for name, _, _ in LEVELS]
-LEVEL_TITLES = {name: title for name, title, _ in LEVELS}
-LEVEL_DESCRIPTIONS = {name: desc for name, _, desc in LEVELS}
+LEVEL_TITLES = {name: title for name, title, _ in LEVELS + OPTIONAL_LEVELS}
+LEVEL_DESCRIPTIONS = {name: desc for name, _, desc in LEVELS + OPTIONAL_LEVELS}
+OPTIONAL_NAMES = [name for name, _, _ in OPTIONAL_LEVELS]
+
+
+def present_levels(package: str | Path) -> list[str]:
+    """The nine standard levels plus the optional ones that exist in ``package``."""
+    return LEVEL_NAMES + [n for n in OPTIONAL_NAMES if (Path(package) / n).is_dir()]
 
 # nf-core/rnaseq 3.28.0 `pipeline_out` -> delivery level. Patterns are matched against the path
 # relative to pipeline_out, in order; the first match wins. Paths are taken from the real Day-1
@@ -164,7 +175,7 @@ def deliver(out: str | Path, differential: str | Path | None = None, enrichment:
                             "请换一个空目录，或先自行清空。")
     out.mkdir(parents=True, exist_ok=True)
     # a package we generated before may be rebuilt: only the paths we own are removed
-    for name in LEVEL_NAMES + [MANIFEST, TREE]:
+    for name in LEVEL_NAMES + OPTIONAL_NAMES + [MANIFEST, TREE]:
         target = out / name
         if target.is_dir():
             shutil.rmtree(target)
@@ -292,7 +303,7 @@ def refresh(package: str | Path, meta: dict | None = None, timestamp: str | None
     meta["refreshed"] = timestamp or time.strftime("%Y-%m-%d %H:%M:%S %z")
 
     manifest = {}
-    for name in LEVEL_NAMES:
+    for name in present_levels(package):
         level_dir = package / name
         level_dir.mkdir(parents=True, exist_ok=True)
         entries = scan_level(level_dir)
@@ -661,7 +672,7 @@ def format_tree(package: str | Path, max_files_per_dir: int = 3) -> str:
     """Plain-text tree for the terminal (used by ``omicsflow deliver`` and ``omicsflow demo``)."""
     package = Path(package)
     lines = [f"{package.name}/"]
-    for level in LEVEL_NAMES:
+    for level in present_levels(package):
         entries = scan_level(package / level)
         size = sum(e["bytes"] for e in entries)
         lines.append(f"├── {level}/  {LEVEL_TITLES[level]}（{len(entries)} 个文件，{_human_bytes(size)}）")
@@ -688,7 +699,12 @@ def cmd_deliver(args) -> int:
                 fastq_dir=args.fastq_dir, sheet=args.metadata,
                 work=args.work_dir or f"{str(args.out).rstrip('/')}_work",
                 reference_dir=args.reference_dir, transcripts=args.transcripts, genome=args.genome,
-                gtf=args.gtf, decoy=not args.no_decoy, threads=args.threads, ram_gb=args.index_ram)
+                gtf=args.gtf, decoy=not args.no_decoy, threads=args.threads, ram_gb=args.index_ram,
+                align=bool(getattr(args, "align", False)), star_index=getattr(args, "star_index", None),
+                star_sparse=int(getattr(args, "star_sparse", 2)), star_ram_gb=int(getattr(args, "star_ram", 12)),
+                design={"group_column": getattr(args, "group_column", None), "reference": getattr(args, "reference", None),
+                        "target": getattr(args, "target", None), "contrasts": getattr(args, "contrasts", None)},
+                organism=getattr(args, "organism", "mouse"))
         except FastqError as exc:
             print(f"[deliver] FASTQ 处理失败：{exc.hint}")
             return 2

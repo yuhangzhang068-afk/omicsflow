@@ -324,7 +324,9 @@ def _write_tsv(path: Path, rows: list[dict]) -> None:
 
 def run_upstream(*, fastq_dir: str, sheet: str, work: str | Path, reference_dir: str | None = None,
                  transcripts: str | None = None, genome: str | None = None, gtf: str | None = None,
-                 decoy: bool = True, threads: int = 8, ram_gb: int = 8) -> tuple[Path, Path, Path]:
+                 decoy: bool = True, threads: int = 8, ram_gb: int = 8, align: bool = False,
+                 star_index: str | None = None, star_sparse: int = 2, star_ram_gb: int = 12,
+                 design: dict | None = None, organism: str = "mouse") -> tuple[Path, Path, Path]:
     """Run the FASTQ steps; return (gene count matrix, per-sample sheet, directory of package files)."""
     work = Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -385,4 +387,11 @@ def run_upstream(*, fastq_dir: str, sheet: str, work: str | Path, reference_dir:
         "transcripts_without_gene": summary["transcripts_without_gene"],
         "genes": summary["genes"], "samples_below_50_percent_mapping": low,
     }, ensure_ascii=False, indent=2) + "\n")
+    if align:
+        from .alignment import run_alignment
+        genome_file = find_reference(directory, genome, r"genome\.(fa|fasta)(\.gz)?$", "基因组", True)
+        run_alignment(work=work, package=package, samples=samples, qc_rows=qc_rows, per_sample=per_sample,
+                      genome=genome_file, gtf=annotation, fastp=fastp, design=design or {}, organism=organism,
+                      threads=threads, ram_gb=star_ram_gb, sparse=star_sparse,
+                      prebuilt_index=Path(star_index).resolve() if star_index else None)
     return counts, per_sample, package
