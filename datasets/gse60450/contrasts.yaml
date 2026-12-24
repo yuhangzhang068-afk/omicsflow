@@ -1,0 +1,5 @@
+# Comparisons needed by docs/VALIDATION_GSE60450.md, fixed before the full run.
+contrasts:
+  - {id: luminal_lactate_vs_pregnant, reference: luminal_pregnant, target: luminal_lactate}
+  - {id: basal_lactate_vs_pregnant, reference: basal_pregnant, target: basal_lactate}
+  - {id: luminal_lactate_vs_virgin, reference: luminal_virgin, target: luminal_lactate}

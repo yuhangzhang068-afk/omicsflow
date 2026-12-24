@@ -1,0 +1,13 @@
+sample,fastq_1,group,population,stage
+luminal_virgin_1,SRR1552444.fastq.gz,luminal_virgin,luminal,virgin
+luminal_virgin_2,SRR1552445.fastq.gz,luminal_virgin,luminal,virgin
+luminal_pregnant_1,SRR1552446.fastq.gz,luminal_pregnant,luminal,pregnant
+luminal_pregnant_2,SRR1552447.fastq.gz,luminal_pregnant,luminal,pregnant
+luminal_lactate_1,SRR1552448.fastq.gz,luminal_lactate,luminal,lactate
+luminal_lactate_2,SRR1552449.fastq.gz,luminal_lactate,luminal,lactate
+basal_virgin_1,SRR1552450.fastq.gz,basal_virgin,basal,virgin
+basal_virgin_2,SRR1552451.fastq.gz,basal_virgin,basal,virgin
+basal_pregnant_1,SRR1552452.fastq.gz,basal_pregnant,basal,pregnant
+basal_pregnant_2,SRR1552453.fastq.gz,basal_pregnant,basal,pregnant
+basal_lactate_1,SRR1552454.fastq.gz,basal_lactate,basal,lactate
+basal_lactate_2,SRR1552455.fastq.gz,basal_lactate,basal,lactate
