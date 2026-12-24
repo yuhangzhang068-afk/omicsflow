@@ -416,6 +416,27 @@ def _compute_pca(vst: pd.DataFrame) -> dict:
             "components": coords[:, : min(10, coords.shape[1])], "genes": genes_used}
 
 
+def _spectral_embedding(basis: np.ndarray) -> np.ndarray:
+    """Two-dimensional Laplacian eigenmap that gives the same bytes on every run.
+
+    A nearest-neighbour graph on a handful of samples is disconnected, which leaves the
+    eigenvectors undetermined and makes ARPACK results differ between runs (seen on Linux CI).
+    A fully connected Gaussian affinity, a dense eigen-solver and a fixed sign avoid that.
+    """
+    d2 = ((basis[:, None, :] - basis[None, :, :]) ** 2).sum(axis=2)
+    scale = float(np.median(d2[d2 > 0]))
+    weights = np.exp(-d2 / scale)
+    np.fill_diagonal(weights, 0.0)
+    inv_sqrt = 1.0 / np.sqrt(weights.sum(axis=1))
+    laplacian = np.eye(len(basis)) - inv_sqrt[:, None] * weights * inv_sqrt[None, :]
+    _, vectors = np.linalg.eigh(laplacian)
+    emb = vectors[:, 1:3] * inv_sqrt[:, None]
+    for k in range(emb.shape[1]):
+        if emb[int(np.argmax(np.abs(emb[:, k]))), k] < 0:
+            emb[:, k] *= -1.0
+    return emb
+
+
 def _embed_samples(vst: pd.DataFrame, pca: dict, seed: int) -> dict:
     n = vst.shape[1]
     coords = pca["coords"]
@@ -455,15 +476,8 @@ def _embed_samples(vst: pd.DataFrame, pca: dict, seed: int) -> dict:
         result["umap_method"] = (f"umap-learn UMAP (n_neighbors={n_neighbors}, min_dist=0.1, "
                                  f"n_epochs=200, init=random, random_state={seed}) on top-10 PCA coordinates")
     except Exception:  # noqa: BLE001
-        from sklearn.manifold import SpectralEmbedding
-
-        try:
-            emb = SpectralEmbedding(n_components=2, random_state=seed).fit_transform(basis)
-            result["umap"] = emb
-            result["umap_method"] = "fallback: sklearn SpectralEmbedding (umap unavailable)"
-        except Exception:  # noqa: BLE001
-            result["umap"] = basis[:, :2].copy()
-            result["umap_method"] = "fallback: PCA coordinates (UMAP unavailable)"
+        result["umap"] = _spectral_embedding(basis)
+        result["umap_method"] = "fallback: spectral embedding, dense Gaussian affinity (umap unavailable)"
     return result
 
 
@@ -1226,6 +1240,9 @@ def _qc_deep(reg: _Registry, data: dict) -> dict:
         ("tsne", "qc_tsne", "t-SNE 样本嵌入图", emb["tsne_method"]),
         ("umap", "qc_umap", "UMAP 样本嵌入图", emb["umap_method"]),
     ):
+        spectral = emb[f"{key}_method"].startswith("fallback: spectral")
+        if spectral:
+            title = "谱嵌入样本图"
         coords_emb = np.asarray(emb[key], dtype=float)
         if coords_emb.ndim != 2 or coords_emb.shape[1] < 2:
             coords_emb = np.column_stack([pc1, pc2])
@@ -1241,7 +1258,7 @@ def _qc_deep(reg: _Registry, data: dict) -> dict:
             for i, s in enumerate(samples):
                 ax.annotate(s, (coords_emb[i, 0], coords_emb[i, 1]), textcoords="offset points",
                             xytext=(5, 4), fontsize=6.5, color=_INK)
-            label_short = "t-SNE" if key == "tsne" else "UMAP"
+            label_short = "t-SNE" if key == "tsne" else ("Spectral" if spectral else "UMAP")
             ax.set_xlabel(f"{label_short} 1")
             ax.set_ylabel(f"{label_short} 2")
             ax.set_title(f"{label_short} embedding of samples (n={n_samples})")

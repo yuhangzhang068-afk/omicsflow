@@ -45,7 +45,7 @@ def _bh_adjust(pvalues):
     out[order] = np.clip(ranked, 0.0, 1.0)
     return out
 
-from omicsflow.rnaseq_qc_deep import run_qc_diff_deep
+from omicsflow.rnaseq_qc_deep import _spectral_embedding, run_qc_diff_deep
 
 ROOT = Path(__file__).resolve().parents[1]
 R_SCRIPT = ROOT / "scripts" / "references" / "rnaseq_qc_ref.R"
@@ -324,6 +324,18 @@ class DeepQcDiffTest(unittest.TestCase):
         # PNG/PDF pairs share a stem, manifest itself is deterministic
         manifest_rel = "4.Differential/deep/qc_diff_manifest.json"
         self.assertIn(manifest_rel, self.hashes1)
+
+    def test_spectral_fallback_is_repeatable_and_labelled(self):
+        rng = np.random.default_rng(3)
+        basis = np.vstack([rng.normal(0, 0.1, (3, 4)), rng.normal(50, 0.1, (3, 4))])
+        first = _spectral_embedding(basis)
+        for _ in range(5):
+            self.assertEqual(first.tobytes(), _spectral_embedding(basis).tobytes())
+        self.assertTrue(np.isfinite(first).all())
+        try:
+            import umap  # noqa: F401
+        except ImportError:
+            self.assertEqual(self.figure_by_id["qc_umap"]["title"], "谱嵌入样本图")
 
     # ------------------------------------------------------------------ (e)
     def test_manifest_files_relative_nonempty_and_truthful(self):
