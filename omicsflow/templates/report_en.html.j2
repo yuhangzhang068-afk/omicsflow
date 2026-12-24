@@ -129,6 +129,13 @@ a.check-bar{text-decoration:none;color:var(--ink)}
     <p>Sample-level QC: <b>{{ sq.badge_text }}</b>; thresholds: detected fraction ≥ {{ "%.0f%%"|format(sq.thresholds.min_detected_fraction * 100) }}, top-100 share ≤ {{ "%.0f%%"|format(sq.thresholds.max_top100_share * 100) }}, minimum within-group Spearman ≥ {{ "%.3f"|format(sq.min_within_group_spearman) }}.</p>
   </div>
   {% else %}<p>Sample-level QC was not run for this package.</p>{% endif %}
+  {% if qc.upstream %}
+  {% set up = qc.upstream %}
+  <div class="prose"><p>Read QC and quantification: fastp {{ up.fastp }} → salmon {{ up.salmon }} ({% if up.decoy_aware %}decoy-aware index{% else %}index without decoys{% endif %}, k={{ up.kmer }}, {{ up.quant_options }}) → tximport {{ up.tximport }} gene summary (lengthScaledTPM). {{ up.transcripts_quantified }} transcripts quantified, {{ up.transcripts_without_gene }} without a gene in the annotation.{% if up.samples_below_50_percent_mapping %} <b>Samples below 50% mapping: {{ up.samples_below_50_percent_mapping | join(", ") }}.</b>{% endif %}</p></div>
+  <div class="table-wrap"><table><thead><tr><th>Sample</th><th>Layout</th><th>Raw reads</th><th>Reads kept</th><th>Q30</th><th>Mapping %</th><th>Library type</th></tr></thead><tbody>
+  {% for r in up.rows %}<tr><td>{{ r.sample }}</td><td>{{ r.layout }}</td><td>{{ r.raw_reads }}</td><td>{{ r.clean_reads }}</td><td>{{ r.q30_rate }}</td><td>{{ r.mapping_rate_percent }}</td><td>{{ r.library_type }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
   {% if qc.has_files %}
   <div class="prose"><p>Upstream QC files: {{ qc.n_files }} ({{ qc.human_bytes }}); subdirectories: {% for name, count in qc.subdirs %}{{ name }} ({{ count }}){% if not loop.last %}, {% endif %}{% endfor %}.</p></div>
   {% endif %}

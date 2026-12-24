@@ -87,6 +87,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_del.add_argument("--target", help="一键模式：只做该目标水平 vs 参考水平（默认全部非参考水平）")
     p_del.add_argument("--contrasts", help="一键模式：contrasts.yaml 路径（覆盖自动展开）")
     p_del.add_argument("--organism", choices=["mouse", "human"], default="mouse", help="一键模式：物种（默认 mouse）")
+    p_del.add_argument("--gmt", help="一键模式：用自带的 GMT 基因集做富集（替代 --organism 的登记基因集）")
     p_del.add_argument("--alpha", type=float, default=0.1, help="一键模式：差异显著阈值（默认 0.1）")
     p_del.add_argument("--name", help="一键模式：项目名（默认取 --out 目录名）")
     p_del.add_argument("--keep-work", action="store_true", help="一键模式：保留临时 project/work 目录以便调试")
@@ -94,6 +95,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_del.add_argument("--palette", choices=["default", "npg", "lancet", "jama"], default="default",
                        help="一键模式：期刊分类配色（default/npg/lancet/jama）")
     p_del.add_argument("--gene-sets", help="一键模式：逗号分隔的富集基因集集合（hallmark,go:cc,go:mf,go:bp,reactome,wikipathways）")
+    p_del.add_argument("--fastq-dir", help="FASTQ 模式：读段目录；样本表需含 sample、fastq_1（双端加 fastq_2）")
+    p_del.add_argument("--reference-dir", help="FASTQ 模式：参考目录（*transcripts.fa[.gz]、*.gtf[.gz]，可选 *genome.fa[.gz] 作 decoy）")
+    p_del.add_argument("--transcripts", help="FASTQ 模式：转录本 FASTA（覆盖 --reference-dir）")
+    p_del.add_argument("--genome", help="FASTQ 模式：作 decoy 的基因组 FASTA（覆盖 --reference-dir）")
+    p_del.add_argument("--gtf", help="FASTQ 模式：基因注释 GTF（覆盖 --reference-dir）")
+    p_del.add_argument("--no-decoy", action="store_true", help="FASTQ 模式：索引不带基因组 decoy")
+    p_del.add_argument("--work-dir", help="FASTQ 模式：中间文件与断点目录（默认 <out>_work）")
+    p_del.add_argument("--threads", type=int, default=8, help="FASTQ 模式：线程数（默认 8）")
+    p_del.add_argument("--index-ram", type=int, default=8, help="FASTQ 模式：建索引内存上限 GiB（默认 8）")
     p_del.set_defaults(handler=("deliver", "cmd_deliver"))
 
     p_rep = sub.add_parser("report", help="渲染单文件报告 report.html（--lang zh|en|both）")

@@ -9,6 +9,7 @@ from .errors import OmicsFlowError, Severity
 
 import base64
 import importlib.metadata
+import csv
 import json
 import math
 import platform
@@ -152,7 +153,17 @@ def _qc(package: Path, lang: str = "zh") -> dict:
             "sex_assessed": bool(data.get("sex", {}).get("assessed")),
             "sex_reason": data.get("sex", {}).get("reason", ""),
         }
+    upstream = None
+    reads, mapping = level / "reads" / "reads_qc.tsv", package / "2.Mapping" / "salmon" / "mapping_summary.tsv"
+    params = package / "0.SupFile" / "upstream" / "parameters.json"
+    if reads.is_file() and mapping.is_file() and params.is_file():
+        with reads.open(encoding="utf-8") as handle:
+            by_sample = {row["sample"]: row for row in csv.DictReader(handle, delimiter="\t")}
+        with mapping.open(encoding="utf-8") as handle:
+            rows = [{**by_sample[row["sample"]], **row} for row in csv.DictReader(handle, delimiter="\t")]
+        upstream = {"rows": rows, **json.loads(params.read_text(encoding="utf-8"))}
     return {
+        "upstream": upstream,
         "has_files": bool(files),
         "n_files": len(files),
         "bytes": total,

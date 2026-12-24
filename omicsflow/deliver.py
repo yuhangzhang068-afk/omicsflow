@@ -677,6 +677,21 @@ def format_tree(package: str | Path, max_files_per_dir: int = 3) -> str:
 
 
 def cmd_deliver(args) -> int:
+    upstream = None
+    if getattr(args, "fastq_dir", None):
+        from .fastq import FastqError, run_upstream
+        if getattr(args, "matrix", None) or not getattr(args, "metadata", None):
+            print("[deliver] FASTQ 模式需要 --metadata 样本表，且不能同时给 --matrix")
+            return 2
+        try:
+            args.matrix, args.metadata, upstream = run_upstream(
+                fastq_dir=args.fastq_dir, sheet=args.metadata,
+                work=args.work_dir or f"{str(args.out).rstrip('/')}_work",
+                reference_dir=args.reference_dir, transcripts=args.transcripts, genome=args.genome,
+                gtf=args.gtf, decoy=not args.no_decoy, threads=args.threads, ram_gb=args.index_ram)
+        except FastqError as exc:
+            print(f"[deliver] FASTQ 处理失败：{exc.hint}")
+            return 2
     if getattr(args, "matrix", None):
         from .oneclick import OneClickError, run_oneclick
         try:
@@ -686,7 +701,7 @@ def cmd_deliver(args) -> int:
                 reference=getattr(args, "reference", None), target=getattr(args, "target", None),
                 contrasts=getattr(args, "contrasts", None), organism=getattr(args, "organism", "mouse"),
                 alpha=float(getattr(args, "alpha", 0.1)), name=getattr(args, "name", None),
-                geo=getattr(args, "geo", None), keep_work=bool(getattr(args, "keep_work", False)),
+                upstream=upstream, gmt=getattr(args, "gmt", None), geo=getattr(args, "geo", None), keep_work=bool(getattr(args, "keep_work", False)),
                 reproducible=not bool(getattr(args, "non_reproducible", False)),
                 palette=getattr(args, "palette", "default") or "default",
                 gene_sets=[x.strip() for x in str(getattr(args, "gene_sets", "") or "").split(",") if x.strip()] or None,

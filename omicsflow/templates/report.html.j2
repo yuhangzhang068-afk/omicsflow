@@ -131,6 +131,13 @@ a.check-bar{text-decoration:none;color:var(--ink)}
     <p>样本级质控状态：<b>{{ sq.badge_text }}</b>；阈值：检出基因比例 ≥ {{ "%.0f%%"|format(sq.thresholds.min_detected_fraction * 100) }}，前 100 基因占比 ≤ {{ "%.0f%%"|format(sq.thresholds.max_top100_share * 100) }}，组内最小 Spearman 相关 ≥ {{ "%.3f"|format(sq.min_within_group_spearman) }}。</p>
   </div>
   {% else %}<p>本交付包未运行样本级质控。</p>{% endif %}
+  {% if qc.upstream %}
+  {% set up = qc.upstream %}
+  <div class="prose"><p>读段质控与定量：fastp {{ up.fastp }} → salmon {{ up.salmon }}（{% if up.decoy_aware %}索引含基因组 decoy{% else %}索引不含 decoy{% endif %}，k={{ up.kmer }}，{{ up.quant_options }}）→ tximport {{ up.tximport }} 基因级汇总（lengthScaledTPM）。定量转录本 {{ up.transcripts_quantified }} 条，其中 {{ up.transcripts_without_gene }} 条在注释中无对应基因。{% if up.samples_below_50_percent_mapping %}<b>比对率低于 50% 的样本：{{ up.samples_below_50_percent_mapping | join("、") }}。</b>{% endif %}</p></div>
+  <div class="table-wrap"><table><thead><tr><th>样本</th><th>建库</th><th>原始读段</th><th>过滤后读段</th><th>Q30</th><th>比对率 %</th><th>链特异性类型</th></tr></thead><tbody>
+  {% for r in up.rows %}<tr><td>{{ r.sample }}</td><td>{{ "双端" if r.layout == "paired" else "单端" }}</td><td>{{ r.raw_reads }}</td><td>{{ r.clean_reads }}</td><td>{{ r.q30_rate }}</td><td>{{ r.mapping_rate_percent }}</td><td>{{ r.library_type }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% endif %}
   {% if qc.has_files %}
   <div class="prose"><p>上游质控文件：{{ qc.n_files }} 个，共 {{ qc.human_bytes }}；子目录：{% for name, count in qc.subdirs %}{{ name }}（{{ count }}）{% if not loop.last %}、{% endif %}{% endfor %}。</p></div>
   {% endif %}

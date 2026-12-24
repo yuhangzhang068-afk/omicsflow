@@ -129,7 +129,8 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
                  organism: str = "mouse", alpha: float = 0.1, name: str | None = None,
                  geo: str | None = None, keep_work: bool = False,
                  reproducible: bool = True, palette: str = "default",
-                 gene_sets: list[str] | None = None) -> dict:
+                 gene_sets: list[str] | None = None, upstream: Path | None = None,
+                 gmt: str | Path | None = None) -> dict:
     """Run the complete delivery pipeline from a count matrix and a phenotype table.
 
     ``metadata`` may be a local CSV/TSV path or a GEO accession (``GSE...``). ``geo`` can
@@ -146,6 +147,9 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
     matrix = Path(matrix)
     if not matrix.is_file():
         raise OneClickError(f"找不到计数矩阵：{matrix}")
+    gmt = Path(gmt) if gmt else None
+    if gmt is not None and not gmt.is_file():
+        raise OneClickError(f"找不到 GMT 文件：{gmt}")
     out = Path(out)
     if out.exists() and any(out.iterdir()):
         if not (out / "delivery.json").is_file():
@@ -191,16 +195,22 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
         created = time.strftime("%Y-%m-%d %H:%M:%S %z")
         init_project(project_dir, name=name, counts=matrix, samplesheet=sheet_path, design=design,
                      assume_yes=True,
-                     enrichment=EnrichmentSpec(organism=organism, gene_set="hallmark", min_size=10,
+                     enrichment=EnrichmentSpec(organism=None if gmt else organism,
+                                               gmt=f"inputs/{gmt.name}" if gmt else None, min_size=10,
                                                max_size=500, permutations=1000, seed=123, fdr=0.25),
                      created=created, reproducible=reproducible, palette=palette,
                      gene_sets=daily_sets or None)
+        if gmt is not None:
+            shutil.copy2(gmt, project_dir / "inputs" / gmt.name)
         t_pipeline = time.time()
         manifest = run_project(project_dir)
         pipeline_seconds = round(time.time() - t_pipeline, 2)
         results = project_dir / "results"
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.move(str(results), str(out))
+        if upstream is not None:
+            # read QC, mapping and step records from the FASTQ stage; shown in the report
+            shutil.copytree(upstream, out, dirs_exist_ok=True)
         # archive provenance inside the delivery package
         archive = out / "0.SupFile" / "oneclick"
         archive.mkdir(parents=True, exist_ok=True)
@@ -243,6 +253,11 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
                                               encoding="utf-8")
         (archive / "oneclick.json").write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n",
                                                encoding="utf-8")
+        if upstream is not None:
+            from .project import _chdir
+            from .report import render_report
+            with _chdir(out.parent):  # relative path: no local directories in the report
+                render_report(Path(out.name), timestamp=created if reproducible else None)
         refresh(out)
         # 随包带上重跑所需的输入，并记录可直接执行的命令（repro/run.sh 在包根目录执行）
         inputs_dir = out / "0.SupFile" / "inputs"
@@ -264,6 +279,9 @@ def run_oneclick(matrix: str | Path, metadata: str | Path | None = None, *, out:
             command += ["--contrasts", "0.SupFile/inputs/contrasts.yaml"]
         if daily_sets:
             command += ["--gene-sets", ",".join(daily_sets)]
+        if gmt is not None:
+            shutil.copy2(gmt, inputs_dir / gmt.name)
+            command += ["--gmt", f"0.SupFile/inputs/{gmt.name}"]
         manifest_path = out / "delivery.json"
         meta = json.loads(manifest_path.read_text(encoding="utf-8"))
         meta["repro_command"] = shlex.join(command)
