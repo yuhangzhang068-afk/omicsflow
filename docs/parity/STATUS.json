@@ -1,7 +1,7 @@
 {
   "rnaseq": {
     "package": ".cache/prof_rna/delivery",
-    "measured_on": "2026-12-24",
+    "measured_on": "2026-12-25",
     "actual": {
       "files": 1381,
       "distinct_figures": 349,
@@ -33,7 +33,7 @@
   },
   "amplicon": {
     "package": ".cache/gate_c0/amplicon_dietswap/run1/delivery",
-    "measured_on": "2026-12-24",
+    "measured_on": "2026-12-25",
     "actual": {
       "files": 653,
       "distinct_figures": 113,
@@ -69,7 +69,7 @@
   },
   "metabolomics": {
     "package": ".cache/metabolomics_deep_probe/pkg2",
-    "measured_on": "2026-12-24",
+    "measured_on": "2026-12-25",
     "actual": {
       "files": 334,
       "distinct_figures": 104,
@@ -98,7 +98,7 @@
   },
   "scrna": {
     "package": ".cache/scrna_deep_probe_multi/pkg",
-    "measured_on": "2026-12-24",
+    "measured_on": "2026-12-25",
     "actual": {
       "files": 355,
       "distinct_figures": 115,
@@ -131,7 +131,7 @@
   },
   "spatial": {
     "package": ".cache/spatial_deep_probe_mouse/pkg",
-    "measured_on": "2026-12-24",
+    "measured_on": "2026-12-25",
     "actual": {
       "files": 324,
       "distinct_figures": 98,
@@ -161,7 +161,7 @@
   },
   "multi_omics": {
     "package": ".cache/multiomics_deep_probe/pkg",
-    "measured_on": "2026-12-24",
+    "measured_on": "2026-12-25",
     "actual": {
       "files": 288,
       "distinct_figures": 80,
