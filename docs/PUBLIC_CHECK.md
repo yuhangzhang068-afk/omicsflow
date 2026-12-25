@@ -7,7 +7,7 @@
 | 密钥、令牌、私钥 | 0 | 0 | 搜索 `sk-…`、`ghp_…`、`AKIA…`、`api_key=…`、`BEGIN … PRIVATE KEY` |
 | 邮箱 | 0 | 0 | 搜索常见邮箱格式及 gmail/qq/163/126 |
 | 本机用户目录 `/Users/<名>` | 0 | 0 次真实路径 | 历史中有 3 个提交的**文字说明**提到“扫描 `/Users/`”（`d2d4c95`、`ed20ec2`、`f27c4e6`），不是路径本身 |
-| 外置盘路径 `/Volumes/OmicsEnv`、`/Volumes/Getea` | 11 处（9 个文件） | 15 行 | 是磁盘卷名，不含用户名。出现在 `docs/GATE1_FASTQ_EVIDENCE.md`、`docs/DATASET_PROVENANCE.md`、`scripts/omics_volume.py`、`scripts/env_task.sh`、`scripts/r_catalog.R`、`tests/test_volume.py`、`modules/neoantigen/neoagflow/frontend.py`（可由环境变量覆盖）等。保留：这些是作者本机环境的实测记录和默认值，换机器需要改环境变量或脚本顶部常量 |
+| 外置盘路径 `/Volumes/OmicsEnv`、`/Volumes/Getea` | 15 处（8 个文件） | 15 行 | 是磁盘卷名，不含用户名。出现在 `docs/GATE1_FASTQ_EVIDENCE.md`、`docs/DATASET_PROVENANCE.md`、`scripts/omics_volume.py`、`scripts/env_task.sh`、`scripts/r_catalog.R`、`tests/test_volume.py`、`modules/neoantigen/neoagflow/frontend.py`（可由环境变量覆盖）等。保留：这些是作者本机环境的实测记录和默认值，换机器需要改环境变量或脚本顶部常量 |
 | 作者姓名、GitHub 账号 | 有 | 有 | LICENSE 与 README 的署名“张宇航 / Zhang Yuhang”，仓库链接 `yuhangzhang068-afk/agent-crosscheck`：署名是有意公开 |
 | 未发表数据 | 0 | — | 仓库内没有作者论文或课题组数据；文档里提到“未发表”均为“不读取未发表数据”的规则（`docs/AMPLICON_RULES.md`、`docs/ARCHITECTURE.md`） |
 | 人源数据 | 公开数据衍生物 | 同 | `benchmark_pack/scrna_pbmc3k`（10x 公开 PBMC3k）、`benchmark_pack/spatial_dlpfc`（公开人脑 DLPFC）、`datasets/gse52778`（只含 8 行公开样本表，不含读段）。均为公开数据集的衍生结果，不含可识别个人信息；FASTQ、BAM、读段文件不入库（`.gitignore`）。一个测试夹具 `tests/fixtures/rnaseq_day1/…/WT_REP1.markdup.sorted.bam` 来自官方酵母测试数据 |
