@@ -1,6 +1,6 @@
 # Run Rscript --vanilla from the repository root. Never write into a user library.
 lib <- Sys.getenv("OMICSFLOW_R_LIB")
-if (!identical(lib, "/Volumes/OmicsEnv/omicsflow/Rlibrary") || !dir.exists(lib) ||
+if (!identical(lib, file.path(Sys.getenv("OMICS_VOLUME"), "omicsflow", "Rlibrary")) || !dir.exists(lib) ||
     !identical(normalizePath(lib),lib) || !file.exists(".cache"))
   stop("Use python3 -B scripts/omics_volume.py with the approved mounted bundle")
 .libPaths(c(lib, file.path(getwd(), ".cache/Rlib"), .libPaths()))

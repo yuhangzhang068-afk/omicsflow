@@ -346,7 +346,7 @@ GTF 用 HEAD 确认 `Content-Length: 27787599`；GMT 取回确认 47,905 B / 50 
 ### 5.1 现在磁盘与镜像的真实状态（只读盘点，2026-12-13）
 
 - colima profile `omicsflow` 的 Docker 里 **0 个镜像、0 个容器、0 个卷**（上一轮 prune 已清空）。
-- 宿主机数据卷空闲 **50 GiB**（`/System/Volumes/Data`，460 GiB 中已用 377 GiB）。
+- 宿主机数据卷空闲 **50 GiB**（系统数据卷，460 GiB 中已用 377 GiB）。
 - 也就是说：**rnaseq 要复跑必须重拉约 28 GB**（作者已明确外置盘到货前不重拉）；
   DA 试跑要拉的是 DA 自己的镜像，与 rnaseq 那套不重叠。
 

@@ -5,8 +5,8 @@ from scripts.omics_volume import verified_root
 
 class ExternalVolume(unittest.TestCase):
     def test_fail_closed(self):
-        volume='/Volumes/OmicsEnv'
-        item={'image-path':'/Volumes/Getea/OmicsEnv.sparsebundle',
+        volume='/mnt/omics-volume'
+        item={'image-path':'/mnt/omics-bundle/OmicsEnv.sparsebundle',
               'system-entities':[{'mount-point':volume}]}
         self.assertEqual(verified_root({'images':[item]},True),Path(volume)/'omicsflow')
         for data,mounted in [({},False),({'images':[item]},False),

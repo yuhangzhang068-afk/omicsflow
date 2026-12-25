@@ -25,7 +25,7 @@ import sys
 import time
 from pathlib import Path
 
-ENV_ROOT = Path(os.environ.get("NEOAG_ENV_ROOT", "/Volumes/OmicsEnv/omicsflow/conda/envs"))
+ENV_ROOT = Path(os.environ.get("NEOAG_ENV_ROOT", str(Path.home() / ".omicsflow" / "conda" / "envs")))
 THREE = {"Ala": "A", "Arg": "R", "Asn": "N", "Asp": "D", "Cys": "C", "Gln": "Q", "Glu": "E", "Gly": "G", "His": "H",
          "Ile": "I", "Leu": "L", "Lys": "K", "Met": "M", "Phe": "F", "Pro": "P", "Ser": "S", "Thr": "T", "Trp": "W",
          "Tyr": "Y", "Val": "V", "Ter": "*"}

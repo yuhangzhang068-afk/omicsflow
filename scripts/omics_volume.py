@@ -5,8 +5,9 @@ import plistlib
 import subprocess
 import sys
 
-VOLUME=Path('/Volumes/OmicsEnv')
-BUNDLE='/Volumes/Getea/OmicsEnv.sparsebundle'
+# Set OMICS_VOLUME (mount point) and OMICS_BUNDLE (sparsebundle image path) for your machine.
+VOLUME=Path(os.environ.get('OMICS_VOLUME','/mnt/omics-volume'))
+BUNDLE=os.environ.get('OMICS_BUNDLE','/mnt/omics-bundle/OmicsEnv.sparsebundle')
 
 
 def verified_root(info,mounted):

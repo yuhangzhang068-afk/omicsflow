@@ -1,11 +1,11 @@
 # 第①关：从 FASTQ 一条命令到报告（GSE60450）
 
-日期：2026-12-24。机器：Apple M5（10 核、16 GB 内存），数据与工作目录在外置盘镜像 `/Volumes/OmicsEnv`（随机读写慢，见"耗时"）。
+日期：2026-12-24。机器：Apple M5（10 核、16 GB 内存），数据与工作目录在外置盘镜像 `<外置盘>`（随机读写慢，见"耗时"）。
 
 ## 命令
 
 ```bash
-W=/Volumes/OmicsEnv/omicsflow/work/bulkrna
+W=<外置盘>/omicsflow/work/bulkrna
 /usr/bin/time -l python -m omicsflow deliver \
   --fastq-dir $W/data/gse60450 --metadata datasets/gse60450/samplesheet.csv \
   --reference-dir $W/refs/mouse_M39 --no-decoy \
@@ -85,7 +85,7 @@ salmon 对 12 个文库都判为非链特异（`U`）。
 ## 报告
 
 `6.Report/report.html`（也复制为 `Report/index.html`）21.9 MB，图嵌入页面，内置浏览器窗格打开上限 20 MB，
-因此用系统浏览器打开。报告含"读段与比对"表，交付包内无本机绝对路径（对 `/Volumes/`、`/Users/` 检索结果为空）。
+因此用系统浏览器打开。报告含"读段与比对"表，交付包内无本机绝对路径（对外置盘路径与用户目录检索结果为空）。
 
 ## 已知缺口
 
