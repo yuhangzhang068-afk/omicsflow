@@ -59,3 +59,9 @@ FASTQ 一条命令入口（GSE60450 实测：12 个样本，约 2.2 小时，峰
 
 - 推送 `publish-fix` 并合入主线（本地历史有提交说明含旧字样，推送前需整理）。
 - 无其他需要付费、注册或上传的事项。
+
+## 验收记录（2026-12-25，提交 0df8c8e）
+
+- `PYTHONPATH=. .venv/bin/python -m unittest discover -s tests`：531 项通过，18 项按条件跳过，0 失败（约 9 分钟）。
+- `.venv/bin/python scripts/accept_t1.py`：38/38 通过。
+- `python3 ../_briefs/tools/publish_guard.py omicsflow publish-fix`：可推送（未推送）。
