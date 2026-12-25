@@ -86,7 +86,7 @@ demo/
 报告其余部分：[火山图、Top 基因表、PCA](docs/images/report_2.png) ·
 [富集与方法](docs/images/report_3.png) · [可复现记录、数值核对](docs/images/report_4.png)。
 
-English version: [README.md](README.md).
+English version: [docs/README_FULL.md](docs/README_FULL.md).
 
 ## 已核实的事实
 
