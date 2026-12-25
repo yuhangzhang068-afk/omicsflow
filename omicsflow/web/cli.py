@@ -16,8 +16,14 @@ def cmd_serve(args) -> int:
         raise InputError(
             f"serve 只允许绑定本机回环地址（{', '.join(sorted(LOOPBACK_HOSTS))}），收到 {host!r}",
             hint="默认 127.0.0.1 即可；工作台数据只留在本机，不对外开放。")
-    import uvicorn
-    from .app import create_app
+    try:
+        import uvicorn
+        from .app import create_app
+    except ModuleNotFoundError as exc:
+        raise InputError(
+            f"网页工作台缺少依赖：{exc.name}",
+            hint="在当前环境运行：python -m pip install -e '.[web]'（或 pip install fastapi uvicorn）；"
+                 "也可改用已装好的 .venv-sc 里的 python -m omicsflow serve。") from exc
     repo_root = Path(__file__).resolve().parents[2]
     workspace = getattr(args, "workspace", None)
     app = create_app(workspace=workspace, repo_root=repo_root)

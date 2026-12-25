@@ -344,13 +344,13 @@ function inferDesign(ignoreOptions = false): DesignInfer {
     sourceZh = tr('内置公开示例预设（非真实数据校验）', 'built-in public demo preset (not data validation)');
     sourceEn = 'built-in public demo preset (not data validation)';
     if (S.modality === 'rnaseq') {
-      groupCol = 'group'; sampleCol = 'sample'; reference = 'Control'; target = 'Treated';
+      groupCol = 'treatment'; sampleCol = 'sample'; reference = 'mCherry'; target = 'hND6';
       basis = {
-        group: ['内置 airway 公开示例的分组列预设', 'preset for built-in airway public demo'],
+        group: ['内置 SRP254919 小鼠示例的分组列（treatment）', 'treatment column of the built-in SRP254919 mouse demo'],
         sample: ['内置公开示例样本表默认列', 'default sample column in built-in demo'],
         batch: ['内置示例无批次列', 'no batch column in built-in demo'],
-        levels: ['内置示例已知分组为 Control / Treated', 'built-in demo groups are Control / Treated'],
-        contrasts: ['按内置示例分组生成 Treated vs Control', 'Treated vs Control from demo groups'],
+        levels: ['内置示例分组为 mCherry（对照）/ hND6（处理），各 3 个样本', 'built-in demo groups: mCherry (control) / hND6 (treated), 3 samples each'],
+        contrasts: ['按内置示例生成 hND6 vs mCherry', 'hND6 vs mCherry from demo groups'],
       };
     } else if (S.modality === 'amplicon') {
       groupCol = 'group'; sampleCol = 'sample'; reference = 'AFR'; target = 'AAM';
@@ -533,8 +533,8 @@ function modalityOptions(mod: string): OptDef[] {
     ...common,
     { key: 'group_column', label: tr('分组列（可选，默认自动）', 'Group column (optional)'), type: 'text', placeholder: 'group' },
     { key: 'sample_column', label: tr('样本列（可选，默认自动）', 'Sample column (optional)'), type: 'text', placeholder: 'sample' },
-    { key: 'reference', label: tr('对照组水平（可选）', 'Reference level (optional)'), type: 'text', placeholder: 'Control' },
-    { key: 'target', label: tr('目标组水平（可选）', 'Target level (optional)'), type: 'text', placeholder: 'Treated' },
+    { key: 'reference', label: tr('对照组水平（可选）', 'Reference level (optional)'), type: 'text', placeholder: 'mCherry / Control' },
+    { key: 'target', label: tr('目标组水平（可选）', 'Target level (optional)'), type: 'text', placeholder: 'hND6 / Treated' },
   ];
   if (mod === 'amplicon') return [
     ...common,
@@ -624,7 +624,7 @@ function renderWizard(c: HTMLElement) {
   const fields = opts.map(fieldHtml).join('');
   const plan = deliveryPlan(S.modality);
   const fam = deepAnalysisFamily();
-  const builtinLabel = S.modality === 'rnaseq' ? tr('airway 公开演示数据（omicsflow demo）', 'airway public demo (omicsflow demo)')
+  const builtinLabel = S.modality === 'rnaseq' ? tr('SRP254919 小鼠公开演示数据（omicsflow demo）', 'SRP254919 mouse public demo (omicsflow demo)')
     : S.modality === 'amplicon' ? tr('dietswap 16S 公开示例（若本机 .cache 已有）', 'dietswap 16S public sample (if cached)')
     : tr('Visium 小鼠脑公开示例（若本机 .cache 已有）', 'Visium mouse brain public sample (if cached)');
 
