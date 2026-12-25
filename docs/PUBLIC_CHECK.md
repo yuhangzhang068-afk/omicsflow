@@ -20,3 +20,15 @@
 - 工作区：无需修改的泄露项。本次把长 README 移到 `docs/README_FULL.md`（修正了其中的相对链接），根目录 `README.md` 改为招聘方一页。
 - 历史残留：无需处理的个人信息；`/Volumes/…` 卷名与上表“占位字样”两项留在历史中，不改写历史。
 - 推送前仍需作者同意；本地 `main` 不得推送或公开。
+
+## 作品集包装自检（2026-12-25）
+
+| 项 | 结果与证据 |
+|---|---|
+| README 一句话与对象 | 有：首句写明给谁用、做什么 |
+| 首屏图 | `docs/images/report_1.png`，来自真实运行的 demo 报告 |
+| 干净目录打开 | `git clone --branch publish-fix` 到新目录后 `omicsflow demo` 6.4 秒跑通，`agent audit` 通过；在该克隆里跑全套单测 531 项，4 项失败已修（README 搬家后的测试路径、缺 Provenio 时的基线测试、一篇调研文稿的校验和），相关测试复跑通过 |
+| 三栏与措辞 | README 有“已完成 / 范围之外 / 后续方向”；公开树的 Markdown 里不再出现“未完成、待补、待确认”（`docs/research/` 中引用原始任务清单的 TODO 字样已改为“任务清单”）；`docs/PUBLIC_CHECK.md` 里引用这些词的是检查说明本身 |
+| 版本与说明 | 版本 0.3.0、更新日期、`CHANGELOG.md` 的 Unreleased 记录本次新增 |
+| 内部过程文件 | 已从公开树移除：`docs/V2_ACCEPTANCE.md`、`T8_DOD.md`、`RED_TEAM_INDEPENDENT.md`、`GATE_REPORT.md`、`PARITY_LEDGER.md`、`FUSION_ARCHITECTURE.md`、`BORROW_RETRO.md`、`docs/readme_templates/PROGRESS_W1*.md`、`logs/borrow/`（58 个文件）。这些文件仍在 git 历史中，没有改写历史。`NEXT_ACTION`、`NEEDS_AUTHOR`、`PLAN`、`PROGRESS`、`DECISIONS` 本来就不入库 |
+| 仍保留的、带“占位”字样的内容 | 测试夹具与规则文档里描述“不使用占位图”的句子，以及 `datasets/gate_registry.json` 里一条“待确认”备注（该 JSON 被验收脚本读取，未改） |
