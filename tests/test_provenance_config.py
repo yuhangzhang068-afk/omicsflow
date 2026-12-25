@@ -25,10 +25,10 @@ class ProvenanceConfigTest(unittest.TestCase):
         self.assertIn("END TO END NOT VERIFIED", text)
 
     def test_readmes_state_that_it_is_unverified(self):
-        for name in ("README.md", "README.zh-CN.md"):
+        for name in ("docs/README_FULL.md", "README.zh-CN.md"):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertIn("provenance.config", text, name)
-            self.assertIn("unverified" if name == "README.md" else "未验证", text, name)
+            self.assertIn("unverified" if name.endswith("FULL.md") else "未验证", text, name)
 
 
 if __name__ == "__main__":

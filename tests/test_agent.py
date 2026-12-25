@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 from omicsflow.agent import cmd_agent
-from omicsflow.agent_audit import audit_package
+from omicsflow.agent_audit import audit_package, find_provenio
 from omicsflow.agent_design import plan_design
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -143,6 +143,7 @@ class AuditTamper(unittest.TestCase):
         self.assertEqual(result["verdict"], "FAIL")
         self.assertIn("FAIL", self._status(result, "direction"))
 
+    @unittest.skipUnless(find_provenio(), "Provenio checkout not present")
     def test_edited_result_after_baseline_is_caught(self):
         audit_package(self.pkg, use_crosscheck=False)  # baseline
         table = self.pkg / "4.Differential" / "differential" / "treatment_mCherry_hND6.tsv"
