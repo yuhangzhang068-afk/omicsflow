@@ -1,9 +1,0 @@
-# borrow smoke: jinja2
-date: 2026-12-18
-env: base
-cmd: .venv/bin/python -c from jinja2 import Template
-print(Template('Hello {{ name }}').render(name='OmicsFlow'))
-exit_code: 0
-elapsed_s: 0.07
---- output ---
-Hello OmicsFlow

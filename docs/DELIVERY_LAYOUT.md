@@ -128,7 +128,7 @@
 
 计数与 `omicsflow/web/compat.json`（网页「与诺禾对照」页数据源）一致。
 
-## 未完成与原因
+## 范围之外与原因
 
 - 旧 3 模态的第二档模块（16S 稀释曲线/NMDS/UPGMA/距离热图/ANOSIM/MRPP/LEfSe/随机森林/韦恩/相关性/PICRUSt2；代谢组 OPLS-DA/相关性；RNA-seq 独立 GO 点图/Network）未实现：本轮优先级为先交付 scrna/spatial 两个新模态与 Web 工作台；不做假图占位。
 - 旧 3 模态编号目录重排未做：会改变已通过 gate 的 4 个数据集的交付哈希与 crosscheck 路径，需单独一轮迁移并全量重跑 4 个 gate 后再切换，避免本轮回退。

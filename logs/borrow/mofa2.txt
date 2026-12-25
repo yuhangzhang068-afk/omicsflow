@@ -1,8 +1,0 @@
-# borrow smoke: mofa2
-date: 2026-12-19
-env: R
-cmd: Rscript --vanilla -e '.libPaths(c(".cache/Rlib", .libPaths())); cat("MOFA2", as.character(packageVersion("MOFA2")), "loadable", requireNamespace("MOFA2", quietly=TRUE), "\n")'
-exit_code: 0
-elapsed_s: 1.93
---- output ---
-MOFA2 1.22.1 loadable TRUE

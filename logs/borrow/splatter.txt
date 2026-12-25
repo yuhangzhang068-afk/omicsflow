@@ -1,8 +1,0 @@
-# borrow smoke: splatter
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(splatter)); cat("splatter", as.character(packageVersion("splatter")), "\n")
-exit_code: 0
-elapsed_s: 3.73
---- output ---
-splatter 1.36.0

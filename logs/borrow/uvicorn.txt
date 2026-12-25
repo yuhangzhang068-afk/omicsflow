@@ -1,8 +1,0 @@
-# borrow smoke: uvicorn
-date: 2026-12-18
-env: sc
-cmd: .venv-sc/bin/python -c import uvicorn; print('uvicorn', uvicorn.__version__)
-exit_code: 0
-elapsed_s: 0.09
---- output ---
-uvicorn 0.57.0

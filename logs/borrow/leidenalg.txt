@@ -1,9 +1,0 @@
-# borrow smoke: leidenalg
-date: 2026-12-18
-env: sc
-cmd: .venv-sc/bin/python -c import igraph as ig, leidenalg as la
-g=ig.Graph.Erdos_Renyi(n=12, m=20, directed=False); part=la.find_partition(g, la.ModularityVertexPartition); print('leiden clusters', len(part), part.membership[:6])
-exit_code: 0
-elapsed_s: 0.43
---- output ---
-leiden clusters 3 [1, 0, 1, 0, 2, 2]

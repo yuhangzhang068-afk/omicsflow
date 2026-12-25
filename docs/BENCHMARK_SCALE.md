@@ -17,9 +17,9 @@ Python 3.13.9，PyDESeq2 0.7.0，gseapy 1.3.2，pandas 3.1.2，numpy 2.5.5。
 | **底层实验数据许可** | **未核实**。文件随仓库以 MIT 分发，但原始实验数据的来源与许可没有说明：nf-core/differentialabundance 的 `conf/test_full.config` 只写 "a full-sized test dataset contributed by Oskar Wacker"，该分支的 `testdata/README.md` 未记载出处 |
 | 存放位置 | `.cache/o19/`（不入库）；来源、校验值与派生文件登记在 `omicsflow/datasets/scale_registry.json` |
 
-选它的过程（按 TODO 的顺序核实）：
+选它的过程（按任务清单的顺序核实）：
 
-- TODO 第一顺位落空：`differentialabundance` 分支**没有** SRP254919 的全基因矩阵，只有 `modules_testdata/` 里的 top1000cov 子集。
+- 清单第一顺位落空：`differentialabundance` 分支**没有** SRP254919 的全基因矩阵，只有 `modules_testdata/` 里的 top1000cov 子集。
 - GEO GSE52778（airway）的 suppl 里只有 FPKM 矩阵与 Cuffdiff diff，**没有原始整数计数**；airway 官方包是 RData，需要 R。
 - NCBI 政策页写明站点含投稿人/第三方受版权保护的材料，所以 GEO 投稿数据不能当作已核实的公有领域。
 - 同目录的 `bulk_mat.tsv` / `bulk_mat_mouse.tsv` 来自 omnideconv/immunodeconv（GPL），不在允许的许可证内。
@@ -31,7 +31,7 @@ Python 3.13.9，PyDESeq2 0.7.0，gseapy 1.3.2，pandas 3.1.2，numpy 2.5.5。
 - 对比 `treatment_Control_Treated`（Treated vs Control），设计公式 `~ treatment`；**本节不建模 time 与 batch**（加 `time` 的对比见第 8 节）；
 - 派生样本表 `.cache/o19/inputs/samplesheet.csv`（225 B，sha256 `6640d4e9e95ef80a4a9aa2db245bd2d116efac639392e9119880f09d2ffda679`），生成方式见登记文件。
 
-24 个样本超出 TODO 的 6–12 范围，所以只取 12 个；24 样本整体没有测。
+24 个样本超出清单的 6–12 范围，所以只取 12 个；24 样本整体没有测。
 
 ## 2. 怎么跑的
 

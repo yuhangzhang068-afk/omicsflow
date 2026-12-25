@@ -1,8 +1,0 @@
-# borrow smoke: ALDEx2
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(ALDEx2)); cat("ALDEx2", as.character(packageVersion("ALDEx2")), "\n")
-exit_code: 0
-elapsed_s: 3.73
---- output ---
-ALDEx2 1.44.0

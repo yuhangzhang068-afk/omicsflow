@@ -1,8 +1,0 @@
-# borrow smoke: playwright-core
-date: 2026-12-18
-env: web
-cmd: node -e const {chromium}=require("playwright-core"); console.log("playwright-core executablePath exists:", !!chromium.executablePath())
-exit_code: 0
-elapsed_s: 0.22
---- output ---
-playwright-core executablePath exists: true

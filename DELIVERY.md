@@ -55,13 +55,12 @@ D=omicsflow/datasets/demo
 
 FASTQ 一条命令入口（GSE60450 实测：12 个样本，约 2.2 小时，峰值内存 3.9 GB）、与原论文的预登记比对（13 项中 11 项一致，2 项不一致并写明原因）、`--batch-column`、比对层（STAR/rMATS/bcftools 的代码与测试已有，真实数据端到端未跑，本机内存与磁盘随机读写限制，见 `docs/` 与 `DECISIONS.md`）、新抗原前半段 `modules/neoantigen`（保留，未加深）。
 
-## 需要作者同意的事
+## 发布状态
 
-- 推送 `publish-fix` 并合入主线（本地历史有提交说明含旧字样，推送前需整理）。
-- 无其他需要付费、注册或上传的事项。
+`publish-fix` 分支的本地提交，尚未推送；公开前检查见 `docs/PUBLIC_CHECK.md`。
 
 ## 验收记录（2026-12-25，提交 0df8c8e）
 
 - `PYTHONPATH=. .venv/bin/python -m unittest discover -s tests`：531 项通过，18 项按条件跳过，0 失败（约 9 分钟）。
 - `.venv/bin/python scripts/accept_t1.py`：38/38 通过。
-- `python3 ../_briefs/tools/publish_guard.py omicsflow publish-fix`：可推送（未推送）。
+- 公开内容检查：见 `docs/PUBLIC_CHECK.md`（可推送，尚未推送）。

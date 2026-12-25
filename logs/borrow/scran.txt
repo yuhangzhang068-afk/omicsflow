@@ -1,8 +1,0 @@
-# borrow smoke: scran
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(scran)); cat("scran", as.character(packageVersion("scran")), "\n")
-exit_code: 0
-elapsed_s: 3.64
---- output ---
-scran 1.40.0

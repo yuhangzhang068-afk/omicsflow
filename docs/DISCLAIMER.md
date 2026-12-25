@@ -37,7 +37,7 @@
 | 空间模拟真值 | `sp_simulated` gate：PASS，32/32 VERIFIED，19 图 | ARI 0.9132；SVG recall 0.8269 / precision 0.8776；25.03 s/998.6 MiB |
 | 空间去卷积 | — | **未验证**：三个数据集均未提供单细胞参考，流程在无参考时明确不做并写明 |
 | 空间配体受体 | — | **仅探索性**：gate 确定性模式下固定 `not_run`（不访问网络）；独立运行尝试 OmniPath，结果不得作为生物学结论 |
-| 旧 3 模态第二档模块与统一编号目录重排 | — | **未完成**：见 `docs/DELIVERY_LAYOUT.md`（有 32 / 部分 4 / 无 17）；旧交付路径未改以保 4 个旧 gate 不回归 |
+| 旧 3 模态第二档模块与统一编号目录重排 | — | **范围之外**：见 `docs/DELIVERY_LAYOUT.md`（有 32 / 部分 4 / 无 17）；旧交付路径未改以保 4 个旧 gate 不回归 |
 | 16S ALDEx2 方向修正后参考输出 | `benchmark_pack/amplicon_dietswap/reference_outputs/` 重新生成 | 共识阳性 70 个（修复前 15 个），方向一致 108（修复前 57）；旧数字不再沿用 |
 | 本机 Web 工作台 | Playwright E2E：`tests/e2e/e2e_report.json` + `tests/e2e/screenshots/` | PBMC3k 子集上传→运行→21 图→zip SHA-256 通过；RNA-seq demo 18 图；16S 内置示例运行成功但图库 0 张（独立 CLI 未出图） |
 

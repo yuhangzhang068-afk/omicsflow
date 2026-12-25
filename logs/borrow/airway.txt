@@ -1,8 +1,0 @@
-# borrow smoke: airway
-date: 2026-12-19
-env: R
-cmd: Rscript --vanilla -e '.libPaths(c(".cache/Rlib", .libPaths())); suppressPackageStartupMessages(library(airway)); data(airway, package="airway"); cat("airway", as.character(packageVersion("airway")), "dim", paste(dim(airway), collapse="x"), "groups", paste(unique(as.character(colData(airway)$dex)), collapse=","), "\n")'
-exit_code: 0
-elapsed_s: 2.76
---- output ---
-airway 1.32.0 dim 63677x8 groups untrt,trt

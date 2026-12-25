@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+- 新增 `omicsflow agent`（plan / run / custom / audit）：分析前拦截混杂与伪重复、分析后独立回查方向与数字。
+- 新增 FASTQ 入口（fastp → salmon → 差异分析）、`--batch-column`、`--align` 比对层（STAR / rMATS / bcftools，真实数据端到端未跑）。
+- 修正网页“内置公开示例”的设计文字；缺少 web 依赖时给出安装提示。
+
 ## [0.3.0] - 2026-12-18
 
 ### T8：视觉/图件主题统一 + 客户级打磨 + 借用优先硬指标

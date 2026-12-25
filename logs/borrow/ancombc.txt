@@ -1,8 +1,0 @@
-# borrow smoke: ANCOMBC
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(ANCOMBC)); cat("ANCOMBC", as.character(packageVersion("ANCOMBC")), "\n")
-exit_code: 0
-elapsed_s: 1.79
---- output ---
-ANCOMBC 2.14.0

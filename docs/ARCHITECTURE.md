@@ -83,4 +83,4 @@ OmicsFlow 是本地优先的组学下游分析与交付工具：输入计数矩�
 - `12.CellCellCommunication` 未执行（标 `[~]`）；去卷积需要单细胞参考；KEGG 许可、PICRUSt2 独立环境列为路线图。
 - 单细胞/空间尚无完整 R 聚类参考对照（仅 PBMC3k 完整；Kang 只做 R DESeq2 伪批量回退）。
 - Web 代谢组运行器未接入；16S 独立 CLI 无图库；空间配体-受体在 gate 确定性模式固定 `not_run`。
-- `agent-crosscheck figures` 图件字段请求 #3–#10 未完成（见 `docs/CROSSCHECK_FIELD_RESPONSE.md`）。
+- `agent-crosscheck figures` 图件字段请求 #3–#10 未做（见 `docs/CROSSCHECK_FIELD_RESPONSE.md`）。

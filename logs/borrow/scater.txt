@@ -1,8 +1,0 @@
-# borrow smoke: scater
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(scater)); cat("scater", as.character(packageVersion("scater")), "\n")
-exit_code: 0
-elapsed_s: 3.85
---- output ---
-scater 1.40.2

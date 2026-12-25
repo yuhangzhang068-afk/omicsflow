@@ -1,8 +1,0 @@
-# borrow smoke: spatialLIBD
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(spatialLIBD)); cat("spatialLIBD", as.character(packageVersion("spatialLIBD")), "\n")
-exit_code: 0
-elapsed_s: 6.68
---- output ---
-spatialLIBD 1.24.0

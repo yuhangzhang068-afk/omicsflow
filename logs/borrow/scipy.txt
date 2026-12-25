@@ -1,9 +1,0 @@
-# borrow smoke: scipy
-date: 2026-12-18
-env: base
-cmd: .venv/bin/python -c from scipy import stats; print('ttest p', round(float(stats.ttest_ind([1,2,3],[4,5,6]).pvalue),5)); print('fdr', stats.false_discovery_control([0.01,0.04,0.03]).round(3).tolist())
-exit_code: 0
-elapsed_s: 0.74
---- output ---
-ttest p 0.02131
-fdr [0.03, 0.04, 0.04]

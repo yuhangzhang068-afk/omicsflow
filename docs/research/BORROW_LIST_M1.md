@@ -95,7 +95,7 @@ PyDESeq2 0.7.0 的声明依赖（`requires_dist`）：`anndata>=0.11`、`formula
 
 1. **PyDESeq2 0.7.0 在本机 3.13 虚拟环境里能否装上并跑通**：本步只验证了依赖可解，安装与运行在 O2 / O5。
 2. **gseapy `prerank` 的离线行为**：文档支持传本地 GMT 路径，实际运行在 O6 验证。
-3. **DA `test` 数据（SRP254919）本身的许可证**：M0.5 记为源论文 CC BY-NC-ND，本轮**没有重新核实**；按 TODO O3 的要求，登记时写"仓库 MIT，数据本身许可未核实，仅用于演示"。
+3. **DA `test` 数据（SRP254919）本身的许可证**：M0.5 记为源论文 CC BY-NC-ND，本轮**没有重新核实**；按 任务清单 O3 的要求，登记时写"仓库 MIT，数据本身许可未核实，仅用于演示"。
 4. **小鼠 Hallmark GMT 的许可证**：已核实到 MSigDB 官方许可页写明 "v6.0 to v7.5.1, and v2022.1 and above" 适用 **CC BY 4.0**（<https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp>）；文件取自 `nf-core/test-datasets`（仓库 MIT）。Hallmark（MH）集合不在 KEGG MEDICUS 的附加限制里，但**我没有逐个基因集核对**。
 5. **nf-prov 1.7.0 与 Nextflow 26.04.9 的实际兼容性**：只核对了版本门槛表，端到端未验证（O12 只写配置）。
 6. 各包在 Python 3.14（系统 `python3`）上的可用性：**不查**，一律用 `uv venv --python 3.13` 建环境。

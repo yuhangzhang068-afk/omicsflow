@@ -1,8 +1,0 @@
-# borrow smoke: clusterprofiler
-date: 2026-12-19
-env: R
-cmd: Rscript --vanilla -e 'suppressPackageStartupMessages(library(clusterProfiler)); t2g <- data.frame(term=rep(c("T1","T2"), each=4), gene=c("A","B","C","D","C","D","E","F")); res <- clusterProfiler::enricher(c("A","B","C"), universe=c("A","B","C","D","E","F"), TERM2GENE=t2g, minGSSize=2, maxGSSize=500, pvalueCutoff=1, qvalueCutoff=1); df <- as.data.frame(res); cat("clusterProfiler", as.character(packageVersion("clusterProfiler")), "terms", nrow(df), "ids", paste(df$ID, collapse=","), "padj", paste(round(df$p.adjust,4), collapse=","), "\n")'
-exit_code: 0
-elapsed_s: 2.52
---- output ---
-clusterProfiler 4.20.3 terms 2 ids T1,T2 padj 0.4,1

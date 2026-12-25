@@ -1,8 +1,0 @@
-# borrow smoke: gsva
-date: 2026-12-19
-env: R
-cmd: Rscript --vanilla -e '.libPaths(c(".cache/Rlib", .libPaths())); suppressPackageStartupMessages(library(GSVA)); set.seed(1); expr <- matrix(rnorm(6*3), nrow=6, dimnames=list(paste0("g",1:6), paste0("s",1:3))); sets <- list(P1=c("g1","g2","g3"), P2=c("g4","g5","g6")); p <- GSVA::ssgseaParam(exprData=expr, geneSets=sets, minSize=2, maxSize=10, normalize=TRUE, verbose=FALSE); sc <- GSVA::gsva(p, verbose=FALSE); cat("GSVA", as.character(packageVersion("GSVA")), "dim", paste(dim(sc), collapse="x"), "P1_s1", round(sc["P1","s1"],4), "\n")'
-exit_code: 0
-elapsed_s: 3.51
---- output ---
-GSVA 2.6.15 dim 2x3 P1_s1 -0.4446

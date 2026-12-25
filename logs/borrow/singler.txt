@@ -1,8 +1,0 @@
-# borrow smoke: SingleR
-date: 2026-12-18
-env: R
-cmd: Rscript --vanilla -e suppressPackageStartupMessages(library(SingleR)); cat("SingleR", as.character(packageVersion("SingleR")), "\n")
-exit_code: 0
-elapsed_s: 2.41
---- output ---
-SingleR 2.14.2

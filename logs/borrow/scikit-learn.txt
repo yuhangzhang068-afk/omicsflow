@@ -1,9 +1,0 @@
-# borrow smoke: scikit-learn
-date: 2026-12-18
-env: base
-cmd: .venv/bin/python -c import numpy as np; from sklearn.cross_decomposition import PLSRegression
-m=PLSRegression(n_components=1).fit(np.array([[1,2],[2,3],[3,5],[4,7]]), np.array([0,0,1,1])); print('PLS coef', m.coef_.round(2).tolist())
-exit_code: 0
-elapsed_s: 0.36
---- output ---
-PLS coef [[0.2, 0.12]]

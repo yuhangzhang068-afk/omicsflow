@@ -1,8 +1,0 @@
-# borrow smoke: remotezip
-date: 2026-12-18
-env: sc
-cmd: .venv-sc/bin/python -c import remotezip; print('remotezip import ok', remotezip.__file__.split('/')[-1])
-exit_code: 0
-elapsed_s: 0.16
---- output ---
-remotezip import ok remotezip.py

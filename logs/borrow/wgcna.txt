@@ -1,8 +1,0 @@
-# borrow smoke: wgcna
-date: 2026-12-19
-env: R
-cmd: Rscript --vanilla -e 'suppressPackageStartupMessages(library(WGCNA)); set.seed(1); x <- matrix(rnorm(20*10), nrow=20); colnames(x) <- paste0("g",1:10); a <- WGCNA::adjacency(x, power=6, type="signed"); cat("WGCNA", as.character(packageVersion("WGCNA")), "dynamicTreeCut", as.character(packageVersion("dynamicTreeCut")), "adj", paste(dim(a), collapse="x"), "diag1", round(diag(a)[1],4), "\n")'
-exit_code: 0
-elapsed_s: 0.90
---- output ---
-WGCNA 1.74 dynamicTreeCut 1.63.1 adj 10x10 diag1 1
